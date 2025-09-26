@@ -1,7 +1,5 @@
-import { useRef, useEffect, useState } from "react";
+import { Heart } from "lucide-react";
 import React from "react";
-import { Heart, ChevronRight } from "lucide-react";
-
 import img1 from '../../assets/servicess/vm-logo.png';
 import img2 from '../../assets/servicess/ms-initials-yellow.jpg';
 import img3 from '../../assets/servicess/empire-logo-black.jpg';
@@ -64,29 +62,27 @@ const sellers = [
     experience: "0.5 years",
     properties: "8",
   },
+  {
+    id: 7,
+    name: "Akash Bhore",
+    avatar: img6,
+    badge: "HOUSING EXPERT",
+    locations: ["Magarpatta City", "Viman Nagar"],
+    experience: "0.5 years",
+    properties: "8",
+  },
+  {
+    id: 8,
+    name: "Akash Bhore",
+    avatar: img6,
+    badge: "HOUSING EXPERT",
+    locations: ["Magarpatta City", "Viman Nagar"],
+    experience: "0.5 years",
+    properties: "8",
+  },
 ];
 
 export default function RecommendedSellers() {
-  const scrollRef = useRef(null);
-  const [showArrow, setShowArrow] = useState(false);
-
-  const checkOverflow = () => {
-    const container = scrollRef.current;
-    if (container) {
-      setShowArrow(container.scrollWidth > container.clientWidth);
-    }
-  };
-
-  const scrollRight = () => {
-    scrollRef.current?.scrollBy({ left: 300, behavior: "smooth" });
-  };
-
-  useEffect(() => {
-    checkOverflow();
-    window.addEventListener("resize", checkOverflow);
-    return () => window.removeEventListener("resize", checkOverflow);
-  }, []);
-
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       {/* Header */}
@@ -95,16 +91,13 @@ export default function RecommendedSellers() {
         <p className="text-gray-600">Top brokers and agents</p>
       </div>
 
-      <div className="relative">
-        {/* Scrollable Seller Cards */}
-        <div
-          ref={scrollRef}
-          className="flex gap-4 overflow-x-auto scroll-smooth no-scrollbar pb-2"
-        >
+      {/* Scrollable Grid with Max Height for 2 Rows */}
+      <div className="overflow-y-auto max-h-[700px] pr-2 w"> 
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {sellers.map((seller) => (
             <div
-              key={seller.id}
-              className="min-w-[280px] flex-shrink-0 bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition-shadow"
+              key={seller.id + Math.random()} // changed key to avoid duplicate ids
+              className="bg-white border border-gray-200 rounded-lg p-5 hover:shadow-md transition-shadow"
             >
               {/* Top: Avatar + Badge + Heart */}
               <div className="flex items-start justify-between mb-4">
@@ -156,16 +149,6 @@ export default function RecommendedSellers() {
             </div>
           ))}
         </div>
-
-        {/* Scroll Right Button */}
-        {showArrow && (
-          <button
-            onClick={scrollRight}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 bg-white border border-gray-200 rounded-full p-2 shadow hover:shadow-md transition"
-          >
-            <ChevronRight className="w-5 h-5 text-gray-600" />
-          </button>
-        )}
       </div>
     </div>
   );

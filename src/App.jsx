@@ -8,13 +8,17 @@ import Properties from "./components/Properties";
 import AboutUs from "./components/Aboutus";
 import PayRent from "./components/Payrent";
 import Servicess from "./components/servicess/Services";
+import Login from "./components/Login/Login"
 
 function App() {
-  return (
+  return ( 
+ <div>
     <Router>
       <Navbar />
       <Routes>
+
         <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/contact" element={<Contactus />} />
         <Route path="/properties" element={<Properties />} />
          <Route path="/aboutus" element={<AboutUs/>} />
@@ -23,6 +27,10 @@ function App() {
       </Routes>
       <Footer />
     </Router>
+    <div>
+      <Login />
+    </div>
+    </div>
   );
 }
 

@@ -15,55 +15,59 @@ const AboutUs = () => {
     <div id="about" className="bg-gray-50 text-gray-800 font-sans">
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-indigo-900 via-indigo-800 to-indigo-700 text-white py-28 overflow-hidden">
-        <div className="absolute inset-0 bg-black opacity-20"></div>
-        <div className="relative max-w-6xl mx-auto text-center px-6">
-          <motion.h1
-            initial={{ y: -50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            className="text-5xl md:text-6xl font-extrabold mb-6"
-          >
-            About <span className="text-yellow-400">Spaceswala</span>
-          </motion.h1>
-          <motion.p
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-lg md:text-xl opacity-90 max-w-3xl mx-auto"
-          >
-            Redefining real estate experiences through transparency, innovation, and customer-first approach. From buying your dream home to making strategic investments, Spaceswala makes property decisions simple and confident.
-          </motion.p>
-        </div>
-      </section>
+{/* Hero Section */}
+<section className="relative bg-gradient-to-r from-indigo-900 via-indigo-800 to-indigo-700 text-white py-28 overflow-hidden">
+  <div className="absolute inset-0 bg-black/30"></div> {/* increased overlay opacity slightly */}
+  <div className="relative max-w-6xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+    <motion.h1
+      initial={{ y: -50, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8 }}
+      className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6"
+    >
+      About <span className="text-yellow-400">Spaceswala</span>
+    </motion.h1>
+    <motion.p
+      initial={{ y: 20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+      className="text-base sm:text-lg md:text-xl opacity-90 max-w-3xl mx-auto"
+    >
+      Redefining real estate experiences through transparency, innovation, and customer-first approach. From buying your dream home to making strategic investments, Spaceswala makes property decisions simple and confident.
+    </motion.p>
+  </div>
+</section>
 
-      {/* Company Story */}
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <motion.img
-            src={img1}
-            alt="Spaceswala Real Estate"
-            className="rounded-3xl shadow-2xl hover:scale-105 transition-transform duration-500"
-            whileHover={{ scale: 1.05 }}
-          />
-          <motion.div
-            initial={{ x: 50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-4xl font-bold mb-6 text-indigo-900">Our Story</h2>
-            <p className="text-lg leading-relaxed text-gray-700 mb-4">
-              Founded in 2018, <strong>Spaceswala</strong> started with a simple vision: to make real estate accessible, transparent, and seamless for everyone. Over the years, we have grown into a trusted platform connecting buyers, sellers, and investors across residential and commercial properties.
-            </p>
-            <p className="text-lg leading-relaxed text-gray-700 mb-4">
-              Our team combines decades of real estate expertise with innovative technology solutions. We leverage advanced property analytics, location insights, and AI-driven recommendations to ensure our clients make informed property decisions.
-            </p>
-            <p className="text-lg leading-relaxed text-gray-700">
-              Today, Spaceswala serves hundreds of clients monthly, offering end-to-end real estate solutions from property discovery and valuation to legal assistance and post-purchase support.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+{/* Our Story Section */}
+<section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div className="grid md:grid-cols-2 gap-12 items-center">
+    <motion.img
+      src={img1}
+      alt="Illustration of Spaceswala's real estate service"
+      className="rounded-3xl shadow-2xl transition-transform duration-500"
+      whileHover={{ scale: 1.05 }}
+    />
+    <motion.div
+      initial={{ x: 50, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      transition={{ duration: 0.8 }}
+    >
+      <h2 className="text-3xl sm:text-4xl font-bold mb-6 text-indigo-900">
+        Our Story
+      </h2>
+      <p className="text-base sm:text-lg leading-relaxed text-gray-700 mb-4">
+        Founded in 2018, <strong>Spaceswala</strong> started with a simple vision: to make real estate accessible, transparent, and seamless for everyone. Over the years, we have grown into a trusted platform connecting buyers, sellers, and investors across residential and commercial properties.
+      </p>
+      <p className="text-base sm:text-lg leading-relaxed text-gray-700 mb-4">
+        Our team combines decades of real estate expertise with innovative technology solutions. We leverage advanced property analytics, location insights, and AI-driven recommendations to ensure our clients make informed property decisions.
+      </p>
+      <p className="text-base sm:text-lg leading-relaxed text-gray-700">
+        Today, Spaceswala serves hundreds of clients monthly, offering end-to-end real estate solutions from property discovery and valuation to legal assistance and post-purchase support.
+      </p>
+    </motion.div>
+  </div>
+</section>
+
 
       {/* Mission & Vision */}
       <section className="py-20 bg-gradient-to-tr from-indigo-50 to-white">

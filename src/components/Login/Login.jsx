@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { User, Lock } from "lucide-react";
+import img from '../../assets/servicess/Website landing page wave line particular background - AVADA A.jpg';
 
 // You can replace these with your own custom Button, Input, Checkbox components
 // For this example, we're using regular HTML elements + Tailwind CSS
@@ -14,7 +15,7 @@ export default function LoginForm() {
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('')" }}
+        style={{ backgroundImage: "url(${img})" }}
       >
         <div className="absolute inset-0 bg-black/50" />
       </div>
