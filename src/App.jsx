@@ -27,9 +27,9 @@ function App() {
       </Routes>
       <Footer />
     </Router>
-    <div>
+    {/* <div>
       <Login />
-    </div>
+    </div> */}
     </div>
   );
 }

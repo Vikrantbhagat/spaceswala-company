@@ -1,5 +1,7 @@
 import React from "react";
 import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Link } from "react-router-dom";
+import spaceswalalogo from "./../assets/home/spaceswalalogo.png";
 
 const Footer = () => {
   return (
@@ -8,11 +10,13 @@ const Footer = () => {
         
         {/* About Section */}
         <div>
-          <h2 className="text-2xl font-bold mb-4 text-white">Spaces<span className="text-teal-500">Wala</span></h2>
-          <p className="text-sm leading-relaxed">
-            SpacesWala helps you find perfect residential and commercial spaces 
-            with trusted deals and seamless service.
-          </p>
+        <Link to="/" className="flex items-center group">
+          <img
+            src={spaceswalalogo}
+            alt="SpacesWala Logo"
+            className="h-12xl w-12xl sm:h-14 md:h-16 object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+        </Link>
         </div>
 
         {/* Quick Links */}

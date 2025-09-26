@@ -1,164 +1,93 @@
+import { FaHeart, FaBars } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import {
-  Home,
-  Building2,
-  Info,
-  Phone,
-  Wallet,
-  Briefcase,
-  FileText,
-  Menu,
-  X,
-  ChevronDown,
-  HomeIcon,
-  Building,
-  MapPinHouse,
-  Rows,
-} from "lucide-react";
+import { MdOutlineAssignment } from "react-icons/md";
+import { HiOutlineGlobeAlt } from "react-icons/hi";
+import spaceswalalogo from "./../assets/home/spaceswalalogo.png";
+import Sidebar from "./Sidebar";
 
-const Navbar = () => {
-  const [open, setOpen] = useState(false);
-  const [propertyOpen, setPropertyOpen] = useState(false);
+function Navbar() {
+      const navigate = useNavigate();
 
-  const menuItems = [
-    { name: "Home", path: "/", icon: <Home size={22} /> },
-    {
-      name: "Properties",
-      path: "/properties",
-      icon: <Building2 size={22} />,
-      dropdown: [
-        { name: "PG", path: "/properties/pg", icon: <HomeIcon size={20} /> },
-        { name: "Apartments", path: "/properties/apartments", icon: <Building size={20} /> },
-        { name: "Plots", path: "/properties/plots", icon: <MapPinHouse size={20} /> },
-        { name: "Row Houses", path: "/properties/rowhouses", icon: <Rows size={20} /> },
-      ],
-    },
-    { name: "Pay Rent", path: "/payrent", icon: <Wallet size={22} /> },
-    { name: "Services", path: "/services", icon: <Briefcase size={22} /> },
-    { name: "Blogs", path: "/blogs", icon: <FileText size={22} /> },
-    { name: "About Us", path: "/aboutus", icon: <Info size={22} /> },
-    { name: "Contact", path: "/contact", icon: <Phone size={22} /> },
-  ];
+      const [open, setOpen] = useState(false);
+      const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
 
   return (
-    <nav className="bg-gradient-to-r from-[#0B0C55]/95 via-[#0B1E6D]/95 to-[#0D0C80]/95 backdrop-blur-md text-white sticky top-0 z-50 shadow-xl">
-      <div className="max-w-7xl mx-auto flex justify-between items-center py-5 px-6 md:px-10">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <div className="bg-teal-400 p-2 rounded-lg shadow-md group-hover:scale-110 transition">
-            <Building2 size={28} className="text-[#0B0C55]" />
-          </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-wide">
-            Spaces<span className="text-teal-400">Wala</span>
-          </h1>
-        </Link>
-
-        {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-10 items-center">
-          {menuItems.map((item, i) =>
-            item.dropdown ? (
-              <div
-                key={i}
-                className="relative group"
-                onMouseEnter={() => setPropertyOpen(true)}
-                onMouseLeave={() => setPropertyOpen(false)}
-              >
-                <button className="flex items-center gap-2 font-medium relative group">
-                  {item.icon}
-                  <span className="hover:text-teal-400 transition">{item.name}</span>
-                  <ChevronDown
-                    size={18}
-                    className={`ml-1 transition-transform ${propertyOpen ? "rotate-180" : ""}`}
-                  />
-                  <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-teal-400 transition-all duration-300 group-hover:w-full"></span>
-                </button>
-
-                {/* Dropdown */}
-                {propertyOpen && (
-                  <div className="absolute left-0 mt-3 bg-white text-[#0B0C55] shadow-lg rounded-lg w-52 py-2 animate-slideDown">
-                    {item.dropdown.map((sub, j) => (
-                      <Link
-                        key={j}
-                        to={sub.path}
-                        className="flex items-center gap-3 px-4 py-2 hover:bg-teal-50 hover:text-teal-600 transition"
-                      >
-                        {sub.icon}
-                        {sub.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link
-                key={i}
-                to={item.path}
-                className="flex items-center gap-2 font-medium relative group hover:text-teal-400 transition"
-              >
-                {item.icon}
-                <span>{item.name}</span>
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-teal-400 transition-all duration-300 group-hover:w-full"></span>
-              </Link>
-            )
-          )}
-        </div>
-
-        {/* Mobile Hamburger */}
-        <div className="md:hidden">
-          <button onClick={() => setOpen(!open)}>{open ? <X size={30} /> : <Menu size={30} />}</button>
-        </div>
+    <nav className="flex items-center justify-between px-6 py-1 bg-gradient-to-r from-blue-900 to-gray-500 sticky top-0 z-50">
+      <div className="flex items-center space-x-2">
+        <img
+          src={spaceswalalogo}
+          alt="SpacesWala Logo"
+          className="sm:h-24 h-20"
+        />
+       
       </div>
 
-      {/* Mobile Menu */}
+      <div className="flex items-center space-x-6 text-white">
+        <button onClick={() => navigate("/PayRent")}
+ className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:text-accent-foreground h-10 py-2 bg-white/10 hover:bg-white/40 px-5 rounded-xl backdrop-blur-lg transition text-white">
+          Pay Rent
+  
+        </button>
+
+        <div className="flex items-center gap-1 cursor-pointer hover:text-white/80" onClick={() => navigate("/NotFound")}>
+          <FaHeart />
+          <span>Saved </span>
+        </div>
+
+          <div className="relative">
+      <button
+        onClick={() => setOpen(!open)}
+        className="flex items-center gap-1 cursor-pointer hover:text-yellow-300"
+      >
+        <MdOutlineAssignment />
+        <span>Packages</span>
+        <span className="ml-1">▼</span>
+      </button>
+
       {open && (
-        <div className="md:hidden animate-slideDown bg-[#0B0C55] px-6 py-6 space-y-4 shadow-lg">
-          {menuItems.map((item, i) =>
-            item.dropdown ? (
-              <div key={i} className="space-y-2">
-                <button
-                  onClick={() => setPropertyOpen(!propertyOpen)}
-                  className="flex items-center gap-3 text-lg font-medium w-full text-left hover:text-teal-400 transition"
-                >
-                  {item.icon}
-                  {item.name}
-                  <ChevronDown
-                    size={18}
-                    className={`ml-auto transition-transform ${propertyOpen ? "rotate-180" : ""}`}
-                  />
-                </button>
-                {propertyOpen && (
-                  <div className="pl-8 space-y-2">
-                    {item.dropdown.map((sub, j) => (
-                      <Link
-                        key={j}
-                        to={sub.path}
-                        onClick={() => setOpen(false)}
-                        className="flex items-center gap-3 text-base hover:text-teal-400 transition"
-                      >
-                        {sub.icon}
-                        {sub.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link
-                key={i}
-                to={item.path}
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-3 text-lg font-medium hover:text-teal-400 transition"
-              >
-                {item.icon}
-                {item.name}
-              </Link>
-            )
-          )}
+        <div className="absolute right-0 mt-2 w-40 bg-white text-gray-800 rounded-md shadow-lg z-20">
+          <ul className="py-2">
+            <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer" onClick={() => navigate("/NotFound")}>
+              Developers
+            </li>
+            <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer" onClick={() => navigate("/NotFound")}>
+              Brokers
+            </li>
+          </ul>
         </div>
       )}
+    </div>
+
+        <div className="flex items-center gap-1"  onClick={() => navigate("/NotFound")}>
+          <span className="font-medium cursor-pointer">Post Property</span>
+          <span className="bg-pink-500 text-xs text-white font-bold px-2 py-1 rounded-full">
+            FREE
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="p-1 px-2 cursor-pointer rounded-l-2xl rounded-r-2xl gap-1 bg-white flex justify-center items-center" onClick={toggleSidebar}>
+            <FaBars className="text-gray-700" />
+            <img
+              src="https://randomuser.me/api/portraits/men/1.jpg"
+              alt="Profile"
+              className="w-8 h-8 rounded-full"
+            />
+          </div>
+        </div>
+        <Sidebar 
+        isOpen={isSidebarOpen} 
+        onClose={() => setIsSidebarOpen(false)} 
+      />
+      </div>
     </nav>
   );
-};
+}
 
 export default Navbar;
