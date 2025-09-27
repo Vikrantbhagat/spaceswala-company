@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 import { MdOutlineAssignment } from "react-icons/md";
 import { HiOutlineGlobeAlt } from "react-icons/hi";
-import spaceswalalogo from "./../assets/home/spaceswalalogo.png";
+import spaceswalalogo from "../assets/home/spaceswalalogo.png";
 import Sidebar from "./Sidebar";
 
 function Navbar() {
