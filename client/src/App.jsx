@@ -1,5 +1,7 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
+import { HelmetProvider, Helmet } from "react-helmet-async";  // ✅ SEO provider
+
 import Navbar from "./common/Navbar";
 import Footer from "./common/Footer";
 import Home from "./components/Home";
@@ -14,23 +16,37 @@ import Blog from "./components/Blogs/Blog";
 
 function App() {
   return (
-    <div>
-      <Navbar />
+    <HelmetProvider>
+      <div>
+        {/* ✅ Default SEO Meta */}
+        <Helmet>
+          <title>SpaceswalaS | Real Estate Platform</title>
+          <meta
+            name="description"
+            content="SpaceswalaS is your trusted real estate platform to buy, sell, rent, or lease properties with ease. Explore verified listings today!"
+          />
+          <meta name="keywords" content="real estate, buy, sell, rent, lease, properties, broker" />
+          <meta name="author" content="SpaceswalaS Team" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        </Helmet>
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/contact" element={<Contactus />} />
-        <Route path="/properties" element={<Properties />} />
-        <Route path="/property/:id" element={<PropertyDetails />} />
-        <Route path="/aboutus" element={<AboutUs />} />
-        <Route path="/payrent" element={<PayRent />} />
-        <Route path="/services" element={<Servicess />} />
-        <Route path="/blog" element={<Blog />} />
-      </Routes>
+        <Navbar />
 
-      <Footer />
-    </div>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/contact" element={<Contactus />} />
+          <Route path="/properties" element={<Properties />} />
+          <Route path="/property/:id" element={<PropertyDetails />} />
+          <Route path="/aboutus" element={<AboutUs />} />
+          <Route path="/payrent" element={<PayRent />} />
+          <Route path="/services" element={<Servicess />} />
+          <Route path="/blog" element={<Blog />} />
+        </Routes>
+
+        <Footer />
+      </div>
+    </HelmetProvider>
   );
 }
 
