@@ -1,7 +1,7 @@
 import React from "react";
 import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 import { Link } from "react-router-dom";
-import spaceswalalogo from "./../assets/home/spaceswalalogo.png";
+import spaceswalalogo from "../assets/home/spaceswalalogo.png";
 
 const Footer = () => {
   return (

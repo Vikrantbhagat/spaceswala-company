@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import customAxios from "../../src/components/customAxios/Customaxios";
+import customAxios from "../components/customAxios/Customaxios";
 
 export const uploadproperty = async (formData, setLoading) => {
     setLoading(true);
