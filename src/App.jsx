@@ -4,7 +4,8 @@ import Navbar from "./common/Navbar";
 import Footer from "./common/Footer";
 import Home from "./components/Home";
 import Contactus from "./components/Contactus";
-import Properties from "./components/Properties";
+import Properties from "./components/properties/Properties";
+import PropertyDetails from "./components/properties/PropertyDetails";
 import AboutUs from "./components/Aboutus";
 import PayRent from "./components/Payrent";
 import Servicess from "./components/servicess/Services";
@@ -21,6 +22,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/contact" element={<Contactus />} />
         <Route path="/properties" element={<Properties />} />
+        <Route path="/property/:id" element={<PropertyDetails />} />
          <Route path="/aboutus" element={<AboutUs/>} />
           <Route path="/payrent" element={<PayRent/>} />
         <Route path="/services" element={<Servicess />} />
