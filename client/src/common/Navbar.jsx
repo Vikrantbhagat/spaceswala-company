@@ -1,5 +1,13 @@
-import { FaHeart, FaBars, FaHome, FaBuilding, FaWarehouse, FaCity } from "react-icons/fa";
+import {
+  FaHeart,
+  FaBars,
+  FaHome,
+  FaBuilding,
+  FaWarehouse,
+  FaCity,
+} from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+
 import React, { useState, useRef, useEffect } from "react";
 import { MdOutlineAssignment } from "react-icons/md";
 import { HiOutlineGlobeAlt } from "react-icons/hi";
@@ -9,14 +17,12 @@ import Sidebar from "./Sidebar";
 function Navbar() {
   const navigate = useNavigate();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState(null); // "properties" or "packages"
+  const [openDropdown, setOpenDropdown] = useState(null);
 
   const propertiesRef = useRef(null);
   const packagesRef = useRef(null);
 
-  const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
-  };
+  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -39,7 +45,11 @@ function Navbar() {
     <nav className="flex items-center justify-between px-8 py-3 bg-gradient-to-r from-blue-900 to-gray-600 sticky top-0 z-50 shadow-md">
       {/* Logo */}
       <div className="flex items-center space-x-2">
-        <img src={spaceswalalogo} alt="SpacesWala Logo" className="sm:h-20 h-16" />
+        <img
+          src={spaceswalalogo}
+          alt="SpacesWala Logo"
+          className="sm:h-20 h-16"
+        />
       </div>
 
       {/* Menu Items */}
@@ -57,7 +67,9 @@ function Navbar() {
         <div className="relative" ref={propertiesRef}>
           <button
             onClick={() =>
-              setOpenDropdown(openDropdown === "properties" ? null : "properties")
+              setOpenDropdown(
+                openDropdown === "properties" ? null : "properties"
+              )
             }
             className="flex items-center gap-2 cursor-pointer hover:text-yellow-300 transition-colors"
           >
@@ -191,7 +203,10 @@ function Navbar() {
             />
           </div>
         </div>
-        <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+        <Sidebar
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
+        />
       </div>
     </nav>
   );
