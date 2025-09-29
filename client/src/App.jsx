@@ -17,6 +17,7 @@ import Blog from "./components/Blogs/Blog";
 import Register from "./components/Login/Register";
 
 import BlogDetails from "./components/Blogs/BlogDetails";
+import NotFound from "./components/NotFound";
 
 
 function App() {
@@ -49,6 +50,8 @@ function App() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:title" element={<BlogDetails />} />
         <Route path="/register" element={<Register/>} />
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
         <Footer />
