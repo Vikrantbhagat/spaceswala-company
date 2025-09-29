@@ -17,6 +17,7 @@ import Blog from "./components/Blogs/Blog";
 import Register from "./components/Login/Register";
 
 import BlogDetails from "./components/Blogs/BlogDetails";
+import NotFound from "./components/NotFound";
 import HomeFeature from "../../client/src/components/Homesection/HomeFeature"
 import Homesidebar from "../src/components/Homesection/Homesidebar"
 import HomePage from "./components/Homesection/HomePage";
@@ -52,6 +53,8 @@ function App() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:title" element={<BlogDetails />} />
         <Route path="/register" element={<Register/>} />
+
+        <Route path="*" element={<NotFound />} />
         <Route path="/Homefeature" element={<HomeFeature/>} />
         <Route path="/homesidebar" element={<Homesidebar/>} />
             <Route path="/homepage" element={<HomePage/>} />
