@@ -49,7 +49,7 @@ function Navbar() {
 
       {/* Desktop Menu */}
       <div className="hidden lg:flex items-center space-x-6 text-white font-semibold text-base xl:text-lg">
-        <button onClick={() => navigate("/")} className="flex items-center gap-2 hover:text-yellow-300 transition-colors">
+        <button onClick={() => navigate("/homepage")} className="flex items-center gap-2 hover:text-yellow-300 transition-colors">
           <FaHome size={18} /> Home
         </button>
 
