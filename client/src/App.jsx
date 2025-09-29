@@ -1,5 +1,7 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
+import { HelmetProvider, Helmet } from "react-helmet-async";  // ✅ SEO provider
+
 import Navbar from "./common/Navbar";
 import Footer from "./common/Footer";
 import Home from "./components/Home";
@@ -11,13 +13,29 @@ import PayRent from "./components/Payrent";
 import Servicess from "./components/servicess/Services";
 import Login from "./components/Login/Login";
 import Blog from "./components/Blogs/Blog";
+
+import Register from "./components/Login/Register";
+
 import BlogDetails from "./components/Blogs/BlogDetails";
 
 
 function App() {
   return (
-    <div>
-      <Navbar />
+    <HelmetProvider>
+      <div>
+        {/* ✅ Default SEO Meta */}
+        <Helmet>
+          <title>SpaceswalaS | Real Estate Platform</title>
+          <meta
+            name="description"
+            content="SpaceswalaS is your trusted real estate platform to buy, sell, rent, or lease properties with ease. Explore verified listings today!"
+          />
+          <meta name="keywords" content="real estate, buy, sell, rent, lease, properties, broker" />
+          <meta name="author" content="SpaceswalaS Team" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        </Helmet>
+
+        <Navbar />
 
       <Routes>
         <Route path="/" element={<Home />} />
@@ -30,10 +48,12 @@ function App() {
         <Route path="/services" element={<Servicess />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:title" element={<BlogDetails />} />
+        <Route path="/register" element={<Register/>} />
       </Routes>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </HelmetProvider>
   );
 }
 
