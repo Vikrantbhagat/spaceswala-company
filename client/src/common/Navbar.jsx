@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import React, { useState, useRef, useEffect } from "react";
 import { MdOutlineAssignment } from "react-icons/md";
 import { HiOutlineGlobeAlt } from "react-icons/hi";
+import { FaBlog } from "react-icons/fa";
 import spaceswalalogo from "../assets/home/spaceswalalogo.png";
 import Sidebar from "./Sidebar";
 
@@ -72,6 +73,10 @@ function Navbar() {
 
         <button onClick={() => navigate("/services")} className="flex items-center gap-2 hover:text-yellow-300 transition-colors">
           <HiOutlineGlobeAlt size={20} /> Services
+        </button>
+
+         <button onClick={() => navigate("/blog")} className="flex items-center gap-2 hover:text-yellow-300 transition-colors">
+          <FaBlog size={20} /> Blog
         </button>
 
         {/* Packages Dropdown */}
