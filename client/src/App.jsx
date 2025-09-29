@@ -13,6 +13,7 @@ import PayRent from "./components/Payrent";
 import Servicess from "./components/servicess/Services";
 import Login from "./components/Login/Login";
 import Blog from "./components/Blogs/Blog";
+import Register from "./components/Login/Register";
 
 function App() {
   return (
@@ -42,6 +43,7 @@ function App() {
           <Route path="/payrent" element={<PayRent />} />
           <Route path="/services" element={<Servicess />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/register" element={<Register/>} />
         </Routes>
 
         <Footer />
