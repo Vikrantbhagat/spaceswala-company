@@ -13,7 +13,11 @@ import PayRent from "./components/Payrent";
 import Servicess from "./components/servicess/Services";
 import Login from "./components/Login/Login";
 import Blog from "./components/Blogs/Blog";
+
 import Register from "./components/Login/Register";
+
+import BlogDetails from "./components/Blogs/BlogDetails";
+
 
 function App() {
   return (
@@ -33,18 +37,19 @@ function App() {
 
         <Navbar />
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/contact" element={<Contactus />} />
-          <Route path="/properties" element={<Properties />} />
-          <Route path="/property/:id" element={<PropertyDetails />} />
-          <Route path="/aboutus" element={<AboutUs />} />
-          <Route path="/payrent" element={<PayRent />} />
-          <Route path="/services" element={<Servicess />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/register" element={<Register/>} />
-        </Routes>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/contact" element={<Contactus />} />
+        <Route path="/properties" element={<Properties />} />
+        <Route path="/property/:id" element={<PropertyDetails />} />
+        <Route path="/aboutus" element={<AboutUs />} />
+        <Route path="/payrent" element={<PayRent />} />
+        <Route path="/services" element={<Servicess />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:title" element={<BlogDetails />} />
+        <Route path="/register" element={<Register/>} />
+      </Routes>
 
         <Footer />
       </div>
