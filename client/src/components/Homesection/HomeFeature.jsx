@@ -1,183 +1,196 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import {
-  BedDouble,
-  Bath,
-  Ruler,
-  ShieldCheck,
-  Building2,
-  Users,
-} from "lucide-react";
+import React, { useState, useRef } from "react";
+import SearchBar from "./SearchBar";
+import Homefeature from "./Homesection/HomeFeature";
+// All necessary custom components are imported once
+import { TypographyP, TypographyH4, TypographyMuted } from "./custom/Typography";
+import { Dice6, User, Grid, Box } from "lucide-react";
 
-// Import images
-import img2 from "../../assets/home/img2.jpg";
-import img3 from "../../assets/home/img3.png";
-import img4 from "../../assets/home/img4.png";
-import img5 from "../../assets/home/img5.png";
+// Hero background images
+const heroBackgrounds = {
+  buy: "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260",
+  rent: "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260",
+  sell: "https://images.pexels.com/photos/210617/pexels-photo-210617.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260",
+};
 
-const FeaturedAndCTA = () => {
+// Statistics data
+const statsData = [
+  { icon: <Dice6 size={28} />, value: "15K+", label: "Properties Listed" },
+  { icon: <User size={28} />, value: "10K+", label: "Happy Customers" },
+  { icon: <Grid size={28} />, value: "500+", label: "Cities Covered" },
+  { icon: <Box size={28} />, value: "250+", label: "Home Work" },
+];
+
+// Innovative Feature Section Data
+const features = [
+  {
+    title: "Verified Listings",
+    description: "All properties are verified by our team for complete transparency.",
+    color: "bg-blue-600",
+    icon: "🏠",
+  },
+  {
+    title: "Instant Support",
+    description: "Get 24/7 assistance for queries and property guidance.",
+    color: "bg-green-600",
+    icon: "💬",
+  },
+  {
+    title: "Easy Documentation",
+    description: "Hassle-free property documentation and registration support.",
+    color: "bg-purple-600",
+    icon: "📄",
+  },
+  {
+    title: "Trusted Agents",
+    description: "Work with certified and trusted real estate agents.",
+    color: "bg-yellow-500",
+    icon: "👨‍💼",
+  },
+];
+
+const HomePage = () => {
+  const [selectedType, setSelectedType] = useState("buy");
+
+  // Create refs for each section
+  const heroRef = useRef(null);
+  const statsRef = useRef(null);
+  const homeFeatureRef = useRef(null);
+  const innovationRef = useRef(null);
+
+  // Define sections for sidebar, including the refs
+  const sections = [
+    { id: "Hero", name: "Hero Section", ref: heroRef },
+    { id: "Stats", name: "Statistics", ref: statsRef },
+    { id: "HomeFeature", name: "Home Feature", ref: homeFeatureRef },
+    { id: "Innovation", name: "Innovative Features", ref: innovationRef },
+  ];
+
+  // Function to scroll to the referenced component
+  const scrollToSection = (ref) => {
+    if (ref.current) {
+      ref.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
+
   return (
-    <>
-      {/* Featured Properties */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-14">
-          Featured <span className="text-teal-500">Properties</span>
-        </h2>
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              title: "Luxury Villa",
-              img: img2,
-              desc: "Beautiful villa with modern interiors and private pool.",
-              price: "₹2,50,00,000",
-              beds: 4,
-              baths: 3,
-              area: "4500 sqft",
-              badge: "New",
-            },
-            {
-              title: "Modern Apartment",
-              img: img3,
-              desc: "Stylish apartment in the heart of the city with skyline views.",
-              price: "₹1,20,00,000",
-              beds: 3,
-              baths: 2,
-              area: "1800 sqft",
-              badge: "Hot",
-            },
-            {
-              title: "Commercial Space",
-              img: img4,
-              desc: "Prime commercial space perfect for offices and retail.",
-              price: "₹5,00,00,000",
-              beds: 0,
-              baths: 2,
-              area: "6000 sqft",
-              badge: "Featured",
-            },
-          ].map((property, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: i * 0.2 }}
-              viewport={{ once: true }}
-              className="group relative bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all"
+    <div className="flex w-full min-h-screen">
+      
+      {/* ================ LEFT SIDEBAR (Inline component) ================ */}
+      <div className="w-64 bg-gray-800 text-white p-6 sticky top-0 h-screen overflow-y-auto z-20 shrink-0">
+        <TypographyH4 className="mb-6 border-b border-gray-700 pb-3 text-2xl font-bold">
+          Page Sections
+        </TypographyH4>
+        <nav className="space-y-2">
+          {sections.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => scrollToSection(item.ref)}
+              className="w-full text-left p-3 rounded-lg transition-colors duration-200 hover:bg-gray-700 font-medium"
             >
-              <div className="overflow-hidden">
-                <img
-                  src={property.img}
-                  alt={property.title}
-                  className="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-              </div>
-
-              <span className="absolute top-4 left-4 bg-teal-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
-                {property.badge}
-              </span>
-
-              <div className="p-6">
-                <h3 className="text-xl font-bold">{property.title}</h3>
-                <p className="text-gray-600 mt-2 text-sm">{property.desc}</p>
-                <p className="mt-3 text-teal-600 font-semibold">{property.price}</p>
-                <div className="mt-4 flex items-center gap-6 text-sm text-gray-700">
-                  {property.beds > 0 && (
-                    <span className="flex items-center gap-1">
-                      <BedDouble size={16} /> {property.beds} Beds
-                    </span>
-                  )}
-                  {property.baths > 0 && (
-                    <span className="flex items-center gap-1">
-                      <Bath size={16} /> {property.baths} Baths
-                    </span>
-                  )}
-                  <span className="flex items-center gap-1">
-                    <Ruler size={16} /> {property.area}
-                  </span>
-                </div>
-              </div>
-            </motion.div>
+              {item.name}
+            </button>
           ))}
-        </div>
-      </section>
+        </nav>
+      </div>
+      
+      {/* ================ MAIN CONTENT AREA ================ */}
+      <div className="flex-1 overflow-auto">
+        
+        {/* The pt-20 -mt-20 trick handles the offset for the sticky sidebar header */}
+        
+        {/* ============== Hero Section ============== */}
+        <div ref={heroRef} className="pt-20 -mt-20">
+          <div
+            className="relative w-full h-screen flex flex-col items-center justify-center text-center bg-cover bg-center transition-all duration-700"
+            style={{ backgroundImage: `url(${heroBackgrounds[selectedType]})` }}
+          >
+            <div className="absolute inset-0 bg-black/50 transition-all duration-700" />
+            <div className="relative z-10 px-6 sm:px-12 flex flex-col items-center">
+              <h1 className="text-white text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
+                Find Your <span className="text-blue-500">Perfect Home</span>
+              </h1>
+              <TypographyP className="text-white text-lg sm:text-xl max-w-2xl mb-8">
+                Discover properties for buying, renting, or selling across India. Your dream home is just a search away.
+              </TypographyP>
 
-      {/* Why Choose Us */}
-      <section className="bg-gray-50 py-20">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-14">
-            Why <span className="text-teal-600">Choose Us?</span>
-          </h2>
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                title: "Trusted Experts",
-                desc: "Our team of professionals ensures smooth property transactions with expert guidance.",
-                icon: <ShieldCheck size={32} className="text-teal-600" />,
-              },
-              {
-                title: "Wide Network",
-                desc: "Access premium residential and commercial properties across prime locations.",
-                icon: <Building2 size={32} className="text-teal-600" />,
-              },
-              {
-                title: "Happy Clients",
-                desc: "We’ve helped thousands of clients find their dream home and grow their investments.",
-                icon: <Users size={32} className="text-teal-600" />,
-              },
-            ].map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: i * 0.2 }}
-                viewport={{ once: true }}
-                className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition"
-              >
-                <div className="flex justify-center mb-4">{item.icon}</div>
-                <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                <p className="text-gray-600 text-sm">{item.desc}</p>
-              </motion.div>
-            ))}
+              <div className="flex gap-4 mb-8">
+                {["buy", "rent", "sell"].map((type) => (
+                  <button
+                    key={type}
+                    onClick={() => setSelectedType(type)}
+                    className={`px-6 py-3 rounded-2xl font-semibold transition ${
+                      selectedType === type
+                        ? "bg-blue-600 text-white"
+                        : "bg-white/20 text-white hover:bg-white/40"
+                    }`}
+                  >
+                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                  </button>
+                ))}
+              </div>
+              <div className="w-full max-w-2xl">
+                <SearchBar placeholder="Find your properties..." />
+              </div>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* CTA Section */}
-      <section
-        className="relative py-20 text-center text-white"
-        style={{
-          backgroundImage: `url(${img5})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundAttachment: "fixed",
-        }}
-      >
-        <div className="absolute inset-0 bg-black/70"></div>
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-          className="relative z-10 px-6"
-        >
-          <h2 className="text-3xl md:text-5xl font-extrabold">
-            Ready to Find Your Dream Property?
-          </h2>
-          <p className="mt-6 text-lg md:text-xl opacity-90 max-w-2xl mx-auto">
-            Join thousands of satisfied clients who discovered their perfect home
-            with us. Let’s make your dream a reality today.
-          </p>
-          <Link
-            to="/contact"
-            className="mt-8 inline-block px-8 py-3 rounded-full font-semibold bg-teal-600 hover:bg-teal-700 text-white transition"
-          >
-            Contact Us
-          </Link>
-        </motion.div>
-      </section>
-    </>
+        {/* ============== Statistics Section ============== */}
+        <div ref={statsRef} className="pt-20 -mt-20">
+          <div className="w-full bg-gray-50 py-16 flex flex-col items-center">
+            <div className="max-w-7xl w-full grid grid-cols-2 sm:grid-cols-4 gap-6 px-6 sm:px-12">
+              {statsData.map((item, i) => (
+                <div
+                  key={i}
+                  className="bg-white rounded-xl p-5 flex flex-col items-center text-gray-800 shadow hover:shadow-lg transition-transform hover:scale-105"
+                >
+                  <div className="mb-2 text-blue-600">{item.icon}</div>
+                  <TypographyH4 className="text-xl font-semibold">{item.value}</TypographyH4>
+                  <TypographyMuted className="text-sm">{item.label}</TypographyMuted>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* ============== Home Feature Section ============== */}
+        <div ref={homeFeatureRef} className="w-full pt-20 -mt-20">
+          <Homefeature />
+        </div>
+
+        {/* ============== Innovative Feature Section ============== */}
+        <div ref={innovationRef} className="pt-20 -mt-20">
+          <div className="w-full bg-gray-100 py-16">
+            <div className="max-w-7xl mx-auto px-6 sm:px-12">
+              <h2 className="text-3xl sm:text-4xl font-bold text-gray-800 mb-12 text-center">
+                Why Choose Spaceswala
+              </h2>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {features.map((feature, i) => (
+                  <div
+                    key={i}
+                    className="flex flex-col items-center text-center p-6 bg-white rounded-2xl shadow hover:shadow-2xl transition-transform hover:-translate-y-2 cursor-pointer"
+                  >
+                    <div
+                      className={`text-5xl mb-4 rounded-full w-16 h-16 flex items-center justify-center text-white ${feature.color}`}
+                    >
+                      {feature.icon}
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
+                    <TypographyP className="text-gray-600">{feature.description}</TypographyP>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 
-export default FeaturedAndCTA;
+export default HomePage;
