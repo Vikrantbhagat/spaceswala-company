@@ -1,4 +1,11 @@
-import { FaHeart, FaBars, FaHome, FaBuilding, FaWarehouse, FaCity } from "react-icons/fa";
+import {
+  FaHeart,
+  FaBars,
+  FaHome,
+  FaBuilding,
+  FaWarehouse,
+  FaCity,
+} from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import React, { useState, useRef, useEffect } from "react";
 import { MdOutlineAssignment } from "react-icons/md";
@@ -29,26 +36,38 @@ function Navbar() {
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    return () =>
+      document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   return (
-    <nav className="flex items-center justify-between px-8 py-3 bg-gradient-to-r from-blue-900 to-gray-600 sticky top-0 z-50 shadow-md">
+    <nav className="flex items-center justify-between px-6 sm:px-8 py-3 bg-gradient-to-r from-blue-900 to-gray-600 sticky top-0 z-50 shadow-md">
       {/* Logo */}
       <div className="flex items-center space-x-2">
-        <img src={spaceswalalogo} alt="SpacesWala Logo" className="sm:h-20 h-16" />
+        <img
+          src={spaceswalalogo}
+          alt="SpacesWala Logo"
+          className="sm:h-16 h-12"
+        />
       </div>
 
-      {/* Menu */}
-      <div className="flex items-center space-x-8 text-white font-semibold text-lg">
-        <button onClick={() => navigate("/")} className="flex items-center gap-2 hover:text-yellow-300 transition-colors">
+      {/* Desktop Menu */}
+      <div className="hidden lg:flex items-center space-x-8 text-white font-semibold text-lg">
+        <button
+          onClick={() => navigate("/")}
+          className="flex items-center gap-2 hover:text-yellow-300 transition-colors"
+        >
           <FaHome size={20} /> Home
         </button>
 
         {/* Properties Dropdown */}
         <div className="relative" ref={propertiesRef}>
           <button
-            onClick={() => setOpenDropdown(openDropdown === "properties" ? null : "properties")}
+            onClick={() =>
+              setOpenDropdown(
+                openDropdown === "properties" ? null : "properties"
+              )
+            }
             className="flex items-center gap-2 cursor-pointer hover:text-yellow-300 transition-colors"
           >
             <FaBuilding size={20} /> Properties <span className="ml-1">▼</span>
@@ -57,13 +76,31 @@ function Navbar() {
           {openDropdown === "properties" && (
             <div className="absolute right-0 mt-3 w-48 bg-white text-gray-800 rounded-xl shadow-xl z-20">
               <ul className="py-2">
-                <li className="px-5 py-3 hover:bg-gray-100 cursor-pointer flex items-center gap-3 text-base" onClick={() => { navigate("/properties/plots"); setOpenDropdown(null); }}>
+                <li
+                  className="px-5 py-3 hover:bg-gray-100 cursor-pointer flex items-center gap-3 text-base"
+                  onClick={() => {
+                    navigate("/properties/plots");
+                    setOpenDropdown(null);
+                  }}
+                >
                   <FaCity className="text-blue-600" /> Plots
                 </li>
-                <li className="px-5 py-3 hover:bg-gray-100 cursor-pointer flex items-center gap-3 text-base" onClick={() => { navigate("/rowhouse"); setOpenDropdown(null); }}>
+                <li
+                  className="px-5 py-3 hover:bg-gray-100 cursor-pointer flex items-center gap-3 text-base"
+                  onClick={() => {
+                    navigate("/rowhouse");
+                    setOpenDropdown(null);
+                  }}
+                >
                   <FaWarehouse className="text-green-600" /> Row Houses
                 </li>
-                <li className="px-5 py-3 hover:bg-gray-100 cursor-pointer flex items-center gap-3 text-base" onClick={() => { navigate("/apartment"); setOpenDropdown(null); }}>
+                <li
+                  className="px-5 py-3 hover:bg-gray-100 cursor-pointer flex items-center gap-3 text-base"
+                  onClick={() => {
+                    navigate("/apartment");
+                    setOpenDropdown(null);
+                  }}
+                >
                   <FaBuilding className="text-purple-600" /> Apartments
                 </li>
               </ul>
@@ -71,58 +108,107 @@ function Navbar() {
           )}
         </div>
 
-        <button onClick={() => navigate("/services")} className="flex items-center gap-2 hover:text-yellow-300 transition-colors">
+        <button
+          onClick={() => navigate("/services")}
+          className="flex items-center gap-2 hover:text-yellow-300 transition-colors"
+        >
           <HiOutlineGlobeAlt size={20} /> Services
         </button>
 
-         <button onClick={() => navigate("/blog")} className="flex items-center gap-2 hover:text-yellow-300 transition-colors">
+        <button
+          onClick={() => navigate("/blog")}
+          className="flex items-center gap-2 hover:text-yellow-300 transition-colors"
+        >
           <FaBlog size={20} /> Blog
         </button>
 
         {/* Packages Dropdown */}
         <div className="relative" ref={packagesRef}>
           <button
-            onClick={() => setOpenDropdown(openDropdown === "packages" ? null : "packages")}
+            onClick={() =>
+              setOpenDropdown(openDropdown === "packages" ? null : "packages")
+            }
             className="flex items-center gap-2 cursor-pointer hover:text-yellow-300 transition-colors"
           >
-            <MdOutlineAssignment size={20} /> Packages <span className="ml-1">▼</span>
+            <MdOutlineAssignment size={20} /> Packages{" "}
+            <span className="ml-1">▼</span>
           </button>
 
           {openDropdown === "packages" && (
             <div className="absolute right-0 mt-3 w-48 bg-white text-gray-800 rounded-xl shadow-xl z-20">
               <ul className="py-2">
-                <li className="px-5 py-3 hover:bg-gray-100 cursor-pointer text-base" onClick={() => { navigate("/developers"); setOpenDropdown(null); }}>Developers</li>
-                <li className="px-5 py-3 hover:bg-gray-100 cursor-pointer text-base" onClick={() => { navigate("/brokers"); setOpenDropdown(null); }}>Brokers</li>
+                <li
+                  className="px-5 py-3 hover:bg-gray-100 cursor-pointer text-base"
+                  onClick={() => {
+                    navigate("/developers");
+                    setOpenDropdown(null);
+                  }}
+                >
+                  Developers
+                </li>
+                <li
+                  className="px-5 py-3 hover:bg-gray-100 cursor-pointer text-base"
+                  onClick={() => {
+                    navigate("/brokers");
+                    setOpenDropdown(null);
+                  }}
+                >
+                  Brokers
+                </li>
               </ul>
             </div>
           )}
         </div>
 
         {/* Post Property */}
-        <div className="flex items-center gap-2 hover:text-yellow-300 cursor-pointer" onClick={() => navigate("/post-property")}>
+        <div
+          className="flex items-center gap-2 hover:text-yellow-300 cursor-pointer"
+          onClick={() => navigate("/post-property")}
+        >
           <span className="text-lg">Post Property</span>
-          <span className="bg-pink-600 text-xs text-white font-bold px-2 py-1 rounded-full">FREE</span>
+          <span className="bg-pink-600 text-xs text-white font-bold px-2 py-1 rounded-full">
+            FREE
+          </span>
         </div>
 
         {/* Saved */}
-        <div className="flex items-center gap-2 cursor-pointer hover:text-yellow-300 transition-colors" onClick={() => navigate("/saved")}>
+        <div
+          className="flex items-center gap-2 cursor-pointer hover:text-yellow-300 transition-colors"
+          onClick={() => navigate("/saved")}
+        >
           <FaHeart size={18} /> <span>Saved</span>
         </div>
 
         {/* Pay Rent */}
-        <button onClick={() => navigate("/pay-rent")} className="inline-flex items-center justify-center gap-2 text-base font-medium h-11 py-2 bg-white/10 hover:bg-white/40 px-6 rounded-xl backdrop-blur-lg transition text-white">
+        <button
+          onClick={() => navigate("/pay-rent")}
+          className="inline-flex items-center justify-center gap-2 text-base font-medium h-11 py-2 bg-white/10 hover:bg-white/40 px-6 rounded-xl backdrop-blur-lg transition text-white"
+        >
           Pay Rent
         </button>
-
-        {/* Profile + Sidebar */}
-        <div className="flex items-center gap-2">
-          <div className="p-1 px-3 cursor-pointer rounded-2xl bg-white flex justify-center items-center gap-2 hover:shadow-lg transition" onClick={toggleSidebar}>
-            <FaBars className="text-gray-700" />
-            <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Profile" className="w-9 h-9 rounded-full" />
-          </div>
-        </div>
-        <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
       </div>
+
+      {/* Sidebar Toggle (Visible on ALL screens) */}
+      <div className="flex items-center gap-3">
+        {/* Hamburger */}
+        <button
+          className="p-2 rounded-lg bg-white text-gray-700 hover:shadow-md transition"
+          onClick={toggleSidebar}
+        >
+          <FaBars size={22} />
+        </button>
+
+        {/* Profile/Login Avatar */}
+        <img
+          src="https://randomuser.me/api/portraits/men/1.jpg"
+          alt="Profile"
+          className="w-9 h-9 rounded-full border-2 border-white cursor-pointer"
+          onClick={toggleSidebar}
+        />
+      </div>
+
+      {/* Sidebar */}
+      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
     </nav>
   );
 }
