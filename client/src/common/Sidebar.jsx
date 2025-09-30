@@ -21,7 +21,7 @@ const useIsLargeScreen = () => {
 };
 
 
-// --- Unique & Modern Line-Art SVG Icons ---
+// --- Unique & Modern Line-Art SVG Icons (kept for completeness) ---
 
 const UserCircleIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 4 0 0 0-4-4H9a4 4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>);
 const TimesIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>);
@@ -36,7 +36,7 @@ const MessageSquareIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2
 const ZapIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>);
 const BookmarkIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></svg>);
 const WalletIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15" /></svg>);
-const PackageCheckIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20" /><path d="m18 7 3-3" /><path d="M18 13.5V10a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5" /><path d="M16 19.5 18 21l3.5-3.5" /><path d="M8 8.4V7.5C8 6.67 8.67 6 9.5 6h5" /></svg>);
+const PackageCheckIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20" /><path d="m18 7 3-3" /><path d="M18 13.5V10a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5" /><path d="M16 19.5 18 21l3.5-3.5" /><path d="M8 8.4V7.5C8 6.67 8.67 6 9.5 6h5" /><path d="m12 10 1-1" /></svg>);
 const ShieldIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>);
 const WrenchIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>);
 const LightbulbIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6" /><path d="M10 22h4" /><path d="M12 2a7 7 0 0 0-7 7c0 5.5-3 8-3 8h10l-1-4.5h5.5c.5-1 1-1.5 1-2.5 0-3.5-3.5-5-5-5-1.5 0-4 1.5-4 4Z" /></svg>);
@@ -157,8 +157,6 @@ const MenuItem = ({ icon, text, onAction, isCurrent, isLargeScreen }) => {
         ? { onClick: () => onAction(text) } 
         : { onMouseEnter: () => onAction(text) };
 
-    // Mobile: Chevron is always visible and indicates a drill-down
-    // Desktop: Chevron is visible and may rotate slightly
     
     return (
         <div
@@ -187,14 +185,15 @@ const MenuItem = ({ icon, text, onAction, isCurrent, isLargeScreen }) => {
 };
 
 /**
- * App Component - Implements a Responsive Mega-Menu Drawer/Sidebar.
+ * App Component (Sidebar) - Implements a Responsive Mega-Menu Drawer/Sidebar.
  */
-export default function App({ isOpen = true, onClose = () => {} }) {
+export default function App({ isOpen = true, onClose = () => {}, userImageUrl = "https://randomuser.me/api/portraits/men/1.jpg" }) {
     const navigate = useNavigate();
     const isLargeScreen = useIsLargeScreen();
 
     // State for Desktop Hover behavior
     const [isHovering, setIsHovering] = useState(false);
+    // Initialize with a default or a non-null item so the content panel isn't empty on hover
     const [hoveredItem, setHoveredItem] = useState('Quick Links'); 
 
     // State for Mobile Click/Drill-down behavior
@@ -222,7 +221,7 @@ export default function App({ isOpen = true, onClose = () => {} }) {
     const handleAction = (itemText) => {
         if (isLargeScreen) {
             setHoveredItem(itemText);
-            setIsHovering(true);
+            setIsHovering(true); // Keep secondary panel open
         } else {
             setActiveItem(itemText);
         }
@@ -230,17 +229,10 @@ export default function App({ isOpen = true, onClose = () => {} }) {
     
     const handleBack = () => setActiveItem(null);
 
-    const handleMouseLeave = () => {
-        // On desktop, delay removing the hover state to prevent flicker
-        if (isLargeScreen) {
-            setTimeout(() => setIsHovering(false), 200); 
-        }
-    };
-    
     // --- RENDER SECTIONS ---
 
     const renderHeader = () => (
-        <div className="flex items-center justify-between bg-gradient-to-r from-sky-700 to-cyan-600 text-white p-6 shadow-2xl rounded-b-3xl">
+        <div className="flex items-center justify-between bg-gradient-to-r from-teal-500 to-sky-500 text-white p-6 shadow-2xl rounded-b-3xl">
             {activeItem && !isLargeScreen ? (
                 // Mobile Back Button
                 <button 
@@ -253,7 +245,19 @@ export default function App({ isOpen = true, onClose = () => {} }) {
             ) : (
                 // Profile Info
                 <div className="flex items-center space-x-4">
-                    <UserCircleIcon className="text-5xl w-10 h-10 text-white/70 flex-shrink-0" /> 
+                    {userImageUrl ? (
+                        // Use the provided image URL
+                        <img 
+                            src={userImageUrl} 
+                            alt="User Profile" 
+                            onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/48x48/A0AEC0/ffffff?text=U"; }}
+                            className="w-12 h-12 rounded-full border-2 border-white object-cover flex-shrink-0" // Enhanced size/border
+                        />
+                    ) : (
+                        // Fallback to generic icon if no URL is provided
+                        <UserCircleIcon className="text-5xl w-10 h-10 text-white/70 flex-shrink-0" /> 
+                    )}
+                    
                     <div>
                         <h2 className="text-xl font-extrabold tracking-wide">Hello, User 👋</h2>
                         <div className="flex items-center text-sm font-medium opacity-90 mt-1">
@@ -333,19 +337,32 @@ export default function App({ isOpen = true, onClose = () => {} }) {
         </div>
     );
 
+    // MODIFIED: Reduced button size (py-2.5, text-base) and changed color to a solid sky-blue.
     const renderFooter = () => (
         <div className="p-6 border-t border-gray-100 bg-gray-50 space-y-4 shadow-inner">
+            {/* PRIMARY BUTTON: LOGIN/SIGN UP (Now smaller and sky-blue) */}
             <button
                 onClick={() => navigate('/login')}
-                className="w-full bg-sky-600 text-white px-3 py-3.5 rounded-xl font-bold text-lg hover:bg-sky-700 transition-all shadow-lg shadow-sky-400/50 hover:shadow-xl hover:shadow-sky-500/60 transform hover:-translate-y-0.5 active:scale-[0.99] active:translate-y-0"
+                className="w-full bg-sky-600 text-white 
+                           px-4 py-2.5 rounded-lg font-bold text-base 
+                           transition-all duration-300 
+                           shadow-md shadow-sky-500/30 
+                           hover:bg-sky-700 hover:shadow-lg
+                           active:scale-[0.99]"
             >
                 Log In / Sign Up
             </button>
+
+            {/* SECONDARY BUTTON: DOWNLOAD APP (Kept large, but styled consistently) */}
             <a
                 href="#"
-                className="w-full flex items-center justify-center space-x-2 bg-white border border-gray-200 hover:border-sky-300 py-3 rounded-xl transition-all text-gray-700 font-semibold text-base shadow-md hover:shadow-lg"
+                className="w-full flex items-center justify-center space-x-2 
+                           bg-white border-2 border-gray-200 hover:border-sky-500 
+                           py-2.5 rounded-lg transition-all duration-300 
+                           text-gray-700 font-bold text-base
+                           shadow-sm hover:shadow-md hover:text-sky-600"
             >
-                <DownloadIcon className="text-xl w-6 h-6 text-sky-600" />
+                <DownloadIcon className="w-5 h-5 text-sky-600 flex-shrink-0" />
                 <span>Download Our Mobile App</span>
             </a>
         </div>
@@ -362,53 +379,70 @@ export default function App({ isOpen = true, onClose = () => {} }) {
                 ></div>
             )}
 
-            {/* --- DESKTOP SECONDARY MEGA MENU PANEL (Visible only on lg: screens on hover) --- */}
-            {isLargeScreen && (
-                <div
-                    className={`fixed top-0 left-0 h-full w-full bg-white z-50 transform transition-all duration-300 ease-in-out shadow-2xl overflow-hidden pointer-events-none 
-                    lg:w-[calc(100vw-384px)] lg:left-0
-                    ${isHovering ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[-100%]'}
-                `}
-                    style={{ maxWidth: `calc(100vw - 384px)` }}
-                    onMouseEnter={() => setIsHovering(true)} 
-                    onMouseLeave={handleMouseLeave} 
+            {/* // --- DESKTOP VIEW --- */}
+            {isLargeScreen && isOpen && (
+                <div 
+                    className="fixed top-0 right-0 h-full z-50 pointer-events-none transition-transform duration-300 ease-in-out"
+                    style={{ width: `calc(384px + 100vw - 384px)` }} // Max width is full screen
+                    onMouseEnter={() => setIsHovering(true)}
+                    onMouseLeave={() => setIsHovering(false)}
                 >
-                    <div className="p-12 h-full bg-white relative pointer-events-auto">
-                        <div className="absolute inset-y-0 right-0 w-2 bg-gradient-to-l from-gray-100 to-transparent pointer-events-none"></div>
-                        <SecondaryLinkPanel 
-                            content={content} 
-                            onClose={onClose} 
-                            navigate={navigate} 
-                        />
+                    <div className="flex h-full w-full justify-end">
+                             {/* --- DESKTOP SECONDARY MEGA MENU PANEL (Visible only on lg: screens on hover) --- */}
+                        <div
+                            className={`h-full bg-white z-50 transform transition-all duration-300 ease-in-out shadow-2xl overflow-hidden
+                                w-[calc(100vw-384px)] pointer-events-auto
+                                ${isHovering ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[-100%]'}
+                            `}
+                            style={{ maxWidth: `calc(100vw - 384px)` }}
+                        >
+                            <div className="p-12 h-full bg-white relative">
+                                <div className="absolute inset-y-0 right-0 w-2 bg-gradient-to-l from-gray-100 to-transparent pointer-events-none"></div>
+                                <SecondaryLinkPanel 
+                                    content={content} 
+                                    onClose={onClose} 
+                                    navigate={navigate} 
+                                />
+                            </div>
+                        </div>
+
+                        {/* --- MAIN SIDEBAR (Fixed Right Panel) --- */}
+                        <div
+                            className={`h-full w-[384px] bg-white text-gray-800 shadow-2xl overflow-hidden pointer-events-auto`}
+                        >
+                            <div className="flex flex-col h-full bg-white">
+                                {/* Header: Dynamic content based on mobile/desktop & activeItem */}
+                                {renderHeader()}
+
+                                {/* Content Area: Main list */}
+                                <div className="flex-1 overflow-y-auto">
+                                    {renderDesktopMainPanel()}
+                                </div>
+                                
+                                {/* Footer: Login and Download */}
+                                {renderFooter()}
+                            </div>
+                        </div>
                     </div>
                 </div>
             )}
 
-            {/* --- MAIN SIDEBAR (Fixed Right Panel) --- */}
-            <div
-                className={`fixed top-0 right-0 h-full w-full bg-white text-gray-800 z-50 transform transition-transform duration-300 ease-in-out shadow-2xl overflow-hidden
-                    ${isOpen ? 'translate-x-0' : 'translate-x-full'} 
-                    lg:max-w-sm 
-                `}
-                // Mobile takes full width, Desktop is fixed width (384px)
-                style={isLargeScreen ? { width: '384px' } : {}} 
-                onMouseEnter={isLargeScreen ? () => setIsHovering(true) : undefined}
-                onMouseLeave={isLargeScreen ? handleMouseLeave : undefined} 
-            >
-                <div className="flex flex-col h-full bg-white">
-                    
-                    {/* Header: Dynamic content based on mobile/desktop & activeItem */}
-                    {renderHeader()}
-
-                    {/* Content Area: Switches between main list and nested panel on mobile */}
-                    <div className="flex-1 overflow-y-auto">
-                        {isLargeScreen ? renderDesktopMainPanel() : renderMobileContent()}
+            {/* --- MOBILE/SMALL SCREEN VIEW (Original full-width logic) --- */}
+            {!isLargeScreen && (
+                    <div
+                        className={`fixed top-0 right-0 h-full w-full bg-white text-gray-800 z-50 transform transition-transform duration-300 ease-in-out shadow-2xl overflow-hidden
+                            ${isOpen ? 'translate-x-0' : 'translate-x-full'} 
+                        `}
+                    >
+                        <div className="flex flex-col h-full bg-white">
+                            {renderHeader()}
+                            <div className="flex-1 overflow-y-auto">
+                                {renderMobileContent()}
+                            </div>
+                            {renderFooter()}
+                        </div>
                     </div>
-                    
-                    {/* Footer: Login and Download */}
-                    {renderFooter()}
-                </div>
-            </div>
+            )}
         </>
     );
 }
