@@ -1,8 +1,9 @@
 // src/api/axiosConfig.js
 import axios from "axios";
 
+// If using Vite, use import.meta.env; otherwise, ensure your build tool injects env variables correctly
 const API = axios.create({
-  baseURL: process.env.REACT_APP_API_URL, // e.g., http://localhost:5000/api
+  baseURL: import.meta.env.VITE_API_URL, // e.g., http://localhost:5000/api
 });
 
 // Attach token automatically (if stored)
@@ -14,4 +15,4 @@ API.interceptors.request.use((req) => {
   return req;
 });
 
-export default API;
+export default API;

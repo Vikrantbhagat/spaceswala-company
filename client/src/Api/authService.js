@@ -9,7 +9,8 @@ export const loginUser = (formData) => API.post("/auth/login", formData);
 
 // Google Auth (redirect flow handled in backend)
 export const googleAuth = () => {
-  window.location.href = `${process.env.REACT_APP_API_URL}/auth/google`;
+  // For Vite projects, use import.meta.env; for CRA, ensure process.env is available and variable is prefixed with REACT_APP_
+    window.location.href = `${import.meta.env.VITE_API_URL}/auth/google`;
 };
 
 // Get user profile
