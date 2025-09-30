@@ -1,6 +1,7 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
+const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
 const { errorHandler } = require('./middleware/errorMiddleware');
 
@@ -9,6 +10,13 @@ connectDB();
 
 const app = express();
 app.use(express.json());
+
+const allowedOrigin = 'http://localhost:5173'; 
+app.use(cors({
+  origin: allowedOrigin,
+  methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+  credentials: true, // Allow cookies and authentication headers
+}));
 
 // Routes
 app.use('/api', authRoutes);

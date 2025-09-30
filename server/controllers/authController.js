@@ -72,15 +72,20 @@ const loginUser = async (req, res) => {
 
 const googleAuth = async (req, res) => {
   try {
-    const { idToken } = req.body;
-    if (!idToken) {
-      return res.status(400).json({ message: 'idToken is required' });
+    // const { idToken } = req.body;
+    // if (!idToken) {
+    //   return res.status(400).json({ message: 'idToken is required' });
+    // }
+    const { token } = req.body;
+    if (!token) {
+      return res.status(400).json({ message: 'token is required' });
     }
+    // const idToken = token;
 
     // Verify ID token
     const ticket = await client.verifyIdToken({
-      idToken,
-      audience: process.env.GOOGLE_CLIENT_ID,
+      idToken : token,
+      audience: process.env.VITE_GOOGLE_CLIENT_ID,
     });
 
     const payload = ticket.getPayload();
@@ -103,7 +108,7 @@ const googleAuth = async (req, res) => {
         password: randomPassword,
         phoneNumber: '',            // optional — frontend can ask user to add later
         profilePic: picture || undefined,
-        role: 'user',
+        role: 'customer',
         // optional provider fields:
         googleId,
         authProvider: 'google',
