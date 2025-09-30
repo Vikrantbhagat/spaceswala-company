@@ -1,11 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Star, Phone, Mail, Clock, Calendar, MapPin } from "lucide-react"; // Added Clock and Calendar for the form
+import { Star, Phone, Mail, Clock, Calendar, MapPin, CheckCircle } from "lucide-react"; 
 import properties from "./PropertiesData"; // Import your data here
 
 const PropertyDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  // State to manage the active tab: 'details', 'overview', or 'amenities'
+  const [activeTab, setActiveTab] = useState("details"); 
 
   const property = properties.find((p) => p.id.toString() === id);
 
@@ -30,6 +32,106 @@ const PropertyDetails = () => {
       <span className="font-semibold text-gray-700">{value}</span>
     </div>
   );
+  
+  // --- Tab Content Components ---
+
+  const DetailsContent = () => (
+    <>
+      <h2 className="text-2xl font-bold mb-4 text-gray-800">Overview</h2>
+      <p className="text-gray-600 leading-relaxed mb-6">
+        {property.overview.description}
+      </p>
+      
+      <h2 className="text-2xl font-bold mb-4 text-gray-800">Property Details</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+        {/* Basic Details */}
+        <div>
+          <h3 className="text-lg font-semibold mt-4 mb-2">Basic Information</h3>
+          <DetailRow label="Type" value={property.details.type} />
+          <DetailRow label="Floor" value={property.details.floor} />
+          <DetailRow label="Furnishing" value={property.details.furnishing} />
+          <DetailRow label="Facing" value={property.details.facing} />
+          <DetailRow label="Overlooking" value={property.details.overlooking} />
+        </div>
+        
+        {/* Area and Status Details */}
+        <div>
+          <h3 className="text-lg font-semibold mt-4 mb-2">Area & Status</h3>
+          <DetailRow label="Super Area" value={property.details.superArea} />
+          <DetailRow label="Carpet Area" value={property.details.carpetArea} />
+          <DetailRow label="Status" value={property.details.status} />
+          <DetailRow label="Possession" value={property.details.possession} />
+          <DetailRow label="Transaction" value={property.details.transactionType} />
+        </div>
+      </div>
+    </>
+  );
+
+  const OverviewContent = () => (
+    <>
+      <h2 className="text-2xl font-bold mb-4 text-gray-800">Detailed Overview</h2>
+      <p className="text-gray-600 leading-relaxed mb-6">
+        {/* Using the short description for a fallback for demonstration */}
+        {property.overview.longDescription || property.overview.description}
+      </p>
+      <p className="text-gray-600 leading-relaxed">
+        This section provides comprehensive details about the locality, development history, and architectural highlights of the property.
+      </p>
+      {property.overview.keyPoints && (
+        <ul className="mt-4 space-y-2 text-gray-700 list-disc pl-5">
+          {property.overview.keyPoints.map((point, index) => (
+            <li key={index}>{point}</li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+
+  const AmenitiesContent = () => {
+    // Static list of amenities as requested
+    const staticAmenities = [
+      "Swimming Pool", "Gymnasium", "Parking", "Power Backup", 
+      "Children's Play Area", "Security", "Lift", "Club House", 
+      "Gas Pipeline"
+    ];
+
+    return (
+      <>
+        <h2 className="text-2xl font-bold mb-4 text-gray-800">Premium Amenities</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          {staticAmenities.map((amenity, index) => (
+            <div key={index} className="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg">
+              {/* Using CheckCircle icon for the list item */}
+              <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+              <span className="text-gray-700 font-medium">{amenity}</span>
+            </div>
+          ))}
+        </div>
+      </>
+    );
+  };
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case "details":
+        return <DetailsContent />;
+      case "overview":
+        return <OverviewContent />;
+      case "amenities":
+        return <AmenitiesContent />;
+      default:
+        return <DetailsContent />;
+    }
+  };
+
+  // Helper for tab button styles
+  const getTabClasses = (tabName) => 
+    `py-2 px-1 text-base font-bold transition ${
+      activeTab === tabName
+        ? 'text-blue-600 border-b-2 border-blue-600'
+        : 'text-gray-500 hover:text-gray-700 border-b-2 border-transparent font-medium'
+    }`;
+
 
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
@@ -40,7 +142,7 @@ const PropertyDetails = () => {
             onClick={() => navigate(-1)}
             className="mb-4 text-blue-600 font-semibold flex items-center hover:text-blue-800 transition"
         >
-            <span className="text-2xl font-light mr-1">←</span> Back to all properties
+          <span className="text-2xl font-light mr-1">←</span> Back to all properties
         </button>
 
         {/* Main Layout: Property Info (2/3 width) and Sidebar (1/3 width) */}
@@ -76,46 +178,36 @@ const PropertyDetails = () => {
               ))}
             </div>
 
-            {/* Details and Overview Section */}
+            {/* Details and Overview Section - TABBED CONTENT */}
             <div className="bg-white rounded-xl shadow-lg p-6">
-              {/* Tab Navigation (Matching screenshot style) */}
+              
+              {/* Tab Navigation */}
               <div className="border-b border-gray-200 mb-6">
                 <nav className="flex space-x-8" aria-label="Tabs">
-                  <button className="py-2 px-1 text-base font-bold text-blue-600 border-b-2 border-blue-600 transition">Details</button>
-                  <button className="py-2 px-1 text-base font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent transition">Overview</button>
-                  <button className="py-2 px-1 text-base font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent transition">Amenities</button>
+                  <button 
+                    onClick={() => setActiveTab("details")} 
+                    className={getTabClasses("details")}
+                  >
+                    Details
+                  </button>
+                  <button 
+                    onClick={() => setActiveTab("overview")} 
+                    className={getTabClasses("overview")}
+                  >
+                    Overview
+                  </button>
+                  <button 
+                    onClick={() => setActiveTab("amenities")} 
+                    className={getTabClasses("amenities")}
+                  >
+                    Amenities
+                  </button>
                 </nav>
               </div>
 
-              {/* Overview Description */}
-              <h2 className="text-2xl font-bold mb-4 text-gray-800">Overview</h2>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                {property.overview.description}
-              </p>
-              
-              {/* Property Details Table */}
-              <h2 className="text-2xl font-bold mb-4 text-gray-800">Property Details</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
-                {/* Basic Details */}
-                <div>
-                  <h3 className="text-lg font-semibold mt-4 mb-2">Basic Information</h3>
-                  <DetailRow label="Type" value={property.details.type} />
-                  <DetailRow label="Floor" value={property.details.floor} />
-                  <DetailRow label="Furnishing" value={property.details.furnishing} />
-                  <DetailRow label="Facing" value={property.details.facing} />
-                  <DetailRow label="Overlooking" value={property.details.overlooking} />
-                </div>
-                
-                {/* Area and Status Details */}
-                <div>
-                  <h3 className="text-lg font-semibold mt-4 mb-2">Area & Status</h3>
-                  <DetailRow label="Super Area" value={property.details.superArea} />
-                  <DetailRow label="Carpet Area" value={property.details.carpetArea} />
-                  <DetailRow label="Status" value={property.details.status} />
-                  <DetailRow label="Possession" value={property.details.possession} />
-                  <DetailRow label="Transaction" value={property.details.transactionType} />
-                </div>
-              </div>
+              {/* RENDER ACTIVE TAB CONTENT */}
+              {renderTabContent()}
+
             </div>
           </div>
 
@@ -182,24 +274,24 @@ const PropertyDetails = () => {
                 <div className="bg-white rounded-xl shadow-lg p-6">
                     <h2 className="text-xl font-bold mb-4 text-gray-800">Home Loan Calculator</h2>
                     <div className="space-y-3">
-                        <div className="text-sm font-medium text-gray-600">Loan Amount (₹)</div>
-                        <input
-                            type="number"
-                            defaultValue={property.details.loanAmount}
-                            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-                        <div className="text-sm font-medium text-gray-600">Interest Rate (%)</div>
-                        <input
-                            type="number"
-                            defaultValue={property.details.interestRate}
-                            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-                        <div className="text-sm font-medium text-gray-600">Loan Tenure (Years)</div>
-                        <input
-                            type="number"
-                            defaultValue={property.details.loanTenure}
-                            className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
+                      <div className="text-sm font-medium text-gray-600">Loan Amount (₹)</div>
+                      <input
+                          type="number"
+                          defaultValue={property.details.loanAmount}
+                          className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                      <div className="text-sm font-medium text-gray-600">Interest Rate (%)</div>
+                      <input
+                          type="number"
+                          defaultValue={property.details.interestRate}
+                          className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                      <div className="text-sm font-medium text-gray-600">Loan Tenure (Years)</div>
+                      <input
+                          type="number"
+                          defaultValue={property.details.loanTenure}
+                          className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
                     </div>
 
                     {/* Calculation Results */}
