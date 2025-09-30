@@ -1,10 +1,12 @@
+// src/pages/Register.jsx  (replace your existing file with this)
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
 import { IoHomeOutline, IoBriefcaseOutline, IoLockClosedOutline } from "react-icons/io5";
-import { registerUser, googleAuth } from "../../api/authService"; // ✅ use service
+import { registerUser, googleAuth,loginWithGoogleToken  } from "../../api/authService";
 import spaceswalalogo from "../../assets/home/spaceswalalogo.png";
 import img2 from "../../assets/login/img2.png";
+import { GoogleLogin } from "@react-oauth/google";
 
 export default function Register() {
   const [form, setForm] = useState({
@@ -35,9 +37,13 @@ export default function Register() {
         return;
       }
 
-      await registerUser(form); // ✅ use API service
-      alert("Registration Successful! Please log in.");
-      navigate("/login");
+      const { data } = await registerUser(form); // <-- uses new authService
+      // save token to sessionStorage (axiosConfig reads sessionStorage)
+      if (data?.token) {
+        sessionStorage.setItem("token", data.token);
+      }
+      alert("Registration successful!");
+      navigate("/"); // or navigate("/login") if you prefer
     } catch (err) {
       console.error(err);
       alert(
@@ -46,6 +52,33 @@ export default function Register() {
       );
     }
   };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+        try {
+            // Send the Google JWT to your backend
+            const { credential } = credentialResponse;
+            
+            // Your backend /auth/v1/google-login endpoint expects the token
+            const { data } = await loginWithGoogleToken(credential);
+
+            // Assuming your backend returns user data and a session token
+            sessionStorage.setItem("token", data.token); 
+            // Save user data if needed, e.g., localStorage.setItem("user", JSON.stringify(data.user));
+            
+            alert("Google Sign-In Successful!");
+            navigate("/dashboard"); // Redirect user after successful login
+        } catch (err) {
+            console.error("Google login failed:", err);
+            alert("Google login failed. Please try again.");
+        }
+    };
+
+        const handleGoogleError = () => {
+        console.log("Google Login Failed");
+        alert("Google Login failed.");
+    };
+
+
 
   const inputClass =
     "w-full border border-gray-200 p-2.5 text-sm rounded-md focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 shadow-sm placeholder-gray-400 text-gray-700 hover:border-blue-300";
@@ -231,16 +264,18 @@ export default function Register() {
           <hr className="flex-grow border-gray-200" />
         </div>
 
-        {/* Google Signup */}
-        <button
-          type="button"
-          onClick={googleAuth}
-          className="flex items-center justify-center gap-2 border border-gray-300 py-2 w-full rounded-lg hover:bg-gray-50 
-                     transition-all duration-300 shadow-sm text-sm transform hover:-translate-y-0.5 hover:shadow-lg"
-        >
-          <FcGoogle className="text-xl" />
-          <span className="text-gray-700 font-semibold">Sign up with Google</span>
-        </button>
+        {/* Google Signup - using @react-oauth/google's GoogleLogin component */}
+        <div className="flex items-center justify-center">
+    <div className="flex items-center justify-center">
+                <GoogleLogin
+                    onSuccess={handleGoogleSuccess}
+                    onError={handleGoogleError}
+                    // Use 'signup' if you prefer, but 'signin' is common for authentication
+                    useOneTap
+                    // This uses your VITE_GOOGLE_CLIENT_ID from the <GoogleOAuthProvider> wrapper
+                />
+            </div>
+        </div>
 
         {/* Footer */}
         <p className="text-sm text-gray-600 text-center mt-3">

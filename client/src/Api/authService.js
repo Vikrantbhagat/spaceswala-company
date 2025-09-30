@@ -1,17 +1,15 @@
-// src/api/authService.js
 import API from "./axiosConfig";
 
-// Register new user
-export const registerUser = (formData) => API.post("/auth/register", formData);
+export const registerUser = (formData) => API.post("/auth/v1/signup", formData);
 
-// Login user
-export const loginUser = (formData) => API.post("/auth/login", formData);
+export const loginUser = (formData) => API.post("/auth/v1/login", formData);
 
-// Google Auth (redirect flow handled in backend)
 export const googleAuth = () => {
-  // For Vite projects, use import.meta.env; for CRA, ensure process.env is available and variable is prefixed with REACT_APP_
-    window.location.href = `${import.meta.env.VITE_API_URL}/auth/google`;
+    window.location.href = `${import.meta.env.VITE_API_URL}/auth/v1/google-login`; 
 };
 
-// Get user profile
+export const loginWithGoogleToken = (tokenId) => 
+    API.post("/auth/v1/google-login", { token: tokenId });
+
+
 export const getProfile = () => API.get("/auth/profile");
