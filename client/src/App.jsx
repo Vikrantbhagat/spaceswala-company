@@ -21,6 +21,7 @@ import NotFound from "./components/NotFound";
 import HomeFeature from "../../client/src/components/Homesection/HomeFeature"
 import Homesidebar from "../src/components/Homesection/Homesidebar"
 import HomePage from "./components/Homesection/HomePage";
+import CustomerDashboard from "./views/Dashboard/CustomerDashboard";
 
 
 function App() {
@@ -57,7 +58,8 @@ function App() {
         <Route path="*" element={<NotFound />} />
         <Route path="/Homefeature" element={<HomeFeature/>} />
         <Route path="/homesidebar" element={<Homesidebar/>} />
-            <Route path="/homepage" element={<HomePage/>} />
+            <Route path="/" element={<HomePage/>} />
+            <Route path="/customerdashboard" element={<CustomerDashboard/>} />
       </Routes>
 
         <Footer />
