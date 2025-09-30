@@ -36,8 +36,7 @@ function Navbar() {
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    return () =>
-      document.removeEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   return (
@@ -54,7 +53,7 @@ function Navbar() {
       {/* Desktop Menu */}
       <div className="hidden lg:flex items-center space-x-6 text-white font-semibold text-base xl:text-lg">
         <button
-          onClick={() => navigate("/homepage")}
+          onClick={() => navigate("/")}
           className="flex items-center gap-2 hover:text-yellow-300 transition-colors"
         >
           <FaHome size={18} /> Home
@@ -64,7 +63,9 @@ function Navbar() {
         <div className="relative" ref={propertiesRef}>
           <button
             onClick={() =>
-              setOpenDropdown(openDropdown === "properties" ? null : "properties")
+              setOpenDropdown(
+                openDropdown === "properties" ? null : "properties"
+              )
             }
             className="flex items-center gap-2 cursor-pointer hover:text-yellow-300 transition-colors"
           >
@@ -128,7 +129,8 @@ function Navbar() {
             }
             className="flex items-center gap-2 cursor-pointer hover:text-yellow-300 transition-colors"
           >
-            <MdOutlineAssignment size={18} /> Packages <span className="ml-1">▼</span>
+            <MdOutlineAssignment size={18} /> Packages{" "}
+            <span className="ml-1">▼</span>
           </button>
 
           {openDropdown === "packages" && (
