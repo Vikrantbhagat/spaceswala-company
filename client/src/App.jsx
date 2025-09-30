@@ -1,8 +1,10 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
+import { HelmetProvider, Helmet } from "react-helmet-async";  // ✅ SEO provider
+
 import Navbar from "./common/Navbar";
 import Footer from "./common/Footer";
-import Home from "./components/Home";
+// import Home from "./components/Home";
 import Contactus from "./components/Contactus";
 import Properties from "./components/properties/Properties";
 import PropertyDetails from "./components/properties/PropertyDetails";
@@ -11,16 +13,36 @@ import PayRent from "./components/Payrent";
 import Servicess from "./components/servicess/Services";
 import Login from "./components/Login/Login";
 import Blog from "./components/Blogs/Blog";
+
+import Register from "./components/Login/Register";
+
 import BlogDetails from "./components/Blogs/BlogDetails";
+import NotFound from "./components/NotFound";
+import HomeFeature from "../../client/src/components/Homesection/HomeFeature"
+import Homesidebar from "../src/components/Homesection/Homesidebar"
+import HomePage from "./components/Homesection/HomePage";
 
 
 function App() {
   return (
-    <div>
-      <Navbar />
+    <HelmetProvider>
+      <div>
+        {/* ✅ Default SEO Meta */}
+        <Helmet>
+          <title>SpaceswalaS | Real Estate Platform</title>
+          <meta
+            name="description"
+            content="SpaceswalaS is your trusted real estate platform to buy, sell, rent, or lease properties with ease. Explore verified listings today!"
+          />
+          <meta name="keywords" content="real estate, buy, sell, rent, lease, properties, broker" />
+          <meta name="author" content="SpaceswalaS Team" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        </Helmet>
+
+        <Navbar />
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        {/* <Route path="/" element={<Home />} /> */}
         <Route path="/login" element={<Login />} />
         <Route path="/contact" element={<Contactus />} />
         <Route path="/properties" element={<Properties />} />
@@ -30,10 +52,17 @@ function App() {
         <Route path="/services" element={<Servicess />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:title" element={<BlogDetails />} />
+        <Route path="/register" element={<Register/>} />
+
+        <Route path="*" element={<NotFound />} />
+        <Route path="/Homefeature" element={<HomeFeature/>} />
+        <Route path="/homesidebar" element={<Homesidebar/>} />
+            <Route path="/homepage" element={<HomePage/>} />
       </Routes>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </HelmetProvider>
   );
 }
 

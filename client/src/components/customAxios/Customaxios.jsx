@@ -1,4 +1,4 @@
-// lib/axios.js
+import React from "react";
 import axios from "axios";
 // console.log(import.meta.env.VITE_APP_API_URL)
 const customAxios = axios.create({
