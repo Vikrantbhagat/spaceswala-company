@@ -18,12 +18,27 @@ function Navbar() {
   const navigate = useNavigate();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
+  
+  // REQUIRED STATE: Tracks if the user has scrolled down
+  const [scrolled, setScrolled] = useState(false);
 
   const propertiesRef = useRef(null);
   const packagesRef = useRef(null);
 
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 
+  // REQUIRED EFFECT: Scroll detection logic for dynamic color/background switching
+  useEffect(() => {
+    const handleScroll = () => {
+      // Sets 'scrolled' to true if window scroll is past 80px
+      setScrolled(window.scrollY > 80);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Effect to handle closing dropdowns on outside click (kept existing logic)
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -39,25 +54,48 @@ function Navbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // DYNAMIC STYLE VARIABLES (This is your if/else logic)
+  // At top (not scrolled) -> White text over dark background
+  // Scrolled -> Dark text over light glass background
+  const baseTextColor = scrolled ? "text-gray-800" : "text-white";
+  const hoverTextColor = scrolled ? "hover:text-blue-600" : "hover:text-blue-400";
+  const avatarBorderColor = scrolled ? "border-gray-800" : "border-white";
+  
+  // Navbar appearance: Transparent at top, glass/shadow when scrolled
+  const navbarClasses = scrolled 
+    ? "bg-white/80 backdrop-blur-md shadow-xl" 
+    : "bg-transparent shadow-none";
+
+  // Helper component for standard menu items
+  const MenuItem = ({ to, icon: Icon, label }) => (
+    <button
+      onClick={() => navigate(to)}
+      // DYNAMIC COLORS APPLIED HERE
+      className={`flex items-center gap-2 transition-colors ${baseTextColor} ${hoverTextColor}`}
+    >
+      <Icon size={18} /> {label}
+    </button>
+  );
+
   return (
-    <nav className="flex items-center justify-between px-6 sm:px-8 py-3 bg-blue-900 sticky top-0 z-50 shadow-md">
-      {/* Logo */}
+    // Applies dynamic navbar background, blur, and shadow
+    <nav className={`flex items-center justify-between px-6 sm:px-8 py-3 sticky top-0 z-50 transition-all duration-300 ${navbarClasses}`}>
+      {/* Logo will also need dynamic color if the logo itself is a solid color */}
       <div className="flex items-center space-x-2">
         <img
           src={spaceswalalogo}
           alt="SpacesWala Logo"
-          className="h-12 sm:h-16 md:h-20"
+          className="h-12 sm:h-16 md:h-20 cursor-pointer"
+          onClick={() => navigate("/")}
         />
       </div>
 
-      {/* Desktop Menu */}
-      <div className="hidden lg:flex items-center space-x-6 text-white font-semibold text-base xl:text-lg">
-        <button
-          onClick={() => navigate("/")}
-          className="flex items-center gap-2 hover:text-yellow-300 transition-colors"
-        >
-          <FaHome size={18} /> Home
-        </button>
+      {/* Desktop Menu - Dynamic text color container */}
+      <div
+        className={`hidden lg:flex items-center space-x-6 font-semibold text-base xl:text-lg`}
+      >
+        {/* Home */}
+        <MenuItem to="/" icon={FaHome} label="Home" />
 
         {/* Properties Dropdown */}
         <div className="relative" ref={propertiesRef}>
@@ -67,12 +105,14 @@ function Navbar() {
                 openDropdown === "properties" ? null : "properties"
               )
             }
-            className="flex items-center gap-2 cursor-pointer hover:text-yellow-300 transition-colors"
+            // DYNAMIC COLORS APPLIED HERE
+            className={`flex items-center gap-2 cursor-pointer transition-colors ${baseTextColor} ${hoverTextColor}`}
           >
             <FaBuilding size={18} /> Properties <span className="ml-1">▼</span>
           </button>
 
           {openDropdown === "properties" && (
+            // Dropdown content is always standard white/dark
             <div className="absolute right-0 mt-3 w-44 bg-white text-gray-800 rounded-xl shadow-xl z-20">
               <ul className="py-2">
                 <li
@@ -107,19 +147,11 @@ function Navbar() {
           )}
         </div>
 
-        <button
-          onClick={() => navigate("/services")}
-          className="flex items-center gap-2 hover:text-yellow-300 transition-colors"
-        >
-          <HiOutlineGlobeAlt size={18} /> Services
-        </button>
+        {/* Services */}
+        <MenuItem to="/services" icon={HiOutlineGlobeAlt} label="Services" />
 
-        <button
-          onClick={() => navigate("/blog")}
-          className="flex items-center gap-2 hover:text-yellow-300 transition-colors"
-        >
-          <FaBlog size={18} /> Blog
-        </button>
+        {/* Blog */}
+        <MenuItem to="/blog" icon={FaBlog} label="Blog" />
 
         {/* Packages Dropdown */}
         <div className="relative" ref={packagesRef}>
@@ -127,7 +159,8 @@ function Navbar() {
             onClick={() =>
               setOpenDropdown(openDropdown === "packages" ? null : "packages")
             }
-            className="flex items-center gap-2 cursor-pointer hover:text-yellow-300 transition-colors"
+            // DYNAMIC COLORS APPLIED HERE
+            className={`flex items-center gap-2 cursor-pointer transition-colors ${baseTextColor} ${hoverTextColor}`}
           >
             <MdOutlineAssignment size={18} /> Packages{" "}
             <span className="ml-1">▼</span>
@@ -161,7 +194,8 @@ function Navbar() {
 
         {/* Post Property */}
         <div
-          className="flex items-center gap-2 hover:text-yellow-300 cursor-pointer"
+          // DYNAMIC COLORS APPLIED HERE
+          className={`flex items-center gap-2 cursor-pointer ${baseTextColor} ${hoverTextColor}`}
           onClick={() => navigate("/post-property")}
         >
           <span className="text-base">Post Property</span>
@@ -172,16 +206,17 @@ function Navbar() {
 
         {/* Saved */}
         <div
-          className="flex items-center gap-2 cursor-pointer hover:text-yellow-300 transition-colors"
+          // DYNAMIC COLORS APPLIED HERE
+          className={`flex items-center gap-2 cursor-pointer transition-colors ${baseTextColor} ${hoverTextColor}`}
           onClick={() => navigate("/saved")}
         >
           <FaHeart size={18} /> <span>Saved</span>
         </div>
 
-        {/* Pay Rent */}
+        {/* Pay Rent - Solid blue button (remains consistent) */}
         <button
           onClick={() => navigate("/pay-rent")}
-          className="inline-flex items-center justify-center gap-2 text-base font-medium h-11 py-2 bg-white/10 hover:bg-white/40 px-6 rounded-xl backdrop-blur-lg transition text-white"
+          className="inline-flex items-center justify-center gap-2 text-base font-medium h-11 py-2 px-6 rounded-xl transition bg-blue-600 hover:bg-blue-700 text-white"
         >
           Pay Rent
         </button>
@@ -191,7 +226,8 @@ function Navbar() {
       <div className="flex items-center">
         {/* Hamburger - visible on large screens */}
         <button
-          className="hidden lg:flex items-center p-2 rounded-lg bg-white text-gray-700 hover:shadow-md transition mr-3"
+          // DYNAMIC ICON COLOR APPLIED HERE
+          className={`hidden lg:flex items-center p-2 rounded-lg transition mr-3 bg-transparent ${baseTextColor} hover:bg-black/10`}
           onClick={toggleSidebar}
         >
           <FaBars size={22} />
@@ -201,7 +237,8 @@ function Navbar() {
         <img
           src="https://randomuser.me/api/portraits/men/1.jpg"
           alt="Profile"
-          className="w-9 h-9 rounded-full border-2 border-white cursor-pointer lg:hidden"
+          // DYNAMIC BORDER COLOR APPLIED HERE
+          className={`w-9 h-9 rounded-full border-2 cursor-pointer lg:hidden ${avatarBorderColor}`}
           onClick={toggleSidebar}
         />
       </div>
