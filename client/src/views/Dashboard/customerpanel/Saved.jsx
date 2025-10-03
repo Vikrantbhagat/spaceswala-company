@@ -8,7 +8,7 @@ import {
   Trash2,
 } from "lucide-react";
 
-// --- Mock Data: Saved Properties (can be reused from other components) ---
+// --- Mock Data: Saved Properties (Updated with Pinterest HD Images) ---
 const mockSavedProperties = [
   {
     id: 101,
@@ -20,7 +20,7 @@ const mockSavedProperties = [
     area: "1850 sqft",
     listedDate: "2 days ago",
     image:
-      "https://images.unsplash.com/photo-1574362145781-a6b412401f7c?auto=compress&cs=tinysrgb&w=800",
+      "https://i.pinimg.com/736x/35/0a/fd/350afda11eb15928f37f58d8ca0f3d7b.jpg",
   },
   {
     id: 102,
@@ -32,7 +32,7 @@ const mockSavedProperties = [
     area: "3200 sqft",
     listedDate: "1 week ago",
     image:
-      "https://images.unsplash.com/photo-1560448204-62772590214a?auto=compress&cs=tinysrgb&w=800",
+      "https://i.pinimg.com/736x/b6/55/53/b65553a10a792cb0765306e5c1c40932.jpg",
   },
   {
     id: 103,
@@ -44,7 +44,7 @@ const mockSavedProperties = [
     area: "1200 sqft",
     listedDate: "3 weeks ago",
     image:
-      "https://images.unsplash.com/photo-1587840172605-e36618a56248?auto=compress&cs=tinysrgb&w=800",
+      "https://i.pinimg.com/1200x/4e/31/85/4e3185f3b661046ba8d7e0e1953be998.jpg",
   },
   {
     id: 104,
@@ -56,7 +56,7 @@ const mockSavedProperties = [
     area: "1600 sqft",
     listedDate: "1 day ago",
     image:
-      "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=compress&cs=tinysrgb&w=800",
+      "https://i.pinimg.com/1200x/e1/78/2e/e1782e7d0755d76b965bc78d96a295af.jpg",
   },
   {
     id: 105,
@@ -68,7 +68,7 @@ const mockSavedProperties = [
     area: "5000 sqft",
     listedDate: "4 days ago",
     image:
-      "https://images.unsplash.com/photo-1447081702581-645091a100dc?auto=compress&cs=tinysrgb&w=800",
+      "https://i.pinimg.com/736x/dc/9b/c7/dc9bc73161acc9eefb174a026af7849b.jpg",
   },
   {
     id: 106,
@@ -80,7 +80,7 @@ const mockSavedProperties = [
     area: "2500 sqft",
     listedDate: "1 week ago",
     image:
-      "https://images.unsplash.com/photo-1488556426743-39130765955b?auto=compress&cs=tinysrgb&w=800",
+      "https://i.pinimg.com/736x/86/6d/6e/866d6e391365b370905391cead925d3a.jpg",
   },
   {
     id: 107,
@@ -92,7 +92,7 @@ const mockSavedProperties = [
     area: "900 sqft",
     listedDate: "1 month ago",
     image:
-      "https://images.unsplash.com/photo-1628172836214-386f687441dc?auto=compress&cs=tinysrgb&w=800",
+      "https://i.pinimg.com/736x/f3/69/93/f36993e1121e7579484ceff27543e0af.jpg",
   },
   {
     id: 108,
@@ -104,7 +104,7 @@ const mockSavedProperties = [
     area: "650 sqft",
     listedDate: "5 days ago",
     image:
-      "https://images.unsplash.com/photo-1590483427909-009762692095?auto=compress&cs=tinysrgb&w=800",
+      "https://i.pinimg.com/736x/c2/2f/69/c22f6944c6ed8471e7238526edc11290.jpg",
   },
 ];
 
@@ -118,9 +118,13 @@ const SavedPropertyCard = ({ property }) => {
           src={property.image}
           alt={property.title}
           className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-          onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/400x300/E5E7EB/4B5563?text=Saved+Listing"; }}
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src =
+              "https://placehold.co/400x300/E5E7EB/4B5563?text=Saved+Listing";
+          }}
         />
-        {/* Heart Icon to indicate Saved Status */}
+        {/* Heart Icon */}
         <div className="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md text-red-500">
           <Heart size={20} fill="currentColor" />
         </div>
@@ -128,28 +132,31 @@ const SavedPropertyCard = ({ property }) => {
 
       {/* Details */}
       <div className="p-5">
-        <h3 className="text-xl font-bold text-gray-900 mb-1 leading-tight">{property.title}</h3>
+        <h3 className="text-xl font-bold text-gray-900 mb-1 leading-tight">
+          {property.title}
+        </h3>
         <p className="text-sm text-gray-500 flex items-center mb-4">
           <MapPin size={16} className="mr-2 text-blue-500" /> {property.location}
         </p>
 
-        {/* Financial and Feature Summary */}
+        {/* Price + Features */}
         <div className="flex items-center justify-between border-t border-b py-3 mb-4">
           <div className="flex flex-col items-start">
             <p className="text-xs uppercase text-gray-500">Price</p>
             <p className="text-lg font-extrabold text-teal-600 flex items-center">
-              <DollarSign size={18} className="mr-1"/>{property.price}
+              <DollarSign size={18} className="mr-1" />
+              {property.price}
             </p>
           </div>
           <div className="text-right">
-             <span className="text-sm font-medium text-gray-700">
-                {property.beds > 0 ? `${property.beds} Bed, ` : ''} 
-                {property.baths > 0 ? `${property.baths} Bath` : 'N/A'}
-             </span>
-             <p className="text-xs text-gray-500">{property.area}</p>
+            <span className="text-sm font-medium text-gray-700">
+              {property.beds > 0 ? `${property.beds} Bed, ` : ""}
+              {property.baths > 0 ? `${property.baths} Bath` : "N/A"}
+            </span>
+            <p className="text-xs text-gray-500">{property.area}</p>
           </div>
         </div>
-        
+
         <p className="text-xs text-gray-400 mb-4">Saved {property.listedDate}</p>
 
         {/* Actions */}
@@ -169,19 +176,20 @@ const SavedPropertyCard = ({ property }) => {
   );
 };
 
-
 // --- Main Saved Component ---
 export default function Saved() {
   return (
     <div className="p-4 md:p-8 bg-gray-50 min-h-screen w-full">
-      
       {/* Header */}
       <header className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900">Saved Listings</h1>
-        <p className="text-gray-500 mt-1">Properties you have bookmarked. Review and take action on your favorites.</p>
+        <p className="text-gray-500 mt-1">
+          Properties you have bookmarked. Review and take action on your
+          favorites.
+        </p>
       </header>
 
-      {/* --- Saved Properties Grid --- */}
+      {/* Saved Properties Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
         {mockSavedProperties.map((p) => (
           <SavedPropertyCard key={p.id} property={p} />
@@ -189,19 +197,24 @@ export default function Saved() {
       </div>
 
       {mockSavedProperties.length === 0 && (
-          <div className="p-12 text-center bg-white rounded-xl shadow-lg border border-dashed border-gray-300">
-              <Heart size={48} className="mx-auto text-gray-400 mb-4"/>
-              <h3 className="text-xl font-semibold text-gray-800">Your Saved List is Empty</h3>
-              <p className="text-gray-500 mt-2">Start exploring our listings and hit the save button to track properties you love!</p>
-              <button className="mt-6 px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transition-colors">
-                  Start Browsing
-              </button>
-          </div>
+        <div className="p-12 text-center bg-white rounded-xl shadow-lg border border-dashed border-gray-300">
+          <Heart size={48} className="mx-auto text-gray-400 mb-4" />
+          <h3 className="text-xl font-semibold text-gray-800">
+            Your Saved List is Empty
+          </h3>
+          <p className="text-gray-500 mt-2">
+            Start exploring our listings and hit the save button to track
+            properties you love!
+          </p>
+          <button className="mt-6 px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transition-colors">
+            Start Browsing
+          </button>
+        </div>
       )}
 
       {/* Footer */}
       <footer className="text-center text-gray-400 text-xs py-4 mt-12 border-t border-gray-200">
-          © {new Date().getFullYear()} Spaceswala. Your favorites, always tracked.
+        © {new Date().getFullYear()} Spaceswala. Your favorites, always tracked.
       </footer>
     </div>
   );

@@ -1,7 +1,7 @@
 import React from "react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 
-const Contactus = () => {
+const HomeContact = () => {
   return (
     <section
       id="contact"
@@ -70,4 +70,4 @@ const Contactus = () => {
   );
 };
 
-export default Contactus;
+export default HomeContact;
