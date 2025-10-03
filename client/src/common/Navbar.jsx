@@ -1,252 +1,244 @@
-import {
-  FaHeart,
-  FaBars,
-  FaHome,
-  FaBuilding,
-  FaWarehouse,
-  FaCity,
-} from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
 import React, { useState, useRef, useEffect } from "react";
-import { MdOutlineAssignment } from "react-icons/md";
-import { HiOutlineGlobeAlt } from "react-icons/hi";
-import { FaBlog } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import {
+  Menu, // Using the standard, professional Lucide Menu (hamburger) icon
+  Heart,
+  Home,
+  Building2,
+  Landmark,
+  House,
+  Building,
+  Globe2,
+  BookOpen,
+  Package,
+  ChevronDown, // Added for cleaner dropdown indicator (from my previous suggestion)
+  MapPin, // Added for Post Property (from my previous suggestion)
+  Wallet, // Added for Pay Rent (from my previous suggestion)
+} from "lucide-react"; 
 import spaceswalalogo from "../assets/home/spaceswalalogo.png";
+// You might need a spaceswalalogoWhite.png for the transparent state, 
+// assuming the original logo is dark. If not, remove the import/variable.
+// import spaceswalalogoWhite from "../assets/home/spaceswalalogoWhite.png"; 
 import Sidebar from "./Sidebar";
 
 function Navbar() {
-  const navigate = useNavigate();
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState(null);
-  
-  // REQUIRED STATE: Tracks if the user has scrolled down
-  const [scrolled, setScrolled] = useState(false);
+  const navigate = useNavigate();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  // State to track scroll position
+  const [isScrolled, setIsScrolled] = useState(false); 
 
-  const propertiesRef = useRef(null);
-  const packagesRef = useRef(null);
+  const propertiesRef = useRef(null);
+  const packagesRef = useRef(null);
 
-  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
+  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 
-  // REQUIRED EFFECT: Scroll detection logic for dynamic color/background switching
-  useEffect(() => {
-    const handleScroll = () => {
-      // Sets 'scrolled' to true if window scroll is past 80px
-      setScrolled(window.scrollY > 80);
-    };
+  // --- Scroll Effect Logic ---
+  useEffect(() => {
+    const handleScroll = () => {
+      // Set to true if scrolled more than 50 pixels
+      const scrolled = window.scrollY > 50; 
+      setIsScrolled(scrolled);
+    };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    document.addEventListener("scroll", handleScroll);
+    return () => {
+      document.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
-  // Effect to handle closing dropdowns on outside click (kept existing logic)
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        propertiesRef.current &&
-        !propertiesRef.current.contains(event.target) &&
-        packagesRef.current &&
-        !packagesRef.current.contains(event.target)
-      ) {
-        setOpenDropdown(null);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        (propertiesRef.current && !propertiesRef.current.contains(event.target)) &&
+        (packagesRef.current && !packagesRef.current.contains(event.target))
+      ) {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
-  // DYNAMIC STYLE VARIABLES (This is your if/else logic)
-  // At top (not scrolled) -> White text over dark background
-  // Scrolled -> Dark text over light glass background
-  const baseTextColor = scrolled ? "text-gray-800" : "text-white";
-  const hoverTextColor = scrolled ? "hover:text-blue-600" : "hover:text-blue-400";
-  const avatarBorderColor = scrolled ? "border-gray-800" : "border-white";
-  
-  // Navbar appearance: Transparent at top, glass/shadow when scrolled
-  const navbarClasses = scrolled 
-    ? "bg-white/80 backdrop-blur-md shadow-xl" 
-    : "bg-transparent shadow-none";
+  // Reusable Menu Button
+  const MenuItem = ({ to, icon: Icon, label }) => (
+    <button
+      onClick={() => navigate(to)}
+      // Keep original styling for non-CTA links
+      className="flex items-center gap-2 transition-colors hover:text-blue-600" 
+    >
+      <Icon size={18} /> {label}
+    </button>
+  );
 
-  // Helper component for standard menu items
-  const MenuItem = ({ to, icon: Icon, label }) => (
-    <button
-      onClick={() => navigate(to)}
-      // DYNAMIC COLORS APPLIED HERE
-      className={`flex items-center gap-2 transition-colors ${baseTextColor} ${hoverTextColor}`}
-    >
-      <Icon size={18} /> {label}
-    </button>
-  );
+  // Determine the current text color
+  const textColor = isScrolled ? "text-gray-900" : "text-black";
+  // Determine the logo source (Use the original for this fix, but consider swapping for visibility)
+  // const logoSource = isScrolled ? spaceswalalogo : spaceswalalogoWhite;
 
-  return (
-    // Applies dynamic navbar background, blur, and shadow
-    <nav className={`flex items-center justify-between px-6 sm:px-8 py-3 sticky top-0 z-50 transition-all duration-300 ${navbarClasses}`}>
-      {/* Logo will also need dynamic color if the logo itself is a solid color */}
-      <div className="flex items-center space-x-2">
-        <img
-          src={spaceswalalogo}
-          alt="SpacesWala Logo"
-          className="h-12 sm:h-16 md:h-20 cursor-pointer"
-          onClick={() => navigate("/")}
-        />
-      </div>
+  return (
+    <>
+      <nav
+        className={`
+          flex items-center justify-between px-6 sm:px-8 py-3 fixed top-0 w-full z-50 
+          transition-all duration-300 ${textColor}
+          ${isScrolled 
+            ? "bg-white/30 backdrop-blur-lg border-b border-white/20 shadow-lg"           // Solid white when scrolled
+            : "bg-transparent shadow-none"   // Explicitly use bg-transparent
+          }
+        `}
+      >
+        {/* Logo */}
+        <div className="flex items-center space-x-2">
+          <img
+            // src={logoSource} // Uncomment and set logoSource if you have a white logo variant
+            src={spaceswalalogo}
+            alt="SpacesWala Logo"
+            className="h-12 sm:h-16 md:h-20 cursor-pointer"
+            onClick={() => navigate("/")}
+          />
+        </div>
 
-      {/* Desktop Menu - Dynamic text color container */}
-      <div
-        className={`hidden lg:flex items-center space-x-6 font-semibold text-base xl:text-lg`}
-      >
-        {/* Home */}
-        <MenuItem to="/" icon={FaHome} label="Home" />
+        {/* Desktop Menu */}
+        <div className={`hidden lg:flex items-center space-x-6 font-semibold text-base xl:text-lg ${textColor}`}>
+          <MenuItem to="/" icon={Home} label="Home" />
 
-        {/* Properties Dropdown */}
-        <div className="relative" ref={propertiesRef}>
-          <button
-            onClick={() =>
-              setOpenDropdown(
-                openDropdown === "properties" ? null : "properties"
-              )
-            }
-            // DYNAMIC COLORS APPLIED HERE
-            className={`flex items-center gap-2 cursor-pointer transition-colors ${baseTextColor} ${hoverTextColor}`}
-          >
-            <FaBuilding size={18} /> Properties <span className="ml-1">▼</span>
-          </button>
+          {/* Properties Dropdown - Replaced '▼' with ChevronDown for consistency */}
+          <div className="relative" ref={propertiesRef}>
+            <button
+              onClick={() =>
+                setOpenDropdown(openDropdown === "properties" ? null : "properties")
+              }
+              className="flex items-center gap-2 cursor-pointer transition-colors hover:text-blue-600 group"
+            >
+              <Building2 size={18} className="group-hover:scale-110 transition"/> Properties <ChevronDown size={16} className="ml-1 transition-transform duration-200" />
+            </button>
 
-          {openDropdown === "properties" && (
-            // Dropdown content is always standard white/dark
-            <div className="absolute right-0 mt-3 w-44 bg-white text-gray-800 rounded-xl shadow-xl z-20">
-              <ul className="py-2">
-                <li
-                  className="px-5 py-3 hover:bg-gray-100 cursor-pointer flex items-center gap-3 text-base"
-                  onClick={() => {
-                    navigate("/properties/plots");
-                    setOpenDropdown(null);
-                  }}
-                >
-                  <FaCity className="text-blue-600" /> Plots
-                </li>
-                <li
-                  className="px-5 py-3 hover:bg-gray-100 cursor-pointer flex items-center gap-3 text-base"
-                  onClick={() => {
-                    navigate("/rowhouse");
-                    setOpenDropdown(null);
-                  }}
-                >
-                  <FaWarehouse className="text-green-600" /> Row Houses
-                </li>
-                <li
-                  className="px-5 py-3 hover:bg-gray-100 cursor-pointer flex items-center gap-3 text-base"
-                  onClick={() => {
-                    navigate("/apartment");
-                    setOpenDropdown(null);
-                  }}
-                >
-                  <FaBuilding className="text-purple-600" /> Apartments
-                </li>
-              </ul>
-            </div>
-          )}
-        </div>
+            {/* Dropdown Menu - Added hover color to list items */}
+            {openDropdown === "properties" && (
+              <div className="absolute right-0 mt-3 w-48 bg-white text-gray-800 rounded-xl shadow-lg z-50">
+                <ul className="py-2">
+                  <li
+                    className="px-5 py-3 hover:bg-blue-50/70 hover:text-blue-600 cursor-pointer flex items-center gap-3 text-base transition-colors"
+                    onClick={() => { navigate("/properties/plots"); setOpenDropdown(null); }}
+                  >
+                    <Landmark className="text-blue-600" /> Plots
+                  </li>
+                  <li
+                    className="px-5 py-3 hover:bg-blue-50/70 hover:text-blue-600 cursor-pointer flex items-center gap-3 text-base transition-colors"
+                    onClick={() => { navigate("/rowhouse"); setOpenDropdown(null); }}
+                  >
+                    <House className="text-green-600" /> Row Houses
+                  </li>
+                  <li
+                    className="px-5 py-3 hover:bg-blue-50/70 hover:text-blue-600 cursor-pointer flex items-center gap-3 text-base transition-colors"
+                    onClick={() => { navigate("/apartment"); setOpenDropdown(null); }}
+                  >
+                    <Building className="text-purple-600" /> Apartments
+                  </li>
+                </ul>
+              </div>
+            )}
+          </div>
 
-        {/* Services */}
-        <MenuItem to="/services" icon={HiOutlineGlobeAlt} label="Services" />
+          <MenuItem to="/services" icon={Globe2} label="Services" />
+          <MenuItem to="/blog" icon={BookOpen} label="Blog" />
 
-        {/* Blog */}
-        <MenuItem to="/blog" icon={FaBlog} label="Blog" />
+          {/* Packages Dropdown - Replaced '▼' with ChevronDown for consistency */}
+          <div className="relative" ref={packagesRef}>
+            <button
+              onClick={() =>
+                setOpenDropdown(openDropdown === "packages" ? null : "packages")
+              }
+              className="flex items-center gap-2 cursor-pointer transition-colors hover:text-blue-600 group"
+            >
+              <Package size={18} className="group-hover:scale-110 transition"/> Packages <ChevronDown size={16} className="ml-1 transition-transform duration-200" />
+            </button>
 
-        {/* Packages Dropdown */}
-        <div className="relative" ref={packagesRef}>
-          <button
-            onClick={() =>
-              setOpenDropdown(openDropdown === "packages" ? null : "packages")
-            }
-            // DYNAMIC COLORS APPLIED HERE
-            className={`flex items-center gap-2 cursor-pointer transition-colors ${baseTextColor} ${hoverTextColor}`}
-          >
-            <MdOutlineAssignment size={18} /> Packages{" "}
-            <span className="ml-1">▼</span>
-          </button>
+            {/* Dropdown Menu - Added hover color to list items */}
+            {openDropdown === "packages" && (
+              <div className="absolute right-0 mt-3 w-44 bg-white text-gray-800 rounded-xl shadow-lg z-50">
+                <ul className="py-2">
+                  <li
+                    className="px-5 py-3 hover:bg-blue-50/70 hover:text-blue-600 cursor-pointer text-base transition-colors"
+                    onClick={() => { navigate("/developers"); setOpenDropdown(null); }}
+                  >
+                    Developers
+                  </li>
+                  <li
+                    className="px-5 py-3 hover:bg-blue-50/70 hover:text-blue-600 cursor-pointer text-base transition-colors"
+                    onClick={() => { navigate("/brokers"); setOpenDropdown(null); }}
+                  >
+                    Brokers
+                  </li>
+                </ul>
+              </div>
+            )}
+          </div>
 
-          {openDropdown === "packages" && (
-            <div className="absolute right-0 mt-3 w-44 bg-white text-gray-800 rounded-xl shadow-xl z-20">
-              <ul className="py-2">
-                <li
-                  className="px-5 py-3 hover:bg-gray-100 cursor-pointer text-base"
-                  onClick={() => {
-                    navigate("/developers");
-                    setOpenDropdown(null);
-                  }}
-                >
-                  Developers
-                </li>
-                <li
-                  className="px-5 py-3 hover:bg-gray-100 cursor-pointer text-base"
-                  onClick={() => {
-                    navigate("/brokers");
-                    setOpenDropdown(null);
-                  }}
-                >
-                  Brokers
-                </li>
-              </ul>
-            </div>
-          )}
-        </div>
+          {/* Post Property - Enhanced with attractive pink/red icon and stronger badge */}
+          <div
+            className="flex items-center gap-2 cursor-pointer hover:text-pink-600 transition-colors group"
+            onClick={() => navigate("/post-property")}
+          >
+                {/* Using MapPin for better visualization */}
+                <MapPin size={18} className="text-pink-600 group-hover:scale-110 transition" /> 
+            <span className="text-base">Post Property</span>
+            <span className="bg-red-500 text-xs text-white font-extrabold px-2 py-1 rounded-full shadow-lg hover:bg-red-600 transition-colors">
+              FREE
+            </span>
+          </div>
 
-        {/* Post Property */}
-        <div
-          // DYNAMIC COLORS APPLIED HERE
-          className={`flex items-center gap-2 cursor-pointer ${baseTextColor} ${hoverTextColor}`}
-          onClick={() => navigate("/post-property")}
-        >
-          <span className="text-base">Post Property</span>
-          <span className="bg-pink-600 text-xs text-white font-bold px-2 py-1 rounded-full">
-            FREE
-          </span>
-        </div>
+          {/* Saved - Enhanced heart icon styling for a pop effect */}
+          <div
+            className="flex items-center gap-2 cursor-pointer transition-colors hover:text-red-600 group"
+            onClick={() => navigate("/saved")}
+          >
+            <Heart 
+                size={20} 
+                className="text-red-500 group-hover:scale-125 transition" 
+                fill="currentColor" // Always fill the heart for attractiveness
+            /> 
+            <span>Saved</span>
+          </div>
 
-        {/* Saved */}
-        <div
-          // DYNAMIC COLORS APPLIED HERE
-          className={`flex items-center gap-2 cursor-pointer transition-colors ${baseTextColor} ${hoverTextColor}`}
-          onClick={() => navigate("/saved")}
-        >
-          <FaHeart size={18} /> <span>Saved</span>
-        </div>
+          {/* Pay Rent - Primary CTA button with polished style and icon */}
+          <button
+            onClick={() => navigate("/pay-rent")}
+            className="inline-flex items-center justify-center gap-2 text-base font-bold h-11 py-2 px-6 rounded-full transition bg-blue-600 hover:bg-blue-700 text-white shadow-xl hover:shadow-2xl"
+          >
+                <Wallet size={18} /> Pay Rent
+          </button>
+        </div>
 
-        {/* Pay Rent - Solid blue button (remains consistent) */}
-        <button
-          onClick={() => navigate("/pay-rent")}
-          className="inline-flex items-center justify-center gap-2 text-base font-medium h-11 py-2 px-6 rounded-xl transition bg-blue-600 hover:bg-blue-700 text-white"
-        >
-          Pay Rent
-        </button>
-      </div>
+        {/* Sidebar + Avatar */}
+        <div className="flex items-center">
+          {/* Hamburger - Conditionally change background */}
+          <button
+            className={`hidden lg:flex items-center p-2 rounded-lg hover:shadow-lg transition mr-3 
+              ${isScrolled ? "bg-white text-gray-700 shadow" : "bg-white/50 text-black  hover:bg-gray-100"}`}
+            onClick={toggleSidebar}
+          >
+            {/* Using the standard, professional Menu icon from lucide-react */}
+            <Menu size={22} /> 
+          </button>
 
-      {/* Sidebar Toggles */}
-      <div className="flex items-center">
-        {/* Hamburger - visible on large screens */}
-        <button
-          // DYNAMIC ICON COLOR APPLIED HERE
-          className={`hidden lg:flex items-center p-2 rounded-lg transition mr-3 bg-transparent ${baseTextColor} hover:bg-black/10`}
-          onClick={toggleSidebar}
-        >
-          <FaBars size={22} />
-        </button>
+          {/* User Avatar - Mobile */}
+          <img
+            src="https://randomuser.me/api/portraits/men/1.jpg"
+            alt="Profile"
+            className={`w-9 h-9 rounded-full border-2 cursor-pointer lg:hidden shadow-sm 
+              ${isScrolled ? "border-gray-900" : "border-white"}`}
+            onClick={toggleSidebar}
+          />
+        </div>
+      </nav>
 
-        {/* User Avatar - visible on mobile */}
-        <img
-          src="https://randomuser.me/api/portraits/men/1.jpg"
-          alt="Profile"
-          // DYNAMIC BORDER COLOR APPLIED HERE
-          className={`w-9 h-9 rounded-full border-2 cursor-pointer lg:hidden ${avatarBorderColor}`}
-          onClick={toggleSidebar}
-        />
-      </div>
-
-      {/* Sidebar */}
-      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
-    </nav>
-  );
+      {/* Sidebar - Still needs z-index > 50 in its own component for proper overlay */}
+      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+    </>
+  );
 }
 
 export default Navbar;
