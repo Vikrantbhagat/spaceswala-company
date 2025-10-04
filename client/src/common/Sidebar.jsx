@@ -1,11 +1,4 @@
 import React, { useState, useEffect, useCallback } from 'react';
-// 1. IMPORT PROFESSIONALLY DESIGNED ICONS FROM LUCIDE
-import { 
-    UserCircle, X, ChevronRight, ChevronLeft, CheckCircle, Download, 
-    Link, Home, DollarSign, MessageSquare, Zap, Bookmark, Wallet, 
-    PackageCheck, Shield, Wrench, Lightbulb, BellOff, Flag 
-} from 'lucide-react';
-
 
 // Mock the useNavigate hook since this component is standalone
 const mockNavigate = (path) => console.log(`Navigating to: ${path}`);
@@ -13,12 +6,12 @@ const useNavigate = () => mockNavigate;
 
 // Utility hook to detect if the screen is large (lg) or greater
 const useIsLargeScreen = () => {
-    // 1024px is the Tailwind 'lg' breakpoint
-    const checkIsLarge = useCallback(() => typeof window !== 'undefined' && window.innerWidth >= 1024, []);
+    // We assume the use of standard Tailwind breakpoints (lg: 1024px)
+    // In a real environment, this would use matchMedia, but we simulate it for standalone code
+    const checkIsLarge = useCallback(() => window.innerWidth >= 1024, []);
     const [isLarge, setIsLarge] = useState(checkIsLarge());
 
     useEffect(() => {
-        if (typeof window === 'undefined') return;
         const handleResize = () => setIsLarge(checkIsLarge());
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
@@ -28,10 +21,30 @@ const useIsLargeScreen = () => {
 };
 
 
-// --- Data Structure (Unchanged) ---
+// --- Unique & Modern Line-Art SVG Icons (kept for completeness) ---
+
+const TimesIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>);
+const ChevronRightIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>);
+const ChevronLeftIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>);
+const LinkIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>);
+const HomeModernIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>);
+const DollarSignIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" x2="12" y1="2" y2="22" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>);
+const MessageSquareIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>);
+const ZapIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>);
+const BookmarkIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></svg>);
+const WalletIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15" /></svg>);
+const PackageCheckIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20" /><path d="m18 7 3-3" /><path d="M18 13.5V10a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5" /><path d="M16 19.5 18 21l3.5-3.5" /><path d="M8 8.4V7.5C8 6.67 8.67 6 9.5 6h5" /></svg>);
+const ShieldIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>);
+const WrenchIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>);
+const LightbulbIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6" /><path d="M10 22h4" /><path d="M12 2a7 7 0 0 0-7 7c0 5.5-3 8-3 8h10l-1-4.5h5.5c.5-1 1-1.5 1-2.5 0-3.5-3.5-5-5-5-1.5 0-4 1.5-4 4Z" /></svg>);
+const BellOffIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13.73 21a2 2 0 0 1-3.46 0" /><path d="M18.63 13.09A17.92 17.92 0 0 0 12 5a17.92 17.92 0 0 0-1.89-.26M6.26 7.42a10 10 0 0 1 11.28 11.29" /><path d="M4 4l16 16" /></svg>);
+const FlagIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" x2="4" y1="22" y2="15" /></svg>);
+
+
+// --- Data Structure for Multi-Column Link Panel (Remaining the same) ---
 const secondaryPanelLinks = {
     "Zero Brokerage Properties": {
-        title: "Zero Brokerage & Owner-Listed Properties",
+        title: "Zero Brokerage Properties",
         columns: [
             { title: "Residential Listings", links: ["Flats & Apartments", "Villas & Houses", "Studio Apartments", "PG & Co-Living"] },
             { title: "Commercial Spaces", links: ["Office Spaces", "Shops & Showrooms", "Warehouse & Industrial", "Commercial Lands"] },
@@ -40,7 +53,7 @@ const secondaryPanelLinks = {
         ]
     },
     "My Transactions": {
-        title: "Centralized Financial Hub",
+        title: "My Transactions",
         columns: [
             { title: "Payments & Dues", links: ["View All Payments", "Pending Dues", "Security Deposit Status"] },
             { title: "Receipts & Tax", links: ["Download Tax Receipts", "View E-Statements", "Manage Deposits"] },
@@ -49,7 +62,7 @@ const secondaryPanelLinks = {
         ]
     },
     "My Reviews": {
-        title: "Ratings, Reviews, and Feedback",
+        title: "My Reviews",
         columns: [
             { title: "Your Contributions", links: ["Properties Reviewed", "Write a New Review", "View Seller Ratings"] },
             { title: "Profile Management", links: ["Check User Trust Score", "Improve Your Profile", "Verification Status"] },
@@ -58,7 +71,7 @@ const secondaryPanelLinks = {
         ]
     },
     "Quick Links": {
-        title: "Essential Shortcuts & Tools",
+        title: "Quick Links",
         columns: [
             { title: "Search Tools", links: ["Advanced Filters", "Search by Landmark", "Nearby Amenities"] },
             { title: "Market Data", links: ["Local Area Reports", "Price Trend Analysis", "Affordability Check"] },
@@ -66,8 +79,81 @@ const secondaryPanelLinks = {
             { title: "Help & Support", links: ["FAQ", "Contact Customer Service", "System Status"] },
         ]
     },
+    "Saved": {
+        title: "Saved",
+        columns: [
+            { title: "Saved Items", links: ["Saved Properties", "Saved Searches"] },
+            { title: "Recommendations", links: ["Suggested Properties", "Similar Searches"] },
+            { title: "Sharing", links: ["Share Saved List", "Export to PDF"] },
+            { title: "Notifications", links: ["Price Drop Alerts", "New Listing Alerts"] },
+        ]
+    },
+    "Pay Rent": {
+        title: "Pay Rent",
+        columns: [
+            { title: "Payments", links: ["Pay Using UPI", "Credit/Debit Card", "Net Banking"] },
+            { title: "History", links: ["Transaction History", "Generate Invoice"] },
+            { title: "Security", links: ["Verify Landlord Account", "Fraud Protection"] },
+            { title: "Offers", links: ["Cashback Offers", "Discount Vouchers"] },
+        ]
+    },
+    "Residential Packages": {
+        title: "Residential Packages",
+        columns: [
+            { title: "Owner Plans", links: ["Basic Listing", "Premium Listing", "Featured Property"] },
+            { title: "Broker Plans", links: ["Broker Basic", "Broker Premium", "Unlimited Listings"] },
+            { title: "Subscription", links: ["Monthly Plan", "Annual Plan", "Custom Package"] },
+            { title: "Benefits", links: ["Ad Boost", "Top Visibility", "Priority Support"] },
+        ]
+    },
+    "Housing Edge": {
+        title: "Housing Edge",
+        columns: [
+            { title: "Financial", links: ["Home Loan Assistance", "Insurance Plans"] },
+            { title: "Legal", links: ["Tenant Verification", "Rental Agreement"] },
+            { title: "Value Add", links: ["Property Valuation", "Price Trends"] },
+            { title: "Support", links: ["Help Desk", "Consult Experts"] },
+        ]
+    },
+    "Services": {
+        title: "Services",
+        columns: [
+            { title: "Home Needs", links: ["Interior Designers", "Packers & Movers", "Cleaning Services"] },
+            { title: "Utility", links: ["Electricians", "Plumbers", "Carpenters"] },
+            { title: "Security", links: ["CCTV Installation", "Smart Locks"] },
+            { title: "Other", links: ["Painting Services", "Renovation Contractors"] },
+        ]
+    },
+    "Housing Advice": {
+        title: "Housing Advice",
+        columns: [
+            { title: "Guides", links: ["Buying Guide", "Renting Guide", "Investment Guide"] },
+            { title: "Tips", links: ["Negotiation Tips", "Loan Tips", "Legal Tips"] },
+            { title: "Trending", links: ["Hot Locations", "Market Insights"] },
+            { title: "FAQs", links: ["General Queries", "User Questions", "Expert Answers"] },
+        ]
+    },
+    "Unsubscribe Alerts": {
+        title: "Unsubscribe Alerts",
+        columns: [
+            { title: "Email Alerts", links: ["Property Alerts", "Price Drop Alerts"] },
+            { title: "SMS Alerts", links: ["Rental Alerts", "Builder Offers"] },
+            { title: "App Alerts", links: ["Push Notifications", "Reminder Settings"] },
+            { title: "Preferences", links: ["Manage Subscriptions", "Stop All Alerts"] },
+        ]
+    },
+    "Report a Fraud": {
+        title: "Report Fraud",
+        columns: [
+            { title: "Fraud Types", links: ["Fake Listings", "Payment Fraud", "Scam Alerts"] },
+            { title: "Report", links: ["Report a Property", "Report a User", "Submit Complaint"] },
+            { title: "Safety", links: ["Safety Tips", "Do’s & Don’ts"] },
+            { title: "Support", links: ["Fraud Helpline", "Customer Support"] },
+        ]
+    },
+    
     "default": {
-        title: "Select an Action to Explore the Menu",
+        title: "Platform Menu", // Changed from 'default' title for a better default header
         columns: [
             { title: "Platform Overview", links: ["Home Page", "About Us", "Careers", "Investors"] },
             { title: "Quick Access", links: ["Rentals", "Buy Property", "New Projects", "Commercial"] },
@@ -86,43 +172,41 @@ const getPanelContent = (item) => {
         case 'Saved':
         case 'Housing Edge':
         case 'Residential Packages':
+            return secondaryPanelLinks["Quick Links"];
         case 'Pay Rent':
-            return secondaryPanelLinks["Quick Links"]; 
+            return secondaryPanelLinks["My Transactions"];
         default:
             return secondaryPanelLinks.default;
     }
 };
 
-// --- Link Column Renderer (Enhanced Animations) ---
+// --- Link Column Renderer (Updated for all white) ---
 const SecondaryLinkPanel = ({ content, onClose, navigate, isMobileOverlay = false }) => (
-    <div className={`p-6 ${isMobileOverlay ? 'h-full flex flex-col' : 'h-full'}`}>
+    <div className={`p-6 ${isMobileOverlay ? 'h-full flex flex-col bg-white' : 'h-full bg-white'}`}>
         {/* Mega Menu Header */}
-        <h1 className={`text-2xl lg:text-3xl font-extrabold text-gray-800 mb-6 lg:mb-8 pb-3 tracking-tight border-b ${isMobileOverlay ? 'border-blue-400/50' : 'border-gray-300/50'}`}>
+        <h1 className={`text-2xl lg:text-3xl font-extrabold text-gray-900 mb-6 lg:mb-8 pb-3 tracking-tight border-b ${isMobileOverlay ? 'border-gray-300' : 'border-gray-200'}`}>
             {content.title}
-            {/* Modern underline accent - VIBRANT CYANN */}
-            <span className="block h-1 w-16 bg-cyan-500 rounded-full mt-2 shadow-lg shadow-cyan-500/50 transition-all duration-500 opacity-90 hover:w-20"></span>
+            {/* Modern underline accent - Kept for structure but made very light/border based */}
+            <span className="block h-px w-full bg-gray-900/10 mt-2"></span>
         </h1>
 
         {/* Link Columns Grid - Responsive grid layout */}
         <div className={`grid gap-x-10 gap-y-6 ${isMobileOverlay ? 'grid-cols-2 flex-1 overflow-y-auto' : 'grid-cols-4'}`}>
             {content.columns.map((column, colIndex) => (
                 <div key={colIndex} className="space-y-3">
-                    {/* Column Title - High contrast DEEP BLUE Text */}
-                    <h3 className="text-xs lg:text-sm font-extrabold text-blue-700/90 uppercase pb-1 mb-3 tracking-wider border-b-2 border-gray-300/50">
+                    {/* Column Title */}
+                    <h3 className="text-xs lg:text-sm font-extrabold text-gray-700 uppercase pb-1 mb-3 tracking-wider border-b-2 border-gray-900/10">
                         {column.title}
                     </h3>
                     {/* Links */}
                     <ul className="space-y-1">
                         {column.links.map((link, linkIndex) => (
-                            <li 
-                                key={linkIndex} 
-                                // Enhanced animation: subtle scale and fade in on entry (simulated with transition-delay for stagger)
-                                className="flex items-center text-sm lg:text-base font-medium text-gray-700 hover:text-blue-600 cursor-pointer transition-all duration-300 hover:translate-x-1 p-1 -ml-1 rounded-md group hover:bg-cyan-500/5"
-                                style={{ transitionDelay: `${linkIndex * 50}ms`, animation: 'link-fade-in 0.3s ease-out' }} // Staggered entry
+                            <li
+                                key={linkIndex}
+                                className="flex items-center text-sm lg:text-base font-medium text-gray-700 hover:text-gray-900 cursor-pointer transition-transform duration-200 hover:translate-x-1 p-1 -ml-1 rounded-sm hover:bg-gray-50/50" // Subtler hover background
                                 onClick={() => {navigate(`/${link.toLowerCase().replace(/\s/g, '-')}`); onClose();}}
                             >
-                                {/* Link Icon - Contrasting VIBRANT BLUE (Using Lucide Link) */}
-                                <Link className="mr-3 text-blue-500/80 w-4 h-4 flex-shrink-0 transition-colors group-hover:text-cyan-500" /> 
+                                <LinkIcon className="mr-3 text-gray-500 w-4 h-4 opacity-80 flex-shrink-0" />
                                 <span>{link}</span>
                             </li>
                         ))}
@@ -130,78 +214,50 @@ const SecondaryLinkPanel = ({ content, onClose, navigate, isMobileOverlay = fals
                 </div>
             ))}
         </div>
-
-        {/* Custom CSS for Link Fade-In Animation (Simulated) */}
-        <style jsx="true">{`
-            @keyframes link-fade-in {
-                from { opacity: 0; transform: translateY(5px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-        `}</style>
     </div>
 );
 
 
-// --- Enhanced Menu Item component with Status Badge and Animation ---
-// 2. USE PROP DESTRUCTURING FOR ICON COMPONENT
-const MenuItem = ({ icon: Icon, text, onAction, isCurrent, isLargeScreen, badgeText, badgeColor = 'bg-cyan-500' }) => {
+// --- Enhanced Menu Item component with Animated Underline (Updated for all white) ---
+const MenuItem = ({ icon, text, onAction, isCurrent, isLargeScreen }) => {
     const isMobile = !isLargeScreen;
     
     // Determine the action: click for mobile, hover for desktop
-    const props = isMobile 
-        ? { onClick: () => onAction(text) } 
+    const props = isMobile
+        ? { onClick: () => onAction(text) }
         : { onMouseEnter: () => onAction(text) };
-    
-    // Custom "Springy" Ease for transitions
-    const springEase = 'cubic-bezier(0.175, 0.885, 0.32, 1.275)';
 
+    
     return (
         <div
-            className={`relative flex items-center justify-between space-x-4 p-4 transition-all duration-300 cursor-pointer group rounded-xl ${isMobile ? 'mx-4' : 'mx-4'} hover:bg-cyan-500/10`} // Subtle hover with Cyan
-            style={{ transitionTimingFunction: springEase }}
+            className={`relative flex items-center justify-between space-x-4 p-4 transition-all duration-300 cursor-pointer group rounded-xl ${isMobile ? 'mx-4' : 'mx-4'} hover:bg-gray-100/70`}
             {...props}
         >
             <div className="flex items-center space-x-4">
-                {/* Icon color for active/inactive - Cyan accent (Render the passed Lucide Component) */}
-                <div className={`text-xl w-6 h-6 transition-colors duration-300 ${isCurrent ? 'text-cyan-600' : 'text-blue-500'}`}>
-                    <Icon className="w-6 h-6" />
-                </div> 
-                {/* Text color for active/inactive */}
-                <span className={`font-semibold transition-colors duration-300 ${isCurrent ? 'text-gray-900' : 'text-gray-700'}`}>{text}</span>
+                {/* Text and Icon colors remain focused on gray/black for contrast on white */}
+                <div className={`text-xl w-6 h-6 ${isCurrent ? 'text-gray-900' : 'text-gray-700'}`}>{icon}</div>
+                <span className={`font-semibold ${isCurrent ? 'text-gray-900' : 'text-gray-800'}`}>{text}</span>
             </div>
             
-            {/* Status Badge (New Feature) */}
-            {badgeText && (
-                <span className={`text-xs font-bold px-2 py-0.5 rounded-full text-white ml-auto ${badgeColor} shadow-md shadow-gray-500/30`}>
-                    {badgeText}
-                </span>
-            )}
-            
-            {/* Desktop Hover Underline - Electric Cyan, Springy animation */}
+            {/* Desktop Hover Underline - Changed accent from bold color to bold line */}
             {isLargeScreen && (
-                <div 
-                    className={`absolute bottom-0 left-0 h-0.5 bg-cyan-500 transition-all duration-300 ease-out 
-                        ${isCurrent ? 'w-full shadow-lg shadow-cyan-500/50' : 'w-0 group-hover:w-full'}
+                <div
+                    className={`absolute bottom-0 left-0 h-0.5 bg-gray-900 transition-all duration-300 ease-out
+                        ${isCurrent ? 'w-full shadow-lg shadow-gray-400/50' : 'w-0 group-hover:w-full'}
                     `}
-                    style={{ borderRadius: '0 0 4px 4px', transitionTimingFunction: springEase }}
+                    style={{ borderRadius: '0 0 4px 4px' }}
                 ></div>
             )}
 
-            {/* Arrow - Rotates on hover/active for a modern feel (Using Lucide ChevronRight) */}
-            <ChevronRight className={`w-4 h-4 transition-all duration-300 ${isCurrent ? 'text-cyan-600 translate-x-1' : 'text-blue-500 opacity-60 group-hover:opacity-100 group-hover:translate-x-0'}`} />
+            {/* Arrow */}
+            <ChevronRightIcon className={`w-4 h-4 transition-transform ${isCurrent ? 'text-gray-900 rotate-90' : 'text-gray-500 opacity-60 group-hover:opacity-100'}`} />
         </div>
     );
 };
 
-// ** NEW: CENTRALIZED WATER EFFECT CLASS **
-// Uses higher blur (3xl) and lower opacity (bg-white/70) for maximum glass effect.
-const WATER_GLASS_EFFECT = "bg-white/70 backdrop-blur-3xl border border-white/50 shadow-2xl shadow-blue-500/20"; 
-
 /**
  * App Component (Sidebar) - Implements a Responsive Mega-Menu Drawer/Sidebar.
- * ENHANCED WITH VIBRANT BLUE & ELECTRIC CYAN FOR A MODERN, HIGH-CONTRAST LOOK.
- * ENHANCED ANIMATIONS: Spring-like transitions and subtle link entrance effects.
- * WATER EFFECT: Applied to all panels for a full glassmorphism experience.
+ * NOTE: The login and download buttons have been removed from the footer.
  */
 export default function App({ isOpen = true, onClose = () => {}, userImageUrl = "https://randomuser.me/api/portraits/men/1.jpg" }) {
     const navigate = useNavigate();
@@ -210,7 +266,7 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
     // State for Desktop Hover behavior
     const [isHovering, setIsHovering] = useState(false);
     // Initialize with a default or a non-null item so the content panel isn't empty on hover
-    const [hoveredItem, setHoveredItem] = useState('Quick Links'); 
+    const [hoveredItem, setHoveredItem] = useState('Quick Links');
 
     // State for Mobile Click/Drill-down behavior
     const [activeItem, setActiveItem] = useState(null); // The item whose secondary panel is currently displayed on mobile
@@ -218,20 +274,19 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
     const currentContentItem = isLargeScreen ? hoveredItem : (activeItem || 'default');
     const content = getPanelContent(currentContentItem);
     
-    // 3. UPDATED ACTION ITEMS WITH LUCIDE ICONS
     const actionItems = [
-        { icon: Home, text: "Zero Brokerage Properties", badge: 'New' },
-        { icon: DollarSign, text: "My Transactions" },
-        { icon: MessageSquare, text: "My Reviews" },
-        { icon: Zap, text: "Quick Links" },
-        { icon: Bookmark, text: "Saved", badge: '3 Items' },
-        { icon: Wallet, text: "Pay Rent" },
-        { icon: PackageCheck, text: "Residential Packages" },
-        { icon: Shield, text: "Housing Edge" },
-        { icon: Wrench, text: "Services" },
-        { icon: Lightbulb, text: "Housing Advice" },
-        { icon: BellOff, text: "Unsubscribe Alerts" },
-        { icon: Flag, text: "Report a Fraud" },
+        { icon: <HomeModernIcon />, text: "Zero Brokerage Properties" },
+        { icon: <DollarSignIcon />, text: "My Transactions" },
+        { icon: <MessageSquareIcon />, text: "My Reviews" },
+        { icon: <ZapIcon />, text: "Quick Links" },
+        { icon: <BookmarkIcon />, text: "Saved" },
+        { icon: <WalletIcon />, text: "Pay Rent" },
+        { icon: <PackageCheckIcon />, text: "Residential Packages" },
+        { icon: <ShieldIcon />, text: "Housing Edge" },
+        { icon: <WrenchIcon />, text: "Services" },
+        { icon: <LightbulbIcon />, text: "Housing Advice" },
+        { icon: <BellOffIcon />, text: "Unsubscribe Alerts" },
+        { icon: <FlagIcon />, text: "Report a Fraud" },
     ];
 
     // Unified action handler for both hover (desktop) and click (mobile)
@@ -246,58 +301,35 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
     
     const handleBack = () => setActiveItem(null);
 
-    // Custom "Springy" Ease for menu animations
-    const springEaseFunction = 'cubic-bezier(0.8, 0.0, 0.2, 1.2)'; // More pronounced spring effect
-
-    // --- RENDER SECTIONS (Updated for Enhanced Colors and Glass Theme) ---
+    // --- RENDER SECTIONS ---
 
     const renderHeader = () => (
-        // Apply WATER_GLASS_EFFECT and remove old styles
-        <div className={`flex items-center justify-between text-gray-900 p-6 z-10 border-b border-white/80 ${WATER_GLASS_EFFECT}`}>
+        // Changed to white background and dark text, rely on shadow for separation
+        <div className="flex items-center justify-between bg-white text-gray-900 p-6 shadow-md border-b border-gray-100">
             {activeItem && !isLargeScreen ? (
                 // Mobile Back Button
-                <button 
-                    onClick={handleBack} 
-                    className="text-gray-700 hover:text-blue-600 transition-colors p-2 rounded-xl mr-4 bg-white/70 hover:bg-white shadow-md active:scale-95"
+                <button
+                    onClick={handleBack}
+                    className="text-gray-900 hover:text-gray-700 transition-colors p-2 rounded-full mr-4 hover:bg-gray-100"
                     aria-label="Go back to main menu"
                 >
-                    {/* Using Lucide ChevronLeft */}
-                    <ChevronLeft className="w-6 h-6" />
+                    <ChevronLeftIcon className="w-6 h-6" />
                 </button>
             ) : (
-                // Profile Info
+                // Simple Title/Branding text for the sidebar
                 <div className="flex items-center space-x-4">
-                    {userImageUrl ? (
-                        <img 
-                            src={userImageUrl} 
-                            alt="User Profile" 
-                            onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/48x48/2563EB/ffffff?text=U"; }}
-                            className="w-12 h-12 rounded-full border-3 border-blue-500 object-cover flex-shrink-0 shadow-lg ring-2 ring-cyan-400/50" 
-                        />
-                    ) : (
-                        // Icon in VIBRANT BLUE (Using Lucide UserCircle)
-                        <UserCircle className="text-5xl w-10 h-10 text-blue-600 flex-shrink-0" /> 
-                    )}
                     
-                    <div>
-                        <h2 className="text-xl font-extrabold tracking-wide text-gray-900">Hello, User 👋</h2>
-                        <div className="flex items-center text-sm font-medium text-gray-600 mt-1">
-                            {/* Checkmark in a contrasting ELECTRIC CYAN (Using Lucide CheckCircle) */}
-                            <CheckCircle className="text-cyan-500 mr-2 w-4 h-4 stroke-2 flex-shrink-0" /> 
-                            <span>Verified & Personalized</span>
-                        </div>
-                    </div>
+                    <h2 className="text-xl font-extrabold tracking-wide text-blue-900">Spaceswala</h2> {/* Added a visible title */}
                 </div>
             )}
             
             {/* Close Button (Always present) */}
-            <button 
-                onClick={onClose} 
-                className="text-gray-600 hover:text-red-500 transition-colors p-2 rounded-xl hover:bg-gray-100/50 ml-auto shadow-sm active:scale-95"
+            <button
+                onClick={onClose}
+                className="text-gray-700 hover:text-gray-900 transition-colors p-2 rounded-full hover:bg-gray-100 ml-auto"
                 aria-label="Close menu"
             >
-                {/* Using Lucide X */}
-                <X className="w-6 h-6" />
+                <TimesIcon className="w-6 h-6" />
             </button>
         </div>
     );
@@ -306,34 +338,31 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
         if (activeItem) {
             // Mobile: Nested secondary panel view
             return (
-                <SecondaryLinkPanel 
-                    content={content} 
-                    onClose={onClose} 
-                    navigate={navigate} 
-                    isMobileOverlay={true} 
+                <SecondaryLinkPanel
+                    content={content}
+                    onClose={onClose}
+                    navigate={navigate}
+                    isMobileOverlay={true}
                 />
             );
         }
 
         // Mobile: Main menu list view
         return (
-            <div className="flex-1 overflow-y-auto"> 
-                <div className="py-6 space-y-1">
-                    {/* Section title for light theme with better contrast */}
-                    <h3 className="text-sm font-extrabold uppercase text-blue-500 px-6 mb-4 pt-1 border-b-2 border-gray-300/70 pb-3 tracking-widest">
+            <div className="flex-1 overflow-y-auto bg-white">
+                <div className="py-6 space-y-2">
+                    <h3 className="text-sm font-bold uppercase text-gray-500 px-6 mb-4 pt-1 border-b border-gray-100 pb-3">
                         PLATFORM NAVIGATION
                     </h3>
                     
                     {actionItems.map((item) => (
-                        <MenuItem 
-                            key={item.text} 
-                            // Pass the Lucide component directly
-                            icon={item.icon} 
-                            text={item.text} 
+                        <MenuItem
+                            key={item.text}
+                            icon={item.icon}
+                            text={item.text}
                             onAction={handleAction}
-                            isCurrent={false} 
+                            isCurrent={false} // No current state needed for mobile list view
                             isLargeScreen={false}
-                            badgeText={item.badge}
                         />
                     ))}
                 </div>
@@ -343,111 +372,70 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
 
     const renderDesktopMainPanel = () => (
         // Main panel is scrollable and shows the list of top-level links
-        <div className="flex-1 overflow-y-auto">
-            <div className="py-6 space-y-1">
-                {/* Section title for light theme with better contrast */}
-                <h3 className="text-sm font-extrabold uppercase text-blue-500 px-6 mb-4 pt-1 border-b-2 border-gray-300/70 pb-3 tracking-widest">
+        <div className="flex-1 overflow-y-auto bg-white">
+            <div className="py-6 space-y-2">
+                <h3 className="text-sm font-bold uppercase text-gray-500 px-6 mb-4 pt-1 border-b border-gray-100 pb-3">
                     PLATFORM NAVIGATION
                 </h3>
                 
                 {actionItems.map((item) => (
-                    <MenuItem 
-                        key={item.text} 
-                        // Pass the Lucide component directly
-                        icon={item.icon} 
-                        text={item.text} 
+                    <MenuItem
+                        key={item.text}
+                        icon={item.icon}
+                        text={item.text}
                         onAction={handleAction}
                         isCurrent={hoveredItem === item.text}
                         isLargeScreen={true}
-                        badgeText={item.badge}
                     />
                 ))}
             </div>
         </div>
     );
 
-    // Footer with a full water effect background
-    const renderFooter = () => (
-        // Apply WATER_GLASS_EFFECT and remove old styles
-        <div className={`p-6 border-t border-white/80 z-10 ${WATER_GLASS_EFFECT}`}>
-            {/* PRIMARY BUTTON: LOGIN/SIGN UP (Vibrant Blue with Cyan Glow) */}
-            <button
-                onClick={() => navigate('/login')}
-                className="w-full bg-blue-600 text-white 
-                             px-4 py-3 rounded-xl font-extrabold text-lg 
-                             transition-all duration-300 
-                             shadow-xl shadow-blue-500/50 
-                             hover:bg-blue-700 hover:shadow-2xl hover:shadow-cyan-500/70
-                             active:scale-[0.97] mb-4"
-                style={{ transitionTimingFunction: springEaseFunction }}
-            >
-                Log In / Sign Up
-            </button>
-
-            {/* SECONDARY BUTTON: DOWNLOAD APP (Sharp Contrast Blue) */}
-            <a
-                href="#"
-                className="w-full flex items-center justify-center space-x-2 
-                             bg-white/60 border-2 border-blue-500/30 hover:border-cyan-500 
-                             py-2.5 rounded-xl transition-all duration-300 
-                             text-blue-700 font-bold text-base
-                             shadow-lg hover:shadow-xl hover:shadow-cyan-300/50 hover:text-cyan-600 active:scale-97"
-            >
-                {/* Icon in contrasting ELECTRIC CYAN (Using Lucide Download) */}
-                <Download className="w-5 h-5 text-cyan-500 flex-shrink-0 transition-colors" />
-                <span>Download Our Mobile App</span>
-            </a>
-        </div>
-    );
-
+    // renderFooter has been removed as per your request
 
     return (
         <>
-            {/* Backdrop: Fully responsive, covers entire viewport (Smoother fade) */}
+            {/* Backdrop: Fully responsive, covers entire viewport */}
             {isOpen && (
                 <div
-                    className="fixed inset-0 bg-gray-900/15 backdrop-blur-sm z-40 transition-opacity duration-500" // Slower, smoother fade
+                    className="fixed inset-0 bg-black/70 z-40 transition-opacity duration-300"
                     onClick={onClose}
                 ></div>
             )}
 
-            {/* // --- DESKTOP VIEW --- */}
+            {/* // --- DESKTOP HOVER STATE CONTAINER --- */}
             {isLargeScreen && isOpen && (
-                <div 
-                    className="fixed top-0 right-0 h-full z-50 pointer-events-none transition-transform duration-500 ease-out"
-                    style={{ width: `calc(384px + 100vw - 384px)`, transitionTimingFunction: springEaseFunction }}
+                <div
+                    className="fixed top-0 right-0 h-full z-50 pointer-events-none transition-transform duration-300 ease-in-out"
+                    style={{ width: `calc(384px + 100vw - 384px)` }} // Max width is full screen
                     onMouseEnter={() => setIsHovering(true)}
                     onMouseLeave={() => setIsHovering(false)}
                 >
                     <div className="flex h-full w-full justify-end">
-                        {/* --- DESKTOP SECONDARY MEGA MENU PANEL (Water Effect) --- */}
+                            {/* --- DESKTOP SECONDARY MEGA MENU PANEL (Visible only on lg: screens on hover) --- */}
                         <div
-                            // Apply WATER_GLASS_EFFECT
-                            className={`h-full z-50 transform transition-all duration-200 ease-linear overflow-hidden
-                                w-[calc(100vw-384px)] pointer-events-auto border-l border-cyan-300/50 
-                                ${WATER_GLASS_EFFECT}
+                            className={`h-full bg-white z-50 transform transition-all duration-300 ease-in-out shadow-2xl overflow-hidden
+                                w-[calc(100vw-384px)] pointer-events-auto
                                 ${isHovering ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[-100%]'}
                             `}
                             style={{ maxWidth: `calc(100vw - 384px)` }}
                         >
-                            <div className="p-12 h-full relative">
-                                {/* Subtle internal shadow/fade for depth */}
-                                <div className="absolute inset-y-0 right-0 w-2 bg-gradient-to-l from-white/50 to-transparent pointer-events-none"></div>
-                                <SecondaryLinkPanel 
-                                    content={content} 
-                                    onClose={onClose} 
-                                    navigate={navigate} 
+                            <div className="p-12 h-full bg-white relative">
+                                <SecondaryLinkPanel
+                                    content={content}
+                                    onClose={onClose}
+                                    navigate={navigate}
                                 />
                             </div>
                         </div>
 
-                        {/* --- MAIN SIDEBAR (Water Effect) --- */}
+                        {/* --- MAIN SIDEBAR (Fixed Right Panel) --- */}
                         <div
-                            // Apply WATER_GLASS_EFFECT
-                            className={`h-full w-[384px] text-gray-900 overflow-hidden pointer-events-auto ${WATER_GLASS_EFFECT}`}
+                            className={`h-full w-[384px] bg-white text-gray-800 shadow-2xl overflow-hidden pointer-events-auto`}
                         >
-                            <div className="flex flex-col h-full">
-                                {/* Header: Already using Water Effect */}
+                            <div className="flex flex-col h-full bg-white">
+                                {/* Header: Dynamic content based on mobile/desktop & activeItem */}
                                 {renderHeader()}
 
                                 {/* Content Area: Main list */}
@@ -455,32 +443,28 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
                                     {renderDesktopMainPanel()}
                                 </div>
                                 
-                                {/* Footer: Already using Water Effect */}
-                                {renderFooter()}
+                                {/* NOTE: Footer has been removed */}
                             </div>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* --- MOBILE/SMALL SCREEN VIEW (Water Effect & Spring Animation) --- */}
+            {/* --- MOBILE/SMALL SCREEN SIDEBAR (Original full-width logic) --- */}
             {!isLargeScreen && (
-                <div
-                    // Apply WATER_GLASS_EFFECT
-                    className={`fixed top-0 right-0 h-full w-full text-gray-900 z-50 transform transition-transform duration-500 overflow-hidden
-                        ${WATER_GLASS_EFFECT}
-                        ${isOpen ? 'translate-x-0' : 'translate-x-full'} 
-                    `}
-                    style={{ transitionTimingFunction: springEaseFunction }}
-                >
-                    <div className="flex flex-col h-full">
-                        {renderHeader()}
-                        <div className="flex-1 overflow-y-auto">
-                            {renderMobileContent()}
-                        </div>
-                        {renderFooter()}
-                    </div>
-                </div>
+                                        <div
+                                            className={`fixed top-0 right-0 h-full w-full bg-white text-gray-800 z-50 transform transition-transform duration-300 ease-in-out shadow-2xl overflow-hidden
+                                                ${isOpen ? 'translate-x-0' : 'translate-x-full'}
+                                            `}
+                                        >
+                                            <div className="flex flex-col h-full bg-white">
+                                                {renderHeader()}
+                                                <div className="flex-1 overflow-y-auto">
+                                                    {renderMobileContent()}
+                                                </div>
+                                                {/* NOTE: Footer has been removed */}
+                                            </div>
+                                        </div>
             )}
         </>
     );

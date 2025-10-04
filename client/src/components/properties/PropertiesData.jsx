@@ -5,8 +5,8 @@ const properties = [
     title: "The Grandeur - 4BHK Apartment",
     location: "Koregaon Park, Pune",
     images: [
-      "https://cf.bstatic.com/xdata/images/hotel/max1024x768/573877290.jpg?k=62b9c71914baf5bf14757f768f4d4db01c5ab48e98a90d4bb5ef641bc2a6ca5d&o=&hp=1",
-      "https://cf.bstatic.com/xdata/images/hotel/max1024x768/573877246.jpg?k=bbf04a6845ee907b4181a933c54ab50af9e84203ed64d001864a0dd6fcb72be1&o=&hp=1",
+      "https://i.pinimg.com/1200x/3f/94/fe/3f94fef456745db8384611f5f865cbce.jpg",
+      "https://i.pinimg.com/1200x/fe/f0/1b/fef01be457e6d78f7df4b49d9f71c242.jpg",
       "https://images.unsplash.com/photo-1556912176-ed1678f14227?w=800&auto=format&fit=crop",
     ],
     overview: {
@@ -52,7 +52,7 @@ const properties = [
     title: "Sea View Luxury 3BHK",
     location: "Bandra West, Mumbai",
     images: [
-      "https://i.imgur.com/W2dJb63.png", // Main exterior (Card view)
+      "https://i.pinimg.com/1200x/94/b4/2e/94b42eacdbd88297ca59199e3b6772c5.jpg", // Main exterior (Card view)
       "https://i.imgur.com/K72G27C.png", // Interior image 1
       "https://i.imgur.com/vHqJ92C.png", // Interior image 2
     ],
@@ -99,7 +99,7 @@ const properties = [
     title: "Prime Corner Plot",
     location: "Hinjewadi Phase 3, Pune",
     images: [
-      "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=1200&q=80",
+      "https://i.pinimg.com/736x/6d/0c/68/6d0c6858e5a735ebabcb0fc1b6842c82.jpg",
     ],
     overview: {
       description:
@@ -141,7 +141,7 @@ const properties = [
     title: "The Urban Nest - Luxury PG",
     location: "Viman Nagar, Pune",
     images: [
-      "https://content.jdmagicbox.com/v2/comp/pune/r2/020pxx20.xx20.250129153024.t5r2/catalogue/go17wb63qzc7ftr-ccpjp5wb1e.jpg",
+      "https://i.pinimg.com/1200x/12/0e/23/120e23ed63a1967da43a2a6a97b33306.jpg",
       "https://content.jdmagicbox.com/v2/comp/pune/r2/020pxx20.xx20.250129153024.t5r2/catalogue/go17wb63qzc7ftr-ccpjp5wb1e.jpg"
     ],
     overview: {
@@ -183,7 +183,7 @@ const properties = [
     title: "Modern 2BHK for Rent",
     location: "Whitefield, Bengaluru",
     images: [
-      "https://website-data-pluckwalk.s3-ap-south-1.amazonaws.com/test/9ufezN4BkyR5cTy4bmo3EP.jpeg",
+      "https://i.pinimg.com/1200x/ac/36/e8/ac36e88489a013801f2b0a464a73513c.jpg",
       "https://website-data-pluckwalk.s3-ap-south-1.amazonaws.com/test/9ufezN4BkyR5cTy4bmo3EP.jpeg",
       "https://website-data-pluckwalk.s3-ap-south-1.amazonaws.com/test/9ufezN4BkyR5cTy4bmo3EP.jpeg",
     ],
@@ -226,7 +226,7 @@ const properties = [
     title: "Premium 3BHK Rowhouse",
     location: "Sholinganallur, Chennai",
     images: [
-      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80",
+      "https://i.pinimg.com/1200x/30/73/b7/3073b730fa375d95d22a69e30460e493.jpg",
     ],
     overview: {
       description:
@@ -312,7 +312,7 @@ const properties = [
     title: "Spacious 2BHK Near Tech Park",
     location: "Gachibowli, Hyderabad",
     images: [
-      "https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&w=1200&q=80",
+      "https://i.pinimg.com/736x/69/91/a0/6991a06d2c0dfea1f6efa46286d65a81.jpg",
     ],
     overview: {
       description:
