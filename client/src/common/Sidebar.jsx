@@ -1,4 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
+// 1. IMPORT PROFESSIONALLY DESIGNED ICONS FROM LUCIDE
+import { 
+    UserCircle, X, ChevronRight, ChevronLeft, CheckCircle, Download, 
+    Link, Home, DollarSign, MessageSquare, Zap, Bookmark, Wallet, 
+    PackageCheck, Shield, Wrench, Lightbulb, BellOff, Flag 
+} from 'lucide-react';
+
 
 // Mock the useNavigate hook since this component is standalone
 const mockNavigate = (path) => console.log(`Navigating to: ${path}`);
@@ -6,12 +13,12 @@ const useNavigate = () => mockNavigate;
 
 // Utility hook to detect if the screen is large (lg) or greater
 const useIsLargeScreen = () => {
-    // We assume the use of standard Tailwind breakpoints (lg: 1024px)
-    // In a real environment, this would use matchMedia, but we simulate it for standalone code
-    const checkIsLarge = useCallback(() => window.innerWidth >= 1024, []);
+    // 1024px is the Tailwind 'lg' breakpoint
+    const checkIsLarge = useCallback(() => typeof window !== 'undefined' && window.innerWidth >= 1024, []);
     const [isLarge, setIsLarge] = useState(checkIsLarge());
 
     useEffect(() => {
+        if (typeof window === 'undefined') return;
         const handleResize = () => setIsLarge(checkIsLarge());
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
@@ -21,30 +28,7 @@ const useIsLargeScreen = () => {
 };
 
 
-// --- Unique & Modern Line-Art SVG Icons (kept for completeness) ---
-
-const UserCircleIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 4 0 0 0-4-4H9a4 4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>);
-const TimesIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>);
-const ChevronRightIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>);
-const ChevronLeftIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>);
-const CheckCircleIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2a10 10 0 1 0 10 10A10.09 10.09 0 0 0 12 2Z" /><path d="m9 12 2 2 4-4" /></svg>);
-const DownloadIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>);
-const LinkIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>);
-const HomeModernIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>);
-const DollarSignIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" x2="12" y1="2" y2="22" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>);
-const MessageSquareIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>);
-const ZapIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>);
-const BookmarkIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></svg>);
-const WalletIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15" /></svg>);
-const PackageCheckIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20" /><path d="m18 7 3-3" /><path d="M18 13.5V10a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5" /><path d="M16 19.5 18 21l3.5-3.5" /><path d="M8 8.4V7.5C8 6.67 8.67 6 9.5 6h5" /><path d="m12 10 1-1" /></svg>);
-const ShieldIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>);
-const WrenchIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>);
-const LightbulbIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6" /><path d="M10 22h4" /><path d="M12 2a7 7 0 0 0-7 7c0 5.5-3 8-3 8h10l-1-4.5h5.5c.5-1 1-1.5 1-2.5 0-3.5-3.5-5-5-5-1.5 0-4 1.5-4 4Z" /></svg>);
-const BellOffIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13.73 21a2 2 0 0 1-3.46 0" /><path d="M18.63 13.09A17.92 17.92 0 0 0 12 5a17.92 17.92 0 0 0-1.89-.26M6.26 7.42a10 10 0 0 1 11.28 11.29" /><path d="M4 4l16 16" /></svg>);
-const FlagIcon = (props) => (<svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" x2="4" y1="22" y2="15" /></svg>);
-
-
-// --- Data Structure for Multi-Column Link Panel ---
+// --- Data Structure (Unchanged) ---
 const secondaryPanelLinks = {
     "Zero Brokerage Properties": {
         title: "Zero Brokerage & Owner-Listed Properties",
@@ -102,30 +86,29 @@ const getPanelContent = (item) => {
         case 'Saved':
         case 'Housing Edge':
         case 'Residential Packages':
-            return secondaryPanelLinks["Quick Links"];
         case 'Pay Rent':
-            return secondaryPanelLinks["My Transactions"];
+            return secondaryPanelLinks["Quick Links"]; 
         default:
             return secondaryPanelLinks.default;
     }
 };
 
-// --- Link Column Renderer ---
+// --- Link Column Renderer (Enhanced Animations) ---
 const SecondaryLinkPanel = ({ content, onClose, navigate, isMobileOverlay = false }) => (
     <div className={`p-6 ${isMobileOverlay ? 'h-full flex flex-col' : 'h-full'}`}>
         {/* Mega Menu Header */}
-        <h1 className={`text-2xl lg:text-3xl font-extrabold text-gray-900 mb-6 lg:mb-8 pb-3 tracking-tight border-b ${isMobileOverlay ? 'border-sky-200' : 'border-sky-100'}`}>
+        <h1 className={`text-2xl lg:text-3xl font-extrabold text-gray-800 mb-6 lg:mb-8 pb-3 tracking-tight border-b ${isMobileOverlay ? 'border-blue-400/50' : 'border-gray-300/50'}`}>
             {content.title}
-            {/* Modern underline accent */}
-            <span className="block h-1 w-12 bg-sky-500 rounded-full mt-2"></span>
+            {/* Modern underline accent - VIBRANT CYANN */}
+            <span className="block h-1 w-16 bg-cyan-500 rounded-full mt-2 shadow-lg shadow-cyan-500/50 transition-all duration-500 opacity-90 hover:w-20"></span>
         </h1>
 
         {/* Link Columns Grid - Responsive grid layout */}
         <div className={`grid gap-x-10 gap-y-6 ${isMobileOverlay ? 'grid-cols-2 flex-1 overflow-y-auto' : 'grid-cols-4'}`}>
             {content.columns.map((column, colIndex) => (
                 <div key={colIndex} className="space-y-3">
-                    {/* Column Title */}
-                    <h3 className="text-xs lg:text-sm font-extrabold text-sky-600 uppercase pb-1 mb-3 tracking-wider border-b-2 border-gray-900/20">
+                    {/* Column Title - High contrast DEEP BLUE Text */}
+                    <h3 className="text-xs lg:text-sm font-extrabold text-blue-700/90 uppercase pb-1 mb-3 tracking-wider border-b-2 border-gray-300/50">
                         {column.title}
                     </h3>
                     {/* Links */}
@@ -133,10 +116,13 @@ const SecondaryLinkPanel = ({ content, onClose, navigate, isMobileOverlay = fals
                         {column.links.map((link, linkIndex) => (
                             <li 
                                 key={linkIndex} 
-                                className="flex items-center text-sm lg:text-base font-medium text-gray-700 hover:text-sky-700 cursor-pointer transition-transform duration-200 hover:translate-x-1 p-1 -ml-1 rounded-sm"
+                                // Enhanced animation: subtle scale and fade in on entry (simulated with transition-delay for stagger)
+                                className="flex items-center text-sm lg:text-base font-medium text-gray-700 hover:text-blue-600 cursor-pointer transition-all duration-300 hover:translate-x-1 p-1 -ml-1 rounded-md group hover:bg-cyan-500/5"
+                                style={{ transitionDelay: `${linkIndex * 50}ms`, animation: 'link-fade-in 0.3s ease-out' }} // Staggered entry
                                 onClick={() => {navigate(`/${link.toLowerCase().replace(/\s/g, '-')}`); onClose();}}
                             >
-                                <LinkIcon className="mr-3 text-sky-400 w-4 h-4 opacity-80 flex-shrink-0" /> 
+                                {/* Link Icon - Contrasting VIBRANT BLUE (Using Lucide Link) */}
+                                <Link className="mr-3 text-blue-500/80 w-4 h-4 flex-shrink-0 transition-colors group-hover:text-cyan-500" /> 
                                 <span>{link}</span>
                             </li>
                         ))}
@@ -144,48 +130,78 @@ const SecondaryLinkPanel = ({ content, onClose, navigate, isMobileOverlay = fals
                 </div>
             ))}
         </div>
+
+        {/* Custom CSS for Link Fade-In Animation (Simulated) */}
+        <style jsx="true">{`
+            @keyframes link-fade-in {
+                from { opacity: 0; transform: translateY(5px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `}</style>
     </div>
 );
 
 
-// --- Enhanced Menu Item component with Animated Underline ---
-const MenuItem = ({ icon, text, onAction, isCurrent, isLargeScreen }) => {
+// --- Enhanced Menu Item component with Status Badge and Animation ---
+// 2. USE PROP DESTRUCTURING FOR ICON COMPONENT
+const MenuItem = ({ icon: Icon, text, onAction, isCurrent, isLargeScreen, badgeText, badgeColor = 'bg-cyan-500' }) => {
     const isMobile = !isLargeScreen;
     
     // Determine the action: click for mobile, hover for desktop
     const props = isMobile 
         ? { onClick: () => onAction(text) } 
         : { onMouseEnter: () => onAction(text) };
-
     
+    // Custom "Springy" Ease for transitions
+    const springEase = 'cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+
     return (
         <div
-            className={`relative flex items-center justify-between space-x-4 p-4 transition-all duration-300 cursor-pointer group rounded-xl ${isMobile ? 'mx-4' : 'mx-4'} hover:bg-gray-50/70`}
+            className={`relative flex items-center justify-between space-x-4 p-4 transition-all duration-300 cursor-pointer group rounded-xl ${isMobile ? 'mx-4' : 'mx-4'} hover:bg-cyan-500/10`} // Subtle hover with Cyan
+            style={{ transitionTimingFunction: springEase }}
             {...props}
         >
             <div className="flex items-center space-x-4">
-                <div className={`text-xl w-6 h-6 ${isCurrent ? 'text-sky-700' : 'text-sky-600'}`}>{icon}</div> 
-                <span className={`font-semibold ${isCurrent ? 'text-gray-900' : 'text-gray-800'}`}>{text}</span>
+                {/* Icon color for active/inactive - Cyan accent (Render the passed Lucide Component) */}
+                <div className={`text-xl w-6 h-6 transition-colors duration-300 ${isCurrent ? 'text-cyan-600' : 'text-blue-500'}`}>
+                    <Icon className="w-6 h-6" />
+                </div> 
+                {/* Text color for active/inactive */}
+                <span className={`font-semibold transition-colors duration-300 ${isCurrent ? 'text-gray-900' : 'text-gray-700'}`}>{text}</span>
             </div>
             
-            {/* Desktop Hover Underline */}
+            {/* Status Badge (New Feature) */}
+            {badgeText && (
+                <span className={`text-xs font-bold px-2 py-0.5 rounded-full text-white ml-auto ${badgeColor} shadow-md shadow-gray-500/30`}>
+                    {badgeText}
+                </span>
+            )}
+            
+            {/* Desktop Hover Underline - Electric Cyan, Springy animation */}
             {isLargeScreen && (
                 <div 
-                    className={`absolute bottom-0 left-0 h-0.5 bg-gray-900 transition-all duration-300 ease-out 
-                        ${isCurrent ? 'w-full shadow-lg shadow-gray-400/50' : 'w-0 group-hover:w-full'}
+                    className={`absolute bottom-0 left-0 h-0.5 bg-cyan-500 transition-all duration-300 ease-out 
+                        ${isCurrent ? 'w-full shadow-lg shadow-cyan-500/50' : 'w-0 group-hover:w-full'}
                     `}
-                    style={{ borderRadius: '0 0 4px 4px' }}
+                    style={{ borderRadius: '0 0 4px 4px', transitionTimingFunction: springEase }}
                 ></div>
             )}
 
-            {/* Arrow */}
-            <ChevronRightIcon className={`w-4 h-4 transition-transform ${isCurrent ? 'text-sky-700 rotate-90' : 'text-sky-500 opacity-60 group-hover:opacity-100'}`} />
+            {/* Arrow - Rotates on hover/active for a modern feel (Using Lucide ChevronRight) */}
+            <ChevronRight className={`w-4 h-4 transition-all duration-300 ${isCurrent ? 'text-cyan-600 translate-x-1' : 'text-blue-500 opacity-60 group-hover:opacity-100 group-hover:translate-x-0'}`} />
         </div>
     );
 };
 
+// ** NEW: CENTRALIZED WATER EFFECT CLASS **
+// Uses higher blur (3xl) and lower opacity (bg-white/70) for maximum glass effect.
+const WATER_GLASS_EFFECT = "bg-white/70 backdrop-blur-3xl border border-white/50 shadow-2xl shadow-blue-500/20"; 
+
 /**
  * App Component (Sidebar) - Implements a Responsive Mega-Menu Drawer/Sidebar.
+ * ENHANCED WITH VIBRANT BLUE & ELECTRIC CYAN FOR A MODERN, HIGH-CONTRAST LOOK.
+ * ENHANCED ANIMATIONS: Spring-like transitions and subtle link entrance effects.
+ * WATER EFFECT: Applied to all panels for a full glassmorphism experience.
  */
 export default function App({ isOpen = true, onClose = () => {}, userImageUrl = "https://randomuser.me/api/portraits/men/1.jpg" }) {
     const navigate = useNavigate();
@@ -202,19 +218,20 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
     const currentContentItem = isLargeScreen ? hoveredItem : (activeItem || 'default');
     const content = getPanelContent(currentContentItem);
     
+    // 3. UPDATED ACTION ITEMS WITH LUCIDE ICONS
     const actionItems = [
-        { icon: <HomeModernIcon />, text: "Zero Brokerage Properties" },
-        { icon: <DollarSignIcon />, text: "My Transactions" },
-        { icon: <MessageSquareIcon />, text: "My Reviews" },
-        { icon: <ZapIcon />, text: "Quick Links" },
-        { icon: <BookmarkIcon />, text: "Saved" },
-        { icon: <WalletIcon />, text: "Pay Rent" },
-        { icon: <PackageCheckIcon />, text: "Residential Packages" },
-        { icon: <ShieldIcon />, text: "Housing Edge" },
-        { icon: <WrenchIcon />, text: "Services" },
-        { icon: <LightbulbIcon />, text: "Housing Advice" },
-        { icon: <BellOffIcon />, text: "Unsubscribe Alerts" },
-        { icon: <FlagIcon />, text: "Report a Fraud" },
+        { icon: Home, text: "Zero Brokerage Properties", badge: 'New' },
+        { icon: DollarSign, text: "My Transactions" },
+        { icon: MessageSquare, text: "My Reviews" },
+        { icon: Zap, text: "Quick Links" },
+        { icon: Bookmark, text: "Saved", badge: '3 Items' },
+        { icon: Wallet, text: "Pay Rent" },
+        { icon: PackageCheck, text: "Residential Packages" },
+        { icon: Shield, text: "Housing Edge" },
+        { icon: Wrench, text: "Services" },
+        { icon: Lightbulb, text: "Housing Advice" },
+        { icon: BellOff, text: "Unsubscribe Alerts" },
+        { icon: Flag, text: "Report a Fraud" },
     ];
 
     // Unified action handler for both hover (desktop) and click (mobile)
@@ -229,39 +246,44 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
     
     const handleBack = () => setActiveItem(null);
 
-    // --- RENDER SECTIONS ---
+    // Custom "Springy" Ease for menu animations
+    const springEaseFunction = 'cubic-bezier(0.8, 0.0, 0.2, 1.2)'; // More pronounced spring effect
+
+    // --- RENDER SECTIONS (Updated for Enhanced Colors and Glass Theme) ---
 
     const renderHeader = () => (
-        <div className="flex items-center justify-between bg-gradient-to-r from-teal-500 to-sky-500 text-white p-6 shadow-2xl rounded-b-3xl">
+        // Apply WATER_GLASS_EFFECT and remove old styles
+        <div className={`flex items-center justify-between text-gray-900 p-6 z-10 border-b border-white/80 ${WATER_GLASS_EFFECT}`}>
             {activeItem && !isLargeScreen ? (
                 // Mobile Back Button
                 <button 
                     onClick={handleBack} 
-                    className="text-white hover:text-white/80 transition-colors p-2 rounded-full mr-4"
+                    className="text-gray-700 hover:text-blue-600 transition-colors p-2 rounded-xl mr-4 bg-white/70 hover:bg-white shadow-md active:scale-95"
                     aria-label="Go back to main menu"
                 >
-                    <ChevronLeftIcon className="w-6 h-6" />
+                    {/* Using Lucide ChevronLeft */}
+                    <ChevronLeft className="w-6 h-6" />
                 </button>
             ) : (
                 // Profile Info
                 <div className="flex items-center space-x-4">
                     {userImageUrl ? (
-                        // Use the provided image URL
                         <img 
                             src={userImageUrl} 
                             alt="User Profile" 
-                            onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/48x48/A0AEC0/ffffff?text=U"; }}
-                            className="w-12 h-12 rounded-full border-2 border-white object-cover flex-shrink-0" // Enhanced size/border
+                            onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/48x48/2563EB/ffffff?text=U"; }}
+                            className="w-12 h-12 rounded-full border-3 border-blue-500 object-cover flex-shrink-0 shadow-lg ring-2 ring-cyan-400/50" 
                         />
                     ) : (
-                        // Fallback to generic icon if no URL is provided
-                        <UserCircleIcon className="text-5xl w-10 h-10 text-white/70 flex-shrink-0" /> 
+                        // Icon in VIBRANT BLUE (Using Lucide UserCircle)
+                        <UserCircle className="text-5xl w-10 h-10 text-blue-600 flex-shrink-0" /> 
                     )}
                     
                     <div>
-                        <h2 className="text-xl font-extrabold tracking-wide">Hello, User 👋</h2>
-                        <div className="flex items-center text-sm font-medium opacity-90 mt-1">
-                            <CheckCircleIcon className="text-lime-300 mr-2 w-4 h-4 stroke-2 flex-shrink-0" /> 
+                        <h2 className="text-xl font-extrabold tracking-wide text-gray-900">Hello, User 👋</h2>
+                        <div className="flex items-center text-sm font-medium text-gray-600 mt-1">
+                            {/* Checkmark in a contrasting ELECTRIC CYAN (Using Lucide CheckCircle) */}
+                            <CheckCircle className="text-cyan-500 mr-2 w-4 h-4 stroke-2 flex-shrink-0" /> 
                             <span>Verified & Personalized</span>
                         </div>
                     </div>
@@ -271,10 +293,11 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
             {/* Close Button (Always present) */}
             <button 
                 onClick={onClose} 
-                className="text-white/80 hover:text-white transition-colors p-2 rounded-full hover:bg-white/20 ml-auto"
+                className="text-gray-600 hover:text-red-500 transition-colors p-2 rounded-xl hover:bg-gray-100/50 ml-auto shadow-sm active:scale-95"
                 aria-label="Close menu"
             >
-                <TimesIcon className="w-6 h-6" />
+                {/* Using Lucide X */}
+                <X className="w-6 h-6" />
             </button>
         </div>
     );
@@ -294,20 +317,23 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
 
         // Mobile: Main menu list view
         return (
-            <div className="flex-1 overflow-y-auto bg-white">
-                <div className="py-6 space-y-2">
-                    <h3 className="text-sm font-bold uppercase text-gray-500 px-6 mb-4 pt-1 border-b border-gray-100 pb-3">
+            <div className="flex-1 overflow-y-auto"> 
+                <div className="py-6 space-y-1">
+                    {/* Section title for light theme with better contrast */}
+                    <h3 className="text-sm font-extrabold uppercase text-blue-500 px-6 mb-4 pt-1 border-b-2 border-gray-300/70 pb-3 tracking-widest">
                         PLATFORM NAVIGATION
                     </h3>
                     
                     {actionItems.map((item) => (
                         <MenuItem 
                             key={item.text} 
+                            // Pass the Lucide component directly
                             icon={item.icon} 
                             text={item.text} 
                             onAction={handleAction}
-                            isCurrent={false} // No current state needed for mobile list view
+                            isCurrent={false} 
                             isLargeScreen={false}
+                            badgeText={item.badge}
                         />
                     ))}
                 </div>
@@ -317,52 +343,58 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
 
     const renderDesktopMainPanel = () => (
         // Main panel is scrollable and shows the list of top-level links
-        <div className="flex-1 overflow-y-auto bg-white">
-            <div className="py-6 space-y-2">
-                <h3 className="text-sm font-bold uppercase text-gray-500 px-6 mb-4 pt-1 border-b border-gray-100 pb-3">
+        <div className="flex-1 overflow-y-auto">
+            <div className="py-6 space-y-1">
+                {/* Section title for light theme with better contrast */}
+                <h3 className="text-sm font-extrabold uppercase text-blue-500 px-6 mb-4 pt-1 border-b-2 border-gray-300/70 pb-3 tracking-widest">
                     PLATFORM NAVIGATION
                 </h3>
                 
                 {actionItems.map((item) => (
                     <MenuItem 
                         key={item.text} 
+                        // Pass the Lucide component directly
                         icon={item.icon} 
                         text={item.text} 
                         onAction={handleAction}
                         isCurrent={hoveredItem === item.text}
                         isLargeScreen={true}
+                        badgeText={item.badge}
                     />
                 ))}
             </div>
         </div>
     );
 
-    // MODIFIED: Reduced button size (py-2.5, text-base) and changed color to a solid sky-blue.
+    // Footer with a full water effect background
     const renderFooter = () => (
-        <div className="p-6 border-t border-gray-100 bg-gray-50 space-y-4 shadow-inner">
-            {/* PRIMARY BUTTON: LOGIN/SIGN UP (Now smaller and sky-blue) */}
+        // Apply WATER_GLASS_EFFECT and remove old styles
+        <div className={`p-6 border-t border-white/80 z-10 ${WATER_GLASS_EFFECT}`}>
+            {/* PRIMARY BUTTON: LOGIN/SIGN UP (Vibrant Blue with Cyan Glow) */}
             <button
                 onClick={() => navigate('/login')}
-                className="w-full bg-sky-600 text-white 
-                           px-4 py-2.5 rounded-lg font-bold text-base 
-                           transition-all duration-300 
-                           shadow-md shadow-sky-500/30 
-                           hover:bg-sky-700 hover:shadow-lg
-                           active:scale-[0.99]"
+                className="w-full bg-blue-600 text-white 
+                             px-4 py-3 rounded-xl font-extrabold text-lg 
+                             transition-all duration-300 
+                             shadow-xl shadow-blue-500/50 
+                             hover:bg-blue-700 hover:shadow-2xl hover:shadow-cyan-500/70
+                             active:scale-[0.97] mb-4"
+                style={{ transitionTimingFunction: springEaseFunction }}
             >
                 Log In / Sign Up
             </button>
 
-            {/* SECONDARY BUTTON: DOWNLOAD APP (Kept large, but styled consistently) */}
+            {/* SECONDARY BUTTON: DOWNLOAD APP (Sharp Contrast Blue) */}
             <a
                 href="#"
                 className="w-full flex items-center justify-center space-x-2 
-                           bg-white border-2 border-gray-200 hover:border-sky-500 
-                           py-2.5 rounded-lg transition-all duration-300 
-                           text-gray-700 font-bold text-base
-                           shadow-sm hover:shadow-md hover:text-sky-600"
+                             bg-white/60 border-2 border-blue-500/30 hover:border-cyan-500 
+                             py-2.5 rounded-xl transition-all duration-300 
+                             text-blue-700 font-bold text-base
+                             shadow-lg hover:shadow-xl hover:shadow-cyan-300/50 hover:text-cyan-600 active:scale-97"
             >
-                <DownloadIcon className="w-5 h-5 text-sky-600 flex-shrink-0" />
+                {/* Icon in contrasting ELECTRIC CYAN (Using Lucide Download) */}
+                <Download className="w-5 h-5 text-cyan-500 flex-shrink-0 transition-colors" />
                 <span>Download Our Mobile App</span>
             </a>
         </div>
@@ -371,10 +403,10 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
 
     return (
         <>
-            {/* Backdrop: Fully responsive, covers entire viewport */}
+            {/* Backdrop: Fully responsive, covers entire viewport (Smoother fade) */}
             {isOpen && (
                 <div
-                    className="fixed inset-0 bg-black/70 z-40 transition-opacity duration-300"
+                    className="fixed inset-0 bg-gray-900/15 backdrop-blur-sm z-40 transition-opacity duration-500" // Slower, smoother fade
                     onClick={onClose}
                 ></div>
             )}
@@ -382,22 +414,25 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
             {/* // --- DESKTOP VIEW --- */}
             {isLargeScreen && isOpen && (
                 <div 
-                    className="fixed top-0 right-0 h-full z-50 pointer-events-none transition-transform duration-300 ease-in-out"
-                    style={{ width: `calc(384px + 100vw - 384px)` }} // Max width is full screen
+                    className="fixed top-0 right-0 h-full z-50 pointer-events-none transition-transform duration-500 ease-out"
+                    style={{ width: `calc(384px + 100vw - 384px)`, transitionTimingFunction: springEaseFunction }}
                     onMouseEnter={() => setIsHovering(true)}
                     onMouseLeave={() => setIsHovering(false)}
                 >
                     <div className="flex h-full w-full justify-end">
-                             {/* --- DESKTOP SECONDARY MEGA MENU PANEL (Visible only on lg: screens on hover) --- */}
+                        {/* --- DESKTOP SECONDARY MEGA MENU PANEL (Water Effect) --- */}
                         <div
-                            className={`h-full bg-white z-50 transform transition-all duration-300 ease-in-out shadow-2xl overflow-hidden
-                                w-[calc(100vw-384px)] pointer-events-auto
+                            // Apply WATER_GLASS_EFFECT
+                            className={`h-full z-50 transform transition-all duration-200 ease-linear overflow-hidden
+                                w-[calc(100vw-384px)] pointer-events-auto border-l border-cyan-300/50 
+                                ${WATER_GLASS_EFFECT}
                                 ${isHovering ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[-100%]'}
                             `}
                             style={{ maxWidth: `calc(100vw - 384px)` }}
                         >
-                            <div className="p-12 h-full bg-white relative">
-                                <div className="absolute inset-y-0 right-0 w-2 bg-gradient-to-l from-gray-100 to-transparent pointer-events-none"></div>
+                            <div className="p-12 h-full relative">
+                                {/* Subtle internal shadow/fade for depth */}
+                                <div className="absolute inset-y-0 right-0 w-2 bg-gradient-to-l from-white/50 to-transparent pointer-events-none"></div>
                                 <SecondaryLinkPanel 
                                     content={content} 
                                     onClose={onClose} 
@@ -406,12 +441,13 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
                             </div>
                         </div>
 
-                        {/* --- MAIN SIDEBAR (Fixed Right Panel) --- */}
+                        {/* --- MAIN SIDEBAR (Water Effect) --- */}
                         <div
-                            className={`h-full w-[384px] bg-white text-gray-800 shadow-2xl overflow-hidden pointer-events-auto`}
+                            // Apply WATER_GLASS_EFFECT
+                            className={`h-full w-[384px] text-gray-900 overflow-hidden pointer-events-auto ${WATER_GLASS_EFFECT}`}
                         >
-                            <div className="flex flex-col h-full bg-white">
-                                {/* Header: Dynamic content based on mobile/desktop & activeItem */}
+                            <div className="flex flex-col h-full">
+                                {/* Header: Already using Water Effect */}
                                 {renderHeader()}
 
                                 {/* Content Area: Main list */}
@@ -419,7 +455,7 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
                                     {renderDesktopMainPanel()}
                                 </div>
                                 
-                                {/* Footer: Login and Download */}
+                                {/* Footer: Already using Water Effect */}
                                 {renderFooter()}
                             </div>
                         </div>
@@ -427,21 +463,24 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
                 </div>
             )}
 
-            {/* --- MOBILE/SMALL SCREEN VIEW (Original full-width logic) --- */}
+            {/* --- MOBILE/SMALL SCREEN VIEW (Water Effect & Spring Animation) --- */}
             {!isLargeScreen && (
-                    <div
-                        className={`fixed top-0 right-0 h-full w-full bg-white text-gray-800 z-50 transform transition-transform duration-300 ease-in-out shadow-2xl overflow-hidden
-                            ${isOpen ? 'translate-x-0' : 'translate-x-full'} 
-                        `}
-                    >
-                        <div className="flex flex-col h-full bg-white">
-                            {renderHeader()}
-                            <div className="flex-1 overflow-y-auto">
-                                {renderMobileContent()}
-                            </div>
-                            {renderFooter()}
+                <div
+                    // Apply WATER_GLASS_EFFECT
+                    className={`fixed top-0 right-0 h-full w-full text-gray-900 z-50 transform transition-transform duration-500 overflow-hidden
+                        ${WATER_GLASS_EFFECT}
+                        ${isOpen ? 'translate-x-0' : 'translate-x-full'} 
+                    `}
+                    style={{ transitionTimingFunction: springEaseFunction }}
+                >
+                    <div className="flex flex-col h-full">
+                        {renderHeader()}
+                        <div className="flex-1 overflow-y-auto">
+                            {renderMobileContent()}
                         </div>
+                        {renderFooter()}
                     </div>
+                </div>
             )}
         </>
     );
