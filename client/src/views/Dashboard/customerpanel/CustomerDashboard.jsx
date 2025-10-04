@@ -1,8 +1,6 @@
-
-
 // CustomerDashboard.jsx
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Sidebar from "./Sidebar";
 import Dashboard from "./Dashboard";
 import Portfolio from "./Portfolio";
@@ -17,6 +15,11 @@ const mockUserData = { name: "Aditya S." };
 export default function CustomerDashboard() {
   const [active, setActive] = useState("dashboard");
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+
+  // 👇 Reset scroll when switching tabs
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [active]);
 
   const renderContent = () => {
     switch (active) {
@@ -64,4 +67,3 @@ export default function CustomerDashboard() {
     </div>
   );
 }
-

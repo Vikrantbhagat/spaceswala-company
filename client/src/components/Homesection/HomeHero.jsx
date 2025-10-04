@@ -28,7 +28,7 @@ const HomeHero = React.forwardRef((props, ref) => {
   return (
     <section
       ref={ref}
-      className="relative w-full min-h-screen flex flex-col items-center justify-center text-center bg-cover bg-center scroll-mt-20 transition-all duration-500"
+      className="relative w-full h-screen flex flex-col items-center justify-center text-center bg-cover bg-center"
       style={{ backgroundImage: `url(${heroBackgrounds[selectedType]})` }}
     >
       {/* Dark overlay for text readability */}
