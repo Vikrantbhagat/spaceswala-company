@@ -1,70 +1,69 @@
 import React from "react";
 import { Home, Users, MapPin, Box } from "lucide-react";
 
-// Updated stats data with more descriptive icons
 const statsData = [
-    { icon: <Home size={32} />, value: "15K+", label: "Properties Listed" }, 
-    { icon: <Users size={32} />, value: "10K+", label: "Happy Customers" },
-    { icon: <MapPin size={32} />, value: "500+", label: "Global Reach" },
-    { icon: <Box size={32} />, value: "250+", label: "Active Projects" },
+  { icon: <Home size={32} />, value: "15K+", label: "Properties Listed" },
+  { icon: <Users size={32} />, value: "10K+", label: "Happy Customers" },
+  { icon: <MapPin size={32} />, value: "500+", label: "Global Reach" },
+  { icon: <Box size={32} />, value: "250+", label: "Active Projects" },
 ];
 
 const HomeStats = React.forwardRef((props, ref) => {
-    return (
-        <section
-            ref={ref}
-            // min-h-screen for full viewport height
-            className="w-full bg-gray-900 py-20 min-h-screen flex flex-col items-center justify-center scroll-mt-20 md:pl-28 transition-all" 
-        >
-            <div className="max-w-7xl mx-auto px-6 w-full">
-                
-                {/* Header Section */}
-                <div className="text-center mb-12"> 
-                    <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4">
-                        Our Global <span className="text-blue-500">Impact</span>
-                    </h2>
-                    <p className="text-lg text-gray-400 opacity-80 max-w-3xl mx-auto">
-                        A decade of dedication, resulting in successful investments and fulfilled dreams across the globe.
-                    </p>
-                </div>
+  return (
+    <section
+      ref={ref}
+      className="w-full bg-white min-h-screen flex flex-col items-center justify-center py-20 md:pl-28"
+    >
+      <div className="max-w-7xl mx-auto px-6 w-full">
+        {/* Header Section */}
+        <div className="text-center mb-14">
+          <h2 className="text-4xl md:text-5xl font-semibold text-gray-900 mb-4 leading-tight">
+            Maximizing <span className="text-blue-600 font-bold">Value</span> with
+            <br className="hidden md:block" /> Good Corporate Governance
+          </h2>
+          <p className="text-lg text-gray-500 max-w-2xl mx-auto">
+            Building trust and delivering results through transparency and
+            excellence worldwide.
+          </p>
+        </div>
 
-                {/* Stats Grid */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
-                    {statsData.map((item, i) => (
-                        <div 
-                            key={i} 
-                            // Standard attractive effect: Scale and Border/Shadow Change
-                            className="relative bg-gray-800 rounded-2xl p-6 lg:p-8 flex flex-col items-center justify-center 
-                                       text-center shadow-lg cursor-pointer group h-64
-                                       transition-all duration-300 transform 
-                                       hover:scale-[1.02] hover:shadow-2xl hover:bg-gray-700/80" 
-                        >
-                            
-                            {/* Animated Bottom Border (Flash of color) */}
-                            <div className="absolute inset-x-0 bottom-0 h-1 bg-blue-500 transform scale-x-0 group-hover:scale-x-100 
-                                            transition-transform duration-500 origin-center rounded-b-2xl">
-                            </div>
-
-                            {/* Icon Container - Now scales and changes color on hover */}
-                            <div className="mb-4 transition-all duration-300 text-blue-500 group-hover:text-white">
-                                {item.icon}
-                            </div>
-                            
-                            {/* Value */}
-                            <h4 className="text-4xl md:text-5xl font-extrabold text-white tracking-tighter transition-colors duration-300">
-                                {item.value}
-                            </h4>
-                            
-                            {/* Label */}
-                            <p className="text-sm font-medium text-gray-400 uppercase tracking-widest mt-1 transition-colors duration-300 group-hover:text-gray-300">
-                                {item.label}
-                            </p>
-                        </div>
-                    ))}
-                </div>
+        {/* Image & Stats Section */}
+        <div className="grid lg:grid-cols-2 gap-10 items-center">
+          {/* Left Image Card */}
+          <div className="overflow-hidden rounded-3xl shadow-md group relative">
+            <img
+              src="https://i.pinimg.com/1200x/d3/5b/97/d35b970152b60202b3b72c70ed8e50c3.jpg"
+              alt="Corporate Building"
+              className="w-full h-[400px] object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute bottom-6 left-6 text-white">
+              <h3 className="text-2xl md:text-3xl font-bold drop-shadow-lg">
+                Integrated Annual Report 2025
+              </h3>
             </div>
-        </section>
-    );
+          </div>
+
+          {/* Right Stats Cards */}
+          <div className="grid grid-cols-2 gap-6">
+            {statsData.map((item, i) => (
+              <div
+                key={i}
+                className="bg-gray-50 rounded-2xl border border-gray-200 p-8 flex flex-col items-center text-center hover:shadow-lg transition-all"
+              >
+                <div className="text-blue-600 mb-3">{item.icon}</div>
+                <h4 className="text-3xl font-bold text-gray-900 mb-1">
+                  {item.value}
+                </h4>
+                <p className="text-sm uppercase text-gray-500 tracking-wide">
+                  {item.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 });
 
 export default HomeStats;
