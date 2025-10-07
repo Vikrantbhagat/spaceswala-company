@@ -192,7 +192,7 @@ const Properties = () => {
             <div className="max-w-7xl mx-auto">
                 
                 {/* Title */}
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-8 pt-4 text-center text-gray-900 tracking-tight">
+                <h1 className="text-3xl sm:text-2xl lg:text-3xl font-extrabold mb-8 pt-4 text-center text-gray-900 tracking-tight">
                     <span className="text-indigo-600">Curated Property</span> Index
                 </h1>
 
