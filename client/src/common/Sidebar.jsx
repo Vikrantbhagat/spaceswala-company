@@ -7,11 +7,11 @@ const useNavigate = () => mockNavigate;
 // Utility hook to detect if the screen is large (lg) or greater
 const useIsLargeScreen = () => {
     // We assume the use of standard Tailwind breakpoints (lg: 1024px)
-    // In a real environment, this would use matchMedia, but we simulate it for standalone code
-    const checkIsLarge = useCallback(() => window.innerWidth >= 1024, []);
+    const checkIsLarge = useCallback(() => typeof window !== 'undefined' && window.innerWidth >= 1024, []);
     const [isLarge, setIsLarge] = useState(checkIsLarge());
 
     useEffect(() => {
+        if (typeof window === 'undefined') return; // Skip if window is not defined (e.g., SSR)
         const handleResize = () => setIsLarge(checkIsLarge());
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
@@ -19,6 +19,56 @@ const useIsLargeScreen = () => {
 
     return isLarge;
 };
+
+// --- New: Thin-Line Geometric Background Pattern Component (Infosys Style) ---
+const BackgroundPattern = () => (
+  <div className="absolute inset-0 z-0 pointer-events-none">
+    <svg
+      width="100%"
+      height="100%"
+      xmlns="http://www.w3.org/2000/svg"
+      className="text-gray-200" // Subtle light color for thin lines
+    >
+      <defs>
+        {/* Simple thin grid */}
+        <pattern
+          id="thin-grid"
+          width="20"
+          height="20"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M20 0 L0 0 0 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.3"
+          />
+        </pattern>
+
+        {/* Optional diagonal lines for texture */}
+        <pattern
+          id="thin-diagonal"
+          width="40"
+          height="40"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M0 40 L40 0"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.3"
+          />
+        </pattern>
+      </defs>
+
+      {/* Apply the grid pattern */}
+      <rect width="100%" height="100%" fill="url(#thin-grid)" />
+      {/* Apply diagonal pattern for extra texture */}
+      <rect width="100%" height="100%" fill="url(#thin-diagonal)" />
+    </svg>
+  </div>
+);
+
 
 
 // --- Unique & Modern Line-Art SVG Icons (kept for completeness) ---
@@ -82,7 +132,7 @@ const secondaryPanelLinks = {
     "Saved": {
         title: "Saved",
         columns: [
-            { title: "Saved Items", links: ["Saved Properties", "Saved Searches"] },
+            { title: "Saved Properties", links: ["Saved Searches"] },
             { title: "Recommendations", links: ["Suggested Properties", "Similar Searches"] },
             { title: "Sharing", links: ["Share Saved List", "Export to PDF"] },
             { title: "Notifications", links: ["Price Drop Alerts", "New Listing Alerts"] },
@@ -180,14 +230,14 @@ const getPanelContent = (item) => {
     }
 };
 
-// --- Link Column Renderer (Updated for all white) ---
+// --- Link Column Renderer (Infosys Look) ---
 const SecondaryLinkPanel = ({ content, onClose, navigate, isMobileOverlay = false }) => (
     <div className={`p-6 ${isMobileOverlay ? 'h-full flex flex-col bg-white' : 'h-full bg-white'}`}>
         {/* Mega Menu Header */}
-        <h1 className={`text-2xl lg:text-3xl font-extrabold text-gray-900 mb-6 lg:mb-8 pb-3 tracking-tight border-b ${isMobileOverlay ? 'border-gray-300' : 'border-gray-200'}`}>
+        <h1 className={`text-2xl lg:text-3xl font-extrabold text-blue-700 mb-6 lg:mb-8 pb-3 tracking-tight border-b ${isMobileOverlay ? 'border-gray-300' : 'border-gray-200'}`}>
             {content.title}
-            {/* Modern underline accent - Kept for structure but made very light/border based */}
-            <span className="block h-px w-full bg-gray-900/10 mt-2"></span>
+            {/* Infosys-style bold underline accent */}
+            <span className="block h-1 w-1/4 bg-blue-700 mt-2 rounded-full"></span> 
         </h1>
 
         {/* Link Columns Grid - Responsive grid layout */}
@@ -195,7 +245,7 @@ const SecondaryLinkPanel = ({ content, onClose, navigate, isMobileOverlay = fals
             {content.columns.map((column, colIndex) => (
                 <div key={colIndex} className="space-y-3">
                     {/* Column Title */}
-                    <h3 className="text-xs lg:text-sm font-extrabold text-gray-700 uppercase pb-1 mb-3 tracking-wider border-b-2 border-gray-900/10">
+                    <h3 className="text-sm font-bold text-gray-700 uppercase pb-1 mb-3 tracking-wider border-b-2 border-cyan-500/50">
                         {column.title}
                     </h3>
                     {/* Links */}
@@ -203,10 +253,10 @@ const SecondaryLinkPanel = ({ content, onClose, navigate, isMobileOverlay = fals
                         {column.links.map((link, linkIndex) => (
                             <li
                                 key={linkIndex}
-                                className="flex items-center text-sm lg:text-base font-medium text-gray-700 hover:text-gray-900 cursor-pointer transition-transform duration-200 hover:translate-x-1 p-1 -ml-1 rounded-sm hover:bg-gray-50/50" // Subtler hover background
+                                className="flex items-center text-sm lg:text-base font-medium text-gray-700 hover:text-cyan-600 cursor-pointer transition-transform duration-200 hover:translate-x-1 p-1 -ml-1 rounded-sm hover:bg-cyan-50/70" // Subtle accent hover
                                 onClick={() => {navigate(`/${link.toLowerCase().replace(/\s/g, '-')}`); onClose();}}
                             >
-                                <LinkIcon className="mr-3 text-gray-500 w-4 h-4 opacity-80 flex-shrink-0" />
+                                <LinkIcon className="mr-3 text-blue-500 w-4 h-4 opacity-80 flex-shrink-0" /> {/* Accent color for icon */}
                                 <span>{link}</span>
                             </li>
                         ))}
@@ -218,7 +268,7 @@ const SecondaryLinkPanel = ({ content, onClose, navigate, isMobileOverlay = fals
 );
 
 
-// --- Enhanced Menu Item component with Animated Underline (Updated for all white) ---
+// --- Enhanced Menu Item component with Animated Underline (Infosys Look) ---
 const MenuItem = ({ icon, text, onAction, isCurrent, isLargeScreen }) => {
     const isMobile = !isLargeScreen;
     
@@ -230,34 +280,33 @@ const MenuItem = ({ icon, text, onAction, isCurrent, isLargeScreen }) => {
     
     return (
         <div
-            className={`relative flex items-center justify-between space-x-4 p-4 transition-all duration-300 cursor-pointer group rounded-xl ${isMobile ? 'mx-4' : 'mx-4'} hover:bg-gray-100/70`}
+            className={`relative flex items-center justify-between space-x-4 p-4 transition-all duration-300 cursor-pointer group rounded-xl ${isMobile ? 'mx-4' : 'mx-4'} hover:bg-blue-50/70`} // Light blue hover
             {...props}
         >
             <div className="flex items-center space-x-4">
-                {/* Text and Icon colors remain focused on gray/black for contrast on white */}
-                <div className={`text-xl w-6 h-6 ${isCurrent ? 'text-gray-900' : 'text-gray-700'}`}>{icon}</div>
-                <span className={`font-semibold ${isCurrent ? 'text-gray-900' : 'text-gray-800'}`}>{text}</span>
+                {/* Text and Icon colors change to primary blue on current */}
+                <div className={`text-xl w-6 h-6 ${isCurrent ? 'text-blue-700 font-bold' : 'text-gray-700'}`}>{icon}</div>
+                <span className={`font-semibold ${isCurrent ? 'text-blue-800' : 'text-gray-800'}`}>{text}</span>
             </div>
             
-            {/* Desktop Hover Underline - Changed accent from bold color to bold line */}
+            {/* Desktop Hover Underline - Accent Cyan */}
             {isLargeScreen && (
                 <div
-                    className={`absolute bottom-0 left-0 h-0.5 bg-gray-900 transition-all duration-300 ease-out
-                        ${isCurrent ? 'w-full shadow-lg shadow-gray-400/50' : 'w-0 group-hover:w-full'}
+                    className={`absolute bottom-0 left-0 h-1 bg-cyan-500 transition-all duration-300 ease-out
+                        ${isCurrent ? 'w-full shadow-lg shadow-cyan-400/50' : 'w-0 group-hover:w-full'}
                     `}
                     style={{ borderRadius: '0 0 4px 4px' }}
                 ></div>
             )}
 
             {/* Arrow */}
-            <ChevronRightIcon className={`w-4 h-4 transition-transform ${isCurrent ? 'text-gray-900 rotate-90' : 'text-gray-500 opacity-60 group-hover:opacity-100'}`} />
+            <ChevronRightIcon className={`w-4 h-4 transition-transform ${isCurrent ? 'text-blue-700 rotate-90' : 'text-gray-500 opacity-60 group-hover:text-blue-500'}`} />
         </div>
     );
 };
 
 /**
- * App Component (Sidebar) - Implements a Responsive Mega-Menu Drawer/Sidebar.
- * NOTE: The login and download buttons have been removed from the footer.
+ * App Component (Sidebar) - Implements a Responsive Mega-Menu Drawer/Sidebar with Infosys visual style.
  */
 export default function App({ isOpen = true, onClose = () => {}, userImageUrl = "https://randomuser.me/api/portraits/men/1.jpg" }) {
     const navigate = useNavigate();
@@ -304,29 +353,29 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
     // --- RENDER SECTIONS ---
 
     const renderHeader = () => (
-        // Changed to white background and dark text, rely on shadow for separation
-        <div className="flex items-center justify-between bg-white text-gray-900 p-6 shadow-md border-b border-gray-100">
+        // Clean white header with subtle shadow
+        <div className="flex items-center justify-between bg-white text-gray-900 px-6 py-4 shadow-sm border-b border-gray-100 relative z-10"> {/* Added relative z-10 to keep header above pattern */}
             {activeItem && !isLargeScreen ? (
                 // Mobile Back Button
                 <button
                     onClick={handleBack}
-                    className="text-gray-900 hover:text-gray-700 transition-colors p-2 rounded-full mr-4 hover:bg-gray-100"
+                    className="text-blue-700 hover:text-cyan-500 transition-colors p-2 rounded-full mr-4 hover:bg-blue-50"
                     aria-label="Go back to main menu"
                 >
                     <ChevronLeftIcon className="w-6 h-6" />
                 </button>
             ) : (
-                // Simple Title/Branding text for the sidebar
-                <div className="flex items-center space-x-4">
-                    
-                    <h2 className="text-xl font-extrabold tracking-wide text-blue-900">Spaceswala</h2> {/* Added a visible title */}
+                // Title/Branding text
+                <div className="flex items-center space-x-3">
+                    <div className="w-1 h-8 bg-blue-700 rounded-full"></div> {/* Infosys-style vertical accent */}
+                    <h2 className="text-xl font-extrabold tracking-wide text-blue-700">Spaceswala</h2>
                 </div>
             )}
             
             {/* Close Button (Always present) */}
             <button
                 onClick={onClose}
-                className="text-gray-700 hover:text-gray-900 transition-colors p-2 rounded-full hover:bg-gray-100 ml-auto"
+                className="text-gray-700 hover:text-blue-700 transition-colors p-2 rounded-full hover:bg-blue-50 ml-auto"
                 aria-label="Close menu"
             >
                 <TimesIcon className="w-6 h-6" />
@@ -348,10 +397,13 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
         }
 
         // Mobile: Main menu list view
+        // ----------------------------------------------------------------------------------------------------------------------
+        // **MODIFICATION:** Added BackgroundPattern for the main menu content area on mobile
         return (
-            <div className="flex-1 overflow-y-auto bg-white">
-                <div className="py-6 space-y-2">
-                    <h3 className="text-sm font-bold uppercase text-gray-500 px-6 mb-4 pt-1 border-b border-gray-100 pb-3">
+            <div className="flex-1 overflow-y-auto bg-white relative">
+                <BackgroundPattern /> {/* The attractive background pattern */}
+                <div className="py-6 space-y-2 relative z-10 bg-white/90 backdrop-blur-[1px] h-full"> {/* Added relative z-10 and a slight translucent background for readability */}
+                    <h3 className="text-xs font-bold uppercase text-gray-500 px-6 mb-4 pt-1 border-b-2 border-cyan-500/30 pb-3 tracking-widest">
                         PLATFORM NAVIGATION
                     </h3>
                     
@@ -361,20 +413,24 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
                             icon={item.icon}
                             text={item.text}
                             onAction={handleAction}
-                            isCurrent={false} // No current state needed for mobile list view
+                            isCurrent={false}
                             isLargeScreen={false}
                         />
                     ))}
                 </div>
             </div>
         );
+        // ----------------------------------------------------------------------------------------------------------------------
     };
 
     const renderDesktopMainPanel = () => (
         // Main panel is scrollable and shows the list of top-level links
-        <div className="flex-1 overflow-y-auto bg-white">
-            <div className="py-6 space-y-2">
-                <h3 className="text-sm font-bold uppercase text-gray-500 px-6 mb-4 pt-1 border-b border-gray-100 pb-3">
+        // ----------------------------------------------------------------------------------------------------------------------
+        // **MODIFICATION:** Added BackgroundPattern for the main menu content area on desktop
+        <div className="flex-1 overflow-y-auto bg-white relative">
+            <BackgroundPattern /> {/* The attractive background pattern */}
+            <div className="py-6 space-y-2 relative z-10 bg-white/90 backdrop-blur-[1px] h-full"> {/* Added relative z-10 and a slight translucent background for readability */}
+                <h3 className="text-xs font-bold uppercase text-gray-500 px-6 mb-4 pt-1 border-b-2 border-cyan-500/30 pb-3 tracking-widest">
                     PLATFORM NAVIGATION
                 </h3>
                 
@@ -390,9 +446,8 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
                 ))}
             </div>
         </div>
+        // ----------------------------------------------------------------------------------------------------------------------
     );
-
-    // renderFooter has been removed as per your request
 
     return (
         <>
@@ -404,16 +459,16 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
                 ></div>
             )}
 
-            {/* // --- DESKTOP HOVER STATE CONTAINER --- */}
+            {/* // --- DESKTOP HOVER STATE CONTAINER (Dual Panel Mega-Menu) --- */}
             {isLargeScreen && isOpen && (
                 <div
                     className="fixed top-0 right-0 h-full z-50 pointer-events-none transition-transform duration-300 ease-in-out"
-                    style={{ width: `calc(384px + 100vw - 384px)` }} // Max width is full screen
+                    style={{ width: `calc(384px + 100vw - 384px)` }}
                     onMouseEnter={() => setIsHovering(true)}
                     onMouseLeave={() => setIsHovering(false)}
                 >
                     <div className="flex h-full w-full justify-end">
-                            {/* --- DESKTOP SECONDARY MEGA MENU PANEL (Visible only on lg: screens on hover) --- */}
+                        {/* --- DESKTOP SECONDARY MEGA MENU PANEL --- */}
                         <div
                             className={`h-full bg-white z-50 transform transition-all duration-300 ease-in-out shadow-2xl overflow-hidden
                                 w-[calc(100vw-384px)] pointer-events-auto
@@ -432,39 +487,33 @@ export default function App({ isOpen = true, onClose = () => {}, userImageUrl = 
 
                         {/* --- MAIN SIDEBAR (Fixed Right Panel) --- */}
                         <div
-                            className={`h-full w-[384px] bg-white text-gray-800 shadow-2xl overflow-hidden pointer-events-auto`}
+                            className={`h-full w-[384px] bg-white text-gray-800 shadow-2xl overflow-hidden pointer-events-auto border-l border-gray-100`}
                         >
                             <div className="flex flex-col h-full bg-white">
-                                {/* Header: Dynamic content based on mobile/desktop & activeItem */}
                                 {renderHeader()}
-
-                                {/* Content Area: Main list */}
                                 <div className="flex-1 overflow-y-auto">
                                     {renderDesktopMainPanel()}
                                 </div>
-                                
-                                {/* NOTE: Footer has been removed */}
                             </div>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* --- MOBILE/SMALL SCREEN SIDEBAR (Original full-width logic) --- */}
+            {/* --- MOBILE/SMALL SCREEN SIDEBAR (Single Panel Drawer) --- */}
             {!isLargeScreen && (
-                                        <div
-                                            className={`fixed top-0 right-0 h-full w-full bg-white text-gray-800 z-50 transform transition-transform duration-300 ease-in-out shadow-2xl overflow-hidden
-                                                ${isOpen ? 'translate-x-0' : 'translate-x-full'}
-                                            `}
-                                        >
-                                            <div className="flex flex-col h-full bg-white">
-                                                {renderHeader()}
-                                                <div className="flex-1 overflow-y-auto">
-                                                    {renderMobileContent()}
-                                                </div>
-                                                {/* NOTE: Footer has been removed */}
-                                            </div>
-                                        </div>
+                <div
+                    className={`fixed top-0 right-0 h-full w-full bg-white text-gray-800 z-50 transform transition-transform duration-300 ease-in-out shadow-2xl overflow-hidden
+                        ${isOpen ? 'translate-x-0' : 'translate-x-full'}
+                    `}
+                >
+                    <div className="flex flex-col h-full bg-white">
+                        {renderHeader()}
+                        <div className="flex-1 overflow-y-auto">
+                            {renderMobileContent()}
+                        </div>
+                    </div>
+                </div>
             )}
         </>
     );
