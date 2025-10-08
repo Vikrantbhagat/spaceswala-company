@@ -22,6 +22,7 @@ import HomeFeature from "../../client/src/components/Homesection/HomeFeature"
 import Homesidebar from "../src/components/Homesection/Homesidebar"
 import HomePage from "./components/Homesection/HomePage";
 import CustomerDashboard from "../src/views/Dashboard/customerpanel/CustomerDashboard";
+import EnquiryForm from "./components/enquiryform/EnquiryForm";
 
 
 function App() {
@@ -60,6 +61,7 @@ function App() {
         <Route path="/homesidebar" element={<Homesidebar/>} />
             <Route path="/" element={<HomePage/>} />
             <Route path="/customerdashboard" element={<CustomerDashboard/>} />
+             <Route path="/enquiry" element={<EnquiryForm/>} />
       </Routes>
 
         <Footer />
