@@ -1,12 +1,19 @@
 import React, { useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { MapPin, Search, ChevronDown, Phone, Home, Layers3 } from "lucide-react";
+import {
+  MapPin,
+  Search,
+  ChevronDown,
+  Phone,
+  Home,
+  Layers3,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Components
 import ServicessEdge from "./ServicessEdge";
 import FeatureDevelopers from "./FeatureDevelopers";
-import RecommendedSellers from "./RecommendedSellers";
+import RecommendedSellers from "./Recommendedsellers";
 
 // Images
 import Image1 from "../../assets/servicess/Image_1.avif";
@@ -26,27 +33,63 @@ export default function PropertySearch() {
   const cityLocalities = {
     Pune: ["Ravet", "Baner", "Wakad", "Wagholi", "Punawale"],
     Mumbai: ["Andheri", "Bandra", "Juhu", "Powai", "Borivali"],
-    Bangalore: ["Whitefield", "Indiranagar", "Koramangala", "HSR Layout", "Jayanagar"],
+    Bangalore: [
+      "Whitefield",
+      "Indiranagar",
+      "Koramangala",
+      "HSR Layout",
+      "Jayanagar",
+    ],
     Delhi: ["Dwarka", "Saket", "Rohini", "Vasant Kunj", "Karol Bagh"],
   };
   const localities = cityLocalities[selectedCity];
 
   const recommendations = [
-    { price: "₹1.12 Cr - 1.64 Cr", name: "Sapphire Residences", developer: "Property One Developers", bhk: "2, 3 BHK Apartments", location: "Kharadi, Pune", image: Image1, phone: "+91 9876543210" },
-    { price: "₹1.54 Cr - 3.14 Cr", name: "The Grand Utopia", developer: "Visionary Group", bhk: "3, 3.5, 4, 4.5 BHK Apartments", location: "Akurdi, Pune", image: Image2, phone: "+91 9123456780" },
-    { price: "₹2.23 Cr - 4.07 Cr", name: "Skylight Towers", developer: "Luxurious Builders", bhk: "3, 4, 4.5 BHK Apartments", location: "Viman Nagar, Pune", image: Image3, phone: "+91 9988776655" },
+    {
+      price: "₹1.12 Cr - 1.64 Cr",
+      name: "Sapphire Residences",
+      developer: "Property One Developers",
+      bhk: "2, 3 BHK Apartments",
+      location: "Kharadi, Pune",
+      image: Image1,
+      phone: "+91 9876543210",
+    },
+    {
+      price: "₹1.54 Cr - 3.14 Cr",
+      name: "The Grand Utopia",
+      developer: "Visionary Group",
+      bhk: "3, 3.5, 4, 4.5 BHK Apartments",
+      location: "Akurdi, Pune",
+      image: Image2,
+      phone: "+91 9123456780",
+    },
+    {
+      price: "₹2.23 Cr - 4.07 Cr",
+      name: "Skylight Towers",
+      developer: "Luxurious Builders",
+      bhk: "3, 4, 4.5 BHK Apartments",
+      location: "Viman Nagar, Pune",
+      image: Image3,
+      phone: "+91 9988776655",
+    },
   ];
 
   const backgroundMap = {
     BUY: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1600&q=80",
     RENT: "https://i.pinimg.com/1200x/03/49/33/0349339106685f7023fc1c28403e27d2.jpg",
-    COMMERCIAL: "https://i.pinimg.com/736x/b3/11/99/b31199ee68ccf26ceee7c9893c686c58.jpg",
-    "PG/CO-LIVING": "https://i.pinimg.com/736x/f6/4f/41/f64f414d6e78cb4c8d836e2e9d43f0ca.jpg",
-    PLOTS: "https://i.pinimg.com/1200x/cf/7b/19/cf7b19b373101899db16f6ed6b82afd5.jpg",
+    COMMERCIAL:
+      "https://i.pinimg.com/736x/b3/11/99/b31199ee68ccf26ceee7c9893c686c58.jpg",
+    "PG/CO-LIVING":
+      "https://i.pinimg.com/736x/f6/4f/41/f64f414d6e78cb4c8d836e2e9d43f0ca.jpg",
+    PLOTS:
+      "https://i.pinimg.com/1200x/cf/7b/19/cf7b19b373101899db16f6ed6b82afd5.jpg",
   };
 
   const handleSearch = useCallback(() => {
-    if (searchQuery.trim()) navigate(`/search?city=${selectedCity}&query=${encodeURIComponent(searchQuery)}`);
+    if (searchQuery.trim())
+      navigate(
+        `/search?city=${selectedCity}&query=${encodeURIComponent(searchQuery)}`
+      );
     else if (selectedCity) navigate(`/search?city=${selectedCity}`);
   }, [navigate, searchQuery, selectedCity]);
 
@@ -63,14 +106,16 @@ export default function PropertySearch() {
 
   return (
     <div className="font-sans text-gray-900 w-full overflow-x-hidden">
-
       {/* HERO SECTION */}
       <section className="relative w-full min-h-[650px] flex flex-col items-center justify-center overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
             className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${backgroundMap[activeTab]})`, filter: "brightness(0.5)" }}
+            style={{
+              backgroundImage: `url(${backgroundMap[activeTab]})`,
+              filter: "brightness(0.5)",
+            }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -87,10 +132,12 @@ export default function PropertySearch() {
             transition={{ delay: 0.2, type: "spring", stiffness: 100 }}
           >
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4 leading-tight drop-shadow-xl">
-              Discover Your <span className="text-blue-400">Perfect Property</span>
+              Discover Your{" "}
+              <span className="text-blue-400">Perfect Property</span>
             </h1>
             <p className="text-base sm:text-xl text-gray-200 font-medium mb-10">
-              64,000+ verified listings. Top developers. A seamless search experience.
+              64,000+ verified listings. Top developers. A seamless search
+              experience.
             </p>
           </motion.div>
 
@@ -167,7 +214,9 @@ export default function PropertySearch() {
               {localities.slice(0, 5).map((loc) => (
                 <button
                   key={loc}
-                  onClick={() => navigate(`/search?city=${selectedCity}&query=${loc}`)}
+                  onClick={() =>
+                    navigate(`/search?city=${selectedCity}&query=${loc}`)
+                  }
                   className="px-3 py-1 text-xs font-medium rounded-full bg-blue-50 text-blue-700 transition-colors hover:bg-blue-100 whitespace-nowrap"
                 >
                   {loc}
@@ -182,7 +231,9 @@ export default function PropertySearch() {
       <section className="w-full py-16 bg-gray-50 px-6 md:px-10 lg:px-16">
         <div className="w-full">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-            <h2 className="text-3xl font-bold text-blue-800">Exclusive New Projects</h2>
+            <h2 className="text-3xl font-bold text-blue-800">
+              Exclusive New Projects
+            </h2>
             <button className="text-blue-600 font-semibold border-2 border-blue-600 px-4 py-1.5 rounded-full hover:bg-blue-100 transition-colors">
               View All Projects &gt;
             </button>
@@ -215,7 +266,9 @@ export default function PropertySearch() {
                   <p className="text-blue-700 font-extrabold text-lg mt-3">
                     {item.price.split("-")[0].trim()}
                   </p>
-                  <p className="text-gray-500 text-xs mt-1">By {item.developer}</p>
+                  <p className="text-gray-500 text-xs mt-1">
+                    By {item.developer}
+                  </p>
                   <button
                     className="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl py-2.5 transition-colors"
                     onClick={() => openModal(item)}
