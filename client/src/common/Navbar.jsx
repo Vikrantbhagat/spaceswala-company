@@ -54,7 +54,7 @@ function Navbar() {
   return (
     <>
       <nav
-        className={`flex items-center justify-between px-6 sm:px-8 py-3 fixed top-0 w-full z-50 
+        className={`flex items-center justify-between px-6 sm:px-8  fixed top-0 w-full z-50 
           transition-all duration-300 font-sans ${
             isScrolled
               ? "bg-white/40 backdrop-blur-md border-b border-white/20 shadow-lg"
