@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
 import { IoHomeOutline, IoBriefcaseOutline, IoLockClosedOutline } from "react-icons/io5";
-import { registerUser, googleAuth,loginWithGoogleToken  } from "../../api/authService";
+import { registerUser, googleAuth,loginWithGoogleToken  } from "../../Api/authService.js";
 import spaceswalalogo from "../../assets/home/spaceswalalogo.png";
 import img2 from "../../assets/login/img2.png";
 import { GoogleLogin } from "@react-oauth/google";

@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
 import spaceswalalogo from "../../assets/home/spaceswalalogo.png";
 import img1 from "../../assets/login/img1.png";
-import { loginUser, loginWithGoogleToken } from "../../api/authService";
+import { loginUser, loginWithGoogleToken } from "../../Api/authService.js";
 import { GoogleLogin } from "@react-oauth/google";
 
 export default function Login() {
