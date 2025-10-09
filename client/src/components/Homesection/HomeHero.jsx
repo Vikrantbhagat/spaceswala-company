@@ -116,7 +116,7 @@ const SlideOne = () => {
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg leading-snug font-sans"
+          className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg leading-snug font-sans text-center"
         >
           Find Your{" "}
           <span className="block mt-2 tracking-wide">Dream Property</span>
@@ -129,7 +129,7 @@ const SlideOne = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mt-2 font-sans"
+          className="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mt-2 font-sans text-center"
         >
           The trusted platform to{" "}
           <span className="font-semibold text-[#3BAFDA]">Buy</span>,{" "}
@@ -162,7 +162,7 @@ const SlideOne = () => {
         </motion.div>
 
         {/* Search Bar */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.9 }}
@@ -182,7 +182,7 @@ const SlideOne = () => {
           >
             <Search className="w-5 h-5" /> Search
           </Button>
-        </motion.div>
+        </motion.div> */}
       </motion.div>
     </section>
   );
@@ -210,7 +210,6 @@ const SlideTwo = () => {
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 py-20 flex flex-col lg:flex-row items-start gap-12">
-        {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
@@ -230,7 +229,7 @@ const SlideTwo = () => {
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight drop-shadow-xl font-sans"
+            className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight drop-shadow-xl font"
           >
             Unlock Your <span className="text-[#3BAFDA]">Commercial</span>{" "}
             Potential
@@ -262,14 +261,13 @@ const SlideTwo = () => {
             <Button
               variant="professional"
               size="lg"
-              className="text-white border-white hover:bg-white/20 font-sans"
+              className="text-white border-white hover:bg-white/20 font-stretch-50%"
             >
               Book a Strategy Call
             </Button>
           </motion.div>
         </motion.div>
 
-        {/* Right Image */}
         <motion.div
           initial={{ opacity: 0, x: 200 }}
           animate={{ opacity: 1, x: 0 }}

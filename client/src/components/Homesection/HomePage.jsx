@@ -72,7 +72,11 @@ const HomePage = () => {
         </section>
 
         {/* Contact Section */}
-        <section ref={contactRef} id="contact" className="min-h-[90vh] scroll-mt-20">
+        <section
+          ref={contactRef}
+          id="contact"
+          className="min-h-[90vh] scroll-mt-20"
+        >
           <HomeContact />
         </section>
       </main>
