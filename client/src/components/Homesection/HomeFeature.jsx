@@ -13,8 +13,6 @@ const allProperties = [
   { image: "https://i.pinimg.com/1200x/8c/b6/93/8cb693616e4d9ad08b8aa71364190474.jpg", title: "Old City Heritage View Plot", location: "Hyderabad, Charminar", price: "₹9 Cr", beds: null, baths: null, area: "7,500", type: "Land", famous: true, city: "Hyderabad" },
 ];
 
-const allLocations = ['All', 'Mumbai', 'Bangalore', 'Delhi', 'Hyderabad'];
-
 export default function FeaturedProperties() {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeLocation, setActiveLocation] = useState('All');
