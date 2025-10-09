@@ -162,7 +162,7 @@ const SlideOne = () => {
         </motion.div>
 
         {/* Search Bar */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.9 }}
@@ -182,7 +182,7 @@ const SlideOne = () => {
           >
             <Search className="w-5 h-5" /> Search
           </Button>
-        </motion.div>
+        </motion.div> */}
       </motion.div>
     </section>
   );
@@ -229,7 +229,7 @@ const SlideTwo = () => {
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-[16px] md:text-6xl lg:text-7xl font-extrabold leading-tight drop-shadow-xl font-stretch-50%"
+            className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight drop-shadow-xl font"
           >
             Unlock Your <span className="text-[#3BAFDA]">Commercial</span>{" "}
             Potential
