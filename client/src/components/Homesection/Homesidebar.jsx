@@ -1,29 +1,53 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"; 
 
-// Utility: decide text color based on background brightness
+// --- Utility: decide text color based on background brightness ---
 const getContrastColor = (bgColor) => {
-  if (!bgColor) return "white";
-  const color = bgColor.replace("#", "");
-  if (color.length !== 6) return "black";
+  // Use a default blue if no color is provided, ensuring contrast works
+  const defaultBlue = "#3BAFDA"; 
+  const colorToTest = bgColor || defaultBlue;
+  
+  const color = colorToTest.replace("#", "");
+  
+  // Handle short hex codes (e.g., #fff) by expanding them
+  let hex = color.length === 3 ? color.split('').map(c => c + c).join('') : color;
+  
+  if (hex.length !== 6) return "white"; // Fallback to white for safety/dark line
 
-  const r = parseInt(color.substring(0, 2), 16);
-  const g = parseInt(color.substring(2, 4), 16);
-  const b = parseInt(color.substring(4, 6), 16);
+  const r = parseInt(hex.substring(0, 2), 16);
+  const g = parseInt(hex.substring(2, 4), 16);
+  const b = parseInt(hex.substring(4, 6), 16);
+  // Calculate luminance
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
+  // Return white for dark backgrounds (low luminance) and black for light backgrounds (high luminance)
   return luminance > 0.5 ? "black" : "white";
 };
 
-const Homesidebar = ({ sections, scrollToSection }) => {
-  const [activeSection, setActiveSection] = useState(sections[0]?.id || null);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+// --- Framer Motion Spring Configuration for Smoothness ---
+const springTransition = {
+    type: "spring",
+    // Lower stiffness means a more "bendy" feel
+    stiffness: 200, 
+    // Higher damping helps it settle without excessive bounce
+    damping: 25, 
+    mass: 1 // Keep mass consistent
+};
 
+// --- Homesidebar Component ---
+const Homesidebar = ({ sections = [], scrollToSection }) => {
+  const [activeSection, setActiveSection] = useState(sections[0]?.id || null);
+  
+  // Define the default active/line color
+  const defaultLineColor = "#3BAFDA"; // A consistent, vibrant blue
+
+  // Effect to handle scroll-based active section detection
   useEffect(() => {
     const handleScroll = () => {
+      // Offset the scroll position so the section becomes active slightly before it hits the very top
       const scrollPosition = window.scrollY + window.innerHeight / 3;
       let current = sections[0]?.id;
+
       sections.forEach((section) => {
         if (section.ref.current && section.ref.current.offsetTop <= scrollPosition) {
           current = section.id;
@@ -36,112 +60,86 @@ const Homesidebar = ({ sections, scrollToSection }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [sections]);
 
+  // The default text color when the item is NOT active (assuming a light page background).
+  const inactiveLabelColor = "#333333"; // Slightly softer black
+
   return (
-    <>
-      {/* Mobile Menu Toggle */}
-      <button
-        className="fixed top-4 left-4 md:hidden z-50 p-3 bg-gray-900 text-white rounded-full shadow-lg"
-        onClick={() => setIsMobileOpen(!isMobileOpen)}
-        aria-label={isMobileOpen ? "Close menu" : "Open menu"}
-      >
-        {isMobileOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
+    // Tailwind classes for desktop-only fixed sidebar
+    <div className="hidden md:block fixed top-1/2 -translate-y-1/2 left-6 z-40">
+      <nav className="flex flex-col items-center space-y-14">
+        {sections.map((item) => {
+          const isActive = activeSection === item.id;
+          
+          // Determine the line color, defaulting to the vibrant blue
+          const currentLineColor = item.bgColor || defaultLineColor;
+          
+          // Calculate the optimal contrast color for the text against the line color
+          const contrastTextColor = getContrastColor(currentLineColor);
 
-      {/* Desktop Sidebar */}
-      <div className="hidden md:block fixed top-1/2 -translate-y-1/2 left-6 z-40">
-        <nav className="flex flex-col items-center space-y-14">
-          {sections.map((item) => {
-            const isActive = activeSection === item.id;
-            const textColor = getContrastColor(item.bgColor || "#3BAFDA");
-
-            return (
-              <div
-                key={item.id}
-                className="relative w-full flex justify-center cursor-pointer group"
-                onClick={() => {
-                  scrollToSection(item.ref);
-                  setActiveSection(item.id);
+          return (
+            <div
+              key={item.id}
+              // Relative container for absolute text centering and touch target size
+              className="relative flex justify-center cursor-pointer group py-3 px-2" 
+              onClick={() => {
+                scrollToSection(item.ref);
+                setActiveSection(item.id); // Also set active state immediately on click
+              }}
+            >
+              {/* Animated Line/Dot */}
+              <motion.div
+                className="h-1 rounded-full shadow-lg" // Stronger shadow for "glow" effect
+                style={{
+                  backgroundColor: currentLineColor,
+                  boxShadow: isActive
+                    ? `0 0 16px 3px ${currentLineColor}` // Larger glow when active
+                    : "none",
                 }}
-              >
-                {/* Animated line */}
-                <motion.div
-                  className="h-1 rounded-full shadow-md"
-                  style={{
-                    backgroundColor: item.bgColor || "#3BAFDA",
-                    boxShadow: isActive
-                      ? `0 0 12px 2px ${item.bgColor || "#3BAFDA"}`
-                      : "none",
-                  }}
-                  initial={{ width: 24, opacity: 0.6 }}
-                  animate={{
-                    width: isActive ? 90 : 24,
-                    opacity: isActive ? 1 : 0.6,
-                  }}
-                  whileHover={{
-                    width: 100,
-                    opacity: 1,
-                    boxShadow: `0 0 14px 2px ${item.bgColor || "#3BAFDA"}`,
-                  }}
-                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                />
-
-                {/* Text label */}
-                <motion.span
-                  className="absolute left-[120%] font-semibold whitespace-nowrap"
-                  style={{
-                    color: textColor,
-                    textShadow: `0 0 5px rgba(0,0,0,0.2)`,
-                  }}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{
-                    opacity: isActive ? 1 : 0,
-                    x: isActive ? 0 : -10,
-                  }}
-                  whileHover={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.4 }}
-                >
-                  {item.name}
-                </motion.span>
-              </div>
-            );
-          })}
-        </nav>
-      </div>
-
-      {/* Mobile Overlay Menu */}
-      {isMobileOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-md md:hidden"
-          onClick={() => setIsMobileOpen(false)}
-        >
-          <motion.nav
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: -200, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 200, damping: 25 }}
-            className="flex flex-col space-y-5 w-11/12 max-w-xs bg-white/95 p-6 rounded-2xl shadow-2xl mt-20 ml-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {sections.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => {
-                  scrollToSection(item.ref);
-                  setIsMobileOpen(false);
+                initial={{ width: 18, opacity: 0.7 }} // Slightly smaller dot when inactive
+                animate={{
+                  // Smoother width change: now 110px when active
+                  width: isActive ? 110 : 18, 
+                  opacity: isActive ? 1 : 0.7,
                 }}
-                className={`text-left text-lg font-semibold p-3 rounded-xl transition-all duration-200 ${
-                  activeSection === item.id
-                    ? "bg-blue-100 text-blue-700 shadow-inner"
-                    : "text-gray-800 hover:text-blue-600 hover:bg-gray-100"
-                }`}
+                whileHover={{
+                  // Hover width is slightly longer than inactive, but shorter than active
+                  width: isActive ? 110 : 40, 
+                  opacity: 1,
+                  boxShadow: `0 0 18px 3px ${currentLineColor}`, // Glow on hover
+                }}
+                transition={springTransition} // Apply the custom smooth spring transition
+              />
+
+              {/* Text label - Dynamic Contrast Color */}
+              <motion.span
+                className="absolute left-1/2 top-[calc(100%+8px)] font-semibold whitespace-nowrap text-xs uppercase tracking-wider"
+                style={{
+                  color: isActive ? contrastTextColor : inactiveLabelColor,
+                  // Use a subtle text shadow that matches the line color
+                  textShadow: isActive ? `0 0 10px ${currentLineColor}40` : 'none', 
+                }}
+                initial={{ opacity: 0, y: -5, x: '-50%' }} 
+                animate={{
+                  opacity: isActive ? 1 : 0,
+                  y: isActive ? 0 : -5,
+                  x: '-50%' 
+                }}
+                // On hover, make text appear if not active, using contrast color
+                whileHover={{ 
+                    opacity: 1, 
+                    y: 0, 
+                    x: '-50%', 
+                    color: contrastTextColor // Ensure contrast color on hover for readability
+                }}
+                transition={{ duration: 0.3 }} // Faster transition for text appearance
               >
                 {item.name}
-              </button>
-            ))}
-          </motion.nav>
-        </div>
-      )}
-    </>
+              </motion.span>
+            </div>
+          );
+        })}
+      </nav>
+    </div>
   );
 };
 
