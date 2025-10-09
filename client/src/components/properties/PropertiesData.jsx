@@ -88,7 +88,7 @@ const properties = [
       reviews: 42,
       specialTag: "spaceswala.com Agent",
     },
-    price: "₹9,50,00,000",
+    price: "₹9.5L",
     purpose: "Buy",
     tags: ["Featured", "For Sale"],
   },
@@ -120,7 +120,7 @@ const properties = [
       baths: null,
       size: "2500 sq.ft",
       // Plot/Land typically doesn't use the same calculator
-      loanAmount: null, 
+      loanAmount: null,
     },
     agent: {
       name: "Sunita Deshmukh",
@@ -130,7 +130,7 @@ const properties = [
       reviews: 30,
       specialTag: "Certified Agent",
     },
-    price: "₹75 Lakh",
+    price: "₹ 75L",
     purpose: "Buy",
     tags: ["New"],
   },
@@ -142,7 +142,7 @@ const properties = [
     location: "Viman Nagar, Pune",
     images: [
       "https://i.pinimg.com/1200x/12/0e/23/120e23ed63a1967da43a2a6a97b33306.jpg",
-      "https://content.jdmagicbox.com/v2/comp/pune/r2/020pxx20.xx20.250129153024.t5r2/catalogue/go17wb63qzc7ftr-ccpjp5wb1e.jpg"
+      "https://content.jdmagicbox.com/v2/comp/pune/r2/020pxx20.xx20.250129153024.t5r2/catalogue/go17wb63qzc7ftr-ccpjp5wb1e.jpg",
     ],
     overview: {
       description:
@@ -172,7 +172,7 @@ const properties = [
       reviews: 18,
       specialTag: "PG Specialist",
     },
-    price: "₹12,000 /month",
+    price: "₹12K /month",
     purpose: "Rent",
     tags: ["Featured", "For Rent"],
   },
@@ -215,7 +215,7 @@ const properties = [
       reviews: 25,
       specialTag: "Certified Agent",
     },
-    price: "₹35,000 /month",
+    price: "₹35K /month",
     purpose: "Rent",
     tags: ["New", "For Rent"],
   },
@@ -301,7 +301,7 @@ const properties = [
       reviews: 22,
       specialTag: "PG Manager",
     },
-    price: "₹8,500 /month",
+    price: "₹8K /month",
     purpose: "Rent",
     tags: ["Discount", "For Rent"],
   },
@@ -346,9 +346,271 @@ const properties = [
       reviews: 28,
       specialTag: "Certified Agent",
     },
-    price: "₹85 Lakh",
+    price: "₹85 L",
     purpose: "Buy",
     tags: ["Featured", "For Sale"],
+  },
+
+  // NEWLY ADDED PROPERTIES FOR ENHANCED DATA
+
+  // 9. Luxury Penthouse (Buy)
+  {
+    id: 11,
+    title: "Skyline Penthouse with Private Pool",
+    location: "Worli, Mumbai",
+    images: [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+    ],
+    overview: {
+      description:
+        "An exquisite penthouse offering breathtaking sea views, private infinity pool, and premium amenities. Perfect for luxury living with state-of-the-art facilities.",
+      longDescription:
+        "This magnificent penthouse redefines luxury living with its expansive spaces, high ceilings, and panoramic views of the Arabian Sea. The property features a private infinity pool, dedicated home theater, wine cellar, and smart home automation. Located in one of Mumbai's most prestigious neighborhoods, it offers unparalleled privacy and exclusivity.",
+      keyPoints: [
+        "Private infinity pool with sea view",
+        "Smart home automation system",
+        "Dedicated home theater and wine cellar",
+        "360-degree panoramic views",
+        "Premium imported finishes",
+      ],
+    },
+    details: {
+      type: "Penthouse",
+      floor: "28 of 30",
+      furnishing: "Fully Furnished",
+      facing: "West",
+      overlooking: "Sea View, City Skyline",
+      superArea: "5500 sq.ft",
+      carpetArea: "4800 sq.ft",
+      status: "Ready to Move",
+      possession: "Immediate",
+      transactionType: "Resale",
+      bhk: 4,
+      baths: 5,
+      size: "5500 sq.ft",
+      loanAmount: 150000000,
+      interestRate: 8.2,
+      loanTenure: 25,
+      monthlyEMI: 1185000,
+      totalInterestPayable: 205500000,
+    },
+    agent: {
+      name: "Priya Shah",
+      email: "priya@spaceswala.com",
+      phone: "9876543211",
+      rating: 4.9,
+      reviews: 67,
+      specialTag: "Luxury Specialist",
+    },
+    price: "₹15 Cr",
+    purpose: "Buy",
+    tags: ["Featured", "For Sale", "Luxury"],
+  },
+
+  // 10. Commercial Office Space (Commercial)
+  {
+    id: 12,
+    title: "Premium Office Space in Business District",
+    location: "BKC, Mumbai",
+    images: [
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1568992688065-536aad8a12f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+    ],
+    overview: {
+      description:
+        "Grade A office space in Mumbai's premier business district. Ideal for corporate headquarters with premium amenities and excellent connectivity.",
+      longDescription:
+        "This prestigious office space offers modern infrastructure, high-speed elevators, 24/7 power backup, and advanced security systems. Located in Bandra Kurla Complex, it provides excellent connectivity and is surrounded by top businesses, hotels, and restaurants.",
+      keyPoints: [
+        "Grade A commercial building",
+        "24/7 power backup and security",
+        "High-speed internet connectivity",
+        "Multiple conference rooms",
+        "Dedicated parking spaces",
+      ],
+    },
+    details: {
+      type: "Commercial",
+      floor: "12 of 20",
+      furnishing: "Semi-Furnished",
+      facing: "North",
+      overlooking: "Business District",
+      superArea: "3500 sq.ft",
+      carpetArea: "3000 sq.ft",
+      status: "Ready to Move",
+      possession: "Immediate",
+      transactionType: "Lease",
+      bhk: null,
+      baths: 4,
+      size: "3500 sq.ft",
+      loanAmount: null,
+    },
+    agent: {
+      name: "Rajesh Iyer",
+      email: "rajesh@spaceswala.com",
+      phone: "9876543212",
+      rating: 4.7,
+      reviews: 45,
+      specialTag: "Commercial Expert",
+    },
+    price: "₹2.5 Lakh /month",
+    purpose: "Commercial",
+    tags: ["For Rent", "Commercial"],
+  },
+
+  // 11. Studio Apartment (Rent)
+  {
+    id: 13,
+    title: "Fully Furnished Studio Apartment",
+    location: "Indiranagar, Bengaluru",
+    images: [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+    ],
+    overview: {
+      description:
+        "Compact and stylish studio apartment perfect for singles or couples. Fully furnished with modern amenities in a prime location.",
+      longDescription:
+        "This beautifully designed studio apartment maximizes space with smart storage solutions and modern furnishings. Located in the heart of Indiranagar, it offers easy access to restaurants, cafes, shopping centers, and public transportation.",
+      keyPoints: [
+        "Smart space utilization",
+        "Fully equipped kitchenette",
+        "High-speed WiFi included",
+        "Weekly housekeeping",
+        "Walking distance to metro",
+      ],
+    },
+    details: {
+      type: "Apartment",
+      floor: "3 of 8",
+      furnishing: "Fully Furnished",
+      facing: "East",
+      overlooking: "Park",
+      superArea: "450 sq.ft",
+      carpetArea: "380 sq.ft",
+      status: "Available",
+      possession: "Immediate",
+      transactionType: "Rent (Monthly)",
+      bhk: 1,
+      baths: 1,
+      size: "450 sq.ft",
+      loanAmount: null,
+    },
+    agent: {
+      name: "Ananya Reddy",
+      email: "ananya@spaceswala.com",
+      phone: "9876543213",
+      rating: 4.8,
+      reviews: 32,
+      specialTag: "Rental Specialist",
+    },
+    price: "₹25K /month",
+    purpose: "Rent",
+    tags: ["For Rent", "Furnished"],
+  },
+
+  // 12. Farmhouse Plot (Plots)
+  {
+    id: 14,
+    title: "Serene Farmhouse Plot",
+    location: "Lonavala, Maharashtra",
+    images: [
+      "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+    ],
+    overview: {
+      description:
+        "Peaceful farmhouse plot surrounded by nature, perfect for building your weekend retreat. Clear titles and all necessary approvals.",
+      longDescription:
+        "Escape to this tranquil plot nestled in the hills of Lonavala. The property offers stunning valley views, clean air, and complete privacy. Ideal for constructing a vacation home with potential for organic farming and landscaping.",
+      keyPoints: [
+        "Panoramic valley views",
+        "Clear titles and approvals",
+        "Water connection available",
+        "Road access till plot",
+        "Potential for organic farming",
+      ],
+    },
+    details: {
+      type: "Plot (Farmhouse)",
+      floor: "N/A",
+      furnishing: "N/A",
+      facing: "West",
+      overlooking: "Valley, Hills",
+      superArea: "2 acres",
+      carpetArea: "2 acres",
+      status: "New Property",
+      possession: "Immediate",
+      transactionType: "New Booking",
+      bhk: null,
+      baths: null,
+      size: "2 acres",
+      loanAmount: null,
+    },
+    agent: {
+      name: "Sameer Joshi",
+      email: "sameer@spaceswala.com",
+      phone: "9876543214",
+      rating: 4.6,
+      reviews: 28,
+      specialTag: "Plot Specialist",
+    },
+    price: "₹1.2 Cr",
+    purpose: "Buy",
+    tags: ["New", "Farmhouse"],
+  },
+
+  // 13. Premium Co-living Space (PG/CO-LIVING)
+  {
+    id: 15,
+    title: "Elite Co-living for Professionals",
+    location: "Hitech City, Hyderabad",
+    images: [
+      "https://images.unsplash.com/photo-1555854871-d4c6e5c67cbf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+    ],
+    overview: {
+      description:
+        "Premium co-living space designed for working professionals. Includes all utilities, high-speed internet, housekeeping, and community events.",
+      longDescription:
+        "Experience modern community living with private rooms, shared common spaces, and premium amenities. Perfect for IT professionals working in Hitech City with shuttle services to major tech parks and regular community events.",
+      keyPoints: [
+        "All utilities included",
+        "High-speed fiber internet",
+        "Daily housekeeping",
+        "Community events and networking",
+        "Shuttle service to tech parks",
+      ],
+    },
+    details: {
+      type: "PG / Co-living",
+      floor: "5 of 12",
+      furnishing: "Fully Furnished",
+      facing: "South",
+      overlooking: "City View",
+      superArea: "180 sq.ft (Private Room)",
+      carpetArea: "180 sq.ft",
+      status: "Available",
+      possession: "Immediate",
+      transactionType: "Rent (Monthly)",
+      bhk: 1,
+      baths: 1,
+      size: "Private Room",
+      loanAmount: null,
+    },
+    agent: {
+      name: "Karthik Nair",
+      email: "karthik@spaceswala.com",
+      phone: "9876543215",
+      rating: 4.9,
+      reviews: 51,
+      specialTag: "Co-living Expert",
+    },
+    price: "₹18k /month",
+    purpose: "Rent",
+    tags: ["For Rent", "Co-living", "Featured"],
   },
 ];
 
