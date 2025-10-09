@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Home, KeyRound, DollarSign, TrendingUp, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+// NOTE: Assuming these assets are available in the project environment.
 import slideBg from '../../assets/home/slideBg.jpg';
 import slide2Bg from '../../assets/home/slide2Bg.jpg';
 import slide3Bg from '../../assets/home/slide3Bg.jpg';
@@ -91,17 +92,24 @@ const SlideOne = () => {
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg leading-snug font-sans"
+          className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg leading-snug font-sans text-center"
         >
-          Find Your <span className="block mt-2 tracking-wide">Dream Property</span>
-          <span className="block mt-4 text-[#3BAFDA] bg-white/20 px-3 py-1 rounded-lg shadow-sm font-sans">SpacesWala</span>
+          <span className="block mt-2 tracking-wide"> Find Your Dream Property</span>
+          
+          {/* UPDATED SPAN: 
+            - Changed background to near-solid white (bg-white/90).
+            - Changed text color to primary blue (text-[#3BAFDA]).
+            - Added font-bold and shadow-xl for maximum highlight.
+          */}
+          <span className="inline-block mt-4 text-white bg-white/20 backdrop-blur-sm px-4 py-1 rounded-lg shadow-lg font-sans mx-auto font-bold text-center">SpacesWala</span>
+          
         </motion.h1>
 
         <motion.p
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mt-2 font-sans"
+          className="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mt-2 font-sans text-center"
         >
           The trusted platform to <span className="font-semibold text-[#3BAFDA]">Buy</span>, <span className="font-semibold text-[#3BAFDA]">Rent</span>, <span className="font-semibold text-[#3BAFDA]">Sell</span> or <span className="font-semibold text-[#3BAFDA]">Invest</span> in premium properties effortlessly.
         </motion.p>

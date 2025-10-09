@@ -22,7 +22,7 @@ import HomeFeature from "../../client/src/components/Homesection/HomeFeature"
 import Homesidebar from "../src/components/Homesection/Homesidebar"
 import HomePage from "./components/Homesection/HomePage";
 import CustomerDashboard from "../src/views/Dashboard/customerpanel/CustomerDashboard";
-
+// import AdminDashboard from "./views/Dashboard/adminpanel/AdminDashboard";
 
 function App() {
   return (
@@ -60,6 +60,7 @@ function App() {
         <Route path="/homesidebar" element={<Homesidebar/>} />
             <Route path="/" element={<HomePage/>} />
             <Route path="/customerdashboard" element={<CustomerDashboard/>} />
+            {/* <Route path="/Admindashboard" element={<AdminDashboard/>} /> */}
       </Routes>
 
         <Footer />
