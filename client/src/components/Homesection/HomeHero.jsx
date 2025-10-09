@@ -116,7 +116,7 @@ const SlideOne = () => {
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg leading-snug font-sans"
+          className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg leading-snug font-sans text-center"
         >
           Find Your{" "}
           <span className="block mt-2 tracking-wide">Dream Property</span>
@@ -129,7 +129,7 @@ const SlideOne = () => {
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mt-2 font-sans"
+          className="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mt-2 font-sans text-center"
         >
           The trusted platform to{" "}
           <span className="font-semibold text-[#3BAFDA]">Buy</span>,{" "}
