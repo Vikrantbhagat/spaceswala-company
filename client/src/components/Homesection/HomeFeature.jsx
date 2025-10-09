@@ -18,6 +18,12 @@ export default function FeaturedProperties() {
   const [activeLocation, setActiveLocation] = useState('All');
   const [textColor, setTextColor] = useState("text-black"); // Default
 
+  // Generate unique list of locations for filter buttons
+  const allLocations = useMemo(() => {
+    const locations = allProperties.map(p => p.city);
+    return ["All", ...new Set(locations)];
+  }, []);
+
   // Detect parent div background color and set text color dynamically
   useEffect(() => {
     const parentDiv = document.getElementById("properties");
@@ -45,8 +51,7 @@ export default function FeaturedProperties() {
     return (
       <div
         key={property.title}
-        className={`group relative rounded-xl overflow-hidden shadow-xl border border-gray-100 transition-all duration-500 
-                    transform translate-y-0 hover:-translate-y-1 ${textColor}`}
+        className={`group relative rounded-xl overflow-hidden shadow-xl border border-gray-100 transition-all duration-500 transform translate-y-0 hover:-translate-y-1 ${textColor}`}
         style={{ animation: `fadeInUp 0.6s ease-out forwards`, animationDelay: `${delay}s`, opacity: 0 }}
       >
         <div className="relative h-72 overflow-hidden">
@@ -123,6 +128,7 @@ export default function FeaturedProperties() {
           </p>
         </div>
 
+        {/* Search and Location Filters */}
         <div className="mb-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="relative flex-grow max-w-lg">
             <input
@@ -151,6 +157,7 @@ export default function FeaturedProperties() {
           </div>
         </div>
 
+        {/* Property Grid */}
         {filteredProperties.length > 0 ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
             {filteredProperties.map((property, index) => (
