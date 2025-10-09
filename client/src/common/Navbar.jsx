@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  Menu,
+  // We remove the lucide-react Menu import since we are replacing it
   Home,
   Building2,
   Globe2,
@@ -9,6 +9,32 @@ import {
 } from "lucide-react";
 import spaceswalalogo from "../assets/home/spaceswalalogo.png";
 import Sidebar from "./Sidebar";
+
+// Custom Hamburger Icon Component to match your image
+const HamburgerIcon = ({ size = 28, className = "", isScrolled = false }) => {
+  // When the icon is inside the white circle, the lines must be dark.
+  // We will force the lines to be dark gray/blue for visibility inside the white circle.
+  // NOTE: This logic assumes the circle is always present for the icon.
+  const lineClass = isScrolled ? "bg-gray-700 group-hover:bg-blue-600" : "bg-gray-700 group-hover:bg-blue-600";
+  const transitionClass = "transition-colors duration-300";
+
+  return (
+    <div
+      className={`flex flex-col items-end justify-center space-y-1 ${className}`}
+      // This style controls the size of the icon lines/spacing inside the circle
+      style={{ width: size * 0.7, height: size * 0.55 }}
+    >
+      {/* Top Line (Full width) */}
+      <span className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}></span>
+      
+      {/* Middle Line (Half width) */}
+      <span className={`w-1/2 h-0.5 rounded ${lineClass} ${transitionClass}`}></span> 
+      
+      {/* Bottom Line (Full width) */}
+      <span className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}></span>
+    </div>
+  );
+};
 
 function Navbar() {
   const navigate = useNavigate();
@@ -40,8 +66,8 @@ function Navbar() {
       />
       <span
         className={`after:content-[''] after:absolute after:left-0 after:-bottom-1 
-                    after:w-0 after:h-[2px] after:bg-blue-600 
-                    after:transition-all after:duration-300 group-hover:after:w-full`}
+          after:w-0 after:h-[2px] after:bg-blue-600 
+          after:transition-all after:duration-300 group-hover:after:w-full`}
       >
         {label}
       </span>
@@ -65,7 +91,7 @@ function Navbar() {
           <img
             src={spaceswalalogo}
             alt="SpacesWala Logo"
-            className="h-10 sm:h-12 cursor-pointer"
+            className="h-20 sm:h-25 cursor-pointer"
           />
         </div>
 
@@ -92,26 +118,32 @@ function Navbar() {
           </button>
         </div>
 
-        {/* Sidebar Toggle + Avatar */}
+        {/* Sidebar Toggle (Custom Menu icon for mobile) */}
         <div className="flex items-center">
           <button
-            className={`hidden lg:flex items-center p-3 rounded-full transition-colors duration-300 mr-3 ${
-              isScrolled ? "text-gray-700 hover:text-blue-600" : "text-white hover:text-blue-400"
-            }`}
+            // Mobile button now includes the white circle style
+            className={`flex items-center justify-center w-12 h-12 rounded-full bg-white shadow-lg transition-all duration-300 mr-3 lg:hidden group 
+                hover:scale-110 hover:shadow-xl`}
             onClick={toggleSidebar}
             title="Open Menu"
           >
-            <Menu size={24} />
+            {/* The icon itself is now always dark since its container is always white */}
+            <HamburgerIcon size={28} isScrolled={true} /> 
           </button>
 
-          <img
-            src="https://randomuser.me/api/portraits/men/1.jpg"
-            alt="Profile"
-            className={`w-10 h-10 rounded-full border-2 cursor-pointer lg:hidden transition-all duration-300 ${
-              isScrolled ? "border-gray-500 shadow-lg" : "border-white shadow-md hover:scale-105"
-            }`}
+          {/* Desktop Sidebar Toggle (hidden on mobile/tablet) */}
+          <button
+            // Desktop button now includes the white circle style
+            className={`hidden lg:flex items-center justify-center w-10 h-10 rounded-full bg-white shadow-md transition-all duration-300 group 
+                hover:scale-110 ${
+                  isScrolled ? "hover:shadow-lg" : "hover:shadow-xl"
+                }`}
             onClick={toggleSidebar}
-          />
+            title="Open Menu"
+          >
+            {/* The icon itself is now always dark since its container is always white */}
+            <HamburgerIcon size={24} isScrolled={true} />
+          </button>
         </div>
       </nav>
 
@@ -120,11 +152,21 @@ function Navbar() {
       {/* Button Animation */}
       <style jsx>{`
         @keyframes border-spin {
-          0% { clip-path: inset(0 100% 0 0); }
-          25% { clip-path: inset(0 0 100% 0); }
-          50% { clip-path: inset(100% 0 0 0); }
-          75% { clip-path: inset(0 0 0 100%); }
-          100% { clip-path: inset(0 100% 0 0); }
+          0% {
+            clip-path: inset(0 100% 0 0);
+          }
+          25% {
+            clip-path: inset(0 0 100% 0);
+          }
+          50% {
+            clip-path: inset(100% 0 0 0);
+          }
+          75% {
+            clip-path: inset(0 0 0 100%);
+          }
+          100% {
+            clip-path: inset(0 100% 0 0);
+          }
         }
 
         .animate-border-spin {
