@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { MapPin, Bed, Bath, Square, ArrowRight, Search, Landmark } from "lucide-react";
 
 const allProperties = [
@@ -14,129 +14,153 @@ const allProperties = [
 ];
 
 export default function FeaturedProperties() {
-  const [searchTitle, setSearchTitle] = useState("");
-  const [searchLocation, setSearchLocation] = useState("");
-  const [filtered, setFiltered] = useState(allProperties);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [activeLocation, setActiveLocation] = useState('All');
+  const [textColor, setTextColor] = useState("text-black"); // Default
 
-  const handleSearch = () => {
-    const titleTerm = searchTitle.trim().toLowerCase();
-    const locationTerm = searchLocation.trim().toLowerCase();
+  // Detect parent div background color and set text color dynamically
+  useEffect(() => {
+    const parentDiv = document.getElementById("properties");
+    if (parentDiv) {
+      const bg = window.getComputedStyle(parentDiv).backgroundColor;
+      const rgb = bg.match(/\d+/g);
+      const r = parseInt(rgb[0], 10);
+      const g = parseInt(rgb[1], 10);
+      const b = parseInt(rgb[2], 10);
+      const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+      setTextColor(brightness > 150 ? "text-black" : "text-white");
+    }
+  }, []);
 
-    const results = allProperties.filter(
-      (p) =>
-        (p.title.toLowerCase().includes(titleTerm) ||
-          p.type.toLowerCase().includes(titleTerm)) &&
-        (p.location.toLowerCase().includes(locationTerm) ||
-          p.city.toLowerCase().includes(locationTerm))
-    );
+  const filteredProperties = useMemo(() => {
+    return allProperties.filter(property => {
+      const matchesSearch = property.title.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesLocation = activeLocation === 'All' || property.city === activeLocation;
+      return matchesSearch && matchesLocation;
+    });
+  }, [searchTerm, activeLocation]);
 
-    setFiltered(results);
-  };
-
-  const PropertyCard = ({ property }) => (
-    <div className="group relative bg-white rounded-xl overflow-hidden shadow-xl border border-gray-100 transition-all duration-500 hover:shadow-2xl hover:shadow-blue-500/30 cursor-pointer">
-      <div className="relative h-72 overflow-hidden">
-        <img
-          src={property.image}
-          alt={property.title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-colors duration-500"></div>
-        <div className="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-1 shadow-md">
-          {property.famous && <Landmark className="w-4 h-4" />}
-          {property.type}
-        </div>
-      </div>
-
-      <div className="p-5 space-y-3">
-        <h3 className="text-xl font-bold text-gray-900 line-clamp-1">{property.title}</h3>
-        <div className="flex items-center gap-2 text-gray-500">
-          <MapPin className="w-4 h-4 text-blue-500" />
-          <span className="text-sm">{property.location}</span>
-        </div>
-        <div className="flex items-center gap-4 pt-3 border-t border-gray-100 text-gray-600">
-          {property.beds && (
-            <div className="flex items-center gap-2">
-              <Bed className="w-4 h-4" />
-              <span className="text-sm font-medium">{property.beds} Beds</span>
+  const PropertyCard = ({ property, index }) => {
+    const delay = index * 0.1;
+    return (
+      <div
+        key={property.title}
+        className={`group relative rounded-xl overflow-hidden shadow-xl border border-gray-100 transition-all duration-500 
+                    transform translate-y-0 hover:-translate-y-1 ${textColor}`}
+        style={{ animation: `fadeInUp 0.6s ease-out forwards`, animationDelay: `${delay}s`, opacity: 0 }}
+      >
+        <div className="relative h-72 overflow-hidden">
+          <img
+            src={property.image}
+            alt={property.title}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/600x400/6b7280/ffffff?text=Image+Unavailable"; }}
+          />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-colors duration-500 z-10 pointer-events-none"></div>
+          <div className="absolute inset-x-0 bottom-0 p-6 z-20 flex flex-col justify-end h-full transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out">
+            <div className="flex items-center justify-between pt-4 border-t border-white/20">
+              <span className="text-3xl font-bold text-white drop-shadow-lg">
+                {property.price}
+              </span>
+              <button className="flex items-center gap-2 text-white font-semibold px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 transition-all duration-300">
+                View <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
-          )}
-          {property.baths && (
-            <div className="flex items-center gap-2">
-              <Bath className="w-4 h-4" />
-              <span className="text-sm font-medium">{property.baths} Baths</span>
-            </div>
-          )}
-          <div className="flex items-center gap-2">
-            <Square className="w-4 h-4" />
-            <span className="text-sm font-medium">{property.area} sqft</span>
+          </div>
+          <div className="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-1 shadow-md">
+            {property.famous && <Landmark className="w-4 h-4" />}
+            {property.type}
           </div>
         </div>
-        <div className="flex items-center justify-between pt-3">
-          <span className="text-2xl font-bold text-blue-600">{property.price}</span>
-          <button className="flex items-center gap-2 text-blue-600 font-semibold hover:underline">
-            View <ArrowRight className="w-4 h-4" />
-          </button>
+        <div className="p-5 space-y-3">
+          <div>
+            <h3 className={`text-xl font-bold line-clamp-1 ${textColor}`}>
+              {property.title}
+            </h3>
+            <div className={`flex items-center gap-2 mt-1 ${textColor}`}>
+              <MapPin className="w-4 h-4 text-blue-500" />
+              <span className="text-sm">{property.location}</span>
+            </div>
+          </div>
+          <div className={`flex items-center gap-4 pt-3 border-t border-gray-100 ${textColor}`}>
+            {property.beds && (
+              <div className="flex items-center gap-2">
+                <Bed className="w-4 h-4" />
+                <span className="text-sm font-medium">{property.beds} Beds</span>
+              </div>
+            )}
+            {property.baths && (
+              <div className="flex items-center gap-2">
+                <Bath className="w-4 h-4" />
+                <span className="text-sm font-medium">{property.baths} Baths</span>
+              </div>
+            )}
+            <div className="flex items-center gap-2">
+              <Square className="w-4 h-4" />
+              <span className="text-sm font-medium">{property.area} sqft</span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
-    <section id="properties" className="py-20 bg-gray-50">
+    <section id="properties" className="py-20 bg-purple-200">
+      <style jsx="true">{`
+        @keyframes fadeInUp {
+          0% { opacity: 0; transform: translateY(20px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="mb-12 text-center md:text-left">
-          <h2 className="text-4xl md:text-5xl font-display text-gray-900">
-            Explore <span className="text-blue-600">Properties</span>
+        <div className="mb-12 space-y-4">
+          <h2 className={`text-4xl md:text-5xl font-bold text-center md:text-left ${textColor}`}>
+            Featured <span className="text-blue-600">Listings</span>
           </h2>
-          <p className="text-xl text-gray-500 max-w-2xl mt-2">
-            Find your perfect space by type or location.
+          <p className={`text-xl text-center md:text-left max-w-3xl mx-auto md:mx-0 ${textColor}`}>
+            Handpicked premium properties for discerning buyers across major cities.
           </p>
         </div>
 
-        {/* 🔍 Unified Search Bar */}
-        <div className="flex flex-col md:flex-row items-center gap-4 bg-white rounded-xl shadow-lg p-5 mb-12 border border-gray-100">
-          <div className="relative flex-1 w-full">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+        <div className="mb-16 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="relative flex-grow max-w-lg">
             <input
               type="text"
-              placeholder="Search by title or type (e.g., Villa, Apartment)"
-              value={searchTitle}
-              onChange={(e) => setSearchTitle(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+              placeholder="Search by title or type (e.g., Villa, Penthouse)"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all shadow-md"
             />
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
           </div>
-
-          <div className="relative flex-1 w-full">
-            <MapPin className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-            <input
-              type="text"
-              placeholder="Enter city or location (e.g., Mumbai, Noida)"
-              value={searchLocation}
-              onChange={(e) => setSearchLocation(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-            />
+          <div className="flex flex-wrap gap-2 justify-center md:justify-end">
+            {allLocations.map(location => (
+              <button
+                key={location}
+                onClick={() => setActiveLocation(location)}
+                className={`px-4 py-2 text-sm font-semibold rounded-full transition-colors duration-300 shadow-md ${
+                  activeLocation === location
+                    ? 'bg-blue-600 text-white shadow-blue-500/50'
+                    : 'bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-600'
+                }`}
+              >
+                {location}
+              </button>
+            ))}
           </div>
-
-          <button
-            onClick={handleSearch}
-            className="flex items-center gap-2 bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition-all shadow-md"
-          >
-            <Search className="w-5 h-5" /> Search
-          </button>
         </div>
 
-        {/* 🏡 Property Cards */}
-        {filtered.length > 0 ? (
+        {filteredProperties.length > 0 ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
-            {filtered.map((property, index) => (
-              <PropertyCard property={property} key={index} />
+            {filteredProperties.map((property, index) => (
+              <PropertyCard property={property} index={index} key={index} />
             ))}
           </div>
         ) : (
           <div className="text-center py-20 bg-white rounded-xl shadow-inner">
             <h3 className="text-2xl font-semibold text-gray-700">No properties found.</h3>
-            <p className="text-gray-500 mt-2">Try changing your search terms or location.</p>
+            <p className="text-gray-500 mt-2">Try adjusting your search term or selecting a different location.</p>
           </div>
         )}
       </div>
