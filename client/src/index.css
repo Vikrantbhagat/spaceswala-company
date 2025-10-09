@@ -1,6 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap');
-
-/* @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap'); */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap");
+@import "@fontsource/inter/300.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
 
 @import "tailwindcss";
 /* @import "tw-animate-css"; */
@@ -121,14 +125,12 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
-  font-family: 'Open Sans', sans-serif;
-    /* font-family: "Outfit", sans-serif; */
+    font-family: "Inter", "Open Sans", sans-serif; /* Inter as primary font */
     overflow-x: hidden;
   }
 }
 
-/* hide scrollabar */
-
+/* hide scrollbar */
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -136,4 +138,13 @@
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+/* Custom utility classes for fonts */
+.font-inter {
+  font-family: "Inter", sans-serif;
+}
+
+.font-opensans {
+  font-family: "Open Sans", sans-serif;
 }
