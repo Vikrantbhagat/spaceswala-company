@@ -1,319 +1,827 @@
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Star, Phone, Mail, Clock, Calendar, MapPin, CheckCircle } from "lucide-react"; 
-import properties from "./PropertiesData"; // Import your data here
+import {
+  Star,
+  Phone,
+  Mail,
+  Clock,
+  Calendar,
+  MapPin,
+  CheckCircle,
+  ArrowLeft,
+  Share2,
+  Heart,
+  Ruler,
+  Building,
+  Car,
+  Wifi,
+  Dumbbell,
+  Camera,
+  Bath,
+  Bed,
+  Wind,
+  Shield,
+  Dog,
+  Coffee,
+  Printer,
+  Monitor,
+  Eye,
+  TrendingUp,
+  School,
+  ShoppingBag,
+  Train,
+  Bus,
+  Search,
+  Filter,
+  Menu,
+  ChevronRight,
+  Home,
+  Utensils,
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import properties from "./PropertiesData";
 
 const PropertyDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  // State to manage the active tab: 'details', 'overview', or 'amenities'
-  const [activeTab, setActiveTab] = useState("details"); 
+  const [activeTab, setActiveTab] = useState("overview");
+  const [selectedImage, setSelectedImage] = useState(0);
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [showContactForm, setShowContactForm] = useState(false);
 
   const property = properties.find((p) => p.id.toString() === id);
 
   if (!property) {
     return (
-      <div className="p-10 bg-white min-h-screen flex flex-col items-center justify-center">
-        <p className="text-2xl text-red-500 font-semibold">Property not found</p>
-        <button
-          onClick={() => navigate("/")}
-          className="mt-6 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
-        >
-          Back to Properties
-        </button>
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
+        <div className="text-center max-w-md">
+          <div className="w-20 h-20 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+            <Building className="w-10 h-10 text-white" />
+          </div>
+          <h2 className="text-3xl font-bold text-gray-900 mb-3">
+            Property Not Found
+          </h2>
+          <p className="text-gray-600 mb-8 text-lg">
+            We couldn't find the property you're looking for.
+          </p>
+          <button
+            onClick={() => navigate("/properties")}
+            className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl"
+          >
+            Browse All Properties
+          </button>
+        </div>
       </div>
     );
   }
 
-  // Helper function to render a detail row for the table
-  const DetailRow = ({ label, value }) => (
-    <div className="flex justify-between items-center py-3 border-b border-gray-100">
-      <span className="text-gray-500">{label}</span>
-      <span className="font-semibold text-gray-700">{value}</span>
-    </div>
-  );
-  
-  // --- Tab Content Components ---
+  // Enhanced amenities data
+  const propertyAmenities = [
+    { name: "Air Conditioning", icon: Wind, available: true },
+    { name: "Fitness Center", icon: Dumbbell, available: true },
+    { name: "Swimming Pool", icon: "🏊", available: true },
+    { name: "Parking", icon: Car, available: true },
+    { name: "Pet Friendly", icon: Dog, available: true },
+    { name: "High-Speed WiFi", icon: Wifi, available: true },
+    { name: "Business Center", icon: Printer, available: false },
+    { name: "Coffee Bar", icon: Coffee, available: false },
+    { name: "24/7 Security", icon: Shield, available: true },
+    { name: "Package Service", icon: "📦", available: true },
+    { name: "Concierge", icon: "🎩", available: true },
+    { name: "Rooftop Terrace", icon: "🏙️", available: true },
+  ];
 
-  const DetailsContent = () => (
-    <>
-      <h2 className="text-2xl font-bold mb-4 text-gray-800">Overview</h2>
-      <p className="text-gray-600 leading-relaxed mb-6">
-        {property.overview.description}
-      </p>
-      
-      <h2 className="text-2xl font-bold mb-4 text-gray-800">Property Details</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
-        {/* Basic Details */}
-        <div>
-          <h3 className="text-lg font-semibold mt-4 mb-2">Basic Information</h3>
-          <DetailRow label="Type" value={property.details.type} />
-          <DetailRow label="Floor" value={property.details.floor} />
-          <DetailRow label="Furnishing" value={property.details.furnishing} />
-          <DetailRow label="Facing" value={property.details.facing} />
-          <DetailRow label="Overlooking" value={property.details.overlooking} />
-        </div>
-        
-        {/* Area and Status Details */}
-        <div>
-          <h3 className="text-lg font-semibold mt-4 mb-2">Area & Status</h3>
-          <DetailRow label="Super Area" value={property.details.superArea} />
-          <DetailRow label="Carpet Area" value={property.details.carpetArea} />
-          <DetailRow label="Status" value={property.details.status} />
-          <DetailRow label="Possession" value={property.details.possession} />
-          <DetailRow label="Transaction" value={property.details.transactionType} />
-        </div>
-      </div>
-    </>
-  );
+  const unitAmenities = [
+    { name: "Hardwood Floors", available: true },
+    { name: "Walk-in Closet", available: true },
+    { name: "Granite Countertops", available: true },
+    { name: "Stainless Steel Appliances", available: true },
+    { name: "In-Unit Washer/Dryer", available: true },
+    { name: "Balcony/Patio", available: true },
+    { name: "Dishwasher", available: true },
+    { name: "Central Air", available: true },
+    { name: "Smart Home Features", available: true },
+    { name: "Energy Efficient", available: true },
+  ];
+
+  // Enhanced nearby places data
+  const nearbyPlaces = [
+    {
+      name: "Supermarket",
+      distance: "0.5 miles",
+      icon: ShoppingBag,
+      walkTime: "10 min",
+    },
+    {
+      name: "Elementary School",
+      distance: "0.8 miles",
+      icon: School,
+      walkTime: "15 min",
+    },
+    {
+      name: "Metro Station",
+      distance: "0.3 miles",
+      icon: Train,
+      walkTime: "6 min",
+    },
+    { name: "Bus Stop", distance: "0.1 miles", icon: Bus, walkTime: "2 min" },
+    {
+      name: "Shopping Center",
+      distance: "1.2 miles",
+      icon: ShoppingBag,
+      walkTime: "25 min",
+    },
+    {
+      name: "Hospital",
+      distance: "2.5 miles",
+      icon: "🏥",
+      walkTime: "8 min drive",
+    },
+    {
+      name: "Restaurants",
+      distance: "0.2 miles",
+      icon: Utensils,
+      walkTime: "4 min",
+    },
+    { name: "Park", distance: "0.4 miles", icon: "🌳", walkTime: "8 min" },
+  ];
+
+  // Similar properties
+  const similarProperties = properties
+    .filter(
+      (p) => p.id !== property.id && p.details.type === property.details.type
+    )
+    .slice(0, 4);
 
   const OverviewContent = () => (
-    <>
-      <h2 className="text-2xl font-bold mb-4 text-gray-800">Detailed Overview</h2>
-      <p className="text-gray-600 leading-relaxed mb-6">
-        {/* Using the short description for a fallback for demonstration */}
-        {property.overview.longDescription || property.overview.description}
-      </p>
-      <p className="text-gray-600 leading-relaxed">
-        This section provides comprehensive details about the locality, development history, and architectural highlights of the property.
-      </p>
+    <div className="space-y-8">
+      {/* Property Description */}
+      <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+        <h3 className="text-2xl font-bold text-gray-900 mb-6">
+          About This Property
+        </h3>
+        <p className="text-gray-700 leading-relaxed text-lg mb-6">
+          {property.overview.description}
+        </p>
+        {property.overview.longDescription && (
+          <p className="text-gray-700 leading-relaxed">
+            {property.overview.longDescription}
+          </p>
+        )}
+      </div>
+
+      {/* Key Features */}
       {property.overview.keyPoints && (
-        <ul className="mt-4 space-y-2 text-gray-700 list-disc pl-5">
-          {property.overview.keyPoints.map((point, index) => (
-            <li key={index}>{point}</li>
-          ))}
-        </ul>
+        <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+          <h4 className="text-xl font-semibold text-gray-900 mb-6">
+            Key Features
+          </h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {property.overview.keyPoints.map((point, index) => (
+              <div
+                key={index}
+                className="flex items-center gap-4 p-4 bg-gradient-to-r from-red-50 to-white rounded-xl border border-red-100"
+              >
+                <div className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center flex-shrink-0">
+                  <CheckCircle className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-gray-800 font-medium">{point}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
-    </>
+
+      {/* Property Details Grid */}
+      <div className="bg-gradient-to-br from-red-500 to-red-600 rounded-2xl p-8 text-white">
+        <h4 className="text-2xl font-bold mb-8">Property Details</h4>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="text-center">
+            <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <Bed className="w-8 h-8" />
+            </div>
+            <div className="text-3xl font-bold">
+              {property.details.bhk || "N/A"}
+            </div>
+            <div className="text-red-100">Beds</div>
+          </div>
+          <div className="text-center">
+            <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <Bath className="w-8 h-8" />
+            </div>
+            <div className="text-3xl font-bold">
+              {property.details.baths || "N/A"}
+            </div>
+            <div className="text-red-100">Baths</div>
+          </div>
+          <div className="text-center">
+            <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <Ruler className="w-8 h-8" />
+            </div>
+            <div className="text-3xl font-bold">
+              {property.details.superArea}
+            </div>
+            <div className="text-red-100">Sq Ft</div>
+          </div>
+          <div className="text-center">
+            <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <Building className="w-8 h-8" />
+            </div>
+            <div className="text-3xl font-bold">{property.details.floor}</div>
+            <div className="text-red-100">Floor</div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 
-  const AmenitiesContent = () => {
-    // Static list of amenities as requested
-    const staticAmenities = [
-      "Swimming Pool", "Gymnasium", "Parking", "Power Backup", 
-      "Children's Play Area", "Security", "Lift", "Club House", 
-      "Gas Pipeline"
-    ];
-
-    return (
-      <>
-        <h2 className="text-2xl font-bold mb-4 text-gray-800">Premium Amenities</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-          {staticAmenities.map((amenity, index) => (
-            <div key={index} className="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg">
-              {/* Using CheckCircle icon for the list item */}
-              <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-              <span className="text-gray-700 font-medium">{amenity}</span>
+  const AmenitiesContent = () => (
+    <div className="space-y-8">
+      {/* Property Amenities */}
+      <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+        <h3 className="text-2xl font-bold text-gray-900 mb-8">
+          Community Amenities
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {propertyAmenities.map((amenity, index) => (
+            <div
+              key={index}
+              className={`flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-300 ${
+                amenity.available
+                  ? "border-green-200 bg-green-50 hover:border-green-300 hover:bg-green-100"
+                  : "border-gray-200 bg-gray-50 opacity-60"
+              }`}
+            >
+              {typeof amenity.icon === "string" ? (
+                <span className="text-2xl">{amenity.icon}</span>
+              ) : (
+                <amenity.icon className="w-6 h-6 text-gray-600" />
+              )}
+              <span
+                className={`font-medium flex-1 ${
+                  amenity.available ? "text-gray-900" : "text-gray-500"
+                }`}
+              >
+                {amenity.name}
+              </span>
+              {!amenity.available && (
+                <span className="text-xs font-semibold text-red-500 px-2 py-1 bg-red-100 rounded-full">
+                  Coming Soon
+                </span>
+              )}
             </div>
           ))}
         </div>
-      </>
-    );
-  };
+      </div>
+
+      {/* Unit Amenities */}
+      <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+        <h3 className="text-2xl font-bold text-gray-900 mb-8">
+          Unit Amenities
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {unitAmenities.map((amenity, index) => (
+            <div
+              key={index}
+              className="flex items-center gap-4 p-4 rounded-xl border-2 border-green-200 bg-green-50 hover:border-green-300 hover:bg-green-100 transition-all duration-300"
+            >
+              <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                <CheckCircle className="w-4 h-4 text-white" />
+              </div>
+              <span className="font-medium text-gray-900">{amenity.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  const LocationContent = () => (
+    <div className="space-y-8">
+      <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+        <h3 className="text-2xl font-bold text-gray-900 mb-8">
+          Location & Neighborhood
+        </h3>
+
+        {/* Location Header */}
+        <div className="flex items-start gap-4 mb-8 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-200">
+          <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+            <MapPin className="w-6 h-6 text-white" />
+          </div>
+          <div>
+            <h4 className="font-semibold text-gray-900 text-xl mb-2">
+              {property.location}
+            </h4>
+            <p className="text-gray-600">
+              Prime location in one of the most sought-after neighborhoods with
+              excellent connectivity, amenities, and vibrant community life.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Nearby Places */}
+          <div>
+            <h5 className="font-semibold text-gray-900 text-lg mb-6 flex items-center gap-2">
+              <ShoppingBag className="w-5 h-5 text-red-500" />
+              What's Nearby
+            </h5>
+            <div className="space-y-3">
+              {nearbyPlaces.map((place, index) => (
+                <div
+                  key={index}
+                  className="flex items-center justify-between p-4 bg-gray-50 hover:bg-white rounded-xl border border-gray-200 transition-all duration-300 hover:shadow-sm"
+                >
+                  <div className="flex items-center gap-3">
+                    {typeof place.icon === "string" ? (
+                      <span className="text-2xl">{place.icon}</span>
+                    ) : (
+                      <place.icon className="w-5 h-5 text-gray-600" />
+                    )}
+                    <div>
+                      <span className="font-medium text-gray-900 block">
+                        {place.name}
+                      </span>
+                      <span className="text-sm text-gray-500">
+                        {place.walkTime} walk
+                      </span>
+                    </div>
+                  </div>
+                  <span className="text-sm font-semibold text-gray-900 bg-white px-3 py-1 rounded-full border">
+                    {place.distance}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Transportation */}
+          <div>
+            <h5 className="font-semibold text-gray-900 text-lg mb-6 flex items-center gap-2">
+              <Train className="w-5 h-5 text-red-500" />
+              Transportation
+            </h5>
+            <div className="space-y-4">
+              <div className="p-5 bg-white rounded-xl border border-gray-200 hover:shadow-sm transition-all duration-300">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                    <Train className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <span className="font-semibold text-gray-900 block">
+                      Metro Station
+                    </span>
+                    <span className="text-sm text-gray-500">
+                      Blue Line • Downtown Express
+                    </span>
+                  </div>
+                </div>
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-gray-600">0.3 miles • 6 min walk</span>
+                  <span className="font-medium text-green-600">
+                    Every 5-8 min
+                  </span>
+                </div>
+              </div>
+              <div className="p-5 bg-white rounded-xl border border-gray-200 hover:shadow-sm transition-all duration-300">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+                    <Bus className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <span className="font-semibold text-gray-900 block">
+                      Bus Stop
+                    </span>
+                    <span className="text-sm text-gray-500">
+                      Routes 12, 45, 78
+                    </span>
+                  </div>
+                </div>
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-gray-600">0.1 miles • 2 min walk</span>
+                  <span className="font-medium text-green-600">
+                    Every 10-15 min
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 
   const renderTabContent = () => {
     switch (activeTab) {
-      case "details":
-        return <DetailsContent />;
       case "overview":
         return <OverviewContent />;
       case "amenities":
         return <AmenitiesContent />;
+      case "location":
+        return <LocationContent />;
       default:
-        return <DetailsContent />;
+        return <OverviewContent />;
     }
   };
 
-  // Helper for tab button styles
-  const getTabClasses = (tabName) => 
-    `py-2 px-1 text-base font-bold transition ${
-      activeTab === tabName
-        ? 'text-blue-600 border-b-2 border-blue-600'
-        : 'text-gray-500 hover:text-gray-700 border-b-2 border-transparent font-medium'
-    }`;
-
-
   return (
-    <div className="p-6 bg-gray-100 min-h-screen">
-      <div className="max-w-7xl mx-auto">
-        
-        {/* Back Button */}
-        <button
-            onClick={() => navigate(-1)}
-            className="mb-4 text-blue-600 font-semibold flex items-center hover:text-blue-800 transition"
-        >
-          <span className="text-2xl font-light mr-1">←</span> Back to all properties
-        </button>
-
-        {/* Main Layout: Property Info (2/3 width) and Sidebar (1/3 width) */}
-        <div className="flex flex-col lg:flex-row gap-6">
-
-          {/* Left Column: Images, Description, and Details */}
-          <div className="flex-1 lg:w-2/3 space-y-6">
-            
-            {/* Header Block */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h1 className="text-3xl font-extrabold text-gray-800">{property.title}</h1>
-                  <p className="text-lg text-gray-500 flex items-center gap-2 mt-1">
-                    <MapPin className="w-4 h-4 text-blue-500" /> {property.location}
-                  </p>
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+      {/* Enhanced Top Navigation Bar */}
+      <nav className="bg-white shadow-lg border-b border-gray-200 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            <div className="flex items-center gap-8">
+              <div className="text-red-600 font-bold text-2xl flex items-center gap-2">
+                <div className="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center">
+                  <Home className="w-4 h-4 text-white" />
                 </div>
-                <p className="text-4xl font-extrabold text-blue-600">
-                  {property.price}
-                </p>
+                EstatePro
               </div>
-            </div>
-
-            {/* Images Gallery */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              {property.images.map((img, index) => (
-                <img
-                  key={index}
-                  src={img}
-                  alt={`${property.title} ${index + 1}`}
-                  className="w-full h-56 object-cover rounded-xl shadow-md"
-                />
-              ))}
-            </div>
-
-            {/* Details and Overview Section - TABBED CONTENT */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              
-              {/* Tab Navigation */}
-              <div className="border-b border-gray-200 mb-6">
-                <nav className="flex space-x-8" aria-label="Tabs">
-                  <button 
-                    onClick={() => setActiveTab("details")} 
-                    className={getTabClasses("details")}
-                  >
-                    Details
-                  </button>
-                  <button 
-                    onClick={() => setActiveTab("overview")} 
-                    className={getTabClasses("overview")}
-                  >
-                    Overview
-                  </button>
-                  <button 
-                    onClick={() => setActiveTab("amenities")} 
-                    className={getTabClasses("amenities")}
-                  >
-                    Amenities
-                  </button>
-                </nav>
-              </div>
-
-              {/* RENDER ACTIVE TAB CONTENT */}
-              {renderTabContent()}
-
-            </div>
-          </div>
-
-          {/* Right Column: Agent, Schedule, Loan Calculator (Sidebar) */}
-          <div className="lg:w-1/3 space-y-6">
-
-            {/* Contact Agent Card (Matching screenshot) */}
-            <div className="bg-white rounded-xl shadow-lg p-6 border-t-4 border-blue-600">
-              <h2 className="text-xl font-bold mb-4 text-gray-800">Contact Agent</h2>
-              <div className="flex items-center space-x-4 mb-4">
-                <img 
-                  src="https://i.imgur.com/eBf7qQz.png" // Placeholder for Agent Avatar
-                  alt={property.agent.name} 
-                  className="w-16 h-16 rounded-full object-cover border-4 border-gray-100" 
-                />
-                <div>
-                  <p className="text-lg font-bold text-gray-800">{property.agent.name}</p>
-                  <p className="text-sm text-gray-500">{property.agent.specialTag}</p>
-                  <div className="flex items-center text-yellow-500 text-sm mt-1">
-                    <div className="flex">{Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className={`w-4 h-4 ${i < Math.floor(property.agent.rating) ? 'fill-yellow-500' : 'stroke-yellow-500'}`} />
-                    ))}</div>
-                    <span className="ml-2 text-gray-600 text-xs">({property.agent.reviews} reviews)</span>
-                  </div>
-                </div>
-              </div>
-              <button className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold flex items-center justify-center space-x-2 mb-2 hover:bg-blue-700 transition">
-                <Phone className="w-5 h-5" />
-                <span>{property.agent.phone}</span>
-              </button>
-              <button className="w-full bg-blue-50 text-blue-600 py-3 rounded-lg font-semibold flex items-center justify-center space-x-2 border border-blue-200 hover:bg-blue-100 transition">
-                <Mail className="w-5 h-5" />
-                <span>{property.agent.email}</span>
-              </button>
-            </div>
-
-            {/* Schedule a Visit Card (Matching screenshot) */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h2 className="text-xl font-bold mb-4 text-gray-800">Schedule a Visit</h2>
-              <div className="space-y-4">
-                <div className="relative">
-                  <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input
-                    type="date"
-                    className="w-full p-3 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700"
-                  />
-                </div>
-                <div className="relative">
-                  <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <select className="w-full p-3 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none text-gray-700">
-                    <option>Select a Time</option>
-                    <option>10:00 AM - 11:00 AM</option>
-                    <option>02:00 PM - 03:00 PM</option>
-                  </select>
-                </div>
-                <button className="w-full bg-green-600 text-white py-3 rounded-lg font-semibold mt-2 hover:bg-green-700 transition">
-                  Schedule Visit
+              <div className="hidden md:flex items-center space-x-8">
+                <button className="text-gray-700 hover:text-red-600 transition-colors font-medium flex items-center gap-1">
+                  Rent <ChevronRight className="w-4 h-4" />
+                </button>
+                <button className="text-gray-700 hover:text-red-600 transition-colors font-medium flex items-center gap-1">
+                  Buy <ChevronRight className="w-4 h-4" />
+                </button>
+                <button className="text-gray-700 hover:text-red-600 transition-colors font-medium">
+                  Sell
+                </button>
+                <button className="text-gray-700 hover:text-red-600 transition-colors font-medium">
+                  Agents
                 </button>
               </div>
             </div>
-
-            {/* Home Loan Calculator Card (Matching screenshot) */}
-            {property.details.loanAmount && (
-                <div className="bg-white rounded-xl shadow-lg p-6">
-                    <h2 className="text-xl font-bold mb-4 text-gray-800">Home Loan Calculator</h2>
-                    <div className="space-y-3">
-                      <div className="text-sm font-medium text-gray-600">Loan Amount (₹)</div>
-                      <input
-                          type="number"
-                          defaultValue={property.details.loanAmount}
-                          className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      />
-                      <div className="text-sm font-medium text-gray-600">Interest Rate (%)</div>
-                      <input
-                          type="number"
-                          defaultValue={property.details.interestRate}
-                          className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      />
-                      <div className="text-sm font-medium text-gray-600">Loan Tenure (Years)</div>
-                      <input
-                          type="number"
-                          defaultValue={property.details.loanTenure}
-                          className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      />
-                    </div>
-
-                    {/* Calculation Results */}
-                    <div className="mt-6 pt-4 border-t border-gray-200 space-y-3">
-                        <div className="flex justify-between items-center">
-                            <span className="text-lg font-semibold text-gray-700">Monthly EMI</span>
-                            <span className="text-xl font-extrabold text-blue-600">
-                                ₹{property.details.monthlyEMI?.toLocaleString('en-IN')}
-                            </span>
-                        </div>
-                        <div className="flex justify-between text-sm">
-                            <span className="text-gray-600">Total Interest Payable</span>
-                            <span className="font-semibold text-gray-700">
-                                ₹{property.details.totalInterestPayable?.toLocaleString('en-IN')}
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            )}
+            <div className="flex items-center space-x-4">
+              <button className="text-gray-700 hover:text-red-600 transition-colors p-2 rounded-lg hover:bg-gray-100">
+                <Search className="w-5 h-5" />
+              </button>
+              <button className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold px-6 py-2 rounded-lg transition-all duration-300 transform hover:-translate-y-0.5 shadow-md">
+                Sign In
+              </button>
+              <button className="md:hidden text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                <Menu className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </nav>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Enhanced Breadcrumb and Actions */}
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8">
+          <div className="flex items-center space-x-3 text-sm text-gray-600 mb-4 lg:mb-0">
+            <button
+              onClick={() => navigate(-1)}
+              className="flex items-center gap-2 text-gray-600 hover:text-red-600 transition-colors font-medium bg-white px-4 py-2 rounded-lg border border-gray-200 hover:border-red-200 hover:bg-red-50"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Search
+            </button>
+            <ChevronRight className="w-4 h-4 text-gray-400" />
+            <span className="text-gray-900 font-medium">
+              {property.location}
+            </span>
+          </div>
+          <div className="flex items-center space-x-3">
+            <button className="flex items-center gap-2 text-gray-600 hover:text-red-600 transition-colors font-medium bg-white px-4 py-2 rounded-lg border border-gray-200 hover:border-red-200 hover:bg-red-50">
+              <Share2 className="w-4 h-4" />
+              Share
+            </button>
+            <button
+              onClick={() => setIsFavorite(!isFavorite)}
+              className={`flex items-center gap-2 transition-colors font-medium px-4 py-2 rounded-lg border ${
+                isFavorite
+                  ? "text-red-600 border-red-200 bg-red-50"
+                  : "text-gray-600 border-gray-200 bg-white hover:text-red-600 hover:border-red-200 hover:bg-red-50"
+              }`}
+            >
+              <Heart
+                className={`w-4 h-4 ${isFavorite ? "fill-current" : ""}`}
+              />
+              Save
+            </button>
+            <button className="flex items-center gap-2 text-gray-600 hover:text-red-600 transition-colors font-medium bg-white px-4 py-2 rounded-lg border border-gray-200 hover:border-red-200 hover:bg-red-50">
+              <Eye className="w-4 h-4" />
+              Print
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* Main Content - Left Side */}
+          <div className="flex-1">
+            {/* Enhanced Image Gallery */}
+            <div className="mb-8">
+              <div className="relative rounded-2xl overflow-hidden bg-gray-100 shadow-xl">
+                <div className="aspect-w-16 aspect-h-9 h-96">
+                  <img
+                    src={property.images[selectedImage]}
+                    alt={property.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                {/* Image Navigation */}
+                <div className="absolute bottom-6 left-6 right-6">
+                  <div className="flex gap-3 overflow-x-auto pb-2">
+                    {property.images.map((img, index) => (
+                      <button
+                        key={index}
+                        onClick={() => setSelectedImage(index)}
+                        className={`flex-shrink-0 w-24 h-16 rounded-xl border-2 transition-all duration-300 ${
+                          selectedImage === index
+                            ? "border-white ring-3 ring-red-500 shadow-lg"
+                            : "border-white/80 hover:border-white hover:scale-105"
+                        }`}
+                      >
+                        <img
+                          src={img}
+                          alt=""
+                          className="w-full h-full object-cover rounded-lg"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Image Counter */}
+                <div className="absolute top-6 right-6 bg-black/80 text-white px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm">
+                  <Camera className="w-4 h-4 inline mr-2" />
+                  {selectedImage + 1} / {property.images.length}
+                </div>
+              </div>
+            </div>
+
+            {/* Enhanced Property Header */}
+            <div className="bg-white rounded-2xl shadow-lg p-8 mb-8 border border-gray-100">
+              <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-6">
+                <div className="flex-1">
+                  {/* Discover Your Perfect Property Section */}
+                  <div className="mb-6 pb-6 border-b border-gray-200">
+                    <h1 className="text-4xl font-bold text-gray-900 mb-3">
+                      {property.title}
+                    </h1>
+                    <div className="flex items-center gap-2 text-gray-600 mb-4">
+                      <MapPin className="w-5 h-5 text-red-500" />
+                      <span className="text-lg">{property.location}</span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {property.tags.map((tag, index) => (
+                        <span
+                          key={index}
+                          className="px-4 py-2 bg-gradient-to-r from-red-500 to-red-600 text-white text-sm font-semibold rounded-full shadow-md"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Property Description Preview */}
+                  <div className="pt-2">
+                    <p className="text-gray-700 leading-relaxed text-lg">
+                      {property.overview.description.substring(0, 120)}...
+                    </p>
+                  </div>
+                </div>
+
+                {/* Price Section - Reduced Size */}
+                <div className="text-right lg:text-center">
+                  <div className="text-4xl font-bold text-gray-900 mb-2">
+                    {property.price}
+                    {property.purpose === "Rent" && (
+                      <span className="text-lg font-normal text-gray-600 ml-2">
+                        /month
+                      </span>
+                    )}
+                  </div>
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600 bg-green-50 text-green-700 px-3 py-1 rounded-full font-medium inline-block">
+                      Available Now
+                    </div>
+                    <div className="text-sm font-semibold text-green-600">
+                      Ready to Move In
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Enhanced Tabs Navigation */}
+            <div className="bg-white rounded-2xl shadow-lg mb-8 border border-gray-100">
+              <nav className="flex space-x-8 px-8">
+                {[
+                  { id: "overview", label: "Overview", icon: Home },
+                  { id: "amenities", label: "Amenities", icon: Dumbbell },
+                  { id: "location", label: "Location", icon: MapPin },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`py-6 px-1 font-semibold border-b-2 transition-all duration-300 flex items-center gap-2 ${
+                      activeTab === tab.id
+                        ? "border-red-500 text-red-600"
+                        : "border-transparent text-gray-500 hover:text-gray-700"
+                    }`}
+                  >
+                    <tab.icon className="w-5 h-5" />
+                    {tab.label}
+                  </button>
+                ))}
+              </nav>
+            </div>
+
+            {/* Tab Content */}
+            <div className="mb-12">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {renderTabContent()}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Enhanced Similar Properties */}
+            {similarProperties.length > 0 && (
+              <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                <div className="flex items-center justify-between mb-8">
+                  <h3 className="text-2xl font-bold text-gray-900">
+                    Similar Properties
+                  </h3>
+                  <button className="text-red-600 font-semibold hover:text-red-700 transition-colors flex items-center gap-2">
+                    View All <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {similarProperties.map((similar) => (
+                    <div
+                      key={similar.id}
+                      className="border border-gray-200 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
+                      onClick={() => navigate(`/property/${similar.id}`)}
+                    >
+                      <div className="relative">
+                        <img
+                          src={similar.images[0]}
+                          alt={similar.title}
+                          className="w-full h-48 object-cover"
+                        />
+                        {/* Reduced price size in similar properties */}
+                        <div className="absolute top-4 right-4 bg-black/80 text-white px-3 py-1 rounded-full text-sm font-medium">
+                          {similar.price}
+                        </div>
+                      </div>
+                      <div className="p-6">
+                        <h4 className="font-bold text-gray-900 text-lg mb-2">
+                          {similar.title}
+                        </h4>
+                        <p className="text-gray-600 text-sm mb-4 flex items-center gap-1">
+                          <MapPin className="w-4 h-4" />
+                          {similar.location}
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-4 text-sm text-gray-600">
+                            <div className="flex items-center gap-1">
+                              <Bed className="w-4 h-4" />
+                              <span>{similar.details.bhk} bed</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Bath className="w-4 h-4" />
+                              <span>{similar.details.baths} bath</span>
+                            </div>
+                          </div>
+                          <div className="text-red-600 font-semibold hover:text-red-700 transition-colors flex items-center gap-1">
+                            View <ChevronRight className="w-4 h-4" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Enhanced Sidebar - Right Side */}
+          <div className="lg:w-96">
+            <div className="sticky top-8 space-y-6">
+              {/* Enhanced Contact Card */}
+              <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-20 h-20 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg">
+                    {property.agent.name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")}
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-gray-900 text-xl mb-1">
+                      {property.agent.name}
+                    </h4>
+                    <p className="text-gray-600 text-sm mb-2">
+                      {property.agent.specialTag}
+                    </p>
+                    <div className="flex items-center gap-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`w-4 h-4 ${
+                            i < Math.floor(property.agent.rating)
+                              ? "text-yellow-400 fill-current"
+                              : "text-gray-300"
+                          }`}
+                        />
+                      ))}
+                      <span className="text-sm text-gray-600 ml-2">
+                        ({property.agent.reviews} reviews)
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <button className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold py-4 rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl flex items-center justify-center gap-3">
+                    <Phone className="w-5 h-5" />
+                    Call {property.agent.phone}
+                  </button>
+                  <button className="w-full border-2 border-red-500 text-red-500 hover:bg-red-50 font-semibold py-4 rounded-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                    <Mail className="w-5 h-5" />
+                    Email Agent
+                  </button>
+                </div>
+              </div>
+
+              {/* Enhanced Schedule Tour */}
+              <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <h4 className="font-bold text-gray-900 text-xl mb-6 flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-red-500" />
+                  Schedule a Tour
+                </h4>
+                <div className="space-y-4">
+                  <div className="relative">
+                    <Calendar className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <input
+                      type="date"
+                      className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
+                    />
+                  </div>
+                  <div className="relative">
+                    <Clock className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <select className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300 appearance-none bg-white">
+                      <option>Select Time</option>
+                      <option>10:00 AM - 11:00 AM</option>
+                      <option>02:00 PM - 03:00 PM</option>
+                      <option>05:00 PM - 06:00 PM</option>
+                    </select>
+                  </div>
+                  <button className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold py-4 rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                    Schedule Tour
+                  </button>
+                </div>
+              </div>
+
+              {/* Enhanced Quick Facts */}
+              <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                <h4 className="font-bold text-gray-900 text-xl mb-6">
+                  Property Facts
+                </h4>
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center py-3 border-b border-gray-100">
+                    <span className="text-gray-600">Property Type</span>
+                    <span className="font-semibold text-gray-900 bg-gray-100 px-3 py-1 rounded-full">
+                      {property.details.type}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-3 border-b border-gray-100">
+                    <span className="text-gray-600">Furnishing</span>
+                    <span className="font-semibold text-gray-900 bg-gray-100 px-3 py-1 rounded-full">
+                      {property.details.furnishing}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-3 border-b border-gray-100">
+                    <span className="text-gray-600">Floor Level</span>
+                    <span className="font-semibold text-gray-900 bg-gray-100 px-3 py-1 rounded-full">
+                      {property.details.floor}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center py-3">
+                    <span className="text-gray-600">Availability</span>
+                    <span className="font-semibold text-green-600 bg-green-50 px-3 py-1 rounded-full">
+                      Immediate
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
   );
 };
