@@ -1,16 +1,11 @@
 import React, { useState } from "react";
-import {
-  Facebook,
-  Twitter,
-  Instagram,
-  Linkedin,
-  MapPin,
-  Mail,
-  Phone,
-} from "lucide-react";
+import { Facebook, Instagram, Linkedin, MapPin, Mail, Phone } from "lucide-react";
 import { motion } from "framer-motion";
-import spaceswalalogo from "../assets/home/spaceswalalogo.png";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
+// Footer link data
 const footerData = {
   "REAL ESTATE": [
     "Flats in Mumbai",
@@ -83,6 +78,42 @@ const footerData = {
   ],
 };
 
+// Updated city images with HD building photos
+const cityImages = [
+  {
+    name: "Pune",
+    image:
+      "https://images.pexels.com/photos/2087362/pexels-photo-2087362.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260",
+  },
+  {
+  name: "Bangalore",
+  image: "https://images.pexels.com/photos/374870/pexels-photo-374870.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260"
+}
+,
+  {
+    name: "Hyderabad",
+    image:
+      "https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260",
+  },
+  {
+    name: "Mumbai",
+    image:
+      "https://images.pexels.com/photos/356830/pexels-photo-356830.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260",
+  },
+];
+
+// Slider settings
+const sliderSettings = {
+  dots: true,
+  infinite: true,
+  autoplay: true,
+  autoplaySpeed: 3000,
+  speed: 800,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  arrows: true,
+};
+
 const Footer = () => {
   const [activeSection, setActiveSection] = useState("REAL ESTATE");
   const mainColor = "text-teal-400";
@@ -101,60 +132,58 @@ const Footer = () => {
   return (
     <footer className="bg-[#121212] text-gray-300 pt-14 pb-8 font-sans">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        
-        {/* MAIN CONTENT - Two Sections */}
+        {/* MAIN CONTENT */}
         <div className="flex flex-col lg:flex-row gap-10 mb-10">
-          
-          {/* LEFT SECTION: Logo, Image Card & Contact */}
-{/* LEFT SECTION: Image Card & Contact */}
-<div className="w-full lg:w-2/5 flex flex-col items-start space-y-6">
-  
-  {/* Enlarged Image Card with Specific Size */}
-  <div className="w-full mb-6">
-    <div className="relative h-72 w-full overflow-hidden shadow-2xl rounded-2xl bg-gradient-to-br from-gray-900 to-black">
-      <img
-        src="https://www.godrejproperties.com/_next/image?url=https%3A%2F%2Fgplwebsitecdnblob.blob.core.windows.net%2Fgodrej-cdn%2FFiles%2F4-godrej-the-club-at-the-trees-475-x675-VvBv6LjTIV1MWxYJmNL.webp&w=3840&q=75"
-        alt="Luxury Real Estate"
-        className="object-cover w-full h-full transform hover:scale-105 transition-transform duration-700"
-      />
+          {/* LEFT SECTION: Image Slider + Contact */}
+          <div className="w-full lg:w-2/5 flex flex-col items-start space-y-6">
+            {/* Image Slider */}
+            <div className="w-full mb-6">
+              <Slider {...sliderSettings}>
+                {cityImages.map((city, index) => (
+                  <div
+                    key={index}
+                    className="relative h-72 w-full overflow-hidden shadow-2xl rounded-2xl bg-gradient-to-br from-gray-900 to-black"
+                  >
+                    <img
+                      src={city.image}
+                      alt={city.name}
+                      className="object-cover w-full h-full transform hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent flex flex-col justify-end p-8">
+                      <h3 className="text-white font-serif text-3xl font-bold tracking-wide mb-2">
+                        {city.name}
+                      </h3>
+                      <p className="text-gray-300 text-base">
+                        Explore premium properties in {city.name}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </Slider>
+            </div>
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent flex flex-col justify-end p-8">
-        <h3 className="text-white font-serif text-3xl font-bold tracking-wide mb-2">
-          Find Your Dream Home
-        </h3>
-        <p className="text-gray-300 text-base">
-          Premium properties across India's top cities
-        </p>
-      </div>
-    </div>
-  </div>
-
-  {/* Contact Information with Fixed Width */}
-  <div className="space-y-5 w-full max-w-[400px]">
-    <h3 className="text-xl font-bold text-white mb-3">Get In Touch</h3>
-    <div className="space-y-3">
-      <p className="flex items-start text-sm text-gray-400">
-        <MapPin size={20} className={`${mainColor} mr-3 mt-0.5 flex-shrink-0`} />
-        Sai Plaza, Telco Road, Pimpri, Pune, Maharashtra 411018
-      </p>
-      <p className="flex items-center text-sm text-gray-400">
-        <Mail size={20} className={`${mainColor} mr-3 flex-shrink-0`} />
-        spaceswala@gmail.com
-      </p>
-      <p className="flex items-center text-sm text-gray-400">
-        <Phone size={20} className={`${mainColor} mr-3 flex-shrink-0`} />
-        9270033002, 7709222331
-      </p>
-    </div>
-  </div>
-</div>
-
-
+            {/* Contact Info */}
+            <div className="space-y-5 w-full max-w-[400px]">
+              <h3 className="text-xl font-bold text-white mb-3">Get In Touch</h3>
+              <div className="space-y-3">
+                <p className="flex items-start text-sm text-gray-400">
+                  <MapPin size={20} className={`${mainColor} mr-3 mt-0.5`} />
+                  Sai Plaza, Telco Road, Pimpri, Pune, Maharashtra 411018
+                </p>
+                <p className="flex items-center text-sm text-gray-400">
+                  <Mail size={20} className={`${mainColor} mr-3`} />
+                  spaceswala@gmail.com
+                </p>
+                <p className="flex items-center text-sm text-gray-400">
+                  <Phone size={20} className={`${mainColor} mr-3`} />
+                  9270033002, 7709222331
+                </p>
+              </div>
+            </div>
+          </div>
 
           {/* RIGHT SECTION: Navigation & Links */}
           <div className="w-full lg:w-3/5">
-            
             {/* Tabs Navigation */}
             <div className="border-b border-gray-700 pb-3 flex flex-wrap gap-x-4 gap-y-2">
               {Object.keys(footerData).map((section) => (
@@ -172,7 +201,7 @@ const Footer = () => {
               ))}
             </div>
 
-            {/* Dynamic Content Grid */}
+            {/* Dynamic Content */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
               {footerData[activeSection]?.map((item, i) => (
                 <motion.a
@@ -188,90 +217,111 @@ const Footer = () => {
 
             {/* Additional Links Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 pt-8 border-t border-gray-800">
-              
               {/* Quick Links */}
-             <div>
-  <h2 className="text-lg font-bold mb-3 text-white">Quick Links</h2>
-  <ul className="space-y-2 text-sm">
-    <li>
-      <a 
-        href="/about" 
-        className="hover:text-teal-400 transition-colors"
-      >
-        About Us
-      </a>
-    </li>
-    <li><a href="#careers" className="hover:text-teal-400 transition-colors">Careers</a></li>
-    <li><a href="#investors" className="hover:text-teal-400 transition-colors">Investor Relations</a></li>
-    <li><a href="#privacy" className="hover:text-teal-400 transition-colors">Privacy Policy</a></li>
-    <li><a href="#terms" className="hover:text-teal-400 transition-colors">Terms & Conditions</a></li>
-  </ul>
-</div>
-
-
-              {/* Partner & App Section */}
-              <div className="space-y-6">
-                {/* Partner Sites */}
-               <div>
-  <h2 className="text-lg font-bold mb-3 text-white">Partner Sites</h2>
-  <ul className="space-y-2 text-sm">
-    <li>
-      <a 
-        href="https://usystem.software" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        className="hover:text-teal-400 transition-colors"
-      >
-        U-Tech Software Solutions Pune
-      </a>
-    </li>
-    <li>
-      <a 
-        href="https://financesbazar.com" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        className="hover:text-teal-400 transition-colors"
-      >
-        FinancesBazar.com
-      </a>
-    </li>
-  </ul>
-</div>
-
-
-                {/* App Download */}
-               <div className="flex flex-col items-start">
-  <h2 className="text-lg font-bold mb-2 text-white">Get the App</h2>
-  <p className="text-gray-300 text-sm mb-2">
-    Download our app for the best experience
-  </p>
-  <div className="flex flex-col sm:flex-row sm:space-x-2 space-y-2 sm:space-y-0">
-    <img
-      src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-      alt="Google Play"
-      className="h-12 w-auto cursor-pointer hover:scale-105 transition-transform"
-    />
-    {/* Optional: App Store badge */}
-    {/* <img
-      src="https://upload.wikimedia.org/wikipedia/commons/3/31/Download_on_the_App_Store_Badge.svg"
-      alt="App Store"
-      className="h-12 w-auto cursor-pointer hover:scale-105 transition-transform"
-    /> */}
-  </div>
-</div>
-
+              <div>
+                <h2 className="text-lg font-bold mb-3 text-white">Quick Links</h2>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <a href="/about" className="hover:text-teal-400 transition-colors">
+                      About Us
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#careers" className="hover:text-teal-400 transition-colors">
+                      Careers
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#investors" className="hover:text-teal-400 transition-colors">
+                      Investor Relations
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#privacy" className="hover:text-teal-400 transition-colors">
+                      Privacy Policy
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#terms" className="hover:text-teal-400 transition-colors">
+                      Terms & Conditions
+                    </a>
+                  </li>
+                </ul>
               </div>
 
-              {/* Social Media */}
+              {/* Partner Sites & App */}
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-lg font-bold mb-3 text-white">Partner Sites</h2>
+                  <ul className="space-y-2 text-sm">
+                    <li>
+                      <a
+                        href="https://usystem.software"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-teal-400 transition-colors"
+                      >
+                        U-Tech Software Solutions Pune
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://financesbazar.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-teal-400 transition-colors"
+                      >
+                        FinancesBazar.com
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="flex flex-col items-start">
+                  <h2 className="text-lg font-bold mb-2 text-white">Get the App</h2>
+                  <p className="text-gray-300 text-sm mb-2">
+                    Download our app for the best experience
+                  </p>
+                  <div className="flex flex-col sm:flex-row sm:space-x-1 space-y-1 sm:space-y-0">
+                    <img
+                      src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                      alt="Google Play"
+                      className="h-8 w-auto cursor-pointer hover:scale-105 transition-transform"
+                    />
+                    <img
+                      src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                      alt="App Store"
+                      className="h-8 w-auto cursor-pointer hover:scale-105 transition-transform"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Social Media & Newsletter */}
               <div>
                 <h2 className="text-lg font-bold mb-3 text-white">Follow Us</h2>
                 <div className="flex space-x-4 mb-4">
                   <a href="#" className="hover:text-teal-400 transition-colors">
                     <Facebook size={22} />
                   </a>
-                  <a href="#" className="hover:text-teal-400 transition-colors">
-                    <Twitter size={22} />
+
+                  {/* X (Twitter) icon */}
+                  <a
+                    href="#"
+                    className="hover:text-teal-400 transition-colors"
+                    aria-label="X (Twitter)"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path d="M18.244 2H21.5l-7.57 8.66L22 22h-6.51l-5.1-6.32L4.6 22H1.333l8.09-9.26L2 2h6.64l4.66 5.79L18.244 2zm-1.1 18h1.82L8.15 4h-1.9l10.89 16z" />
+                    </svg>
                   </a>
+
                   <a href="#" className="hover:text-teal-400 transition-colors">
                     <Instagram size={22} />
                   </a>
@@ -279,8 +329,7 @@ const Footer = () => {
                     <Linkedin size={22} />
                   </a>
                 </div>
-                
-                {/* Newsletter Signup */}
+
                 <div className="mt-4">
                   <h3 className="text-sm font-semibold text-white mb-2">Newsletter</h3>
                   <div className="flex">
@@ -303,7 +352,7 @@ const Footer = () => {
         <div className="mt-10 text-center text-xs text-gray-600 border-t border-gray-800 pt-5">
           © {new Date().getFullYear()}{" "}
           <span className="text-gray-300 font-semibold">
-            SpacesWala Technologies Pvt. Ltd.
+            Umbharkar Technologies Pvt. Ltd.
           </span>{" "}
           All Rights Reserved. | Site Map | Disclaimer
         </div>

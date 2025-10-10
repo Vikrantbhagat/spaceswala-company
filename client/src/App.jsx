@@ -24,6 +24,8 @@ import HomePage from "./components/Homesection/HomePage";
 import CustomerDashboard from "../src/views/Dashboard/customerpanel/CustomerDashboard";
 import EnquiryForm from "./components/enquiryform/EnquiryForm";
 
+
+
 function App() {
   return (
     <HelmetProvider>
