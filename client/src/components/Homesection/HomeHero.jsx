@@ -94,6 +94,7 @@ const SlideOne = () => {
     { key: "buy", label: "Buy" },
     { key: "rent", label: "Rent" },
     { key: "sell", label: "Sell" },
+    { key: "investment", label: "invest" },
   ];
 
   return (
