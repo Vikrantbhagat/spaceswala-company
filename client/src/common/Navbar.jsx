@@ -1,13 +1,23 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate, useLocation } from "react-router-dom"; // Added useLocation for cleaner path check
-// Imported new icons: Search and Share2
-import { Home, Building2, Globe2, UserCircle, Search, Share2 } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
+import {
+  Home,
+  Building2,
+  Globe2,
+  UserCircle,
+  Search,
+  Share2,
+  Linkedin,
+  Facebook,
+  Copy,
+} from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
 import spaceswalalogo from "../assets/home/spaceswalalogo.png";
 import Sidebar from "./Sidebar";
 
-// Custom Hamburger Icon Component (Kept as is)
 const HamburgerIcon = ({ size = 28, className = "" }) => {
-  const lineClass = "bg-gray-700 group-hover:bg-blue-600";
+  const lineClass = "bg-white group-hover:bg-blue-300";
   const transitionClass = "transition-colors duration-300";
 
   return (
@@ -15,91 +25,61 @@ const HamburgerIcon = ({ size = 28, className = "" }) => {
       className={`flex flex-col items-end justify-center space-y-1 ${className}`}
       style={{ width: size * 0.7, height: size * 0.55 }}
     >
-      {/* Top Line (Full width) */}
-      <span
-        className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}
-      ></span>
-
-      {/* Middle Line (Half width) */}
-      <span
-        className={`w-1/2 h-0.5 rounded ${lineClass} ${transitionClass}`}
-      ></span>
-
-      {/* Bottom Line (Full width) */}
-      <span
-        className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}
-      ></span>
+      <span className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}></span>
+      <span className={`w-1/2 h-0.5 rounded ${lineClass} ${transitionClass}`}></span>
+      <span className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}></span>
     </div>
   );
 };
 
 function Navbar() {
   const navigate = useNavigate();
-  const location = useLocation(); // Get current path for dark background check
+  const location = useLocation();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [showShareMenu, setShowShareMenu] = useState(false);
 
-  // A higher scroll threshold makes the transparency last longer at the top.
-  const SCROLL_THRESHOLD = 50; 
-
+  const SCROLL_THRESHOLD = 50;
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > SCROLL_THRESHOLD);
-    
-    // Initial check in case the user reloads partway down the page
-    handleScroll(); 
-    
+    handleScroll();
     document.addEventListener("scroll", handleScroll);
     return () => document.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Utility Function for new button clicks
-  const handleSearchClick = () => {
-    console.log("Search button clicked!");
-    navigate("/search");
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    alert("✅ Link Copied!");
   };
 
-  const handleShareClick = () => {
-    console.log("Share button clicked!");
-    // Check if the Web Share API is available
-    if (navigator.share) {
-      navigator.share({
-        title: 'SpacesWala',
-        url: window.location.href,
-      }).catch((error) => console.error('Error sharing:', error));
-    } else {
-      // Fallback for browsers that don't support the Web Share API
-      alert(`Share this link: ${window.location.href}`);
-    }
-  };
+  const handleSearchClick = () => navigate("/search");
+  const handleShareClick = () => setShowShareMenu(!showShareMenu);
 
+  const UtilityButton = ({
+    icon: Icon,
+    onClick,
+    label,
+    sizeClass = "w-10 h-10",
+    iconSize = 20,
+  }) => (
+    <button
+      className={`flex items-center justify-center ${sizeClass} rounded-full transition-all duration-300 group hover:scale-110`}
+      onClick={onClick}
+      title={label}
+    >
+      <Icon
+        size={iconSize}
+        className="text-white group-hover:text-blue-300 transition-colors duration-300"
+      />
+    </button>
+  );
 
-  // --- Utility Button Component (Consolidated and simplified) ---
-  const UtilityButton = ({ icon: Icon, onClick, label, sizeClass = "w-10 h-10", iconSize = 20 }) => {
-    return (
-      <button
-        className={`flex items-center justify-center ${sizeClass} rounded-full bg-white shadow-md transition-all duration-300 group 
-                    hover:scale-110 hover:shadow-lg`}
-        onClick={onClick}
-        title={label}
-      >
-        <Icon 
-          size={iconSize} 
-          className="text-gray-700 group-hover:text-blue-600 transition-colors duration-300" 
-        />
-      </button>
-    );
-  };
-  // ------------------------------------
-
-  // --- Menu Item Component (Minor Refactor) ---
   const MenuItem = ({ to, icon: Icon, label }) => {
-    // Paths where the hero section is dark and the navbar needs light text
     const darkBackgroundPaths = ["/", "/services", "/aboutus"];
     const isOverDarkHero = !isScrolled && darkBackgroundPaths.includes(location.pathname);
-
-    const baseTextColor = isOverDarkHero ? "text-white" : "text-gray-900"; 
+    const baseTextColor = isOverDarkHero ? "text-white" : "text-gray-900";
     const hoverTextColor = isOverDarkHero ? "hover:text-blue-300" : "hover:text-blue-600";
     const iconColor = isOverDarkHero
       ? "text-white group-hover:text-blue-300"
@@ -112,10 +92,7 @@ function Navbar() {
         className={`relative flex items-center gap-2 px-3 py-1 font-medium text-base xl:text-lg transition-all duration-300 group font-inter 
           ${baseTextColor} ${hoverTextColor}`}
       >
-        <Icon
-          size={18}
-          className={`transition-colors duration-300 ${iconColor}`}
-        />
+        <Icon size={18} className={`transition-colors duration-300 ${iconColor}`} />
         <span
           className={`after:content-[''] after:absolute after:left-0 after:-bottom-1 
             after:w-0 after:h-[2px] ${underlineColor}
@@ -126,19 +103,15 @@ function Navbar() {
       </button>
     );
   };
-  // -------------------------------------------------------------------------
 
-  // --- Main Navbar Component Render ---
   return (
     <>
       <nav
         className={`flex items-center justify-between px-6 sm:px-10 h-20 fixed top-0 w-full z-50 transition-all duration-500 ease-in-out font-inter
         ${
           isScrolled
-            ? // SCROLLED STATE: Adds background, border, shadow, and the GLASS EFFECT (backdrop-blur-lg)
-              "bg-white/30 backdrop-blur-lg border-b border-gray-200 shadow-xl"
-            : // TOP STATE: Fully transparent
-              "bg-transparent"
+            ? "bg-white/30 backdrop-blur-lg border-b border-gray-200 shadow-xl"
+            : "bg-transparent"
         }`}
       >
         {/* Logo */}
@@ -146,55 +119,86 @@ function Navbar() {
           className="flex items-center space-x-2 transition-transform duration-300 hover:scale-[1.05] cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <img
-            src={spaceswalalogo}
-            alt="SpacesWala Logo"
-            className="h-20 sm:h-25"
-          />
+          <img src={spaceswalalogo} alt="SpacesWala Logo" className="h-20 sm:h-25" />
         </div>
 
-        {/* Desktop Menu + Enquire Button */}
-        <div
-          className="hidden lg:flex items-center space-x-8 font-semibold font-inter"
-        >
+        {/* Desktop Menu */}
+        <div className="hidden lg:flex items-center space-x-8 font-semibold font-inter">
           <MenuItem to="/" icon={Home} label="Home" />
           <MenuItem to="/properties" icon={Building2} label="Properties" />
           <MenuItem to="/services" icon={Globe2} label="Services" />
           <MenuItem to="/aboutus" icon={UserCircle} label="About" />
-
-          {/* Enquire Now Button */}
           <button
             onClick={() => navigate("/enquiry")}
             className="ml-6 relative px-6 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-base overflow-hidden group shadow-lg transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 hover:bg-blue-700 font-inter"
           >
             <span className="relative z-10 font-inter">Enquire Now</span>
-            {/* Thin white animated border */}
             <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>
           </button>
         </div>
 
-        {/* Utility Buttons (Search & Share) + Sidebar Toggle */}
-        <div className="flex items-center space-x-3"> 
-          
-          {/* Desktop/Mobile Utility Buttons */}
-          <div className="hidden sm:flex items-center space-x-3">
-            <UtilityButton icon={Search} onClick={handleSearchClick} label="Search" />
+        {/* Utility Buttons */}
+        <div className="flex items-center space-x-3 relative">
+          {/* Share Button */}
+          <div className="relative flex items-center">
             <UtilityButton icon={Share2} onClick={handleShareClick} label="Share Page" />
+
+            {/* Right-to-Left Slide-in Share Menu */}
+            <AnimatePresence>
+              {showShareMenu && (
+                <motion.div
+                  initial={{ opacity: 0, x: 60, scale: 0.95 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: 60, scale: 0.95 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  className="absolute right-12 top-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-3 py-2 flex space-x-3 shadow-lg z-50"
+                >
+                  <a
+                    href={`https://www.linkedin.com/shareArticle?url=${window.location.href}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Linkedin size={20} className="text-white hover:text-blue-400 cursor-pointer" />
+                  </a>
+                  <a
+                    href={`https://facebook.com/sharer/sharer.php?u=${window.location.href}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Facebook size={20} className="text-white hover:text-blue-400 cursor-pointer" />
+                  </a>
+                  <a
+                    href={`https://api.whatsapp.com/send?text=${window.location.href}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <FaWhatsapp size={20} className="text-white hover:text-green-400 cursor-pointer" />
+                  </a>
+                  <Copy
+                    size={20}
+                    onClick={handleCopyLink}
+                    className="text-white hover:text-blue-400 cursor-pointer"
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
-          {/* Universal Sidebar Toggle Button (using UtilityButton for consistency) */}
-          <UtilityButton 
-            icon={() => <HamburgerIcon size={28} className="lg:hidden" />} // Mobile size
-            onClick={toggleSidebar} 
-            label="Open Menu" 
-            sizeClass="w-12 h-12 lg:hidden" // Bigger size for mobile (w-12 h-12)
-            iconSize={28} // For general accessibility/size prop
+          <UtilityButton icon={Search} onClick={handleSearchClick} label="Search" />
+
+          {/* Sidebar Toggle */}
+          <UtilityButton
+            icon={() => <HamburgerIcon size={28} className="lg:hidden" />}
+            onClick={toggleSidebar}
+            label="Open Menu"
+            sizeClass="w-12 h-12 lg:hidden"
+            iconSize={28}
           />
-          <UtilityButton 
-            icon={() => <HamburgerIcon size={24} />} // Desktop size
-            onClick={toggleSidebar} 
-            label="Open Menu" 
-            sizeClass="w-10 h-10 hidden lg:flex" // Standard size for desktop (w-10 h-10)
+          <UtilityButton
+            icon={() => <HamburgerIcon size={24} />}
+            onClick={toggleSidebar}
+            label="Open Menu"
+            sizeClass="w-10 h-10 hidden lg:flex"
             iconSize={24}
           />
         </div>
@@ -202,7 +206,6 @@ function Navbar() {
 
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
-      {/* Button Animation Styles (Kept as is) */}
       <style jsx>{`
         @keyframes border-spin {
           0% {
@@ -221,7 +224,6 @@ function Navbar() {
             clip-path: inset(0 100% 0 0);
           }
         }
-
         .animate-border-spin {
           animation: border-spin 3s linear infinite;
         }
