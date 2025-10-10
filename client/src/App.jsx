@@ -25,6 +25,8 @@ import EnquiryForm from "./components/enquiryform/EnquiryForm";
 // ✅ Import your favicon / OG image locally
 import faviconImg from "./assets/home/spaceswalalogo.png"; // adjust path based on your project structure
 
+
+
 function App() {
   // Default meta
   const defaultMeta = {
