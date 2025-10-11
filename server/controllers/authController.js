@@ -1,11 +1,12 @@
-const User = require('../models/User');
-const generateToken = require('../utils/generateToken');
-const { OAuth2Client } = require('google-auth-library');
+const User = require("../models/User");
+const generateToken = require("../utils/generateToken");
+const { OAuth2Client } = require("google-auth-library");
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 const registerUser = async (req, res) => {
   try {
-    const { name, email, password, phoneNumber, role, location, profilePic } = req.body;
+    const { name, email, password, phoneNumber, role, location, profilePic } =
+      req.body;
 
     const userExists = await User.findOne({ email });
     if (userExists) {
@@ -17,9 +18,10 @@ const registerUser = async (req, res) => {
       email,
       password,
       phoneNumber,
-      role: role || "user",
+      role: role || "customer",
       location,
-      profilePic: profilePic || "https://cdn-icons-png.flaticon.com/512/149/149071.png"
+      profilePic:
+        profilePic || "https://cdn-icons-png.flaticon.com/512/149/149071.png",
     });
 
     if (user) {
@@ -48,7 +50,7 @@ const loginUser = async (req, res) => {
 
   try {
     const user = await User.findOne({ email });
-    console.log('User from DB:', user);
+    console.log("User from DB:", user);
 
     if (user && (await user.matchPassword(password))) {
       res.json({
@@ -62,11 +64,11 @@ const loginUser = async (req, res) => {
         token: generateToken(user._id),
       });
     } else {
-      res.status(401).json({ message: 'Invalid email or password' });
+      res.status(401).json({ message: "Invalid email or password" });
     }
   } catch (err) {
-    console.error('Login Error:', err.message);
-    res.status(500).json({ message: 'Server error' });
+    console.error("Login Error:", err.message);
+    res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -78,13 +80,13 @@ const googleAuth = async (req, res) => {
     // }
     const { token } = req.body;
     if (!token) {
-      return res.status(400).json({ message: 'token is required' });
+      return res.status(400).json({ message: "token is required" });
     }
     // const idToken = token;
 
     // Verify ID token
     const ticket = await client.verifyIdToken({
-      idToken : token,
+      idToken: token,
       audience: process.env.VITE_GOOGLE_CLIENT_ID,
     });
 
@@ -93,7 +95,9 @@ const googleAuth = async (req, res) => {
     const { sub: googleId, email, name, picture, email_verified } = payload;
 
     if (!email || !email_verified) {
-      return res.status(400).json({ message: 'Google account email not verified' });
+      return res
+        .status(400)
+        .json({ message: "Google account email not verified" });
     }
 
     // Find existing user by email
@@ -103,15 +107,15 @@ const googleAuth = async (req, res) => {
       // Create new user. We set a random password (not used) and mark provider if you want
       const randomPassword = googleId + Math.random().toString(36).slice(2); // random fallback
       user = await User.create({
-        name: name || email.split('@')[0],
+        name: name || email.split("@")[0],
         email,
         password: randomPassword,
-        phoneNumber: '',            // optional — frontend can ask user to add later
+        phoneNumber: "", // optional — frontend can ask user to add later
         profilePic: picture || undefined,
-        role: 'customer',
+        role: "customer",
         // optional provider fields:
         googleId,
-        authProvider: 'google',
+        authProvider: "google",
       });
     } else {
       // Optionally update profilePic or googleId if missing
@@ -140,16 +144,14 @@ const googleAuth = async (req, res) => {
       token: generateToken(user._id),
     });
   } catch (err) {
-    console.error('Google Auth Error:', err);
-    return res.status(500).json({ message: 'Google sign-in failed' });
+    console.error("Google Auth Error:", err);
+    return res.status(500).json({ message: "Google sign-in failed" });
   }
 };
 
-
-
 const getUserProfile = async (req, res) => {
   try {
-    const user = await User.findById(req.user._id).select('-password'); // exclude password
+    const user = await User.findById(req.user._id).select("-password"); // exclude password
 
     if (user) {
       res.json({
@@ -163,11 +165,11 @@ const getUserProfile = async (req, res) => {
         savedProperties: user.savedProperties,
       });
     } else {
-      res.status(404).json({ message: 'User not found' });
+      res.status(404).json({ message: "User not found" });
     }
   } catch (err) {
-    console.error('Profile Error:', err.message);
-    res.status(500).json({ message: 'Server error' });
+    console.error("Profile Error:", err.message);
+    res.status(500).json({ message: "Server error" });
   }
 };
 
