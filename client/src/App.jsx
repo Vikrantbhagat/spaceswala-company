@@ -19,7 +19,7 @@ import NotFound from "./components/NotFound";
 import HomeFeature from "./components/Homesection/HomeFeature";
 import Homesidebar from "./components/Homesection/Homesidebar";
 import HomePage from "./components/Homesection/HomePage";
-import CustomerDashboard from "./views/Dashboard/customerpanel/CustomerDashboard";
+import CustomerDashboard from "./views/customerpanel/CustomerDashboard";
 import EnquiryForm from "./components/enquiryform/EnquiryForm";
 
 // ✅ Import your favicon / OG image locally
