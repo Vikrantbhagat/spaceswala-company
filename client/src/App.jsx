@@ -21,6 +21,11 @@ import Homesidebar from "./components/Homesection/Homesidebar";
 import HomePage from "./components/Homesection/HomePage";
 import CustomerDashboard from "./views/customerpanel/CustomerDashboard";
 import EnquiryForm from "./components/enquiryform/EnquiryForm";
+import Developer from "./components/packeges/Developer";
+import { FcBrokenLink } from "react-icons/fc";
+import DeveloperPage from "./components/packeges/Broker";
+import BrokerPage from "./components/packeges/Broker";
+import OwnerPage from "./components/packeges/Owener";
 
 // ✅ Import your favicon / OG image locally
 import faviconImg from "./assets/home/spaceswalalogo.png"; // adjust path based on your project structure
@@ -87,6 +92,9 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/customerdashboard" element={<CustomerDashboard />} />
           <Route path="/enquiry" element={<EnquiryForm />} />
+           <Route path="/developer" element={<Developer/>} />
+           <Route path="/broker" element={<BrokerPage/>} />
+           <Route path="/owner" element={<OwnerPage/>} />
         </Routes>
 
         <Footer />
