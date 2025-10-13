@@ -3,17 +3,12 @@ import React, { useState } from "react";
 // Helper component to render the action buttons based on the image
 const ActionButtons = () => (
   <div className="mt-6 pt-6 border-t border-gray-100 space-y-3">
-    {/* View Demo Product Link */}
     <button className="w-full text-indigo-600 text-sm font-medium hover:text-indigo-800 transition duration-150 py-1">
       View Demo Product
     </button>
-    
-    {/* Call Customer Support Button */}
     <button className="w-full border border-indigo-600 text-indigo-600 font-semibold py-2 rounded-lg hover:bg-indigo-50 transition duration-150">
       Call Customer Support
     </button>
-    
-    {/* Request More Info Button */}
     <button className="w-full bg-indigo-600 text-white font-semibold py-2 rounded-lg hover:bg-indigo-700 transition duration-150 shadow-md">
       Request More Info
     </button>
@@ -67,7 +62,6 @@ const brokerPackages = [
     ],
     tag: { label: "Starter", bgColor: "bg-gray-700" },
   },
-  // === Newly Added 4 Cards ===
   {
     title: "Audience Maximiser",
     borderColor: "border-yellow-500",
@@ -122,18 +116,21 @@ export default function BrokerPage() {
     <div className="bg-white min-h-screen text-gray-900 font-sans">
       {/* ===== Hero Section ===== */}
       <section
-        className="relative h-[60vh] bg-cover bg-center flex items-start justify-center pt-24"
+        className="relative h-[80vh] md:h-[90vh] lg:h-[100vh] bg-cover bg-center flex items-center justify-center"
         style={{
           backgroundImage:
             "url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1900&q=100')",
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/0"></div>
-        <div className="relative z-10 text-center px-4 md:px-8 mt-12">
-          <h5 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white drop-shadow-xl mb-3">
+        {/* Gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/0"></div>
+
+        {/* Centered text */}
+        <div className="relative z-10 text-center px-4 md:px-8 max-w-3xl">
+          <h5 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white drop-shadow-xl mb-4">
             List your Brokerage for Maximum Visibility
           </h5>
-          <p className="text-base md:text-lg text-gray-200 drop-shadow-md">
+          <p className="text-base md:text-lg lg:text-xl text-gray-200 drop-shadow-md">
             Explore our broker-focused ad products for best engagement
           </p>
         </div>
@@ -174,18 +171,14 @@ export default function BrokerPage() {
               Broker Packages & Features
             </h3>
 
-            {/* Grid for the 8 cards. Using grid-cols-4 for large screens, but 
-                dropping to grid-cols-2 for tablets, and grid-cols-1 for mobile. */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {brokerPackages.map((pkg, index) => (
                 <div
                   key={index}
-                  // Apply flex-col and justify-between to push the buttons to the bottom
                   className={`bg-white rounded-xl shadow-lg p-6 border-t-4 ${pkg.borderColor} flex flex-col justify-between`}
                 >
-                  {/* Content (Title, Tag, Features) */}
                   <div>
-                    {/* Header with Title and Tag */}
+                    {/* Header */}
                     <div className="flex justify-between items-center mb-4">
                       <div className="text-lg font-semibold">{pkg.title}</div>
                       <span
@@ -203,14 +196,12 @@ export default function BrokerPage() {
                     {/* Features List */}
                     <div className="text-gray-700 space-y-2 text-sm">
                       {pkg.features.map((feature, i) => (
-                        // Changed to use the checkmark bullet style for better visual appeal,
-                        // similar to the first image's intent (using a simple text bullet here).
                         <p key={i}>• {feature}</p>
                       ))}
                     </div>
                   </div>
 
-                  {/* Action Buttons Component is now correctly placed outside the feature list */}
+                  {/* Action Buttons */}
                   <ActionButtons />
                 </div>
               ))}
@@ -218,7 +209,7 @@ export default function BrokerPage() {
           </div>
         </section>
       )}
-      
+
       {/* ===== Developer Content ===== */}
       {activeTab === "developer" && (
         <section className="px-6 md:px-12 py-16">
