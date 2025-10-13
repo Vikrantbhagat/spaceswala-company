@@ -1,11 +1,12 @@
 // src/App.jsx
 import React from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom"; // <-- Import useLocation
 import { HelmetProvider, Helmet } from "react-helmet-async";
 
 import Navbar from "./common/Navbar";
 import Footer from "./common/Footer";
 
+// ... (All other imports remain the same)
 import Contactus from "./components/Contactus";
 import Properties from "./components/properties/Properties";
 import PropertyDetails from "./components/properties/PropertyDetails";
@@ -23,11 +24,13 @@ import HomePage from "./components/Homesection/HomePage";
 import CustomerDashboard from "./views/customerpanel/CustomerDashboard";
 import EnquiryForm from "./components/enquiryform/EnquiryForm";
 import BrokerPanel from "./views/brokerpanel/BrokerPanel";
+// Assuming you have an AdminPanel component:
+// import AdminPanel from "./views/adminpanel/AdminPanel"; // <-- Added placeholder for AdminPanel
 
 // ✅ Import your favicon / OG image locally
 import faviconImg from "./assets/home/spaceswalalogo.png";
 
-// 🔹 Protected Route Component
+// 🔹 Protected Route Component (No change needed here)
 const ProtectedRoute = ({ role, children }) => {
   const token = sessionStorage.getItem("token");
   const userRole = sessionStorage.getItem("role");
@@ -40,7 +43,7 @@ const ProtectedRoute = ({ role, children }) => {
     // Redirect to their dashboard if trying to access wrong route
     if (userRole === "broker") return <Navigate to="/brokerpanel" replace />;
     if (userRole === "customer") return <Navigate to="/customerdashboard" replace />;
-    if (userRole === "admin") return <Navigate to="/admin" replace />;
+    if (userRole === "admin") return <Navigate to="/adminpanel" replace />; // <-- Check admin panel route
     return <Navigate to="/" replace />;
   }
 
@@ -48,9 +51,25 @@ const ProtectedRoute = ({ role, children }) => {
 };
 
 function App() {
+  // 1. Get the current location object
+  const location = useLocation(); 
+
+  // 2. Define which paths should hide the Navbar/Footer (Dashboard/Panel routes)
+  const NO_NAV_FOOTER_PATHS = [
+    "/brokerpanel", 
+    "/customerdashboard", 
+    "/adminpanel",
+  ];
+
+  // 3. Check if the current path starts with any of the restricted paths
+  const shouldHideNavAndFooter = NO_NAV_FOOTER_PATHS.some(path => 
+    location.pathname.startsWith(path)
+  );
+
   // Default meta
   const defaultMeta = {
     title: "SpaceswalaS | Real Estate Platform",
+    // ... (rest of defaultMeta)
     description:
       "SpaceswalaS is your trusted real estate platform to buy, sell, rent, or lease properties with ease. Explore verified listings today!",
     url: "http://usystem.solutions",
@@ -62,6 +81,7 @@ function App() {
       <div>
         <Helmet>
           <link rel="icon" type="image/png" href={defaultMeta.image} />
+          {/* ... (rest of Helmet content) */}
           <title>{defaultMeta.title}</title>
           <meta name="description" content={defaultMeta.description} />
           <meta name="keywords" content="real estate, buy, sell, rent, lease, properties, broker" />
@@ -78,10 +98,11 @@ function App() {
           <meta name="twitter:image" content={defaultMeta.image} />
         </Helmet>
 
-        <Navbar />
+        {/* 4. Conditionally render Navbar */}
+        {!shouldHideNavAndFooter && <Navbar />}
 
         <Routes>
-          {/* Public Routes */}
+          {/* Public Routes (No Change) */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/contact" element={<Contactus />} />
@@ -97,9 +118,9 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/enquiry" element={<EnquiryForm />} />
 
-          {/* Protected Routes */}
+          {/* Protected Routes (Ensure paths are correct) */}
           <Route
-            path="/brokerpanel/*"
+            path="/brokerpanel/*" // Using /* to match sub-routes (e.g., /brokerpanel/listings)
             element={
               <ProtectedRoute role="broker">
                 <BrokerPanel />
@@ -114,12 +135,22 @@ function App() {
               </ProtectedRoute>
             }
           />
+          {/* 5. Added Admin Panel Route for completeness */}
+          {/* <Route
+            path="/adminpanel/*"
+            element={
+              <ProtectedRoute role="admin">
+                <AdminPanel />
+              </ProtectedRoute>
+            }
+          /> */}
 
           {/* Catch-all */}
           <Route path="*" element={<NotFound />} />
         </Routes>
 
-        <Footer />
+        {/* 6. Conditionally render Footer */}
+        {!shouldHideNavAndFooter && <Footer />}
       </div>
     </HelmetProvider>
   );

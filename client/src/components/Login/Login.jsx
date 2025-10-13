@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
 import spaceswalalogo from "../../assets/home/spaceswalalogo.png";
 import img1 from "../../assets/login/img1.png";
-import { loginUser, loginWithGoogleToken } from "../../Api/authService.js";
+import { loginUser, loginWithGoogleToken } from "../../Api/authService";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -19,54 +19,40 @@ export default function Login() {
     else navigate("/");
   };
 
-  // ✅ Manual Login
+  // ✅ Manual login
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       const response = await loginUser(form);
-
-      // Make sure response exists and has user + token
-      if (response && response.data && response.data.token && response.data.user) {
+      if (response?.data?.token && response.data.user) {
         const { token, user } = response.data;
-
-        sessionStorage.setItem("token", token);
+        sessionStorage.setItem("token", token); // store token
         sessionStorage.setItem("role", user.role);
-
-        alert("Login Successful!");
         redirectByRole(user.role);
       } else {
-        alert("Login failed: Invalid response from server");
+        alert("Login failed: Invalid server response");
       }
     } catch (err) {
-      console.error("Login Error:", err);
-      alert(err.response?.data?.message || "Login failed. Please try again.");
+      alert(err.response?.data?.message || "Login failed. Try again.");
     }
   };
 
-  // ✅ Google Login
+  // ✅ Google login
   const handleGoogleSuccess = async (credentialResponse) => {
     try {
       const { credential } = credentialResponse;
       const response = await loginWithGoogleToken(credential);
-
-      if (response && response.data && response.data.token && response.data.user) {
+      if (response?.data?.token && response.data.user) {
         const { token, user } = response.data;
         sessionStorage.setItem("token", token);
         sessionStorage.setItem("role", user.role);
-
-        alert("Google Sign-In Successful!");
         redirectByRole(user.role);
       } else {
-        alert("Google login failed: Invalid response from server");
+        alert("Google login failed: Invalid response");
       }
     } catch (err) {
-      console.error("Google login failed:", err);
-      alert("Google login failed. Please try again.");
+      alert("Google login failed. Try again.");
     }
-  };
-
-  const handleGoogleError = () => {
-    alert("Google login failed.");
   };
 
   return (
@@ -97,19 +83,11 @@ export default function Login() {
         {/* Right Form */}
         <div className="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
           <div className="flex justify-center mb-3">
-            <img
-              src={spaceswalalogo}
-              alt="Spaceswala Logo"
-              className="h-10"
-            />
+            <img src={spaceswalalogo} alt="Logo" className="h-10" />
           </div>
-
           <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mb-1 text-center">
             Welcome Back!
           </h2>
-          <p className="text-center text-gray-600 mb-5 text-base">
-            Seamlessly connect to your Spaceswala profile.
-          </p>
 
           {/* Manual Login */}
           <form onSubmit={handleSubmit} className="space-y-3">
@@ -133,7 +111,7 @@ export default function Login() {
             />
             <button
               type="submit"
-              className="w-full bg-teal-600 text-white py-2.5 rounded-lg mt-3 hover:bg-teal-700 transition"
+              className="w-full bg-teal-600 text-white py-2.5 rounded-lg hover:bg-teal-700 transition"
             >
               Login
             </button>
@@ -147,19 +125,9 @@ export default function Login() {
 
           <GoogleLogin
             onSuccess={handleGoogleSuccess}
-            onError={handleGoogleError}
+            onError={() => alert("Google login failed.")}
             useOneTap
           />
-
-          <p className="text-xs text-gray-600 text-center mt-3">
-            New to Spaceswala?{" "}
-            <span
-              onClick={() => navigate("/register")}
-              className="text-blue-600 font-bold cursor-pointer hover:underline"
-            >
-              Create an account
-            </span>
-          </p>
         </div>
       </div>
     </div>

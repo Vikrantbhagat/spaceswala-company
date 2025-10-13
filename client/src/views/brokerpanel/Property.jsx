@@ -1,43 +1,61 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import API from "../../Api/axiosConfig";
 
 const Property = () => {
-  const [propertiesData, setPropertiesData] = useState([]);
+  const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/properties") // your backend endpoint
-      .then((res) => res.json())
-      .then((data) => {
-        // since your backend already returns an array, no need for .data
-        setPropertiesData(data);
+    API.get("/properties")
+      .then((res) => {
+        setProperties(res.data);
         setLoading(false);
       })
       .catch((err) => {
         console.error("Failed to fetch properties:", err);
+        setError("Failed to load properties");
         setLoading(false);
       });
   }, []);
 
-  if (loading) return <p className="text-gray-600">Loading properties...</p>;
-  if (!propertiesData.length) return <p className="text-gray-600">No properties found.</p>;
+  if (loading) return <p className="text-gray-500">Loading properties...</p>;
+  if (error) return <p className="text-red-500">{error}</p>;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      {propertiesData.map((property) => (
-        <div
-          key={property._id}
-          className="bg-white shadow rounded p-4 hover:shadow-lg transition"
-        >
-          <img
-            src={(property.images && property.images[0]) || "https://via.placeholder.com/150"}
-            alt={property.title || "Property Image"}
-            className="w-full h-40 object-cover rounded mb-2"
-          />
-          <h3 className="font-bold text-lg mb-1">{property.title}</h3>
-          <p className="text-gray-700"><strong>Location:</strong> {property.location}</p>
-          <p className="text-teal-600 font-semibold"><strong>Price:</strong> ₹{property.price.toLocaleString()}</p>
-        </div>
-      ))}
+    <div className="space-y-4">
+      <h2 className="text-2xl font-semibold text-gray-700">Properties</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {properties.map((prop) => (
+          <div
+            key={prop._id}
+            className="bg-white p-4 rounded-lg shadow-md border border-gray-200 hover:shadow-xl transition relative"
+          >
+            {/* Status Badge */}
+            <span
+              className={`absolute top-3 right-3 px-2 py-1 rounded text-sm font-semibold ${
+                prop.status === "available" ? "bg-green-100 text-green-700" : "bg-gray-200 text-gray-700"
+              }`}
+            >
+              {prop.status.toUpperCase()}
+            </span>
+
+            {/* Image */}
+            {prop.images && prop.images.length > 0 && (
+              <img
+                src={prop.images[0]}
+                alt={prop.title}
+                className="w-full h-40 object-cover rounded-md mb-3"
+              />
+            )}
+
+            <h3 className="text-lg font-semibold text-gray-800">{prop.title}</h3>
+            <p className="text-gray-600 mb-1">{prop.description}</p>
+            <p className="text-gray-500 text-sm mb-2">{prop.location}</p>
+            <p className="text-blue-600 font-bold text-lg">₹ {prop.price.toLocaleString()}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

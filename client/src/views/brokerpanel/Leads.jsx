@@ -1,42 +1,49 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import API from "../../Api/axiosConfig";
 
 const Leads = () => {
-  const [leadsData, setLeadsData] = useState([]);
+  const [leads, setLeads] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/leads") // replace with your backend endpoint
-      .then((res) => res.json())
-      .then((data) => {
-        setLeadsData(data);
+    API.get("/leads")
+      .then((res) => {
+        // Your backend likely returns an array of leads
+        setLeads(res.data); 
         setLoading(false);
       })
       .catch((err) => {
         console.error("Failed to fetch leads:", err);
+        setError("Failed to load leads");
         setLoading(false);
       });
   }, []);
 
-  if (loading) return <p className="text-gray-600">Loading leads...</p>;
-  if (!leadsData || leadsData.length === 0)
-    return <p className="text-gray-600">No leads available.</p>;
+  if (loading) return <p>Loading leads...</p>;
+  if (error) return <p className="text-red-500">{error}</p>;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      {leadsData.map((lead) => (
-        <div
-          key={lead._id || lead.id}
-          className="bg-white shadow rounded p-4 hover:shadow-lg transition"
-        >
-          <h3 className="font-bold text-lg mb-1">{lead.name}</h3>
-          <p className="text-gray-700"><strong>Email:</strong> {lead.email}</p>
-          <p className="text-gray-700"><strong>Phone:</strong> {lead.phone}</p>
-          <p className="text-gray-700"><strong>Interest:</strong> {lead.interest}</p>
-          <p className="text-gray-700">
-            <strong>Assigned To:</strong> {lead.assignedToName || "Not assigned"}
-          </p>
-        </div>
-      ))}
+    <div className="space-y-4 p-4">
+      <h2 className="text-xl font-semibold">Leads</h2>
+      <table className="w-full table-auto border border-gray-200">
+        <thead>
+          <tr className="bg-gray-100">
+            <th className="p-2 border">Name</th>
+            <th className="p-2 border">Status</th>
+            <th className="p-2 border">Created At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {leads.map((lead) => (
+            <tr key={lead._id} className="hover:bg-gray-50">
+              <td className="p-2 border">{lead.name}</td>
+              <td className="p-2 border">{lead.status}</td>
+              <td className="p-2 border">{new Date(lead.createdAt).toLocaleString()}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 };

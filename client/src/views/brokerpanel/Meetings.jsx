@@ -1,41 +1,56 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import API from "../../Api/axiosConfig";
 
 const Meetings = () => {
-  const [meetingsData, setMeetingsData] = useState([]);
+  const [meetings, setMeetings] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/meetings") // replace with your backend endpoint
-      .then((res) => res.json())
-      .then((data) => {
-        setMeetingsData(data);
+    API.get("/meetings")
+      .then((res) => {
+        setMeetings(res.data);
         setLoading(false);
       })
       .catch((err) => {
         console.error("Failed to fetch meetings:", err);
+        setError("Failed to load meetings");
         setLoading(false);
       });
   }, []);
 
-  if (loading) return <p className="text-gray-600">Loading meetings...</p>;
-  if (!meetingsData || meetingsData.length === 0)
-    return <p className="text-gray-600">No meetings scheduled.</p>;
+  if (loading) return <p>Loading meetings...</p>;
+  if (error) return <p className="text-red-500">{error}</p>;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      {meetingsData.map((meeting) => (
-        <div
-          key={meeting._id || meeting.id}
-          className="bg-white shadow rounded p-4 hover:shadow-lg transition"
-        >
-          <h3 className="font-bold text-lg mb-2">{meeting.title}</h3>
-          <p><strong>Property:</strong> {meeting.propertyTitle}</p>
-          <p><strong>Lead:</strong> {meeting.leadName}</p>
-          <p><strong>Date & Time:</strong> {new Date(meeting.datetime).toLocaleString()}</p>
-          <p><strong>Location:</strong> {meeting.location}</p>
-          <p><strong>Notes:</strong> {meeting.notes}</p>
-        </div>
-      ))}
+    <div className="space-y-4 p-4">
+      <h2 className="text-xl font-semibold">Meetings</h2>
+      <table className="w-full table-auto border border-gray-200">
+        <thead>
+          <tr className="bg-gray-100">
+            <th className="p-2 border">Client</th>
+            <th className="p-2 border">Property</th>
+            <th className="p-2 border">Date/Time</th>
+            <th className="p-2 border">Location</th>
+            <th className="p-2 border">Notes</th>
+            <th className="p-2 border">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {meetings.map((m) => (
+            <tr key={m._id} className="hover:bg-gray-50">
+              <td className="p-2 border">{m.lead?.name || "N/A"}</td>
+              <td className="p-2 border">{m.property?.title || "N/A"}</td>
+              <td className="p-2 border">
+                {new Date(m.datetime).toLocaleString()}
+              </td>
+              <td className="p-2 border">{m.location}</td>
+              <td className="p-2 border">{m.notes}</td>
+              <td className="p-2 border">{m.status}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 };

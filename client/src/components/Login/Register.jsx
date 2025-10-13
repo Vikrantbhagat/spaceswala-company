@@ -45,8 +45,11 @@ export default function Register() {
         sessionStorage.setItem("token", data.token);
       }
 
+      // ✅ Alert without refreshing
       alert("Registration successful!");
-      navigate("/");
+
+      // ✅ Smooth redirect to login page (no page reload)
+      navigate("/login", { replace: true });
     } catch (err) {
       console.error(err);
       alert(
@@ -63,7 +66,7 @@ export default function Register() {
 
       sessionStorage.setItem("token", data.token);
       alert("Google Sign-In Successful!");
-      navigate("/dashboard");
+      navigate("/login");
     } catch (err) {
       console.error("Google login failed:", err);
       alert("Google login failed. Please try again.");
@@ -234,4 +237,3 @@ export default function Register() {
     </div>
   );
 }
-

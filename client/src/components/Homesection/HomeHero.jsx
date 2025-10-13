@@ -1,10 +1,6 @@
 import React, { useState } from "react";
 import { Home, KeyRound, DollarSign, TrendingUp, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import slideBg from "../../assets/home/slidebg.jpg";
-import slide2Bg from "../../assets/home/slide2bg.jpg";
-import slide3Bg from "../../assets/home/slide3bg.jpg";
-import img1 from "../../assets/home/img1.jpg";
 
 // --- Button Component ---
 const Button = ({
@@ -88,24 +84,25 @@ export default function MultiHero() {
 
 // --- Slide 1 ---
 const SlideOne = () => {
-  const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState("buy");
   const tabs = [
     { key: "buy", label: "Buy" },
     { key: "rent", label: "Rent" },
     { key: "sell", label: "Sell" },
-    { key: "investment", label: "invest" },
+    { key: "investment", label: "Invest" },
   ];
+
+  const slideBgURL =
+    "https://i.pinimg.com/736x/7d/1f/df/7d1fdf262042490ca8a01c312dca55e2.jpg";
 
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center text-center overflow-hidden font-sans">
-      <div className="absolute inset-0 z-0">
-        <img
-          src={slideBg}
-          alt="Slide 1 Background"
-          className="w-full h-full object-cover"
-        />
-      </div>
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${slideBgURL})` }}
+      />
+      {/* Dark transparent overlay */}
+      <div className="absolute inset-0 bg-black/50" />
 
       <motion.div
         initial={{ opacity: 0 }}
@@ -161,53 +158,28 @@ const SlideOne = () => {
             </button>
           ))}
         </motion.div>
-
-        {/* Search Bar */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="flex w-full bg-white rounded-full overflow-hidden shadow-lg max-w-md mt-4 border border-[#3BAFDA]/30 font-sans"
-        >
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={`Search properties to ${activeTab}...`}
-            className="flex-1 px-5 py-3 text-[#0A1931] placeholder:text-[#3BAFDA]/70 focus:outline-none text-sm rounded-l-full font-sans"
-          />
-          <Button
-            variant="hero"
-            size="md"
-            className="rounded-r-full flex items-center justify-center gap-2 font-sans"
-          >
-            <Search className="w-5 h-5" /> Search
-          </Button>
-        </motion.div> */}
       </motion.div>
     </section>
   );
 };
 
 // --- Slide 2 ---
-const mainBlue = "#3BAFDA";
 const darkText = "#0A1931";
-
 const SlideTwo = () => {
+  const slide2BgURL =
+    "https://i.pinimg.com/1200x/90/ea/52/90ea521a6ccbb61c77fca6904890cab2.jpg";
+  const img1URL =
+    "https://i.pinimg.com/736x/42/2b/4a/422b4ae242e33729a61e98c9cf388301.jpg";
+
   return (
     <section className="relative w-full h-full flex items-center overflow-hidden text-left px-6 font-sans">
-      <div className="absolute inset-0 z-0">
-        <img
-          src={slide2Bg}
-          alt="Slide 2 Background"
-          className="w-full h-full object-cover"
-        />
+      <div className="absolute inset-0">
         <div
-          className="absolute inset-0"
-          style={{
-            background: `linear-gradient(45deg, ${darkText}C0 0%, transparent 70%)`,
-          }}
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${slide2BgURL})` }}
         />
+        {/* Gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1931]/90 via-transparent to-[#0A1931]/80" />
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 py-20 flex flex-col lg:flex-row items-start gap-12">
@@ -276,7 +248,7 @@ const SlideTwo = () => {
           className="flex-1 w-full lg:w-[700px] h-[550px] mt-16 ml-16 shadow-2xl overflow-hidden"
         >
           <img
-            src={img1}
+            src={img1URL}
             alt="Featured Property"
             className="w-full h-full object-cover"
           />
@@ -294,20 +266,21 @@ const SlideThree = () => {
     { icon: KeyRound, text: "Instant Pre-Approval" },
   ];
 
+  const slide3BgURL =
+    "https://i.pinimg.com/1200x/86/8f/30/868f30a4cf28c1bd73946fc0f1c5ffc5.jpg";
+  const mainBlue = "#3BAFDA";
+
   return (
     <section className="relative w-full h-full flex items-center overflow-hidden text-left px-6 font-sans">
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0">
         <img
-          src={slide3Bg}
+          src={slide3BgURL}
           alt="Slide 3 Background"
-          className="w-full h-full object-cover brightness-[0.4]"
+          className="w-full h-full object-cover"
         />
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `linear-gradient(225deg, ${darkText}C0 0%, transparent 70%)`,
-          }}
-        />
+        {/* Soft white glow overlay */}
+        <div className="absolute inset-0 bg-white/10 backdrop-blur-sm" />
+        <div className="absolute left-0 top-0 h-full w-1/2 bg-gradient-to-r from-white/30 to-transparent" />
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 py-20 flex flex-col lg:flex-row items-center lg:items-start gap-12">
