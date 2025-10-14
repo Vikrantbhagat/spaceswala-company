@@ -26,6 +26,11 @@ import EnquiryForm from "./components/enquiryform/EnquiryForm";
 import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 // Assuming you have an AdminPanel component:
 // import AdminPanel from "./views/adminpanel/AdminPanel"; // <-- Added placeholder for AdminPanel
+import Developer from "./components/packeges/Developer";
+import { FcBrokenLink } from "react-icons/fc";
+import DeveloperPage from "./components/packeges/Broker";
+import BrokerPage from "./components/packeges/Broker";
+import OwnerPage from "./components/packeges/Owener";
 
 // ✅ Import your favicon / OG image locally
 import faviconImg from "./assets/home/spaceswalalogo.png";
@@ -147,6 +152,9 @@ function App() {
 
           {/* Catch-all */}
           <Route path="*" element={<NotFound />} />
+           <Route path="/developer" element={<Developer/>} />
+           <Route path="/broker" element={<BrokerPage/>} />
+           <Route path="/owner" element={<OwnerPage/>} />
         </Routes>
 
         {/* 6. Conditionally render Footer */}
