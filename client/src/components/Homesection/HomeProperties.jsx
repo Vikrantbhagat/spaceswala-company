@@ -50,7 +50,6 @@ const properties = [
   },
 ];
 
-// --- Property Card ---
 const PropertyCard = ({ prop, heightClass, onHover, onLeave }) => (
   <div
     className={`flex-shrink-0 w-[300px] sm:w-[350px] lg:w-[380px] ${heightClass} bg-white rounded-xl shadow-xl overflow-hidden mr-6 cursor-pointer`}
@@ -87,7 +86,6 @@ const PropertyCard = ({ prop, heightClass, onHover, onLeave }) => (
   </div>
 );
 
-// --- Auto-scrolling Carousel with Hover Preview ---
 export default function FeaturedPropertyCarousel() {
   const scrollRef = useRef(null);
   const [hoveredProperty, setHoveredProperty] = useState(null);
@@ -150,30 +148,33 @@ export default function FeaturedPropertyCarousel() {
         ))}
       </div>
 
-      {/* Hover Preview Card */}
+      {/* ✨ Compact Hover Preview Card ✨ */}
       {hoveredProperty && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
           style={{
             top: cursorPos.y,
             left: cursorPos.x,
           }}
-          className="fixed w-80 p-4 bg-white/90 rounded-2xl shadow-2xl pointer-events-none z-50"
+          className="fixed w-30 p-2 bg-white/95 rounded-lg shadow-lg pointer-events-none z-50 border border-gray-200"
         >
           <img
             src={hoveredProperty.image}
             alt={hoveredProperty.title}
-            className="w-full h-40 object-cover rounded-lg mb-2"
+            className="w-full h-10 object-cover  mb-2"
           />
-          <h3 className="font-bold text-lg">{hoveredProperty.title}</h3>
-          <p className="flex items-center text-sm mt-1 text-gray-600 font-medium">
-            <MapPin size={14} className="mr-1 text-blue-500" />
+          <h3 className="font-semibold text-sm text-gray-900 leading-tight line-clamp-2">
+            {hoveredProperty.title}
+          </h3>
+          <p className="flex items-center text-xs mt-1 text-gray-600 font-medium">
+            <MapPin size={12} className="mr-1 text-blue-500" />
             {hoveredProperty.location}
           </p>
-          <p className="mt-2 font-semibold text-blue-700 flex items-center">
-            <Tag size={16} className="mr-1 text-blue-500" /> {hoveredProperty.price}
+          <p className="mt-1 font-semibold text-blue-700 text-sm flex items-center">
+            <Tag size={14} className="mr-1 text-blue-500" /> {hoveredProperty.price}
           </p>
         </motion.div>
       )}

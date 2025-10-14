@@ -1,22 +1,14 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Home, KeyRound, DollarSign, TrendingUp, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // --- Button Component ---
-const Button = ({
-  children,
-  onClick,
-  variant = "default",
-  size = "md",
-  className = "",
-}) => {
-  const baseStyles =
-    "inline-flex items-center justify-center font-semibold transition-all duration-300 focus:outline-none rounded-lg font-sans";
+const Button = ({ children, onClick, variant = "default", size = "md", className = "" }) => {
+  const baseStyles = "inline-flex items-center justify-center font-semibold transition-all duration-300 focus:outline-none rounded-lg font-sans";
   const variants = {
     default: "bg-[#3BAFDA] text-white hover:bg-[#2E9CC8]",
     hero: "bg-[#3BAFDA] text-white hover:bg-[#2E9CC8] shadow-md",
-    professional:
-      "border-2 border-[#3BAFDA] text-[#3BAFDA] hover:bg-[#3BAFDA]/10",
+    professional: "border-2 border-[#3BAFDA] text-[#3BAFDA] hover:bg-[#3BAFDA]/10",
   };
   const sizes = {
     sm: "px-3 py-2 text-sm",
@@ -45,6 +37,14 @@ export default function MultiHero() {
     <SlideThree key={2} />,
   ];
 
+  // Auto-scroll logic
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 7000); // change slide every 7 seconds
+    return () => clearInterval(interval); // cleanup
+  }, [slides.length]);
+
   return (
     <div className="relative w-full min-h-screen overflow-hidden font-sans">
       <AnimatePresence>
@@ -71,9 +71,7 @@ export default function MultiHero() {
             key={index}
             onClick={() => setActiveSlide(index)}
             className={`w-3 h-3 rounded-full border border-white transition-all duration-300 ${
-              activeSlide === index
-                ? "bg-white"
-                : "bg-transparent opacity-50 hover:opacity-75"
+              activeSlide === index ? "bg-white" : "bg-transparent opacity-50 hover:opacity-75"
             }`}
           />
         ))}
@@ -85,91 +83,76 @@ export default function MultiHero() {
 // --- Slide 1 ---
 const SlideOne = () => {
   const [activeTab, setActiveTab] = useState("buy");
-  const tabs = [
-    { key: "buy", label: "Buy" },
-    { key: "rent", label: "Rent" },
-    { key: "sell", label: "Sell" },
-    { key: "investment", label: "Invest" },
-  ];
 
-  const slideBgURL =
-    "https://i.pinimg.com/736x/7d/1f/df/7d1fdf262042490ca8a01c312dca55e2.jpg";
+  const bgImages = {
+    buy: "https://i.pinimg.com/736x/7d/1f/df/7d1fdf262042490ca8a01c312dca55e2.jpg",
+    rent: "https://i.pinimg.com/1200x/f4/e3/65/f4e3652e2665e45a8f62be6482f893bf.jpg",
+    sell: "https://i.pinimg.com/736x/80/6c/03/806c0304bc90a3faaaa31cee0a2f5ba1.jpg",
+    investment: "https://i.pinimg.com/736x/84/aa/40/84aa40b0771fece5e960a52c1a30a234.jpg",
+  };
 
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center text-center overflow-hidden font-sans">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${slideBgURL})` }}
-      />
-      {/* Dark transparent overlay */}
-      <div className="absolute inset-0 bg-black/50" />
+    <section className="relative w-full min-h-screen flex flex-col items-center justify-center text-center overflow-hidden font-sans">
+      {/* Background Image */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${bgImages[activeTab]})` }}
+        />
+      </AnimatePresence>
+      <div className="absolute inset-0 bg-black/50" /> {/* Overlay */}
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.2 }}
-        className="relative z-10 w-full max-w-4xl px-6 flex flex-col items-center gap-6"
-      >
-        <motion.h1
-          initial={{ y: 30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg leading-snug font-sans text-center"
-        >
-          Find Your{" "}
-          <span className="block mt-2 tracking-wide">Dream Property</span>
-          <span className="block mt-4 text-[#3BAFDA] bg-white/20 px-3 py-1 rounded-lg shadow-sm font-sans">
+      <div className="relative z-10 w-full max-w-4xl px-6 flex flex-col items-center gap-6">
+        {/* Title */}
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg leading-snug text-center">
+          Find Your <span className="block mt-2 tracking-wide">Dream Property</span>
+          <span className="block mt-4 text-[#3BAFDA] bg-white/20 px-3 py-1 rounded-lg shadow-sm">
             SpacesWala
           </span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed mt-2 font-sans text-center"
-        >
-          The trusted platform to{" "}
-          <span className="font-semibold text-[#3BAFDA]">Buy</span>,{" "}
-          <span className="font-semibold text-[#3BAFDA]">Rent</span>,{" "}
-          <span className="font-semibold text-[#3BAFDA]">Sell</span> or{" "}
-          <span className="font-semibold text-[#3BAFDA]">Invest</span> in
-          premium properties effortlessly.
-        </motion.p>
+        {/* Search Bar */}
+        <div className="w-full max-w-2xl flex gap-2 mt-4">
+          <input
+            type="text"
+            placeholder="Search properties..."
+            className="flex-1 px-4 py-3 rounded-l-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#3BAFDA]"
+          />
+          <button className="px-6 py-3 bg-[#3BAFDA] text-white rounded-r-lg font-semibold hover:bg-[#2E9CC8] transition-all duration-300">
+            Search
+          </button>
+        </div>
 
-        {/* Tabs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="flex gap-4 bg-white/20 rounded-full p-1 mt-4 font-sans"
-        >
-          {tabs.map((tab) => (
+        {/* Buttons */}
+        <div className="flex gap-4 mt-6 flex-wrap justify-center">
+          {["buy", "rent", "sell", "investment"].map((tab) => (
             <button
-              key={tab.key}
-              onClick={() => setActiveTab(tab.key)}
-              className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 ${
-                activeTab === tab.key
-                  ? "bg-white text-[#3BAFDA] shadow-md scale-105"
-                  : "text-white hover:bg-white/30"
-              } font-sans`}
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
+                activeTab === tab
+                  ? "bg-[#3BAFDA] text-white"
+                  : "bg-white/30 text-white hover:bg-white/50"
+              }`}
             >
-              {tab.label}
+              {tab.charAt(0).toUpperCase() + tab.slice(1)}
             </button>
           ))}
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 };
 
 // --- Slide 2 ---
-const darkText = "#0A1931";
 const SlideTwo = () => {
-  const slide2BgURL =
-    "https://i.pinimg.com/1200x/90/ea/52/90ea521a6ccbb61c77fca6904890cab2.jpg";
-  const img1URL =
-    "https://i.pinimg.com/736x/42/2b/4a/422b4ae242e33729a61e98c9cf388301.jpg";
+  const slide2BgURL = "https://i.pinimg.com/1200x/90/ea/52/90ea521a6ccbb61c77fca6904890cab2.jpg";
+  const img1URL = "https://i.pinimg.com/736x/42/2b/4a/422b4ae242e33729a61e98c9cf388301.jpg";
 
   return (
     <section className="relative w-full h-full flex items-center overflow-hidden text-left px-6 font-sans">
@@ -178,7 +161,6 @@ const SlideTwo = () => {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${slide2BgURL})` }}
         />
-        {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A1931]/90 via-transparent to-[#0A1931]/80" />
       </div>
 
@@ -202,10 +184,9 @@ const SlideTwo = () => {
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight drop-shadow-xl font"
+            className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight drop-shadow-xl font-sans"
           >
-            Unlock Your <span className="text-[#3BAFDA]">Commercial</span>{" "}
-            Potential
+            Unlock Your <span className="text-[#3BAFDA]">Commercial</span> Potential
           </motion.h2>
 
           <motion.p
@@ -214,28 +195,14 @@ const SlideTwo = () => {
             transition={{ duration: 0.8, delay: 0.5 }}
             className="text-xl md:text-2xl leading-relaxed font-light max-w-lg font-sans"
           >
-            Secure high-performing assets, from office spaces to retail hubs.
-            Your path to passive income starts here.
+            Secure high-performing assets, from office spaces to retail hubs. Your path to passive income starts here.
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-wrap gap-4 pt-4"
-          >
-            <Button
-              variant="hero"
-              size="lg"
-              className="gap-2 shadow-xl shadow-[#3BAFDA]/40 flex items-center font-sans"
-            >
+          <motion.div className="flex flex-wrap gap-4 pt-4">
+            <Button variant="hero" size="lg" className="gap-2 shadow-xl shadow-[#3BAFDA]/40 flex items-center font-sans">
               Start Investing <TrendingUp className="w-5 h-5" />
             </Button>
-            <Button
-              variant="professional"
-              size="lg"
-              className="text-white border-white hover:bg-white/20 font-stretch-50%"
-            >
+            <Button variant="professional" size="lg" className="text-white border-white hover:bg-white/20">
               Book a Strategy Call
             </Button>
           </motion.div>
@@ -247,11 +214,7 @@ const SlideTwo = () => {
           transition={{ duration: 1, ease: "easeOut", delay: 0.6 }}
           className="flex-1 w-full lg:w-[700px] h-[550px] mt-16 ml-16 shadow-2xl overflow-hidden"
         >
-          <img
-            src={img1URL}
-            alt="Featured Property"
-            className="w-full h-full object-cover"
-          />
+          <img src={img1URL} alt="Featured Property" className="w-full h-full object-cover" />
         </motion.div>
       </div>
     </section>
@@ -266,19 +229,13 @@ const SlideThree = () => {
     { icon: KeyRound, text: "Instant Pre-Approval" },
   ];
 
-  const slide3BgURL =
-    "https://i.pinimg.com/1200x/86/8f/30/868f30a4cf28c1bd73946fc0f1c5ffc5.jpg";
+  const slide3BgURL = "https://i.pinimg.com/1200x/86/8f/30/868f30a4cf28c1bd73946fc0f1c5ffc5.jpg";
   const mainBlue = "#3BAFDA";
 
   return (
     <section className="relative w-full h-full flex items-center overflow-hidden text-left px-6 font-sans">
       <div className="absolute inset-0">
-        <img
-          src={slide3BgURL}
-          alt="Slide 3 Background"
-          className="w-full h-full object-cover"
-        />
-        {/* Soft white glow overlay */}
+        <img src={slide3BgURL} alt="Slide 3 Background" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-white/10 backdrop-blur-sm" />
         <div className="absolute left-0 top-0 h-full w-1/2 bg-gradient-to-r from-white/30 to-transparent" />
       </div>
@@ -297,23 +254,14 @@ const SlideThree = () => {
             Find Your <span className="text-[#3BAFDA]">Perfect</span> Residence
           </h2>
           <p className="text-xl md:text-2xl leading-relaxed font-light max-w-lg font-sans">
-            Browse thousands of verified homes, schedule tours, and get approved
-            faster than ever before.
+            Browse thousands of verified homes, schedule tours, and get approved faster than ever before.
           </p>
 
           <div className="flex flex-wrap gap-4 pt-4">
-            <Button
-              variant="hero"
-              size="lg"
-              className="gap-2 shadow-xl shadow-[#3BAFDA]/40 font-sans"
-            >
+            <Button variant="hero" size="lg" className="gap-2 shadow-xl shadow-[#3BAFDA]/40 font-sans">
               Start Home Search <Search className="w-5 h-5" />
             </Button>
-            <Button
-              variant="professional"
-              size="lg"
-              className="text-white border-white hover:bg-white/20 font-sans"
-            >
+            <Button variant="professional" size="lg" className="text-white border-white hover:bg-white/20 font-sans">
               Book a Viewing
             </Button>
           </div>
@@ -335,17 +283,13 @@ const SlideThree = () => {
               return (
                 <li key={index} className="flex items-start gap-4 font-sans">
                   <Icon className="w-5 h-5 flex-shrink-0 mt-1 text-[#3BAFDA]" />
-                  <span className="text-base text-[#0A1931]/90 font-medium font-sans">
-                    {item.text}
-                  </span>
+                  <span className="text-base text-[#0A1931]/90 font-medium font-sans">{item.text}</span>
                 </li>
               );
             })}
           </ul>
           <div className="pt-4 text-center font-sans">
-            <Button variant="hero" size="md">
-              View Buying Guide
-            </Button>
+            <Button variant="hero" size="md">View Buying Guide</Button>
           </div>
         </motion.div>
       </div>

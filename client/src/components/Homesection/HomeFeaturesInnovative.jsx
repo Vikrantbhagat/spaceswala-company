@@ -1,170 +1,138 @@
-import React, { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, CheckCircle, Clock, FileText, UserCheck } from "lucide-react";
+import React from "react";
+import { CheckCircle, Shield, Users, Building2, Star } from "lucide-react";
+import { motion } from "framer-motion";
 
-// Placeholder video URL for the first slide (representing real estate/cityscape)
-const VIDEO_URL = "https://cdn.coverr.co/videos/coverr-busy-city-road-traffic-at-night-5942/1080p.mp4"; 
-
-// Data structure remains the same, but colors are updated to be more premium
-const innovativeFeatures = [
-    { title: "Verified Listings", description: "All properties are verified by our team for complete transparency and peace of mind.", color: "text-blue-500", icon: <CheckCircle size={36} /> },
-    { title: "Instant Support", description: "Access dedicated 24/7 assistance from our specialists for all your property queries.", color: "text-green-500", icon: <Clock size={36} /> },
-    { title: "Seamless Documentation", description: "Experience hassle-free property documentation, registration, and legal support.", color: "text-purple-500", icon: <FileText size={36} /> },
-    { title: "Certified Agents", description: "Partner with certified and highly experienced real estate professionals.", color: "text-amber-500", icon: <UserCheck size={36} /> },
+// Features
+const features = [
+  {
+    icon: <Shield className="w-7 h-7" />,
+    title: "Trusted by Thousands",
+    desc: "Over 25,000 satisfied clients rely on Spaceswala for verified and secure property transactions.",
+  },
+  {
+    icon: <Users className="w-7 h-7" />,
+    title: "Expert Team",
+    desc: "A dedicated team of consultants and support staff ready to help you at every step.",
+  },
+  {
+    icon: <Building2 className="w-7 h-7" />,
+    title: "Verified Listings",
+    desc: "Every property is verified by our in-house team for authenticity and legal clearance.",
+  },
+  {
+    icon: <Star className="w-7 h-7" />,
+    title: "Top Ratings",
+    desc: "Consistent 4.8+ ratings across users for transparency and service quality.",
+  },
 ];
 
-/**
- * Component for displaying a single feature slide with a subtle entrance animation.
- */
-const FeatureSlide = ({ feature }) => {
-    return (
-        <div 
-            // Apply subtle animation trigger via key change
-            key={feature.title} 
-            className={`flex flex-col items-center justify-center p-6 sm:p-10 transition-all duration-1000 ease-out`}
-            style={{
-                // Use a standard CSS animation for smooth fade-in and subtle lift
-                animation: 'slideInFade 1.0s forwards',
-                animationDelay: '0.1s' 
-            }}
+// Stats
+const stats = [
+  { value: "25K+", label: "Happy Clients" },
+  { value: "10K+", label: "Verified Properties" },
+  { value: "500+", label: "Expert Agents" },
+  { value: "4.8/5", label: "Average Rating" },
+];
+
+export default function CompanySection() {
+  return (
+    <section className="bg-white py-16 font-inter">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        {/* Title */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12"
         >
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-8 shadow-2xl max-w-2xl w-full">
-                
-                {/* Icon Circle */}
-                <div className={`p-4 mb-6 rounded-full inline-flex ${feature.color} ring-2 ring-white/20`}>
-                    {feature.icon}
-                </div>
+          <h2 className="text-5xl font-extrabold text-gray-900 mb-4">
+            Why choose Spaceswala?
+          </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            We simplify property buying, selling, and renting — with verified listings, experienced agents, transparent processes, and exceptional client support.
+          </p>
+        </motion.div>
 
-                {/* Title */}
-                <h3 className="text-3xl sm:text-4xl font-bold text-white mb-3 drop-shadow-md">
-                    {feature.title}
-                </h3>
-                
-                {/* Description */}
-                <p className="text-lg text-gray-200 leading-normal">
-                    {feature.description}
-                </p>
-            </div>
-        </div>
-    );
-};
-
-
-const AnimatedFeatureShowcase = React.forwardRef((props, ref) => {
-    const [activeIndex, setActiveIndex] = useState(0);
-
-    const nextSlide = () => {
-        setActiveIndex((prev) => (prev + 1) % innovativeFeatures.length);
-    };
-
-    const prevSlide = () => {
-        setActiveIndex((prev) => (prev - 1 + innovativeFeatures.length) % innovativeFeatures.length);
-    };
-
-    // Auto-advance mechanism (runs every 5 seconds)
-    useEffect(() => {
-        const interval = setInterval(nextSlide, 5000); 
-        return () => clearInterval(interval);
-    }, []); 
-
-    const showVideoBackground = activeIndex === 0;
-
-    return (
-        <section
-            ref={ref}
-            // Use a dark, elegant background (deep slate gray/navy)
-            className="relative w-full min-h-screen bg-slate-900 flex flex-col items-center justify-center scroll-mt-20 overflow-hidden text-white"
+        {/* Feature Cards */}
+        <motion.div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
         >
-            {/* Custom CSS for the animation (standard practice for unique animations) */}
-            <style jsx="true">{`
-                @keyframes slideInFade {
-                    0% { opacity: 0; transform: translateY(40px); }
-                    100% { opacity: 1; transform: translateY(0); }
-                }
+          {features.map((f, idx) => (
+            <motion.div
+              key={idx}
+              whileHover={{ scale: 1.05 }}
+              className="flex flex-col gap-4 items-start bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300"
+            >
+              <div className="p-4 rounded-lg bg-white shadow text-blue-600">
+                {f.icon}
+              </div>
+              <h4 className="text-lg font-semibold text-gray-900">{f.title}</h4>
+              <p className="text-sm text-gray-600">{f.desc}</p>
+            </motion.div>
+          ))}
+        </motion.div>
 
-                /* Standard CSS for video background to ensure it covers the area */
-                .video-bg {
-                    position: absolute;
-                    top: 50%;
-                    left: 50%;
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    transform: translate(-50%, -50%);
-                    min-width: 100%;
-                    min-height: 100%;
-                }
-            `}</style>
+        {/* Blue Stats Card + Buttons */}
+        <motion.div
+          className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-8 shadow-lg flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          {/* Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 flex-1">
+            {stats.map((s, i) => (
+              <div
+                key={i}
+                className="bg-white/20 rounded-lg p-4 text-center flex flex-col items-center justify-center"
+              >
+                <div className="text-2xl md:text-3xl font-extrabold">{s.value}</div>
+                <div className="text-xs md:text-sm opacity-90 mt-1">{s.label}</div>
+              </div>
+            ))}
+          </div>
 
-            {/* Conditional Video Background and Overlay (Using subtle frosting effect) */}
-            {showVideoBackground && (
-                <>
-                    {/* Video Element */}
-                    <video 
-                        className="video-bg z-0 transition-opacity duration-1000"
-                        src={VIDEO_URL}
-                        loop
-                        autoPlay
-                        muted
-                        playsInline
-                    />
-                    {/* Glassy/Frosted Overlay for Video Background - more classy than solid black */}
-                    <div className="absolute inset-0 bg-black/50 backdrop-blur-sm z-0 transition-opacity duration-1000"></div>
-                </>
-            )}
-            
-            {/* Dark gradient for non-video slides for smooth transition */}
-            <div className={`absolute inset-0 z-0 transition-opacity duration-1000 ${showVideoBackground ? 'bg-black/20' : 'bg-slate-900/80'}`}></div>
+          {/* Buttons */}
+          <div className="flex gap-4 justify-center md:justify-end mt-4 md:mt-0">
+            <button className="px-6 py-3 rounded-full bg-white text-blue-600 font-medium shadow hover:bg-gray-100 transition duration-300">
+              Get Started
+            </button>
+            <button className="px-6 py-3 rounded-full border border-white text-white font-medium hover:bg-white hover:text-blue-600 transition duration-300">
+              Contact Sales
+            </button>
+          </div>
+        </motion.div>
 
-
-            <div className="relative z-10 text-center p-4 sm:p-8 w-full max-w-6xl">
-                
-                {/* Global Title - Reduced size and emphasized brand name */}
-                <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-12 sm:mb-16 tracking-tight drop-shadow-lg">
-                    Experience the <span className="text-blue-400">Spaceswala</span> Advantage
-                </h2>
-                
-                {/* Animated Feature Content - Key prop forces slide re-render and animation */}
-                <div key={activeIndex} className="min-h-[250px] sm:min-h-[300px] flex items-center justify-center">
-                    <FeatureSlide 
-                        feature={innovativeFeatures[activeIndex]} 
-                    />
-                </div>
-
-                {/* Navigation Arrows (Hidden on mobile for cleaner look) */}
-                <button 
-                    onClick={prevSlide}
-                    aria-label="Previous Feature"
-                    className="absolute left-4 top-1/2 transform -translate-y-1/2 p-3 bg-white/10 text-white rounded-full 
-                               hover:bg-white/30 transition-colors duration-300 hidden sm:block"
-                >
-                    <ChevronLeft size={28} />
-                </button>
-
-                <button 
-                    onClick={nextSlide}
-                    aria-label="Next Feature"
-                    className="absolute right-4 top-1/2 transform -translate-y-1/2 p-3 bg-white/10 text-white rounded-full 
-                               hover:bg-white/30 transition-colors duration-300 hidden sm:block"
-                >
-                    <ChevronRight size={28} />
-                </button>
+        {/* Testimonial / Review Section */}
+        <motion.div
+          className="rounded-xl p-6 bg-gray-50 flex flex-col md:flex-row items-center justify-between gap-4"
+          initial={{ y: 50, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8 }}
+        >
+          <div className="flex items-center gap-4">
+            <img
+              src="https://i.pravatar.cc/64?img=12"
+              alt="avatar"
+              className="w-12 h-12 rounded-full shadow"
+            />
+            <div>
+              <div className="font-semibold text-gray-900">Sneha R.</div>
+              <div className="text-xs text-gray-600">Homeowner</div>
             </div>
-
-            {/* Navigation Dots (Always visible) */}
-            <div className="relative z-10 flex space-x-3 mt-10 sm:mt-12">
-                {innovativeFeatures.map((_, index) => (
-                    <button
-                        key={index}
-                        onClick={() => setActiveIndex(index)}
-                        aria-label={`Go to feature ${index + 1}`}
-                        className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                            index === activeIndex ? "bg-blue-400 w-8" : "bg-gray-600 hover:bg-gray-400"
-                        }`}
-                    ></button>
-                ))}
-            </div>
-        </section>
-    );
-});
-
-export default AnimatedFeatureShowcase;
+          </div>
+          <p className="text-sm md:text-base text-gray-700 max-w-2xl">
+            “The agent assigned was professional and very responsive — closing was quick and paperwork was handled end-to-end. Their team supported us throughout the process and ensured we had a seamless experience.”
+          </p>
+          <div className="flex gap-2 items-center">
+            <Star className="w-5 h-5 text-yellow-400" />
+            <div className="text-sm font-semibold">4.9 / 5</div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
