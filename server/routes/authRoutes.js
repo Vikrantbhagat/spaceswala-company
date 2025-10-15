@@ -1,13 +1,13 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const { protect } = require('../middleware/authMiddleware');
-const { registerUser, loginUser, googleAuth, getUserProfile } = require('../controllers/authController');
+const { protect } = require("../middleware/authMiddleware");
+const { registerUser, loginUser, googleAuth, getUserProfile } = require("../controllers/authController");
 
-router.post('/auth/v1/signup', registerUser);
-router.post('/auth/v1/google-login', googleAuth);
-router.post('/auth/v1/login', loginUser);
+// Remove /auth/v1 prefix here
+router.post("/signup", registerUser);
+router.post("/login", loginUser);
+router.post("/google-login", googleAuth);
 
-router.get('/auth/v1/profile', protect, getUserProfile);
-
+router.get("/profile", protect, getUserProfile);
 
 module.exports = router;

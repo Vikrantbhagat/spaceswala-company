@@ -12,7 +12,7 @@ export default function EnquiryForm() {
     propertyType: "",
     transactionType: "",
     city: "",
-    budget: "",
+    // budget: "",
   });
 
   const [status, setStatus] = useState("");
@@ -52,7 +52,7 @@ export default function EnquiryForm() {
         propertyType: "",
         transactionType: "",
         city: "",
-        budget: "",
+        // budget: "",
       });
     } catch (err) {
       console.error(err);
@@ -195,14 +195,14 @@ export default function EnquiryForm() {
               <option value="Commercial">Commercial</option>
               <option value="Land">Land/Plot</option>
             </select>
-            <input
+            {/* <input
               name="budget"
               placeholder="Budget (₹)"
               type="number"
               className={inputClass}
               onChange={handleChange}
               value={formData.budget}
-            />
+            /> */}
           </div>
 
           <div>
