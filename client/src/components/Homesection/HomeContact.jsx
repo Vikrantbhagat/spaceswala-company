@@ -2,9 +2,9 @@ import React from "react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 
 const contactInfo = [
-  { icon: Mail, text: "support@spaceswala.com", href: "mailto:support@spaceswala.com" },
-  { icon: Phone, text: "+91 98765 43210", href: "tel:+919876543210" },
-  { icon: MapPin, text: "SpacesWala HQ, Mumbai", href: "#" },
+  { icon: Mail, text: "spaceswala@gmail.com", href: "mailto:support@spaceswala.com" },
+  { icon: Phone, text: "+919270033002", href: "tel:+91 9270033002" },
+  { icon: MapPin, text: "SpacesWala HQ : Saiplaza Telco Road Pimpri,Pune", href: "#" },
 ];
 
 const HomeContact = () => {
