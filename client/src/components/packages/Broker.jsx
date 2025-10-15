@@ -52,7 +52,7 @@ const brokerPackages = [
     tag: { label: "Premium", bgColor: "bg-indigo-600" },
   },
   {
-    title: "Housing Select Starter",
+    title: "Spaceswala Select Starter",
     borderColor: "border-gray-500",
     features: [
       "Showcase your properties to attract more buyers and tenants",
@@ -106,11 +106,119 @@ const brokerPackages = [
     ],
     tag: { label: "Highlight", bgColor: "bg-teal-600" },
   },
+
+  {
+    title: " Spaceswala Shorts",
+    borderColor: "border-purple-500",
+    features: [
+      "Interactive Property tour videos with AI-guided narration",
+      "Custom scripts highlight key property features",
+      "Explore properties similar to browsing social media content",
+      "Engaging virtual experience for buyers",
+      "Ideal for showcasing large or unique properties",
+    ],
+    tag: { label: "Video Tour", bgColor: "bg-purple-600" },
+  },
+  {
+    title: "Rent Featured Billboard",
+    borderColor: "border-amber-500",
+    features: [
+      "A fixed slot on the Rent Locality Page for maximum visibility",
+      "Displays upto 5 Rent properties per slot within a locality",
+      "Sellers can directly choose which properties to feature",
+      "Manage and update featured properties easily through the dashboard",
+    ],
+    tag: { label: "Rent Promo", bgColor: "bg-amber-600" },
+  },
+  {
+    title: "DigiLite",
+    borderColor: "border-indigo-500",
+    features: [
+      "Content product that captures and displays a 360 Degree panorama of the property",
+      "Platform integration with ad products driving user engagement",
+      "Easy distribution and can be accessed anywhere and anytime",
+    ],
+    tag: { label: "360° View", bgColor: "bg-indigo-700" },
+  },
+
+
 ];
+
+// Data for developer feature cards (from the image)
+const developerPackages = [
+  // {
+  //   title: "Housing Shorts",
+  //   borderColor: "border-purple-500",
+  //   features: [
+  //     "Interactive Property tour videos with AI-guided narration",
+  //     "Custom scripts highlight key property features",
+  //     "Explore properties similar to browsing social media content",
+  //     "Engaging virtual experience for buyers",
+  //     "Ideal for showcasing large or unique properties",
+  //   ],
+  //   tag: { label: "Video Tour", bgColor: "bg-purple-600" },
+  // },
+  // {
+  //   title: "Rent Featured Billboard",
+  //   borderColor: "border-amber-500",
+  //   features: [
+  //     "A fixed slot on the Rent Locality Page for maximum visibility",
+  //     "Displays upto 5 Rent properties per slot within a locality",
+  //     "Sellers can directly choose which properties to feature",
+  //     "Manage and update featured properties easily through the dashboard",
+  //   ],
+  //   tag: { label: "Rent Promo", bgColor: "bg-amber-600" },
+  // },
+  // {
+  //   title: "DigiLite",
+  //   borderColor: "border-indigo-500",
+  //   features: [
+  //     "Content product that captures and displays a 360 Degree panorama of the property",
+  //     "Platform integration with ad products driving user engagement",
+  //     "Easy distribution and can be accessed anywhere and anytime",
+  //   ],
+  //   tag: { label: "360° View", bgColor: "bg-indigo-700" },
+  // },
+];
+
 
 // Main Component
 export default function BrokerPage() {
   const [activeTab, setActiveTab] = useState("broker");
+
+  // Helper component to render a package card (used for both broker and developer)
+  const PackageCard = ({ pkg }) => (
+    <div
+      className={`bg-white rounded-xl shadow-lg p-6 border-t-4 ${pkg.borderColor} flex flex-col justify-between`}
+    >
+      <div>
+        {/* Header */}
+        <div className="flex justify-between items-center mb-4">
+          <div className="text-lg font-semibold">{pkg.title}</div>
+          <span
+            className={`text-xs text-white px-2 py-1 rounded ${pkg.tag.bgColor}`}
+          >
+            {pkg.tag.label}
+          </span>
+        </div>
+
+        {/* Features Heading */}
+        <div className="text-base font-semibold text-indigo-700 mb-3">
+          Features
+        </div>
+
+        {/* Features List */}
+        <div className="text-gray-700 space-y-2 text-sm">
+          {pkg.features.map((feature, i) => (
+            <p key={i}>• {feature}</p>
+          ))}
+        </div>
+      </div>
+
+      {/* Action Buttons */}
+      <ActionButtons />
+    </div>
+  );
 
   return (
     <div className="bg-white min-h-screen text-gray-900 font-sans">
@@ -173,51 +281,29 @@ export default function BrokerPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {brokerPackages.map((pkg, index) => (
-                <div
-                  key={index}
-                  className={`bg-white rounded-xl shadow-lg p-6 border-t-4 ${pkg.borderColor} flex flex-col justify-between`}
-                >
-                  <div>
-                    {/* Header */}
-                    <div className="flex justify-between items-center mb-4">
-                      <div className="text-lg font-semibold">{pkg.title}</div>
-                      <span
-                        className={`text-xs text-white px-2 py-1 rounded ${pkg.tag.bgColor}`}
-                      >
-                        {pkg.tag.label}
-                      </span>
-                    </div>
-
-                    {/* Features Heading */}
-                    <div className="text-base font-semibold text-indigo-700 mb-3">
-                      Features
-                    </div>
-
-                    {/* Features List */}
-                    <div className="text-gray-700 space-y-2 text-sm">
-                      {pkg.features.map((feature, i) => (
-                        <p key={i}>• {feature}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <ActionButtons />
-                </div>
+                <PackageCard key={index} pkg={pkg} />
               ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* ===== Developer Content ===== */}
+      {/* ===== Developer Features Section (New Content) ===== */}
       {activeTab === "developer" && (
-        <section className="px-6 md:px-12 py-16">
-          <div className="max-w-6xl mx-auto text-gray-700">
-            <p className="text-lg">
-              Developer content will appear here. Showcase your projects and
-              explore marketing solutions tailored for developers.
-            </p>
+        <section className="px-6 md:px-12 py-12 bg-gray-50">
+          <div className="max-w-6xl mx-auto">
+            <h3 className="text-4xl font-extrabold text-gray-900 mb-8 text-center">
+              Developer Packages & Features
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {developerPackages.map((pkg, index) => (
+                // Use lg:grid-cols-3 instead of lg:grid-cols-4 
+                // to better space the 3 developer packages from the image
+                <div key={index} className="lg:col-span-1 sm:col-span-1"> 
+                  <PackageCard pkg={pkg} />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       )}

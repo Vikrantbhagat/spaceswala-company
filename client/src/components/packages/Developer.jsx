@@ -304,9 +304,11 @@ export default function Developer() {
               activeTab === "broker"
                 ? "text-gray-900 border-b-2 border-indigo-600"
                 : "hover:text-gray-800"
+
             }`}
           >
             Broker
+            
           </button>
           <button
             onClick={() => setActiveTab("developer")}
@@ -319,6 +321,7 @@ export default function Developer() {
             Developer
           </button>
         </div>
+        
       </div>
       <div className="border-b border-gray-200 max-w-6xl mx-auto px-6 md:px-12 mb-10"></div>
 

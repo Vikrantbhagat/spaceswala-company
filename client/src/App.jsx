@@ -1,40 +1,46 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
-import { HelmetProvider, Helmet } from "react-helmet-async"; // ✅ SEO provider
+import { HelmetProvider, Helmet } from "react-helmet-async";
 
+// Common Components
 import Navbar from "./common/Navbar";
 import Footer from "./common/Footer";
-// import Home from "./components/Home";
+
+// Core Pages
+import HomePage from "./components/Homesection/HomePage";
 import Contactus from "./components/Contactus";
 import Properties from "./components/properties/Properties";
 import PropertyDetails from "./components/properties/PropertyDetails";
 import AboutUs from "./components/Aboutus";
 import PayRent from "./components/Payrent";
 import Servicess from "./components/servicess/Services";
-import Login from "./components/Login/Login";
 import Blog from "./components/Blogs/Blog";
-
-import Register from "./components/Login/Register";
-
 import BlogDetails from "./components/Blogs/BlogDetails";
 import NotFound from "./components/NotFound";
-import HomeFeature from "../../client/src/components/Homesection/HomeFeature";
-import Homesidebar from "../src/components/Homesection/Homesidebar";
-import HomePage from "./components/Homesection/HomePage";
-import CustomerDashboard from "../src/views/Dashboard/customerpanel/CustomerDashboard";
+
+// Authentication
+import Login from "./components/Login/Login";
+import Register from "./components/Login/Register";
+
+// Additional Components
+import HomeFeature from "./components/Homesection/HomeFeature";
+import Homesidebar from "./components/Homesection/Homesidebar";
+import CustomerDashboard from "./views/Dashboard/customerpanel/CustomerDashboard";
 import EnquiryForm from "./components/enquiryform/EnquiryForm";
-import Developer from "./components/packeges/Developer";
-import { FcBrokenLink } from "react-icons/fc";
-import DeveloperPage from "./components/packeges/Broker";
-import BrokerPage from "./components/packeges/Broker";
-import OwnerPage from "./components/packeges/Owener";
+
+// Packages (Developers, Brokers, Owners, Customers)
+// ✅ Corrected Imports
+import Developer from "./components/packages/Developer";
+import BrokerPage from "./components/packages/Broker";
+import OwnerPage from "./components/packages/owner/Owner";
+import CustomerForm from "./components/packages/CustomerForm";
 
 
 
 function App() {
   return (
     <HelmetProvider>
-      <div>
+      <div className="font-sans">
         {/* ✅ Default SEO Meta */}
         <Helmet>
           <title>SpaceswalaS | Real Estate Platform</title>
@@ -44,20 +50,20 @@ function App() {
           />
           <meta
             name="keywords"
-            content="real estate, buy, sell, rent, lease, properties, broker"
+            content="real estate, buy, sell, rent, lease, properties, broker, developer, owner"
           />
           <meta name="author" content="SpaceswalaS Team" />
-          <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1.0"
-          />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         </Helmet>
 
+        {/* 🧭 Navbar */}
         <Navbar />
 
+        {/* 🧱 App Routes */}
         <Routes>
-          {/* <Route path="/" element={<Home />} /> */}
+          <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/contact" element={<Contactus />} />
           <Route path="/properties" element={<Properties />} />
           <Route path="/property/:id" element={<PropertyDetails />} />
@@ -66,19 +72,26 @@ function App() {
           <Route path="/services" element={<Servicess />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:title" element={<BlogDetails />} />
-          <Route path="/register" element={<Register />} />
 
-          <Route path="*" element={<NotFound />} />
-          <Route path="/Homefeature" element={<HomeFeature />} />
+          {/* 🏡 Home Section Pages */}
+          <Route path="/homefeature" element={<HomeFeature />} />
           <Route path="/homesidebar" element={<Homesidebar />} />
-          <Route path="/" element={<HomePage />} />
+
+          {/* 👥 Dashboards & Forms */}
           <Route path="/customerdashboard" element={<CustomerDashboard />} />
           <Route path="/enquiry" element={<EnquiryForm />} />
-           <Route path="/developer" element={<Developer/>} />
-           <Route path="/broker" element={<BrokerPage/>} />
-           <Route path="/owner" element={<OwnerPage/>} />
+
+          {/* 🧾 Packages */}
+          <Route path="/developer" element={<Developer />} />
+          <Route path="/broker" element={<BrokerPage />} />
+          <Route path="/owner" element={<OwnerPage />} />  {/* ✅ updated route */}
+          <Route path="/custemor" element={<CustomerForm/>} />
+
+          {/* 🚫 404 Page */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
 
+        {/* 🦶 Footer */}
         <Footer />
       </div>
     </HelmetProvider>
