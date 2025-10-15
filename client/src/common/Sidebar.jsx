@@ -1,198 +1,229 @@
-import React from "react";
-import {
-  MapPin,
-  DollarSign,
-  Zap,
-  PackageCheck,
-  X as TimesIcon,
-  ChevronRight,
-  Link2 as LinkIcon,
-  Home,
-  User,
-  Users,
-  Star,
-} from "lucide-react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, ArrowRight } from "lucide-react";
 
-// Menu Item Component
-const MenuItem = ({ icon, text, children, megaContent, onClick }) => {
-  const [openDropdown, setOpenDropdown] = React.useState(false);
+const menuData = [
+  {
+    title: "Signup",
+    subItems: ["Owner Signup", "Broker Signup", "Developer Signup"],
+    link: "/register",
+  },
+  {
+    title: "Login",
+    subItems: ["Owner Login", "Broker Login", "Developer Login"],
+    link: "/login",
+  },
+  {
+    title: "Explore Properties",
+    subItems: [
+      "Buy Residential",
+      "Buy Commercial",
+      "Rent Residential",
+      "Rent Commercial",
+      "New Projects",
+      "Featured Properties",
+      "Luxury Homes",
+      "Affordable Housing",
+      "Luxury Apartments and Flats",
+    ],
+    link: "/properties",
+  },
+  {
+    title: "About Us",
+    subItems: [
+      "Company Overview",
+      "Careers",
+      "Contact Us",
+      "Leadership Team",
+      "Sustainability",
+      "Corporate Governance",
+    ],
+    link: "/aboutus",
+  },
+  {
+    title: "Get Memberships",
+    subItems: [
+      "Owner Membership",
+      "Broker Membership",
+      "Developer Membership",
+      "Benefits for Members",
+      "Pricing & Plans",
+    ],
+  },
+];
 
-  return (
-    <div className="relative">
-      <div
-        className="flex items-center justify-between space-x-4 p-4 cursor-pointer group rounded-xl hover:bg-gray-700/50 transition-all"
-        onClick={() => {
-          if (children || megaContent) setOpenDropdown(!openDropdown);
-          else onClick(text);
-        }}
-      >
-        <div className="flex items-center space-x-4">
-          <div className="w-6 h-6 text-amber-400">{icon}</div>
-          <span className="font-semibold text-gray-100">{text}</span>
-        </div>
-        {(children || megaContent) && (
-          <ChevronRight
-            className={`w-4 h-4 transition-transform ${
-              openDropdown
-                ? "rotate-90 text-amber-400"
-                : "text-gray-400 opacity-60 group-hover:text-amber-400"
-            }`}
-          />
-        )}
-      </div>
-
-      {openDropdown && children && (
-        <div className="ml-6 mt-1 space-y-1 p-2 bg-gray-800 rounded-lg border border-gray-700">
-          {children.map((child) => (
-            <div
-              key={child}
-              className="flex items-center space-x-3 p-2 text-sm font-medium text-gray-300 hover:text-amber-400 cursor-pointer rounded-md hover:bg-gray-700 transition-all"
-              onClick={() => onClick(child)}
-            >
-              <LinkIcon className="w-3 h-3 text-amber-500" />
-              <span>{child}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {openDropdown && megaContent && (
-        <div className="ml-6 mt-2 grid grid-cols-2 gap-4 bg-gray-800 p-4 rounded-xl border border-gray-700 shadow-xl">
-          {megaContent.map((col, idx) => (
-            <div key={idx}>
-              <h3 className="font-bold text-amber-400 mb-2 border-b border-gray-700/50 pb-1">
-                {col.title}
-              </h3>
-              <ul className="space-y-1">
-                {col.links.map((link, i) => (
-                  <li
-                    key={i}
-                    className="p-1 rounded-md hover:bg-gray-700 cursor-pointer text-sm text-gray-300 font-medium transition-colors duration-200"
-                    onClick={() => onClick(link)}
-                  >
-                    {link}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-};
-
-// Sidebar Component
-export default function RealEstateSidebar({ isOpen = false, onClose = () => {} }) {
+const MegaSidebar = ({ isOpen, onClose }) => {
+  const [activeItem, setActiveItem] = useState(null);
+  const [isSidebarVisible, setIsSidebarVisible] = useState(true);
   const navigate = useNavigate();
 
-  const propertyMegaContent = [
-    {
-      title: "Residential",
-      links: ["Apartments", "Villas & Houses", "Luxury Penthouses"],
-    },
-    {
-      title: "Commercial",
-      links: ["Office Spaces", "Retail & Shops", "Industrial"],
-    },
-    {
-      title: "Land & Plots",
-      links: ["Farm Land", "Residential Plots", "Development Sites"],
-    },
-  ];
+  const isMobile = window.innerWidth < 640; // mobile check
 
-  const packageOptions = [
-    "Owner Plan",
-    "Broker Pro",
-    "Developer Enterprise",
-    "Spaceswala Premium",
-  ];
+  const getColumns = (items, numCols = 3) => {
+    const cols = Array.from({ length: numCols }, () => []);
+    items.forEach((item, idx) => {
+      cols[idx % numCols].push(item);
+    });
+    return cols;
+  };
 
-  const handleClick = (item) => {
-    switch (item) {
-      case "Login":
-        navigate("/login");
-        break;
-      case "Signup":
-        navigate("/register");
-        break;
-      case "Valuation & Finance":
-        navigate("/valuation");
-        break;
-      case "Explore Property":
-        navigate("/explore");
-        break;
-      case "Subscription Packages":
-        navigate("/packages");
-        break;
-      case "Investor Portal":
-        navigate("/investor");
-        break;
-      default:
-        console.log("Clicked:", item);
-        break;
-    }
+  const handleFullScreenClick = () => {
+    setActiveItem(null);
+    setIsSidebarVisible(true);
     onClose();
+  };
+
+  const handleRedirect = (link) => {
+    if (link) {
+      navigate(link);
+      onClose();
+      setIsSidebarVisible(true);
+    }
   };
 
   return (
     <>
-      {isOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-20 backdrop-blur-sm"
-          onClick={onClose}
-        ></div>
-      )}
+      {/* Full-screen overlay */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="fixed inset-0 bg-black/20 z-20"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={handleFullScreenClick}
+          />
+        )}
+      </AnimatePresence>
 
-      <div
-        className={`fixed right-0 z-30 w-[320px] bg-gradient-to-b from-cyan-800 to-blue-900 text-gray-100 shadow-2xl transition-transform duration-500 ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-        style={{ top: "64px", height: "calc(100% - 64px)" }} // Start below navbar
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-700">
-          <h2 className="font-bold text-2xl text-amber-400 tracking-wider">
-            PORTAL
-          </h2>
-          <button
-            onClick={onClose}
-            className="ml-auto p-2 rounded-full hover:bg-gray-700 transition-all"
-            aria-label="Close menu"
+      {/* Right Sidebar */}
+      <AnimatePresence>
+        {isOpen && isSidebarVisible && (
+          <motion.div
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{
+              type: "spring",
+              stiffness: 300,
+              damping: 30,
+            }}
+            className="fixed top-0 right-0 h-full shadow-2xl z-50 flex flex-col w-full sm:w-80"
+            style={{
+              backgroundColor: "#f8f8f8",
+              backgroundImage: `repeating-linear-gradient(
+                45deg, 
+                #e0e0e0, 
+                #e0e0e0 1px, 
+                #f8f8f8 1px, 
+                #f8f8f8 8px
+              )`,
+            }}
           >
-            <TimesIcon className="w-6 h-6 text-gray-300 hover:text-amber-400" />
-          </button>
-        </div>
+            {/* Header */}
+            <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-200">
+              <h2 className="text-lg font-bold text-gray-800 tracking-tight">
+                {activeItem && isMobile ? activeItem : "Menu"}
+              </h2>
+              <button
+                onClick={() => (activeItem && isMobile ? setActiveItem(null) : handleFullScreenClick())}
+                className="p-1.5 hover:bg-gray-100 rounded-sm transition-colors"
+              >
+                <X size={20} className="text-gray-800" />
+              </button>
+            </div>
 
-        {/* Menu Items */}
-        <div className="flex-1 overflow-y-auto h-[calc(100%-64px)] py-4">
-          <MenuItem icon={<Home />} text="Login" onClick={handleClick} />
-          <MenuItem icon={<User />} text="Signup" onClick={handleClick} />
-          <MenuItem
-            icon={<DollarSign />}
-            text="Valuation & Finance"
-            onClick={handleClick}
-          />
-          <MenuItem
-            icon={<MapPin />}
-            text="Explore Property"
-            megaContent={propertyMegaContent}
-            onClick={handleClick}
-          />
-          <MenuItem
-            icon={<PackageCheck />}
-            text="Subscription Packages"
-            children={packageOptions}
-            onClick={handleClick}
-          />
-          <MenuItem
-            icon={<Zap />}
-            text="Investor Portal"
-            onClick={handleClick}
-          />
-        </div>
-      </div>
+            {/* Menu Items */}
+            <div className="flex-1 flex flex-col items-center w-full overflow-auto">
+              {menuData.map((item) => {
+                // On mobile, show only subitems if active
+                if (isMobile && activeItem && activeItem !== item.title) return null;
+
+                return (
+                  <div
+                    key={item.title}
+                    className="relative w-full"
+                    onMouseEnter={() => !isMobile && setActiveItem(item.title)}
+                    onMouseLeave={() => !isMobile && setActiveItem(null)}
+                  >
+                    {/* Main Menu */}
+                    {!activeItem || !isMobile ? (
+                      <div
+                        className="flex items-center justify-between px-4 sm:px-5 py-3 cursor-pointer transition-all w-full group"
+                        onClick={() =>
+                          isMobile ? setActiveItem(item.title) : handleRedirect(item.link)
+                        }
+                      >
+                        <span className="text-gray-800 font-extrabold text-lg text-center flex-1 group-hover:text-blue-600 transition-colors">
+                          {item.title}
+                        </span>
+                        <ArrowRight
+                          size={20}
+                          className="text-gray-400 group-hover:text-blue-600 transition-colors"
+                        />
+                      </div>
+                    ) : null}
+
+                    {/* SubItems */}
+                    <AnimatePresence>
+                      {activeItem === item.title && (
+                        <motion.div
+                          initial={{ opacity: 0, x: -50 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -50 }}
+                          transition={{ duration: 0.25 }}
+                          className={`${
+                            isMobile ? "relative w-full h-full bg-white" : "fixed top-0 left-0 h-full bg-white shadow-2xl z-40"
+                          }`}
+                          style={{
+                            width: isMobile ? "100%" : "calc(100vw - 20rem)",
+                          }}
+                        >
+                          <div className="px-4 sm:px-10 py-6 w-full h-full overflow-auto">
+                            {/* Back button for mobile */}
+                            {/* {isMobile && (
+                              <button
+                                onClick={() => setActiveItem(null)}
+                                className="mb-4 flex items-center text-gray-800 hover:text-blue-600 font-bold"
+                              >
+                                <X size={20} className="mr-2" /> 
+                              </button>
+                            )} */}
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 w-full h-full">
+                              {getColumns(item.subItems).map((col, colIdx) => (
+                                <div key={colIdx} className="flex flex-col gap-2">
+                                  {col.map((sub, idx) => (
+                                    <a
+                                      key={idx}
+                                      href="#"
+                                      className="py-2 px-2 text-gray-800 text-lg font-bold hover:text-blue-600 hover:bg-gray-100 rounded-md flex items-center justify-between transition-all"
+                                      onClick={(e) => e.preventDefault()}
+                                    >
+                                      {sub}
+                                      <ArrowRight
+                                        size={16}
+                                        className="text-gray-400 group-hover:text-blue-600 transition-colors"
+                                      />
+                                    </a>
+                                  ))}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
-}
+};
+
+export default MegaSidebar;
