@@ -7,12 +7,10 @@ const menuData = [
   {
     title: "Signup",
     subItems: ["Owner Signup", "Broker Signup", "Developer Signup"],
-    link: "/register",
   },
   {
     title: "Login",
     subItems: ["Owner Login", "Broker Login", "Developer Login"],
-    link: "/login",
   },
   {
     title: "Explore Properties",
@@ -49,6 +47,7 @@ const menuData = [
       "Developer Membership",
       "Benefits for Members",
       "Pricing & Plans",
+      "Premium",
     ],
   },
 ];
@@ -74,12 +73,50 @@ const MegaSidebar = ({ isOpen, onClose }) => {
     onClose();
   };
 
-  const handleRedirect = (link) => {
-    if (link) {
-      navigate(link);
-      onClose();
-      setIsSidebarVisible(true);
+  const handleRedirect = (subItem) => {
+    switch (subItem) {
+      // Signup
+      case "Owner Signup":
+        navigate("/register/owner");
+        break;
+      case "Broker Signup":
+        navigate("/register/broker");
+        break;
+      case "Developer Signup":
+        navigate("/register/developer");
+        break;
+
+      // Login
+      case "Owner Login":
+        navigate("/login/owner");
+        break;
+      case "Broker Login":
+        navigate("/login/broker");
+        break;
+      case "Developer Login":
+        navigate("/login/developer");
+        break;
+
+      // Membership
+      case "Owner Membership":
+        navigate("/owner");
+        break;
+      case "Broker Membership":
+        navigate("/broker");
+        break;
+      case "Developer Membership":
+        navigate("/developer");
+        break;
+      case "Benefits for Members":
+      case "Pricing & Plans":
+      case "Premium":
+        navigate("/primium");
+        break;
+
+      default:
+        break;
     }
+    onClose();
   };
 
   return (
@@ -127,7 +164,11 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                 {activeItem && isMobile ? activeItem : "Menu"}
               </h2>
               <button
-                onClick={() => (activeItem && isMobile ? setActiveItem(null) : handleFullScreenClick())}
+                onClick={() =>
+                  activeItem && isMobile
+                    ? setActiveItem(null)
+                    : handleFullScreenClick()
+                }
                 className="p-1.5 hover:bg-gray-100 rounded-sm transition-colors"
               >
                 <X size={20} className="text-gray-800" />
@@ -137,14 +178,16 @@ const MegaSidebar = ({ isOpen, onClose }) => {
             {/* Menu Items */}
             <div className="flex-1 flex flex-col items-center w-full overflow-auto">
               {menuData.map((item) => {
-                // On mobile, show only subitems if active
-                if (isMobile && activeItem && activeItem !== item.title) return null;
+                if (isMobile && activeItem && activeItem !== item.title)
+                  return null;
 
                 return (
                   <div
                     key={item.title}
                     className="relative w-full"
-                    onMouseEnter={() => !isMobile && setActiveItem(item.title)}
+                    onMouseEnter={() =>
+                      !isMobile && setActiveItem(item.title)
+                    }
                     onMouseLeave={() => !isMobile && setActiveItem(null)}
                   >
                     {/* Main Menu */}
@@ -152,7 +195,9 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                       <div
                         className="flex items-center justify-between px-4 sm:px-5 py-3 cursor-pointer transition-all w-full group"
                         onClick={() =>
-                          isMobile ? setActiveItem(item.title) : handleRedirect(item.link)
+                          isMobile
+                            ? setActiveItem(item.title)
+                            : item.link && navigate(item.link)
                         }
                       >
                         <span className="text-gray-800 font-extrabold text-lg text-center flex-1 group-hover:text-blue-600 transition-colors">
@@ -174,23 +219,15 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                           exit={{ opacity: 0, x: -50 }}
                           transition={{ duration: 0.25 }}
                           className={`${
-                            isMobile ? "relative w-full h-full bg-white" : "fixed top-0 left-0 h-full bg-white shadow-2xl z-40"
+                            isMobile
+                              ? "relative w-full h-full bg-white"
+                              : "fixed top-0 left-0 h-full bg-white shadow-2xl z-40"
                           }`}
                           style={{
                             width: isMobile ? "100%" : "calc(100vw - 20rem)",
                           }}
                         >
                           <div className="px-4 sm:px-10 py-6 w-full h-full overflow-auto">
-                            {/* Back button for mobile */}
-                            {/* {isMobile && (
-                              <button
-                                onClick={() => setActiveItem(null)}
-                                className="mb-4 flex items-center text-gray-800 hover:text-blue-600 font-bold"
-                              >
-                                <X size={20} className="mr-2" /> 
-                              </button>
-                            )} */}
-
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 w-full h-full">
                               {getColumns(item.subItems).map((col, colIdx) => (
                                 <div key={colIdx} className="flex flex-col gap-2">
@@ -199,7 +236,10 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                                       key={idx}
                                       href="#"
                                       className="py-2 px-2 text-gray-800 text-lg font-bold hover:text-blue-600 hover:bg-gray-100 rounded-md flex items-center justify-between transition-all"
-                                      onClick={(e) => e.preventDefault()}
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        handleRedirect(sub);
+                                      }}
                                     >
                                       {sub}
                                       <ArrowRight
