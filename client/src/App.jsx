@@ -30,14 +30,14 @@ import EnquiryForm from "./components/enquiryform/EnquiryForm";
 import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 
 // Packages
-import Developer from "./components/packages/Developer";
-import BrokerPage from "./components/packages/Broker";
+import Developer from "./components/packages/developer/Developer";
+import BrokerPage from "./components/packages/broker/Broker";
 import OwnerPage from "./components/packages/owner/Owner";
 import CustomerForm from "./components/packages/CustomerForm";
 
 // Favicon
 import faviconImg from "./assets/home/spaceswalalogo.png";
-// import PremiumPlans from "./components/packages/primium/Primiumplans";
+import PremiumPlans from "./components/packages/primium/Primiumplans";
 
 // Protected Route
 const ProtectedRoute = ({ role, children }) => {
@@ -116,7 +116,7 @@ function App() {
           <Route path="/developer" element={<Developer />} />
           <Route path="/broker" element={<BrokerPage />} />
           <Route path="/owner" element={<OwnerPage />} />
-          {/* <Route path="/primium" element={<PremiumPlans />} /> */}
+          <Route path="/primium" element={<PremiumPlans />} />
           <Route path="/customer" element={<CustomerForm />} />
 
           {/* Protected Routes */}
