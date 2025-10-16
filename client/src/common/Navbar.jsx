@@ -25,9 +25,15 @@ const HamburgerIcon = ({ size = 28, className = "" }) => {
       className={`flex flex-col items-end justify-center space-y-1 ${className}`}
       style={{ width: size * 0.7, height: size * 0.55 }}
     >
-      <span className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}></span>
-      <span className={`w-1/2 h-0.5 rounded ${lineClass} ${transitionClass}`}></span>
-      <span className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}></span>
+      <span
+        className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}
+      ></span>
+      <span
+        className={`w-1/2 h-0.5 rounded ${lineClass} ${transitionClass}`}
+      ></span>
+      <span
+        className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}
+      ></span>
     </div>
   );
 };
@@ -49,13 +55,35 @@ function Navbar() {
     return () => document.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const getCurrentUrl = () => {
+    return window.location.href;
+  };
+
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    navigator.clipboard.writeText(getCurrentUrl());
     alert("✅ Link Copied!");
+    setShowShareMenu(false);
   };
 
   const handleSearchClick = () => navigate("/search");
   const handleShareClick = () => setShowShareMenu(!showShareMenu);
+
+  const shareOnSocialMedia = (platform) => {
+    // Use the current URL (which will be the ngrok URL when shared)
+    const url = encodeURIComponent(window.location.href);
+    const title = encodeURIComponent("SpaceswalaS | Real Estate Platform");
+
+    const shareUrls = {
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${title}`,
+      whatsapp: `https://api.whatsapp.com/send?text=${title}%20${url}`,
+    };
+
+    if (shareUrls[platform]) {
+      window.open(shareUrls[platform], "_blank", "width=600,height=400");
+    }
+    setShowShareMenu(false);
+  };
 
   const UtilityButton = ({
     icon: Icon,
@@ -78,13 +106,18 @@ function Navbar() {
 
   const MenuItem = ({ to, icon: Icon, label }) => {
     const darkBackgroundPaths = ["/", "/services", "/aboutus"];
-    const isOverDarkHero = !isScrolled && darkBackgroundPaths.includes(location.pathname);
+    const isOverDarkHero =
+      !isScrolled && darkBackgroundPaths.includes(location.pathname);
     const baseTextColor = isOverDarkHero ? "text-white" : "text-gray-900";
-    const hoverTextColor = isOverDarkHero ? "hover:text-blue-300" : "hover:text-blue-600";
+    const hoverTextColor = isOverDarkHero
+      ? "hover:text-blue-300"
+      : "hover:text-blue-600";
     const iconColor = isOverDarkHero
       ? "text-white group-hover:text-blue-300"
       : "text-gray-700 group-hover:text-blue-600";
-    const underlineColor = isOverDarkHero ? "after:bg-blue-300" : "after:bg-blue-600";
+    const underlineColor = isOverDarkHero
+      ? "after:bg-blue-300"
+      : "after:bg-blue-600";
 
     return (
       <button
@@ -92,7 +125,10 @@ function Navbar() {
         className={`relative flex items-center gap-2 px-3 py-1 font-medium text-base xl:text-lg transition-all duration-300 group font-inter 
           ${baseTextColor} ${hoverTextColor}`}
       >
-        <Icon size={18} className={`transition-colors duration-300 ${iconColor}`} />
+        <Icon
+          size={18}
+          className={`transition-colors duration-300 ${iconColor}`}
+        />
         <span
           className={`after:content-[''] after:absolute after:left-0 after:-bottom-1 
             after:w-0 after:h-[2px] ${underlineColor}
@@ -119,7 +155,11 @@ function Navbar() {
           className="flex items-center space-x-2 transition-transform duration-300 hover:scale-[1.05] cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <img src={spaceswalalogo} alt="SpacesWala Logo" className="h-20 sm:h-25" />
+          <img
+            src={spaceswalalogo}
+            alt="SpacesWala Logo"
+            className="h-20 sm:h-25"
+          />
         </div>
 
         {/* Desktop Menu */}
@@ -141,7 +181,11 @@ function Navbar() {
         <div className="flex items-center space-x-3 relative">
           {/* Share Button */}
           <div className="relative flex items-center">
-            <UtilityButton icon={Share2} onClick={handleShareClick} label="Share Page" />
+            <UtilityButton
+              icon={Share2}
+              onClick={handleShareClick}
+              label="Share Page"
+            />
 
             {/* Right-to-Left Slide-in Share Menu */}
             <AnimatePresence>
@@ -153,38 +197,56 @@ function Navbar() {
                   transition={{ duration: 0.35, ease: "easeOut" }}
                   className="absolute right-12 top-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-3 py-2 flex space-x-3 shadow-lg z-50"
                 >
-                  <a
-                    href={`https://www.linkedin.com/shareArticle?url=${window.location.href}`}
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    onClick={() => shareOnSocialMedia("linkedin")}
+                    className="transition-transform duration-200 hover:scale-110"
+                    title="Share on LinkedIn"
                   >
-                    <Linkedin size={20} className="text-white hover:text-blue-400 cursor-pointer" />
-                  </a>
-                  <a
-                    href={`https://facebook.com/sharer/sharer.php?u=${window.location.href}`}
-                    target="_blank"
-                    rel="noreferrer"
+                    <Linkedin
+                      size={20}
+                      className="text-white hover:text-blue-400 cursor-pointer transition-colors"
+                    />
+                  </button>
+                  <button
+                    onClick={() => shareOnSocialMedia("facebook")}
+                    className="transition-transform duration-200 hover:scale-110"
+                    title="Share on Facebook"
                   >
-                    <Facebook size={20} className="text-white hover:text-blue-400 cursor-pointer" />
-                  </a>
-                  <a
-                    href={`https://api.whatsapp.com/send?text=${window.location.href}`}
-                    target="_blank"
-                    rel="noreferrer"
+                    <Facebook
+                      size={20}
+                      className="text-white hover:text-blue-400 cursor-pointer transition-colors"
+                    />
+                  </button>
+                  <button
+                    onClick={() => shareOnSocialMedia("whatsapp")}
+                    className="transition-transform duration-200 hover:scale-110"
+                    title="Share on WhatsApp"
                   >
-                    <FaWhatsapp size={20} className="text-white hover:text-green-400 cursor-pointer" />
-                  </a>
-                  <Copy
-                    size={20}
+                    <FaWhatsapp
+                      size={20}
+                      className="text-white hover:text-green-400 cursor-pointer transition-colors"
+                    />
+                  </button>
+                  <button
                     onClick={handleCopyLink}
-                    className="text-white hover:text-blue-400 cursor-pointer"
-                  />
+                    className="transition-transform duration-200 hover:scale-110"
+                    title="Copy Link"
+                  >
+                    <Copy
+                      size={20}
+                      className="text-white hover:text-blue-400 cursor-pointer transition-colors"
+                    />
+                  </button>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          <UtilityButton icon={Search} onClick={handleSearchClick} label="Search" />
+          <UtilityButton
+            icon={Search}
+            onClick={handleSearchClick}
+            label="Search"
+          />
 
           {/* Sidebar Toggle */}
           <UtilityButton
