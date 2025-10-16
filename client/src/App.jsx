@@ -1,77 +1,105 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { HelmetProvider, Helmet } from "react-helmet-async";
 
+// Common Components
 import Navbar from "./common/Navbar";
 import Footer from "./common/Footer";
 
+// Core Pages
+import HomePage from "./components/Homesection/HomePage";
+import HomeFeature from "./components/Homesection/HomeFeature";
+import Homesidebar from "./components/Homesection/Homesidebar";
 import Contactus from "./components/Contactus";
 import Properties from "./components/properties/Properties";
 import PropertyDetails from "./components/properties/PropertyDetails";
 import AboutUs from "./components/Aboutus";
 import PayRent from "./components/Payrent";
 import Servicess from "./components/servicess/Services";
-import Login from "./components/Login/Login";
 import Blog from "./components/Blogs/Blog";
-import Register from "./components/Login/Register";
 import BlogDetails from "./components/Blogs/BlogDetails";
 import NotFound from "./components/NotFound";
-import HomeFeature from "./components/Homesection/HomeFeature";
-import Homesidebar from "./components/Homesection/Homesidebar";
-import HomePage from "./components/Homesection/HomePage";
+
+// Authentication
+import Login from "./components/Login/Login";
+import Register from "./components/Login/Register";
+
+// Dashboards & Forms
 import CustomerDashboard from "./views/customerpanel/CustomerDashboard";
 import EnquiryForm from "./components/enquiryform/EnquiryForm";
+import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 
-// ✅ Import your favicon / OG image locally
-import faviconImg from "./assets/home/spaceswalalogo.png"; // adjust path based on your project structure
+// Packages
+import Developer from "./components/packages/developer/Developer";
+import BrokerPage from "./components/packages/broker/Broker";
+import OwnerPage from "./components/packages/owner/Owner";
+import CustomerForm from "./components/packages/CustomerForm";
 
+// Favicon
+import faviconImg from "./assets/home/spaceswalalogo.png";
+import PremiumPlans from "./components/packages/primium/Primiumplans";
 
+// Protected Route
+const ProtectedRoute = ({ role, children }) => {
+  const token = sessionStorage.getItem("token");
+  const userRole = sessionStorage.getItem("role");
+
+  if (!token) return <Navigate to="/login" replace />;
+
+  if (role && userRole !== role) {
+    if (userRole === "broker") return <Navigate to="/brokerpanel" replace />;
+    if (userRole === "customer") return <Navigate to="/customerdashboard" replace />;
+    if (userRole === "admin") return <Navigate to="/adminpanel" replace />;
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+};
 
 function App() {
-  // Default meta
+  const location = useLocation();
+
+  const NO_NAV_FOOTER_PATHS = ["/brokerpanel", "/customerdashboard", "/adminpanel"];
+  const shouldHideNavAndFooter = NO_NAV_FOOTER_PATHS.some((path) =>
+    location.pathname.startsWith(path)
+  );
+
   const defaultMeta = {
     title: "SpaceswalaS | Real Estate Platform",
     description:
       "SpaceswalaS is your trusted real estate platform to buy, sell, rent, or lease properties with ease. Explore verified listings today!",
-    url: "http://usystem.solutions", // replace with your actual website
-    image: faviconImg, // using imported image
+    url: "http://usystem.solutions",
+    image: faviconImg,
   };
 
   return (
     <HelmetProvider>
-      <div>
+      <div className="font-sans">
         <Helmet>
-          {/* Favicon */}
-          <link rel="icon" type="image/png" href={defaultMeta.image} />
-
-          {/* Basic Meta */}
           <title>{defaultMeta.title}</title>
           <meta name="description" content={defaultMeta.description} />
-          <meta
-            name="keywords"
-            content="real estate, buy, sell, rent, lease, properties, broker"
-          />
+          <meta name="keywords" content="real estate, buy, sell, rent, lease, properties, broker, developer, owner" />
           <meta name="author" content="SpaceswalaS Team" />
           <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-          {/* Open Graph / Facebook */}
+          <link rel="icon" type="image/png" href={defaultMeta.image} />
           <meta property="og:title" content={defaultMeta.title} />
           <meta property="og:description" content={defaultMeta.description} />
           <meta property="og:image" content={defaultMeta.image} />
           <meta property="og:url" content={defaultMeta.url} />
           <meta property="og:type" content="website" />
-
-          {/* Twitter Card */}
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content={defaultMeta.title} />
           <meta name="twitter:description" content={defaultMeta.description} />
           <meta name="twitter:image" content={defaultMeta.image} />
         </Helmet>
 
-        <Navbar />
+        {!shouldHideNavAndFooter && <Navbar />}
 
         <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/contact" element={<Contactus />} />
           <Route path="/properties" element={<Properties />} />
           <Route path="/property/:id" element={<PropertyDetails />} />
@@ -80,16 +108,40 @@ function App() {
           <Route path="/services" element={<Servicess />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:title" element={<BlogDetails />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="*" element={<NotFound />} />
-          <Route path="/Homefeature" element={<HomeFeature />} />
+          <Route path="/homefeature" element={<HomeFeature />} />
           <Route path="/homesidebar" element={<Homesidebar />} />
-          <Route path="/" element={<HomePage />} />
-          <Route path="/customerdashboard" element={<CustomerDashboard />} />
           <Route path="/enquiry" element={<EnquiryForm />} />
+
+          {/* Packages */}
+          <Route path="/developer" element={<Developer />} />
+          <Route path="/broker" element={<BrokerPage />} />
+          <Route path="/owner" element={<OwnerPage />} />
+          <Route path="/primium" element={<PremiumPlans />} />
+          <Route path="/customer" element={<CustomerForm />} />
+
+          {/* Protected Routes */}
+          <Route
+            path="/brokerpanel/*"
+            element={
+              <ProtectedRoute role="broker">
+                <BrokerPanel />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/customerdashboard"
+            element={
+              <ProtectedRoute role="customer">
+                <CustomerDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* 404 */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
 
-        <Footer />
+        {!shouldHideNavAndFooter && <Footer />}
       </div>
     </HelmetProvider>
   );

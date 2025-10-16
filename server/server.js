@@ -1,50 +1,15 @@
-// const express = require("express");
-// const dotenv = require("dotenv");
-// const connectDB = require("./config/db");
-// const cors = require("cors");
-// const authRoutes = require("./routes/authRoutes"); // keep if you have auth
-// const enquiryRoutes = require("./routes/enquiryRoutes");
-// const { errorHandler } = require("./middleware/errorMiddleware");
-
-// dotenv.config();
-// connectDB();
-
-// const app = express();
-
-// // Middleware
-// app.use(express.json());
-
-// app.use(
-//   cors({
-//     origin: "http://localhost:5173",
-//     methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
-//     credentials: true,
-//   })
-// );
-
-// // Routes
-// app.use("/api", authRoutes); // optional
-// app.use("/api/enquiries", enquiryRoutes);
-
-// // Error middleware
-// app.use(errorHandler);
-
-// const PORT = process.env.PORT || 5000;
-// app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-
 const express = require("express");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const cors = require("cors");
-const authRoutes = require("./routes/authRoutes");
-const enquiryRoutes = require("./routes/enquiryRoutes");
-const { errorHandler } = require("./middleware/errorMiddleware");
-const customerRoutes = require("./routes/customer/customerRoutes");
+const { protect } = require("./middleware/authMiddleware");
 
-// New imports for Broker Panel
+// Import route files
+const authRoutes = require("./routes/authRoutes");
 const propertyRoutes = require("./routes/properties");
 const leadRoutes = require("./routes/leads");
 const meetingRoutes = require("./routes/meetings");
+const brokerRoutes = require("./routes/brokerRoutes");
 
 dotenv.config();
 connectDB();
@@ -53,29 +18,27 @@ const app = express();
 
 // Middleware
 app.use(express.json());
-
 app.use(
   cors({
     origin: "http://localhost:5173",
-    methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
     credentials: true,
   })
 );
 
-// Routes
-app.use("/api", authRoutes);
-app.use("/api/enquiries", enquiryRoutes);
+// Public Auth routes
+app.use("/api/auth/v1", authRoutes);
 
-// Customer Routes (protection handled in route file)
-app.use("/api/customer", customerRoutes);
+// Protected Broker Panel routes
+app.use("/api/broker", protect, brokerRoutes);
+app.use("/api/properties", protect, propertyRoutes);
+app.use("/api/leads", protect, leadRoutes);
+app.use("/api/meetings", protect, meetingRoutes);
 
-// Broker Panel Routes (Protected) - keep protect if needed
-app.use("/api/properties", propertyRoutes);
-app.use("/api/leads", leadRoutes);
-app.use("/api/meetings", meetingRoutes);
-
-// Error middleware
-app.use(errorHandler);
+// Error handler middleware
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(err.status || 500).json({ message: err.message || "Server Error" });
+});
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
