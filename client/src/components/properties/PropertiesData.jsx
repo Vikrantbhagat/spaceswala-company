@@ -563,55 +563,55 @@ const properties = [
   },
 
   // 13. Premium Co-living Space (PG/CO-LIVING)
-  {
-    id: 15,
-    title: "Elite Co-living for Professionals",
-    location: "Hitech City, Hyderabad",
-    images: [
-      "https://images.unsplash.com/photo-1555854871-d4c6e5c67cbf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
-    ],
-    overview: {
-      description:
-        "Premium co-living space designed for working professionals. Includes all utilities, high-speed internet, housekeeping, and community events.",
-      longDescription:
-        "Experience modern community living with private rooms, shared common spaces, and premium amenities. Perfect for IT professionals working in Hitech City with shuttle services to major tech parks and regular community events.",
-      keyPoints: [
-        "All utilities included",
-        "High-speed fiber internet",
-        "Daily housekeeping",
-        "Community events and networking",
-        "Shuttle service to tech parks",
-      ],
-    },
-    details: {
-      type: "PG / Co-living",
-      floor: "5 of 12",
-      furnishing: "Fully Furnished",
-      facing: "South",
-      overlooking: "City View",
-      superArea: "180 sq.ft (Private Room)",
-      carpetArea: "180 sq.ft",
-      status: "Available",
-      possession: "Immediate",
-      transactionType: "Rent (Monthly)",
-      bhk: 1,
-      baths: 1,
-      size: "Private Room",
-      loanAmount: null,
-    },
-    agent: {
-      name: "Karthik Nair",
-      email: "karthik@spaceswala.com",
-      phone: "9876543215",
-      rating: 4.9,
-      reviews: 51,
-      specialTag: "Co-living Expert",
-    },
-    price: "₹18k /month",
-    purpose: "Rent",
-    tags: ["For Rent", "Co-living", "Featured"],
-  },
+  // {
+  //   id: 15,
+  //   title: "Elite Co-living for Professionals",
+  //   location: "Hitech City, Hyderabad",
+  //   images: [
+  //     "https://images.unsplash.com/photo-1555854871-d4c6e5c67cbf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+  //     "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+  //   ],
+  //   overview: {
+  //     description:
+  //       "Premium co-living space designed for working professionals. Includes all utilities, high-speed internet, housekeeping, and community events.",
+  //     longDescription:
+  //       "Experience modern community living with private rooms, shared common spaces, and premium amenities. Perfect for IT professionals working in Hitech City with shuttle services to major tech parks and regular community events.",
+  //     keyPoints: [
+  //       "All utilities included",
+  //       "High-speed fiber internet",
+  //       "Daily housekeeping",
+  //       "Community events and networking",
+  //       "Shuttle service to tech parks",
+  //     ],
+  //   },
+  //   details: {
+  //     type: "PG / Co-living",
+  //     floor: "5 of 12",
+  //     furnishing: "Fully Furnished",
+  //     facing: "South",
+  //     overlooking: "City View",
+  //     superArea: "180 sq.ft (Private Room)",
+  //     carpetArea: "180 sq.ft",
+  //     status: "Available",
+  //     possession: "Immediate",
+  //     transactionType: "Rent (Monthly)",
+  //     bhk: 1,
+  //     baths: 1,
+  //     size: "Private Room",
+  //     loanAmount: null,
+  //   },
+  //   agent: {
+  //     name: "Karthik Nair",
+  //     email: "karthik@spaceswala.com",
+  //     phone: "9876543215",
+  //     rating: 4.9,
+  //     reviews: 51,
+  //     specialTag: "Co-living Expert",
+  //   },
+  //   price: "₹18k /month",
+  //   purpose: "Rent",
+  //   tags: ["For Rent", "Co-living", "Featured"],
+  // },
 ];
 
 export default properties;

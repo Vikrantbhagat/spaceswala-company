@@ -1,40 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
-// --- Utility: Get contrast text color based on background brightness ---
-const getContrastColor = (bgColor) => {
-  const colorToTest = bgColor || "#FFFFFF";
-  const rgb = colorToTest.match(/\d+/g); // extract RGB values
-
-  if (rgb) {
-    // Convert RGB to luminance
-    const r = parseInt(rgb[0]);
-    const g = parseInt(rgb[1]);
-    const b = parseInt(rgb[2]);
-    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    return luminance > 0.5 ? "black" : "white"; // Light bg -> black text, dark bg -> white text
-  }
-  return "white";
-};
-
 const springTransition = {
   type: "spring",
-  stiffness: 200,
-  damping: 25,
-  mass: 1
+  stiffness: 180,
+  damping: 22,
+  mass: 1,
 };
 
 const Homesidebar = ({
   sections = [],
   scrollToSection,
-  defaultLineColor = "#888888"
+  defaultLineColor = "#888888", // gray color for the line
 }) => {
   const [activeSection, setActiveSection] = useState(sections[0]?.id || null);
+  const [textColor, setTextColor] = useState("white");
 
-  // ✅ Auto-detect body background color
-  const bodyBgColor = window.getComputedStyle(document.body).backgroundColor;
-  const inactiveLabelColor = getContrastColor(bodyBgColor); // Set text color based on background
-
+  // Handle scroll-based active section and color logic
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + window.innerHeight / 3;
@@ -47,6 +29,19 @@ const Homesidebar = ({
       });
 
       setActiveSection(current);
+
+      // Change text color based on section
+      if (current === "contact") {
+        setTextColor("black"); // Contact section is always black
+      } else if (
+        current === "whyus" ||
+        current === "properties" ||
+        current === "features"
+      ) {
+        setTextColor("black");
+      } else {
+        setTextColor("white");
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -58,9 +53,6 @@ const Homesidebar = ({
       <nav className="flex flex-col items-center space-y-14">
         {sections.map((item) => {
           const isActive = activeSection === item.id;
-          const activeLineColor = item.bgColor || "#ffffff";
-          const currentLineColor = isActive ? activeLineColor : defaultLineColor;
-          const activeTextColor = getContrastColor(activeLineColor);
 
           return (
             <div
@@ -71,25 +63,32 @@ const Homesidebar = ({
                 setActiveSection(item.id);
               }}
             >
-              {/* Sidebar Line */}
+              {/* Line Animation */}
               <motion.div
-                className="h-1"
-                style={{ backgroundColor: currentLineColor }}
+                className="h-1 rounded-full"
+                style={{ backgroundColor: defaultLineColor }}
                 initial={{ width: 18, opacity: 0.7 }}
-                animate={{ width: isActive ? 110 : 18, opacity: isActive ? 1 : 0.7 }}
-                whileHover={{ width: isActive ? 110 : 40, opacity: 1 }}
+                animate={{ width: isActive ? 60 : 18, opacity: isActive ? 1 : 0.7 }}
+                whileHover={{ width: isActive ? 65 : 35, opacity: 1 }}
                 transition={springTransition}
               />
 
-              {/* Sidebar Text */}
+              {/* Label */}
               <motion.span
                 className="absolute left-1/2 top-[calc(100%+8px)] font-semibold whitespace-nowrap text-xs uppercase tracking-wider"
-                style={{
-                  color: isActive ? activeTextColor : inactiveLabelColor
-                }}
+                style={{ color: item.id === "contact" ? "black" : textColor }}
                 initial={{ opacity: 0, y: -5, x: "-50%" }}
-                animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : -5, x: "-50%" }}
-                whileHover={{ opacity: 1, y: 0, x: "-50%", color: activeTextColor }}
+                animate={{
+                  opacity: isActive ? 1 : 0,
+                  y: isActive ? 0 : -5,
+                  x: "-50%",
+                }}
+                whileHover={{
+                  opacity: 1,
+                  y: 0,
+                  x: "-50%",
+                  color: item.id === "contact" ? "black" : textColor,
+                }}
                 transition={{ duration: 0.3 }}
               >
                 {item.name}
