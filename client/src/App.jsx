@@ -34,6 +34,8 @@ import BrokerPage from "./components/packages/broker/Broker";
 import OwnerPage from "./components/packages/owner/Owner";
 import CustomerForm from "./components/packages/CustomerForm";
 import PremiumPlans from "./components/packages/primium/Primiumplans";
+import Projects from "./components/properties/project/Projects";
+import ProjectDetail from "./components/properties/project/ProjectDetails";
 
 import Buyresidential from "./components/properties/buyresidential/Buyresidential";
 
@@ -125,6 +127,9 @@ function App() {
           <Route path="/owner" element={<OwnerPage />} />
           <Route path="/primium" element={<PremiumPlans />} />
           {/* <Route path="/customer" element={<CustomerForm />} /> */}
+
+           <Route path="/projects" element={<Projects/>} />
+           <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
 
           {/* Protected Routes */}
