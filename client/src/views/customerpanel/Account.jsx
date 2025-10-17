@@ -1,144 +1,547 @@
-import React, { useState } from "react";
-import { User, Mail, Phone, Lock, Edit2, CheckCircle, XCircle } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { clsx } from "clsx";
+import {
+  User,
+  Mail,
+  Phone,
+  Lock,
+  Edit2,
+  CheckCircle,
+  XCircle,
+  Camera,
+  Shield,
+  Bell,
+  ChevronRight,
+  Key,
+  Smartphone,
+  ShieldCheck,
+  LogOut,
+  Building,
+  BadgeCheck,
+} from "lucide-react";
+import { Switch } from "@headlessui/react";
+import API from "../../Api/axiosConfig";
 
-// --- Reusable Component for Account Details ---
-const DetailItem = ({ label, value, icon: Icon, isEditable = false, onClick }) => (
-  <div>
-    <label className="block text-sm font-medium text-gray-700">{label}</label>
-    <div className="flex items-center justify-between border border-gray-300 rounded-lg px-4 py-2 mt-1 bg-white transition duration-150 ease-in-out hover:border-blue-500">
-      <span className="text-gray-900 font-semibold truncate">{value}</span>
-      {Icon && (
-        <Icon 
-          size={18} 
-          className={`
-            ${isEditable ? 'text-blue-600 hover:text-blue-800 cursor-pointer' : 'text-gray-400'} 
-            transition duration-150
-          `} 
-          onClick={isEditable ? onClick : undefined}
-          aria-label={isEditable ? `Edit ${label}` : label}
-        />
-      )}
-    </div>
-  </div>
-);
+const DetailItem = ({
+  label,
+  value,
+  icon: Icon,
+  isEditable = false,
+  onEdit,
+  isEditing,
+  onSave,
+  onCancel,
+  fieldName,
+  type = "text",
+}) => {
+  const [editValue, setEditValue] = useState(value);
 
-export default function Account() {
-  // 1. Professional State Management (Placeholder)
-  const [is2faEnabled, setIs2faEnabled] = useState(false);
-  const [isLoginAlertsEnabled, setIsLoginAlertsEnabled] = useState(true);
-
-  // 2. Data Structure (Placeholder)
-  const userData = {
-    fullName: "Aditya S.",
-    email: "aditya@professional.com",
-    phone: "+91 98765 43210",
+  const handleSave = () => {
+    onSave(fieldName, editValue);
   };
 
+  const handleCancel = () => {
+    setEditValue(value);
+    onCancel();
+  };
+
+  useEffect(() => {
+    setEditValue(value);
+  }, [value]);
+
   return (
-    <div className="p-6 md:p-10 bg-gray-100 min-h-screen">
-      {/* Page Title */}
-      <h1 className="text-4xl font-extrabold text-gray-900 mb-10 border-b pb-2">
-        User Account Management
-      </h1>
-
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        
-        {/* L1: Profile Card (1/4 Column) */}
-        <div className="lg:col-span-1 bg-white shadow-xl rounded-2xl p-6 flex flex-col items-center border-t-4 border-blue-600">
-          <img
-            src="https://i.pravatar.cc/150?img=3"
-            alt="User Profile Avatar"
-            className="w-28 h-28 rounded-full mb-4 border-4 border-blue-200 object-cover"
-          />
-          <h2 className="text-2xl font-bold text-gray-900">{userData.fullName}</h2>
-          <p className="text-md text-gray-500 mb-4">Senior Customer</p>
-          <button 
-            className="w-full mt-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-xl hover:bg-blue-700 transition duration-200 shadow-md"
-            onClick={() => alert('Opening Edit Profile Modal...')}
-          >
-            Update Profile Photo
-          </button>
-        </div>
-
-        {/* R1: Account Details (3/4 Columns) */}
-        <div className="lg:col-span-3 bg-white shadow-xl rounded-2xl p-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-            <User className="text-blue-600" size={24} /> Personal Information
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <DetailItem 
-              label="Full Name" 
-              value={userData.fullName} 
-              icon={Edit2} 
-              isEditable={true} 
-              onClick={() => alert('Edit Full Name')}
-            />
-            <DetailItem 
-              label="Email Address" 
-              value={userData.email} 
-              icon={Mail} 
-              isEditable={false} // Email typically requires verification process
-            />
-            <DetailItem 
-              label="Phone Number" 
-              value={userData.phone} 
-              icon={Phone} 
-              isEditable={true} 
-              onClick={() => alert('Edit Phone Number')}
-            />
-            <DetailItem 
-              label="Password" 
-              value="••••••••" 
-              icon={Lock} 
-              isEditable={true} 
-              onClick={() => alert('Open Change Password Form')}
-            />
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="group"
+    >
+      <div className="flex items-center justify-between p-6 bg-white rounded-lg border border-gray-200 hover:border-blue-300 transition-all duration-200">
+        <div className="flex items-center space-x-4 flex-1">
+          <div className="p-3 bg-gray-100 rounded-lg">
+            <Icon className="text-gray-600" size={20} />
+          </div>
+          <div className="flex-1">
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              {label}
+            </label>
+            {isEditing ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="flex items-center space-x-3"
+              >
+                <input
+                  type={type}
+                  value={editValue}
+                  onChange={(e) => setEditValue(e.target.value)}
+                  className="flex-1 bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900 font-medium focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-200"
+                  autoFocus
+                />
+                <div className="flex space-x-2">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={handleSave}
+                    className="p-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+                  >
+                    <CheckCircle size={16} />
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={handleCancel}
+                    className="p-2 bg-gray-200 text-gray-600 rounded-md hover:bg-gray-300 transition-colors"
+                  >
+                    <XCircle size={16} />
+                  </motion.button>
+                </div>
+              </motion.div>
+            ) : (
+              <div className="flex items-center justify-between">
+                <span className="text-gray-900 font-medium text-base">
+                  {value}
+                </span>
+                {isEditable && (
+                  <motion.button
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={onEdit}
+                    className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-all duration-200 opacity-0 group-hover:opacity-100"
+                  >
+                    <Edit2 size={16} />
+                  </motion.button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
+    </motion.div>
+  );
+};
 
-      {/* Security Settings Section */}
-      <div className="mt-8 bg-white shadow-xl rounded-2xl p-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-          <Lock className="text-blue-600" size={24} /> Security & Preferences
-        </h2>
-        
-        <div className="space-y-6">
-          
-          {/* 2FA Setting */}
-          <div className="flex justify-between items-center pb-4 border-b border-gray-200">
-            <div className="flex flex-col">
-              <span className="text-lg font-medium text-gray-800">Two-Factor Authentication (2FA)</span>
-              <span className="text-sm text-gray-500">Requires a secondary code to log in for enhanced security.</span>
-            </div>
-            <button 
-              className={`px-4 py-2 text-sm font-medium rounded-lg transition duration-200 shadow-sm flex items-center gap-1 
-                ${is2faEnabled ? 'bg-green-500 text-white hover:bg-green-600' : 'bg-red-500 text-white hover:bg-red-600'}
-              `}
-              onClick={() => setIs2faEnabled(!is2faEnabled)}
+const ProfileHeader = ({ user }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="bg-white rounded-lg border border-gray-200 p-6 mb-6 shadow-sm"
+    >
+      <div className="flex items-center space-x-6">
+        <motion.div
+          className="relative"
+          onHoverStart={() => setIsHovered(true)}
+          onHoverEnd={() => setIsHovered(false)}
+          whileHover={{ scale: 1.02 }}
+        >
+          <img
+            src={
+              user?.profilePic ||
+              "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face"
+            }
+            alt="Profile"
+            className="w-16 h-16 rounded-lg object-cover border border-gray-300"
+          />
+          <AnimatePresence>
+            {isHovered && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 bg-black bg-opacity-40 rounded-lg flex items-center justify-center"
+              >
+                <Camera className="text-white" size={16} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+
+        <div className="flex-1">
+          <div className="flex items-center space-x-3 mb-2">
+            <motion.h1
+              className="text-2xl font-semibold text-gray-900"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.1 }}
             >
-              {is2faEnabled ? <CheckCircle size={16} /> : <XCircle size={16} />}
-              {is2faEnabled ? "Enabled" : "Disabled"}
-            </button>
-          </div>
-          
-          {/* Login Alerts Setting */}
-          <div className="flex justify-between items-center">
-            <div className="flex flex-col">
-              <span className="text-lg font-medium text-gray-800">Email Login Alerts</span>
-              <span className="text-sm text-gray-500">Receive an email notification whenever your account is accessed from a new device.</span>
+              {user?.name}
+            </motion.h1>
+            <div className="flex items-center space-x-1 px-2 py-1 bg-green-100 rounded-full">
+              <BadgeCheck size={14} className="text-green-600" />
+              <span className="text-xs font-medium text-green-700">
+                Verified
+              </span>
             </div>
-            <button 
-              className={`px-4 py-2 text-sm font-medium rounded-lg transition duration-200 shadow-sm 
-                ${isLoginAlertsEnabled ? 'bg-gray-200 text-gray-800 hover:bg-gray-300' : 'bg-blue-600 text-white hover:bg-blue-700'}
-              `}
-              onClick={() => setIsLoginAlertsEnabled(!isLoginAlertsEnabled)}
-            >
-              {isLoginAlertsEnabled ? "Turn Off" : "Turn On"}
-            </button>
           </div>
-          
+          <div className="flex items-center space-x-4 text-gray-600 text-sm">
+            <div className="flex items-center space-x-2">
+              <Mail size={14} />
+              <span>{user?.email}</span>
+            </div>
+            <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+            <div className="flex items-center space-x-2">
+              <Phone size={14} />
+              <span>{user?.phoneNumber}</span>
+            </div>
+            <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+            <div className="flex items-center space-x-2">
+              <Building size={14} />
+              <span>Customer</span>
+            </div>
+          </div>
+        </div>
+
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          className="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-all duration-200 border border-gray-300 flex items-center space-x-2 text-sm font-medium"
+        >
+          <LogOut size={14} />
+          <span>Sign out</span>
+        </motion.button>
+      </div>
+    </motion.div>
+  );
+};
+
+const SecurityCard = ({
+  enabled,
+  onChange,
+  label,
+  description,
+  icon: Icon,
+}) => (
+  <motion.div
+    initial={{ opacity: 0, y: 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    className="bg-white rounded-lg border border-gray-200 p-5 hover:border-gray-300 transition-all duration-200"
+  >
+    <div className="flex items-center justify-between">
+      <div className="flex items-center space-x-4">
+        <div
+          className={`p-2 rounded-lg ${
+            enabled ? "bg-blue-100 text-blue-600" : "bg-gray-100 text-gray-600"
+          }`}
+        >
+          <Icon size={18} />
+        </div>
+        <div>
+          <h3 className="font-medium text-gray-900">{label}</h3>
+          <p className="text-gray-600 text-sm mt-1">{description}</p>
+        </div>
+      </div>
+      <Switch
+        checked={enabled}
+        onChange={onChange}
+        className={clsx(
+          "relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2",
+          enabled ? "bg-blue-600" : "bg-gray-300"
+        )}
+      >
+        <span
+          className={clsx(
+            "inline-block h-3 w-3 transform rounded-full bg-white shadow-sm transition-transform",
+            enabled ? "translate-x-4" : "translate-x-1"
+          )}
+        />
+      </Switch>
+    </div>
+  </motion.div>
+);
+
+const QuickAction = ({ icon: Icon, title, description, onClick }) => (
+  <motion.button
+    whileHover={{ scale: 1.01 }}
+    whileTap={{ scale: 0.99 }}
+    onClick={onClick}
+    className="w-full p-4 bg-white rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-all duration-200 text-left group"
+  >
+    <div className="flex items-center space-x-3">
+      <div className="p-2 bg-gray-100 rounded-lg group-hover:bg-blue-100 transition-colors">
+        <Icon
+          className="text-gray-600 group-hover:text-blue-600 transition-colors"
+          size={18}
+        />
+      </div>
+      <div className="flex-1">
+        <h3 className="font-medium text-gray-900 text-sm">{title}</h3>
+        <p className="text-gray-600 text-xs mt-1">{description}</p>
+      </div>
+      <ChevronRight
+        className="text-gray-400 group-hover:text-blue-600 transition-colors"
+        size={14}
+      />
+    </div>
+  </motion.button>
+);
+
+export default function Account({ userData }) {
+  const [is2faEnabled, setIs2faEnabled] = useState(false);
+  const [isLoginAlertsEnabled, setIsLoginAlertsEnabled] = useState(true);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [editingField, setEditingField] = useState(null);
+
+  useEffect(() => {
+    fetchUserProfile();
+  }, []);
+
+  const fetchUserProfile = async () => {
+    try {
+      const response = await API.get("/auth/profile");
+      setUser(response.data);
+    } catch (error) {
+      console.error("Error fetching user profile:", error);
+      setUser({
+        name: "rohit kashid",
+        email: "pranav@gmail.com",
+        phoneNumber: "9623432423",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateUserProfile = async (field, value) => {
+    try {
+      const response = await API.put("/customer/profile", { [field]: value });
+      setUser(response.data.data);
+      setEditingField(null);
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      alert("Failed to update profile. Please try again.");
+    }
+  };
+
+  const handleEditField = (field) => {
+    setEditingField(field);
+  };
+
+  const handleSaveField = (field, value) => {
+    if (value && value !== user[field]) {
+      updateUserProfile(field, value);
+    } else {
+      setEditingField(null);
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setEditingField(null);
+  };
+
+  const handleChangePassword = () => {
+    alert("Password change functionality would be implemented here");
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center"
+        >
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+            className="w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full mx-auto"
+          />
+          <p className="mt-3 text-gray-600 text-sm">Loading your profile...</p>
+        </motion.div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      <div className="max-w-6xl mx-auto">
+        {/* Profile Header */}
+        <ProfileHeader user={user} />
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Left Column - Personal Information */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Account Information */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="bg-white rounded-lg border border-gray-200 p-6"
+            >
+              <div className="flex items-center space-x-3 mb-6">
+                <div className="p-2 bg-gray-100 rounded-lg">
+                  <User className="text-gray-700" size={20} />
+                </div>
+                <div>
+                  <h2 className="text-xl font-semibold text-gray-900">
+                    Personal Information
+                  </h2>
+                  <p className="text-gray-600 text-sm">
+                    Manage your account details
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <DetailItem
+                  label="Full Name"
+                  value={user?.name}
+                  icon={User}
+                  isEditable={true}
+                  onEdit={() => handleEditField("name")}
+                  isEditing={editingField === "name"}
+                  onSave={handleSaveField}
+                  onCancel={handleCancelEdit}
+                  fieldName="name"
+                />
+                <DetailItem
+                  label="Email Address"
+                  value={user?.email}
+                  icon={Mail}
+                  isEditable={true}
+                  onEdit={() => handleEditField("email")}
+                  isEditing={editingField === "email"}
+                  onSave={handleSaveField}
+                  onCancel={handleCancelEdit}
+                  fieldName="email"
+                />
+                <DetailItem
+                  label="Phone Number"
+                  value={user?.phoneNumber}
+                  icon={Phone}
+                  isEditable={true}
+                  onEdit={() => handleEditField("phoneNumber")}
+                  isEditing={editingField === "phoneNumber"}
+                  onSave={handleSaveField}
+                  onCancel={handleCancelEdit}
+                  fieldName="phoneNumber"
+                />
+                <DetailItem
+                  label="Password"
+                  value="••••••••"
+                  icon={Lock}
+                  isEditable={true}
+                  onEdit={handleChangePassword}
+                  type="password"
+                />
+              </div>
+            </motion.div>
+
+            {/* Security Settings */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="bg-white rounded-lg border border-gray-200 p-6"
+            >
+              <div className="flex items-center space-x-3 mb-6">
+                <div className="p-2 bg-gray-100 rounded-lg">
+                  <ShieldCheck className="text-gray-700" size={20} />
+                </div>
+                <div>
+                  <h2 className="text-xl font-semibold text-gray-900">
+                    Security
+                  </h2>
+                  <p className="text-gray-600 text-sm">Protect your account</p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <SecurityCard
+                  enabled={is2faEnabled}
+                  onChange={setIs2faEnabled}
+                  label="Two-factor authentication"
+                  description="Add an extra layer of security to your account"
+                  icon={Smartphone}
+                />
+                <SecurityCard
+                  enabled={isLoginAlertsEnabled}
+                  onChange={setIsLoginAlertsEnabled}
+                  label="Login alerts"
+                  description="Get notified when someone logs into your account"
+                  icon={Bell}
+                />
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right Column - Quick Actions */}
+          <div className="space-y-6">
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.4 }}
+              className="bg-white rounded-lg border border-gray-200 p-5"
+            >
+              <h3 className="font-semibold text-gray-900 text-base mb-4">
+                Quick actions
+              </h3>
+              <div className="space-y-3">
+                <QuickAction
+                  icon={Key}
+                  title="Change password"
+                  description="Update your account password"
+                  onClick={handleChangePassword}
+                />
+                <QuickAction
+                  icon={Smartphone}
+                  title="Connected devices"
+                  description="Manage your signed-in devices"
+                  onClick={() => alert("Device management")}
+                />
+                <QuickAction
+                  icon={Shield}
+                  title="Privacy settings"
+                  description="Control your privacy preferences"
+                  onClick={() => alert("Privacy settings")}
+                />
+              </div>
+            </motion.div>
+
+            {/* Account Status */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.5 }}
+              className="bg-white rounded-lg border border-blue-200 p-5"
+            >
+              <div className="text-center">
+                <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                  <ShieldCheck className="text-blue-600" size={18} />
+                </div>
+                <h3 className="font-semibold text-gray-900 text-sm mb-2">
+                  Account secure
+                </h3>
+                <p className="text-gray-600 text-xs">
+                  Your account security is up to date
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Additional Info */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.6 }}
+              className="bg-white rounded-lg border border-gray-200 p-5"
+            >
+              <div className="text-center">
+                <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                  <User className="text-gray-600" size={16} />
+                </div>
+                <h3 className="font-medium text-gray-900 text-sm mb-1">
+                  Member since
+                </h3>
+                <p className="text-gray-600 text-xs">January 2024</p>
+                <div className="mt-3 pt-3 border-t border-gray-200">
+                  <p className="text-gray-500 text-xs">Last updated: Today</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </div>

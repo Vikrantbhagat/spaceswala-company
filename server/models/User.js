@@ -1,60 +1,90 @@
-const mongoose = require('mongoose');
-const bcrypt = require('bcryptjs');
+// models/User.js
+const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
 
-const userSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: [true, 'Please enter your name'],
-  },
-  email: {
-    type: String,
-    required: [true, 'Please enter your email'],
-    unique: true,
-    lowercase: true,
-  },
-  password: {
-    type: String,
-    required: [true, 'Please enter your password'],
-    minlength: 6,
-  },
-  phoneNumber: {
-    type: String,
-    required: function() {
-        return !this.authProvider; // required only for normal signup
+const userSchema = mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
     },
-  },
-  role: {
-    type: String,
-    enum: ['customer','broker', 'admin'],
-    default: 'customer',
-  },
-  profilePic: {
-    type: String,
-    default: 'https://cdn-icons-png.flaticon.com/512/149/149071.png',
-  },
-  location: {
-    type: String, 
-    default: '',
-  },
-  googleId: { type: String, default: null },    // store Google sub id (optional)
-  authProvider: { type: String, enum: ['local','google'], default: 'local' }, // to identify auth method
-  savedProperties: [
-    {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Property', 
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
     },
-  ],
-}, { timestamps: true });
+    password: {
+      type: String,
+      required: function () {
+        return !this.googleId; // Password not required for Google auth users
+      },
+    },
+    phoneNumber: {
+      type: String,
+      default: "",
+    },
+    role: {
+      type: String,
+      enum: ["customer", "broker", "admin"],
+      default: "customer",
+    },
+    location: {
+      type: String,
+      default: "",
+    },
+    company: {
+      type: String,
+      default: "",
+    },
+    googleId: {
+      type: String,
+      sparse: true,
+    },
+    authProvider: {
+      type: String,
+      enum: ["local", "google"],
+      default: "local",
+    },
+    isEmailVerified: {
+      type: Boolean,
+      default: false,
+    },
+    picture: {
+      type: String,
+      default: "",
+    },
+    // Add savedProperties field
+    savedProperties: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Property",
+        default: [],
+      },
+    ],
+  },
+  {
+    timestamps: true,
+  }
+);
 
-userSchema.pre('save', async function (next) {
-  if (!this.isModified('password')) return next(); 
-  const salt = await bcrypt.genSalt(10);
-  this.password = await bcrypt.hash(this.password, salt);
-  next();
-});
-
+// Match password
 userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
 
-module.exports = mongoose.model('User', userSchema);
+// Encrypt password before save
+userSchema.pre("save", async function (next) {
+  if (!this.isModified("password")) {
+    next();
+  }
+
+  if (this.password) {
+    const salt = await bcrypt.genSalt(10);
+    this.password = await bcrypt.hash(this.password, salt);
+  }
+});
+
+module.exports = mongoose.model("User", userSchema);

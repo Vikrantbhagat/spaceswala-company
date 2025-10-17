@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import {
   IoHomeOutline,
   IoBriefcaseOutline,
@@ -20,7 +20,9 @@ export default function Register() {
     location: "",
     company: "",
   });
-
+  const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleChange = (e) =>
@@ -32,62 +34,119 @@ export default function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setError("");
+
     try {
-      if (form.role === "broker" && !form.company) {
-        alert("Please enter your Company / Agency Name.");
+      // Validation
+      if (!form.name || !form.email || !form.password) {
+        setError("Please fill all required fields");
+        setLoading(false);
         return;
       }
 
-      const { data } = await registerUser(form);
-
-      if (data?.token) {
-        sessionStorage.setItem("token", data.token);
+      if (form.password.length < 6) {
+        setError("Password must be at least 6 characters long");
+        setLoading(false);
+        return;
       }
 
-      alert("Registration successful!");
-      navigate("/login", { replace: true });
+      if (form.role === "broker" && !form.company) {
+        setError(
+          "Please enter your Company / Agency Name for broker registration"
+        );
+        setLoading(false);
+        return;
+      }
+
+      const response = await registerUser(form);
+
+      if (response?.data?.token && response.data.user) {
+        const { token, user } = response.data;
+        sessionStorage.setItem("token", token);
+        sessionStorage.setItem("role", user.role);
+        sessionStorage.setItem("user", JSON.stringify(user));
+
+        alert("Registration successful!");
+
+        // Redirect based on role
+        if (user.role === "broker") navigate("/brokerpanel");
+        else if (user.role === "customer") navigate("/customerdashboard");
+        else if (user.role === "admin") navigate("/admin");
+        else navigate("/");
+      } else {
+        setError("Registration failed: Invalid server response");
+      }
     } catch (err) {
-      console.error(err);
-      alert(
+      console.error("Registration error:", err);
+      setError(
         err.response?.data?.message ||
           "Registration failed. Please check your details and try again."
       );
+    } finally {
+      setLoading(false);
     }
   };
 
   const handleGoogleSuccess = async (credentialResponse) => {
+    setGoogleLoading(true);
+    setError("");
+
     try {
       const { credential } = credentialResponse;
-      const { data } = await loginWithGoogleToken(credential);
 
-      sessionStorage.setItem("token", data.token);
-      alert("Google Sign-In Successful!");
-      navigate("/login");
+      if (!credential) {
+        setError("No credential received from Google");
+        return;
+      }
+
+      const response = await loginWithGoogleToken(credential);
+
+      if (response?.data?.token && response.data.user) {
+        const { token, user } = response.data;
+        sessionStorage.setItem("token", token);
+        sessionStorage.setItem("role", user.role);
+        sessionStorage.setItem("user", JSON.stringify(user));
+
+        alert("Google Sign-In Successful!");
+
+        // Redirect based on role
+        if (user.role === "broker") navigate("/brokerpanel");
+        else if (user.role === "customer") navigate("/customerdashboard");
+        else if (user.role === "admin") navigate("/admin");
+        else navigate("/");
+      } else {
+        setError("Google login failed: Invalid response from server");
+      }
     } catch (err) {
       console.error("Google login failed:", err);
-      alert("Google login failed. Please try again.");
+      setError("Google login failed. Please try again.");
+    } finally {
+      setGoogleLoading(false);
     }
   };
 
   const handleGoogleError = () => {
     console.log("Google Login Failed");
-    alert("Google Login failed.");
+    setError(
+      "Google Login failed. Please try again or use email registration."
+    );
   };
 
   const inputClass =
-    "w-full border border-gray-200 p-2 text-sm rounded-md focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 shadow-sm placeholder-gray-400 text-gray-700 hover:border-blue-300";
+    "w-full border border-gray-200 p-2 text-sm rounded-md focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 shadow-sm placeholder-gray-400 text-gray-700 hover:border-blue-300 disabled:bg-gray-100 disabled:cursor-not-allowed";
 
   const roleButtonClass = (role) =>
     `flex-1 flex flex-col items-center py-2 px-1 rounded-lg border-2 text-xs transition-all duration-200 cursor-pointer ${
       form.role === role
         ? "bg-blue-50 text-blue-700 border-blue-500 shadow-sm transform scale-[1.02]"
         : "bg-white text-gray-500 border-gray-200 hover:bg-gray-50 hover:border-blue-200"
-    }`;
+    } ${loading || googleLoading ? "opacity-50 cursor-not-allowed" : ""}`;
 
   return (
     <div className="min-h-screen flex items-start justify-center pt-20 md:pt-24 p-3 md:p-6 overflow-auto">
       <div
-        className="absolute inset-0 bg-cover bg-center animate-bg-pan"
+        className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage: `url(${img2})`,
           filter: "brightness(30%)",
@@ -95,7 +154,7 @@ export default function Register() {
         }}
       ></div>
 
-      <div className="bg-white rounded-xl shadow-2xl p-4 md:p-6 w-full max-w-md relative z-10 animate-fade-in-up">
+      <div className="bg-white rounded-xl shadow-2xl p-4 md:p-6 w-full max-w-md relative z-10">
         <div className="text-center mb-4">
           <img
             src={spaceswalalogo}
@@ -110,6 +169,13 @@ export default function Register() {
           </p>
         </div>
 
+        {/* Error Message */}
+        {error && (
+          <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+            <p className="text-red-800 text-sm text-center">{error}</p>
+          </div>
+        )}
+
         {/* Role Selection */}
         <div className="mb-3">
           <label className="block text-sm font-semibold text-gray-700 mb-1">
@@ -120,6 +186,7 @@ export default function Register() {
               type="button"
               onClick={() => handleRoleChange("customer")}
               className={roleButtonClass("customer")}
+              disabled={loading || googleLoading}
             >
               <IoHomeOutline className="text-lg" />
               <span className="hidden sm:inline text-xs">Customer</span>
@@ -128,6 +195,7 @@ export default function Register() {
               type="button"
               onClick={() => handleRoleChange("broker")}
               className={roleButtonClass("broker")}
+              disabled={loading || googleLoading}
             >
               <IoBriefcaseOutline className="text-lg" />
               <span className="hidden sm:inline text-xs">Broker / Agent</span>
@@ -136,6 +204,7 @@ export default function Register() {
               type="button"
               onClick={() => handleRoleChange("admin")}
               className={roleButtonClass("admin")}
+              disabled={loading || googleLoading}
             >
               <IoLockClosedOutline className="text-lg" />
               <span className="hidden sm:inline text-xs">Admin</span>
@@ -148,18 +217,22 @@ export default function Register() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             <input
               name="name"
-              placeholder="Full Name"
+              placeholder="Full Name *"
               className={inputClass}
               onChange={handleChange}
+              value={form.name}
               required
+              disabled={loading || googleLoading}
             />
             <input
               name="email"
-              placeholder="Email Address"
+              placeholder="Email Address *"
               type="email"
               className={inputClass}
               onChange={handleChange}
+              value={form.email}
               required
+              disabled={loading || googleLoading}
             />
             <input
               name="phoneNumber"
@@ -167,40 +240,48 @@ export default function Register() {
               type="tel"
               className={inputClass}
               onChange={handleChange}
-              required
+              value={form.phoneNumber}
+              disabled={loading || googleLoading}
             />
             <input
               name="password"
-              placeholder="Password"
+              placeholder="Password *"
               type="password"
               className={inputClass}
               onChange={handleChange}
+              value={form.password}
               required
               minLength="6"
+              disabled={loading || googleLoading}
             />
             <input
               name="location"
               placeholder="City / Locality"
               className={inputClass}
               onChange={handleChange}
+              value={form.location}
+              disabled={loading || googleLoading}
             />
           </div>
 
           {form.role === "broker" && (
             <input
               name="company"
-              placeholder="Company / Agency Name (Required)"
+              placeholder="Company / Agency Name *"
               className={inputClass}
               onChange={handleChange}
+              value={form.company}
               required
+              disabled={loading || googleLoading}
             />
           )}
 
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-blue-500 to-teal-500 text-white font-bold py-2 rounded-lg mt-2 text-sm"
+            disabled={loading || googleLoading}
+            className="w-full bg-gradient-to-r from-blue-500 to-teal-500 text-white font-bold py-2 rounded-lg mt-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:shadow-lg"
           >
-            Register Account
+            {loading ? "Creating Account..." : "Register Account"}
           </button>
         </form>
 
@@ -216,18 +297,28 @@ export default function Register() {
           <GoogleLogin
             onSuccess={handleGoogleSuccess}
             onError={handleGoogleError}
-            useOneTap
+            text="signup_with"
+            shape="rectangular"
+            theme="filled_blue"
+            size="large"
+            disabled={loading || googleLoading}
           />
         </div>
 
+        {googleLoading && (
+          <p className="text-center text-gray-600 text-sm mb-2">
+            🔐 Processing Google registration...
+          </p>
+        )}
+
         <p className="text-xs text-gray-600 text-center mt-1">
           Already have an account?{" "}
-          <span
-            onClick={() => navigate("/login")}
-            className="text-blue-600 font-bold cursor-pointer"
+          <Link
+            to="/login"
+            className="text-blue-600 font-bold hover:text-blue-800 transition-colors"
           >
             Log in here
-          </span>
+          </Link>
         </p>
       </div>
     </div>

@@ -69,7 +69,6 @@ function Navbar() {
   const handleShareClick = () => setShowShareMenu(!showShareMenu);
 
   const shareOnSocialMedia = (platform) => {
-    // Use the current URL (which will be the ngrok URL when shared)
     const url = encodeURIComponent(window.location.href);
     const title = encodeURIComponent("SpaceswalaS | Real Estate Platform");
 
@@ -268,28 +267,31 @@ function Navbar() {
 
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
-      <style jsx>{`
-        @keyframes border-spin {
-          0% {
-            clip-path: inset(0 100% 0 0);
+      {/* FIXED: Replace styled-jsx with regular CSS-in-JS */}
+      <style>
+        {`
+          @keyframes border-spin {
+            0% {
+              clip-path: inset(0 100% 0 0);
+            }
+            25% {
+              clip-path: inset(0 0 100% 0);
+            }
+            50% {
+              clip-path: inset(100% 0 0 0);
+            }
+            75% {
+              clip-path: inset(0 0 0 100%);
+            }
+            100% {
+              clip-path: inset(0 100% 0 0);
+            }
           }
-          25% {
-            clip-path: inset(0 0 100% 0);
+          .animate-border-spin {
+            animation: border-spin 3s linear infinite;
           }
-          50% {
-            clip-path: inset(100% 0 0 0);
-          }
-          75% {
-            clip-path: inset(0 0 0 100%);
-          }
-          100% {
-            clip-path: inset(0 100% 0 0);
-          }
-        }
-        .animate-border-spin {
-          animation: border-spin 3s linear infinite;
-        }
-      `}</style>
+        `}
+      </style>
     </>
   );
 }

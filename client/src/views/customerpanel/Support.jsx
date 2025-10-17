@@ -1,20 +1,31 @@
 import React from "react";
-import { HelpCircle, MessageCircle, Mail, BookOpen, CheckCircle } from "lucide-react"; 
-// ^^^^^^^^^^^^^^^^^^^ Add CheckCircle here
-
-// ... rest of the code
+import {
+  HelpCircle,
+  MessageCircle,
+  Mail,
+  BookOpen,
+  CheckCircle,
+} from "lucide-react";
 
 // --- Reusable Component for Support Links ---
 const SupportCard = ({ title, description, icon: Icon, href, colorClass }) => (
-  <a 
-    href={href} 
+  <a
+    href={href}
     className={`
       flex items-start p-6 border-2 rounded-xl transition duration-300 ease-in-out 
       shadow-lg hover:shadow-xl transform hover:-translate-y-1 
-      ${colorClass === 'blue' ? 'border-blue-100 hover:border-blue-500' : 'border-gray-200 hover:border-gray-500'}
+      ${
+        colorClass === "blue"
+          ? "border-blue-100 hover:border-blue-500"
+          : "border-gray-200 hover:border-gray-500"
+      }
     `}
   >
-    <Icon className={`w-8 h-8 mr-4 ${colorClass === 'blue' ? 'text-blue-600' : 'text-gray-600'}`} />
+    <Icon
+      className={`w-8 h-8 mr-4 ${
+        colorClass === "blue" ? "text-blue-600" : "text-gray-600"
+      }`}
+    />
     <div>
       <h3 className="text-xl font-semibold text-gray-900">{title}</h3>
       <p className="text-gray-600 mt-1">{description}</p>
@@ -26,9 +37,9 @@ export default function Support() {
   return (
     <div className="p-6 md:p-10 bg-gray-50 min-h-screen">
       {/* Header Section */}
-      <header className="max-w-4xl mx-auto text-center mb-12">
-        <HelpCircle className="w-12 h-12 text-blue-600 mx-auto mb-3" />
-        <h1 className="text-4xl font-extrabold text-gray-900 mb-2">
+      <header className="max-w-4xl mx-auto text-center mb-16">
+        <HelpCircle className="w-12 h-12 text-blue-600 mx-auto mb-4" />
+        <h1 className="text-4xl font-extrabold text-gray-900 mb-3">
           How can we help you today?
         </h1>
         <p className="text-xl text-gray-600">
@@ -37,8 +48,7 @@ export default function Support() {
       </header>
 
       {/* Support Options Grid */}
-      <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
-        
+      <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
         {/* L1: Self-Service (Primary Action) */}
         <SupportCard
           title="Browse Knowledge Base"
@@ -75,11 +85,12 @@ export default function Support() {
           colorClass="gray"
         />
       </div>
-      
+
       {/* Footer/Disclaimer */}
-      <footer className="max-w-4xl mx-auto text-center mt-12 pt-6 border-t border-gray-200">
+      <footer className="max-w-4xl mx-auto text-center mt-16 pt-8 border-t border-gray-200">
         <p className="text-sm text-gray-500">
-          For urgent security issues, please refer to our dedicated security contact page.
+          For urgent security issues, please refer to our dedicated security
+          contact page.
         </p>
       </footer>
     </div>

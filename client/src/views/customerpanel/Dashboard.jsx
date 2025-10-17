@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import {
   DollarSign,
   TrendingUp,
@@ -12,6 +12,14 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   Filter,
+  Eye,
+  Users,
+  FileText,
+  Building,
+  Heart,
+  Clock,
+  BarChart3,
+  ChevronRight,
 } from "lucide-react";
 import {
   LineChart,
@@ -29,596 +37,500 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+import API from "../../Api/axiosConfig";
 
-// --- Custom Tailwind/Shadcn-like Configuration & Styles ---
-// Note: We define HSL values here to mimic Shadcn's CSS variables for Recharts colors.
-// This is done via inline style block for a single-file React component environment.
-const CustomStyles = () => (
-    <>
-        <script src="https://cdn.tailwindcss.com"></script>
-        <style>
-            {`
-            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-            
-            :root {
-                --background: 0 0% 100%;       /* White background */
-                --foreground: 0 0% 0%;         /* Black text */
-                --card: 0 0% 95%;              /* Light gray card bg */
-                --card-foreground: 0 0% 0%;    /* Black text on card */
-                --primary: 262.1 83.3% 57.8%;  /* Violet/Purple */
-                --primary-foreground: 0 0% 100%;
-                --secondary: 0 0% 90%;         /* Light secondary background */
-                --secondary-foreground: 0 0% 0%;
-                --muted: 0 0% 90%;             /* Muted gray */
-                --muted-foreground: 0 0% 50%;  /* Gray text */
-                --accent: 48 96.5% 40%;        /* Yellow/Gold accent for stars */
-                --accent-foreground: 0 0% 0%;
-                --border: 0 0% 85%;            /* Light gray border */
-                --success: 142.1 76.2% 36.3%;  /* Green */
-                --danger: 0 72.2% 50.6%;       /* Red */
-                --info: 217.2 91.2% 59.8%;     /* Blue */
-
-                /* Chart Colors */
-                --chart-1: 262.1 83.3% 57.8%;  /* Violet (Primary) */
-                --chart-2: 142.1 76.2% 36.3%;  /* Green (Success) */
-                --chart-3: 48 96.5% 40%;       /* Yellow (Accent) */
-                --chart-4: 0 72.2% 50.6%;      /* Red (Danger) */
-            }
-
-            .bg-background { background-color: hsl(var(--background)); }
-            .text-foreground { color: hsl(var(--foreground)); }
-            .bg-card { background-color: hsl(var(--card)); }
-            .border-border { border-color: hsl(var(--border)); }
-            .text-primary { color: hsl(var(--primary)); }
-            .bg-primary { background-color: hsl(var(--primary)); }
-            .text-muted-foreground { color: hsl(var(--muted-foreground)); }
-            .text-success { color: hsl(var(--success)); }
-            .text-info { color: hsl(var(--info)); }
-            .text-accent { color: hsl(var(--accent)); }
-            .bg-accent { background-color: hsl(var(--accent)); }
-            
-            body {
-                font-family: 'Inter', sans-serif;
-            }
-            `}
-        </style>
-    </>
-);
-
-
-// --- Mock Data ---
-const userData = {
-  name: "Aditya S.",
-  portfolioValue: 55000000,
-  monthlyChange: 8.5,
-  totalProperties: 4,
-  activeListings: 2,
-  savedProperties: 12,
-  viewsThisMonth: 1248,
-};
-
-const portfolioData = [
-  { month: "Jan", value: 48 },
-  { month: "Feb", value: 49.5 },
-  { month: "Mar", value: 51 },
-  { month: "Apr", value: 52.2 },
-  { month: "May", value: 53.8 },
-  { month: "Jun", value: 55 },
-];
-
-const propertyTypeData = [
-  { name: "Residential", value: 45, color: `hsl(var(--chart-1))` },
-  { name: "Commercial", value: 30, color: `hsl(var(--chart-2))` },
-  { name: "Land", value: 15, color: `hsl(var(--chart-3))` },
-  { name: "Industrial", value: 10, color: `hsl(var(--chart-4))` },
-];
-
-const marketTrends = [
-  { area: "Mumbai", avgPrice: 18500, growth: 12.5 },
-  { area: "Bangalore", avgPrice: 9200, growth: 15.8 },
-  { area: "Gurgaon", avgPrice: 11000, growth: 8.2 },
-  { area: "Pune", avgPrice: 7800, growth: 11.3 },
-  { area: "Goa", avgPrice: 14200, growth: 9.7 },
-];
-
-const properties = [
-  { id: 1, title: "Luxury Sky Villa", location: "Bandra West, Mumbai", price: 55000000, type: "Buy", status: "Owned", bedrooms: 4, bathrooms: 3, area: 2850, image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" },
-  { id: 2, title: "Modern Row House", location: "Whitefield, Bangalore", price: 21000000, type: "Buy", status: "Viewing", bedrooms: 3, bathrooms: 2, area: 1850, image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" },
-  { id: 3, title: "Premium Residential Plot", location: "Sector 42, Gurgaon", price: 8500000, type: "Sell", status: "Listed", bedrooms: null, bathrooms: null, area: 3600, image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" },
-  { id: 4, title: "Beachfront Villa", location: "Candolim, Goa", price: 68000000, type: "Buy", status: "Owned", bedrooms: 5, bathrooms: 4, area: 4200, image: "https://images.unsplash.com/photo-1618221610026-57b6d12c6e9d?auto=format&fit=crop&w=800&q=80" },
-  { id: 5, title: "Downtown Apartment", location: "Koramangala, Bangalore", price: 12500000, type: "Rent", status: "Available", bedrooms: 2, bathrooms: 2, area: 1200, image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" },
-  { id: 6, title: "Penthouse Suite", location: "Lower Parel, Mumbai", price: 85000000, type: "Buy", status: "Negotiating", bedrooms: 4, bathrooms: 4, area: 3500, image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" },
-];
-
-const brokers = [
-  { id: 1, name: "Rajesh Kumar", specialty: "Luxury Residential", rating: 4.8, deals: 127, phone: "+91 98765 43210", email: "rajesh.k@realty.com", image: "https://randomuser.me/api/portraits/men/45.jpg" },
-  { id: 2, name: "Priya Sharma", specialty: "Commercial Properties", rating: 4.9, deals: 94, phone: "+91 98765 43211", email: "priya.s@realty.com", image: "https://randomuser.me/api/portraits/women/68.jpg" },
-  { id: 3, name: "Amit Patel", specialty: "Land & Plots", rating: 4.7, deals: 156, phone: "+91 98765 43212", email: "amit.p@realty.com", image: "https://randomuser.me/api/portraits/men/62.jpg" },
-];
-
-const recentActivities = [
-  { id: 1, type: "viewing", property: "Modern Row House", date: "2 hours ago", status: "scheduled" },
-  { id: 2, type: "offer", property: "Penthouse Suite", date: "5 hours ago", status: "pending" },
-  { id: 3, type: "saved", property: "Downtown Apartment", date: "1 day ago", status: "completed" },
-  { id: 4, type: "contact", broker: "Rajesh Kumar", date: "2 days ago", status: "completed" },
-];
-
-// --- Custom Components (Shadcn Replacements) ---
-
+// Custom Components with Professional Styling
 const Card = ({ children, className = "" }) => (
-  <div className={`bg-card text-card-foreground rounded-xl border border-border shadow-sm ${className}`}>
+  <div
+    className={`bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow ${className}`}
+  >
     {children}
   </div>
 );
 
-const CardHeader = ({ children, className = "" }) => <div className={`flex flex-col space-y-1.5 p-6 ${className}`}>{children}</div>;
-const CardTitle = ({ children, className = "" }) => <h3 className={`text-2xl font-semibold leading-none tracking-tight ${className}`}>{children}</h3>;
-const CardDescription = ({ children, className = "" }) => <p className={`text-sm text-muted-foreground ${className}`}>{children}</p>;
-const CardContent = ({ children, className = "" }) => <div className={`p-6 pt-0 ${className}`}>{children}</div>;
-
-const Input = ({ className = "", ...props }) => (
-  <input
-    className={`flex h-10 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
-    {...props}
-  />
+const CardHeader = ({ children, className = "" }) => (
+  <div className={`p-6 pb-4 ${className}`}>{children}</div>
 );
 
-const Button = ({ children, className = "", variant = "default", size = "default", onClick, ...props }) => {
-  let baseClasses = "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
-  let sizeClasses = {
-    default: "h-10 px-4 py-2",
-    sm: "h-9 rounded-lg px-3",
-    lg: "h-11 rounded-lg px-8",
-    icon: "h-10 w-10",
-  }[size] || "h-10 px-4 py-2";
+const CardTitle = ({ children, className = "" }) => (
+  <h3 className={`text-lg font-semibold text-gray-900 ${className}`}>
+    {children}
+  </h3>
+);
 
-  let variantClasses = {
-    default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-    secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-    outline: "border border-border bg-background hover:bg-muted/50 hover:text-foreground",
-    ghost: "hover:bg-accent hover:text-accent-foreground",
-  }[variant] || "bg-primary text-primary-foreground shadow hover:bg-primary/90";
+const CardDescription = ({ children, className = "" }) => (
+  <p className={`text-sm text-gray-600 mt-1 ${className}`}>{children}</p>
+);
+
+const CardContent = ({ children, className = "" }) => (
+  <div className={`p-6 pt-0 ${className}`}>{children}</div>
+);
+
+const Button = ({
+  children,
+  className = "",
+  variant = "default",
+  size = "default",
+  onClick,
+  ...props
+}) => {
+  const baseClasses =
+    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2";
+
+  const variants = {
+    default: "bg-blue-600 text-white hover:bg-blue-700 shadow-sm",
+    secondary:
+      "bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-300",
+    outline: "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50",
+    ghost: "bg-transparent text-gray-600 hover:bg-gray-100",
+  };
+
+  const sizes = {
+    default: "px-4 py-2 text-sm",
+    sm: "px-3 py-1.5 text-xs",
+    lg: "px-6 py-3 text-base",
+  };
 
   return (
-    <button onClick={onClick} className={`${baseClasses} ${sizeClasses} ${variantClasses} ${className}`} {...props}>
+    <button
+      onClick={onClick}
+      className={`${baseClasses} ${variants[variant]} ${sizes[size]} ${className}`}
+      {...props}
+    >
       {children}
     </button>
   );
 };
 
 const Badge = ({ children, className = "", variant = "default" }) => {
-  let variantClasses = {
-    default: "bg-primary text-primary-foreground hover:bg-primary/80 border-transparent",
-    secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 border-transparent",
-    outline: "text-foreground border border-border",
-    accent: "bg-accent text-accent-foreground border-transparent",
-  }[variant] || "bg-primary text-primary-foreground border-transparent";
+  const variants = {
+    default: "bg-blue-100 text-blue-700",
+    secondary: "bg-gray-100 text-gray-700",
+    success: "bg-green-100 text-green-700",
+    warning: "bg-yellow-100 text-yellow-700",
+    error: "bg-red-100 text-red-700",
+  };
 
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${variantClasses} ${className}`}>
+    <span
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${variants[variant]} ${className}`}
+    >
       {children}
     </span>
   );
 };
 
-// Simplified Tabs implementation
-const TabsList = ({ children, className = "" }) => <div className={`inline-flex h-10 items-center justify-center rounded-lg bg-muted p-1 text-muted-foreground ${className}`}>{children}</div>;
-const TabsTrigger = ({ children, className = "", active, onClick, value }) => (
-    <button
-        onClick={() => onClick(value)}
-        className={`inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ${
-            active ? "bg-background text-foreground shadow-sm" : "hover:text-foreground/80"
-        } ${className}`}
-    >
-        {children}
-    </button>
+// Metric Card Component
+const MetricCard = ({
+  title,
+  value,
+  description,
+  icon: Icon,
+  trend,
+  className = "",
+}) => (
+  <Card className={className}>
+    <CardContent className="p-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-sm font-medium text-gray-600">{title}</p>
+          <p className="text-2xl font-bold text-gray-900 mt-1">{value}</p>
+          {description && (
+            <p className="text-xs text-gray-500 mt-1">{description}</p>
+          )}
+          {trend && (
+            <div
+              className={`flex items-center mt-2 text-xs ${
+                trend.value > 0 ? "text-green-600" : "text-red-600"
+              }`}
+            >
+              {trend.value > 0 ? (
+                <ArrowUpRight className="h-3 w-3 mr-1" />
+              ) : (
+                <ArrowDownRight className="h-3 w-3 mr-1" />
+              )}
+              {Math.abs(trend.value)}% {trend.period}
+            </div>
+          )}
+        </div>
+        <div className="p-3 bg-blue-50 rounded-lg">
+          <Icon className="h-6 w-6 text-blue-600" />
+        </div>
+      </div>
+    </CardContent>
+  </Card>
 );
-const TabsContent = ({ children, className = "", active }) => (
-    <div className={`mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${className}`} style={{ display: active ? 'block' : 'none' }}>
-        {children}
-    </div>
-);
 
-// Simplified Avatar
-const Avatar = ({ children, className = "" }) => <div className={`relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full ${className}`}>{children}</div>;
-const AvatarImage = ({ src, alt, className = "", ...props }) => <img src={src} alt={alt} className={`aspect-square h-full w-full ${className}`} onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/40x40/27272a/9CA3AF?text=AS"; }} {...props} />;
-const AvatarFallback = ({ children, className = "" }) => <div className={`flex h-full w-full items-center justify-center rounded-full bg-muted ${className}`}>{children}</div>;
-
-
-// --- Main Dashboard Component ---
-
-const PropertyDashboard = () => {
-  const [activeTab, setActiveTab] = useState("properties");
-  const [filterType, setFilterType] = useState("All");
+// Main Dashboard Component
+const PropertyDashboard = ({ userData, dashboardData }) => {
   const [searchTerm, setSearchTerm] = useState("");
 
   const formatCurrency = (amount) => {
+    if (!amount) return "₹ 0";
     if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(1)} Cr`;
     if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)} Lac`;
     return `₹${amount.toLocaleString("en-IN")}`;
   };
 
-  const filteredProperties = useMemo(() => {
-    return properties
-      .filter((p) => filterType === "All" || p.type === filterType)
-      .filter((p) =>
-        p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        p.location.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-  }, [filterType, searchTerm]);
+  // Fallback data if dashboardData is not available
+  const data = dashboardData || {
+    customer: userData,
+    stats: {
+      savedProperties: 0,
+      upcomingViewings: 0,
+      pendingApplications: 0,
+    },
+    recentProperties: [],
+    upcomingViewings: [],
+    portfolioMetrics: {
+      portfolioValue: 0,
+      monthlyChange: 0,
+      totalProperties: 0,
+      activeListings: 0,
+      savedProperties: 0,
+      viewsThisMonth: 0,
+    },
+    portfolioData: [],
+    propertyTypeData: [],
+    recentActivities: [],
+  };
+
+  const handleSaveProperty = async (propertyId) => {
+    try {
+      await API.post(`/customer/save-property/${propertyId}`);
+      alert("Property saved to favorites!");
+    } catch (error) {
+      console.error("Error saving property:", error);
+      alert("Error saving property. Please try again.");
+    }
+  };
+
+  const handleContactBroker = async (propertyId, brokerId) => {
+    try {
+      await API.post("/customer/contact-broker", {
+        propertyId,
+        brokerId,
+        message: "I'm interested in this property. Please contact me.",
+      });
+      alert("Broker contacted successfully!");
+    } catch (error) {
+      console.error("Error contacting broker:", error);
+      alert("Error contacting broker. Please try again.");
+    }
+  };
+
+  // Sample chart data
+  const portfolioData = [
+    { month: "Jan", value: 45 },
+    { month: "Feb", value: 52 },
+    { month: "Mar", value: 48 },
+    { month: "Apr", value: 60 },
+    { month: "May", value: 75 },
+    { month: "Jun", value: 80 },
+  ];
+
+  const propertyTypeData = [
+    { name: "Residential", value: 45 },
+    { name: "Commercial", value: 30 },
+    { name: "Industrial", value: 15 },
+    { name: "Land", value: 10 },
+  ];
+
+  const COLORS = ["#3B82F6", "#10B981", "#F59E0B", "#EF4444"];
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-6 lg:p-8">
-        <CustomStyles />
-        
-        {/* Header */}
-        <div className="mb-8">
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-                Welcome back, <span className="text-primary">{userData.name}</span>
+    <div className="min-h-screen bg-gray-50 p-6">
+      {/* Header */}
+      <div className="mb-8">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">
+              Good morning, {data.customer?.name?.split(" ")[0] || "Customer"}
             </h1>
-            <p className="text-muted-foreground">Track and manage your property portfolio</p>
+            <p className="text-gray-600 mt-1">
+              Here's your property portfolio overview
+            </p>
+          </div>
+          <div className="flex items-center space-x-3">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <input
+                type="text"
+                placeholder="Search properties..."
+                className="pl-10 pr-4 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+            <Button variant="outline" size="sm">
+              <Filter className="h-4 w-4 mr-2" />
+              Filter
+            </Button>
+          </div>
         </div>
+      </div>
 
-        {/* Key Metrics */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8">
-            {/* Portfolio Value Card */}
-            <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                    <p className="text-sm font-medium text-muted-foreground">Portfolio Value</p>
-                    <DollarSign className="h-4 w-4 text-primary" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-2xl font-bold text-foreground">{formatCurrency(userData.portfolioValue)}</div>
-                    <p className="text-xs text-success flex items-center mt-1">
-                        <ArrowUpRight className="h-3 w-3 mr-1" />
-                        +{userData.monthlyChange}% from last month
-                    </p>
-                </CardContent>
-            </Card>
+      {/* Key Metrics Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <MetricCard
+          title="Portfolio Value"
+          value={formatCurrency(data.portfolioMetrics?.portfolioValue)}
+          description="Total property valuation"
+          icon={DollarSign}
+          trend={{
+            value: data.portfolioMetrics?.monthlyChange || 0,
+            period: "this month",
+          }}
+        />
+        <MetricCard
+          title="Saved Properties"
+          value={data.stats.savedProperties}
+          description="Properties in favorites"
+          icon={Heart}
+        />
+        <MetricCard
+          title="Upcoming Viewings"
+          value={data.stats.upcomingViewings}
+          description="Scheduled property visits"
+          icon={Calendar}
+        />
+        <MetricCard
+          title="Applications"
+          value={data.stats.pendingApplications}
+          description="Pending rental applications"
+          icon={FileText}
+        />
+      </div>
 
-            {/* Total Properties Card */}
-            <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                    <p className="text-sm font-medium text-muted-foreground">Total Properties</p>
-                    <Home className="h-4 w-4 text-info" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-2xl font-bold text-foreground">{userData.totalProperties}</div>
-                    <p className="text-xs text-muted-foreground mt-1">{userData.activeListings} active listings</p>
-                </CardContent>
-            </Card>
-
-            {/* Saved Properties Card */}
-            <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                    <p className="text-sm font-medium text-muted-foreground">Saved Properties</p>
-                    <Star className="h-4 w-4 text-accent" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-2xl font-bold text-foreground">{userData.savedProperties}</div>
-                    <p className="text-xs text-muted-foreground mt-1">Across all categories</p>
-                </CardContent>
-            </Card>
-
-            {/* Profile Views Card */}
-            <Card className="hover:shadow-lg transition-shadow">
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                    <p className="text-sm font-medium text-muted-foreground">Profile Views</p>
-                    <TrendingUp className="h-4 w-4 text-success" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-2xl font-bold text-foreground">{userData.viewsThisMonth.toLocaleString()}</div>
-                    <p className="text-xs text-muted-foreground mt-1">This month</p>
-                </CardContent>
-            </Card>
-        </div>
-
-        {/* Charts Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Portfolio Growth</CardTitle>
-                    <CardDescription>Last 6 months performance</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <ResponsiveContainer width="100%" height={300}>
-                        <AreaChart data={portfolioData} margin={{ top: 10, right: 30, left: -20, bottom: 0 }}>
-                            <defs>
-                                <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4}/>
-                                    <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
-                                </linearGradient>
-                            </defs>
-                            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                            <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" tickLine={false} />
-                            <YAxis stroke="hsl(var(--muted-foreground))" tickLine={false} />
-                            <Tooltip
-                                contentStyle={{
-                                    backgroundColor: "hsl(var(--card))",
-                                    border: "1px solid hsl(var(--border))",
-                                    borderRadius: "8px",
-                                    padding: "8px",
-                                    fontSize: "12px",
-                                    color: "hsl(var(--foreground))"
-                                }}
-                                formatter={(value) => [`${value} Cr`, "Value (₹)"]}
-                            />
-                            <Area type="monotone" dataKey="value" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorValue)" strokeWidth={2} />
-                        </AreaChart>
-                    </ResponsiveContainer>
-                </CardContent>
-            </Card>
-
-            <Card>
-                <CardHeader>
-                    <CardTitle>Property Distribution</CardTitle>
-                    <CardDescription>By property type</CardDescription>
-                </CardHeader>
-                <CardContent className="flex items-center justify-center">
-                    <ResponsiveContainer width="100%" height={300}>
-                        <PieChart>
-                            <Pie
-                                data={propertyTypeData}
-                                cx="50%"
-                                cy="50%"
-                                labelLine={false}
-                                label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                                outerRadius={100}
-                                dataKey="value"
-                            >
-                                {propertyTypeData.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={entry.color} />
-                                ))}
-                            </Pie>
-                            <Tooltip
-                                contentStyle={{
-                                    backgroundColor: "hsl(var(--card))",
-                                    border: "1px solid hsl(var(--border))",
-                                    borderRadius: "8px",
-                                    padding: "8px",
-                                    fontSize: "12px",
-                                    color: "hsl(var(--foreground))"
-                                }}
-                                formatter={(value, name, props) => [`${value}%`, props.payload.name]}
-                            />
-                            <Legend layout="vertical" align="right" verticalAlign="middle" wrapperStyle={{ fontSize: '12px', color: 'hsl(var(--muted-foreground))' }} />
-                        </PieChart>
-                    </ResponsiveContainer>
-                </CardContent>
-            </Card>
-        </div>
-
-        {/* Market Trends */}
-        <Card className="mb-8">
-            <CardHeader>
-                <CardTitle>Market Trends</CardTitle>
-                <CardDescription>Average price per sq.ft and growth rate by area</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <ResponsiveContainer width="100%" height={300}>
-                    <BarChart data={marketTrends} margin={{ top: 5, right: 30, left: -20, bottom: 5 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                        <XAxis dataKey="area" stroke="hsl(var(--muted-foreground))" tickLine={false} />
-                        <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" tickLine={false} />
-                        <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--muted-foreground))" tickLine={false} />
-                        <Tooltip
-                            contentStyle={{
-                                backgroundColor: "hsl(var(--card))",
-                                border: "1px solid hsl(var(--border))",
-                                borderRadius: "8px",
-                                padding: "8px",
-                                fontSize: "12px",
-                                color: "hsl(var(--foreground))"
-                            }}
-                            formatter={(value, name) => {
-                                if (name === "Avg Price/sq.ft (₹)") return [`₹${value.toLocaleString()}`, name];
-                                return [`${value}%`, name];
-                            }}
-                        />
-                        <Legend wrapperStyle={{ fontSize: '12px', color: 'hsl(var(--muted-foreground))' }} />
-                        <Bar yAxisId="left" dataKey="avgPrice" fill="hsl(var(--chart-1))" name="Avg Price/sq.ft (₹)" radius={[6, 6, 0, 0]} />
-                        <Bar yAxisId="right" dataKey="growth" fill="hsl(var(--chart-2))" name="Growth (%)" radius={[6, 6, 0, 0]} />
-                    </BarChart>
-                </ResponsiveContainer>
-            </CardContent>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        {/* Portfolio Growth Chart */}
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Portfolio Growth</CardTitle>
+            <CardDescription>Monthly valuation trend</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="h-80">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={portfolioData}>
+                  <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
+                  <XAxis dataKey="month" />
+                  <YAxis />
+                  <Tooltip />
+                  <Area
+                    type="monotone"
+                    dataKey="value"
+                    stroke="#3B82F6"
+                    fill="#3B82F6"
+                    fillOpacity={0.1}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
         </Card>
 
-        {/* Main Content Tabs */}
-        <div className="space-y-6">
-            <TabsList className="grid w-full grid-cols-3 lg:w-auto">
-                <TabsTrigger value="properties" active={activeTab === "properties"} onClick={setActiveTab}>Properties</TabsTrigger>
-                <TabsTrigger value="brokers" active={activeTab === "brokers"} onClick={setActiveTab}>Brokers</TabsTrigger>
-                <TabsTrigger value="activity" active={activeTab === "activity"} onClick={setActiveTab}>Activity</TabsTrigger>
-            </TabsList>
-
-            {/* Properties Tab Content */}
-            <TabsContent value="properties" active={activeTab === "properties"} className="space-y-6">
-                {/* Search and Filters */}
-                <div className="flex flex-col md:flex-row gap-4">
-                    <div className="relative flex-1">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input
-                            placeholder="Search properties by name or location..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="pl-10"
-                        />
-                    </div>
-                    <div className="flex gap-2 overflow-x-auto pb-2">
-                        {["All", "Buy", "Sell", "Rent"].map((type) => (
-                            <Button
-                                key={type}
-                                variant={filterType === type ? "default" : "outline"}
-                                onClick={() => setFilterType(type)}
-                                size="sm"
-                                className="whitespace-nowrap"
-                            >
-                                {type}
-                            </Button>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Property Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {filteredProperties.map((property) => (
-                        <Card key={property.id} className="overflow-hidden hover:shadow-xl transition-all duration-300 group">
-                            <div className="relative h-48 overflow-hidden">
-                                <img
-                                    src={property.image}
-                                    alt={property.title}
-                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                                    onError={(e) => { e.target.onerror = null; e.target.src = `https://placehold.co/800x400/27272a/9CA3AF?text=${property.type}`; }}
-                                />
-                                <Badge
-                                    className="absolute top-3 right-3"
-                                    variant={
-                                        property.status === "Owned" ? "default" :
-                                        property.status === "Viewing" ? "secondary" :
-                                        property.status === "Listed" ? "outline" :
-                                        "secondary"
-                                    }
-                                >
-                                    {property.status}
-                                </Badge>
-                                <Badge className="absolute top-3 left-3" variant="accent">
-                                    {property.type}
-                                </Badge>
-                            </div>
-                            <CardContent className="p-5">
-                                <h3 className="font-bold text-lg mb-2 text-foreground">{property.title}</h3>
-                                <p className="text-sm text-muted-foreground flex items-center mb-3">
-                                    <MapPin className="h-4 w-4 mr-1 text-primary" />
-                                    {property.location}
-                                </p>
-                                <div className="flex items-center justify-between mb-3">
-                                    <span className="text-2xl font-bold text-primary">{formatCurrency(property.price)}</span>
-                                </div>
-                                {property.bedrooms && (
-                                    <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
-                                        <span>{property.bedrooms} BHK</span>
-                                        <span>•</span>
-                                        <span>{property.bathrooms} Bath</span>
-                                        <span>•</span>
-                                        <span>{property.area} sq.ft</span>
-                                    </div>
-                                )}
-                                <Button variant="outline" className="w-full">
-                                    View Details
-                                </Button>
-                            </CardContent>
-                        </Card>
+        {/* Property Type Distribution */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Property Types</CardTitle>
+            <CardDescription>Portfolio distribution</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="h-80">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={propertyTypeData}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={60}
+                    outerRadius={80}
+                    paddingAngle={5}
+                    dataKey="value"
+                  >
+                    {propertyTypeData.map((entry, index) => (
+                      <Cell
+                        key={`cell-${index}`}
+                        fill={COLORS[index % COLORS.length]}
+                      />
                     ))}
+                  </Pie>
+                  <Tooltip />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Recent Properties */}
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle>Recommended Properties</CardTitle>
+                <CardDescription>Based on your preferences</CardDescription>
+              </div>
+              <Button variant="ghost" size="sm">
+                View all
+                <ChevronRight className="h-4 w-4 ml-1" />
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {data.recentProperties?.slice(0, 4).map((property) => (
+                <div
+                  key={property._id}
+                  className="flex items-center space-x-4 p-3 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors"
+                >
+                  <img
+                    src={
+                      property.images?.[0] ||
+                      "https://placehold.co/400x300/E5E7EB/4B5563?text=No+Image"
+                    }
+                    alt={property.title}
+                    className="w-16 h-16 rounded-lg object-cover"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-semibold text-sm text-gray-900 truncate">
+                      {property.title}
+                    </h4>
+                    <p className="text-xs text-gray-500 flex items-center mt-1">
+                      <MapPin className="h-3 w-3 mr-1" />
+                      <span className="truncate">{property.location}</span>
+                    </p>
+                    <p className="text-sm font-semibold text-blue-600 mt-1">
+                      {formatCurrency(property.price)}
+                    </p>
+                  </div>
+                  <div className="flex space-x-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleSaveProperty(property._id)}
+                    >
+                      <Star className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={() =>
+                        handleContactBroker(
+                          property._id,
+                          property.createdBy?._id
+                        )
+                      }
+                    >
+                      Contact
+                    </Button>
+                  </div>
                 </div>
-            </TabsContent>
+              ))}
+              {(!data.recentProperties ||
+                data.recentProperties.length === 0) && (
+                <div className="text-center py-8">
+                  <Building className="h-12 w-12 text-gray-300 mx-auto mb-3" />
+                  <p className="text-gray-500">No properties available</p>
+                  <Button className="mt-3">Browse Properties</Button>
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
 
-            {/* Brokers Tab Content */}
-            <TabsContent value="brokers" active={activeTab === "brokers"} className="space-y-6">
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Connect with Top Brokers</CardTitle>
-                        <CardDescription>Verified real estate professionals to help you</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {brokers.map((broker) => (
-                                <Card key={broker.id} className="hover:shadow-lg transition-shadow">
-                                    <CardContent className="p-6">
-                                        <div className="flex flex-col items-center text-center">
-                                            <Avatar className="h-20 w-20 mb-4">
-                                                <AvatarImage src={broker.image} alt={broker.name} />
-                                                <AvatarFallback>{broker.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                                            </Avatar>
-                                            <h3 className="font-bold text-lg mb-1">{broker.name}</h3>
-                                            <p className="text-sm text-muted-foreground mb-2">{broker.specialty}</p>
-                                            <div className="flex items-center gap-1 mb-3">
-                                                <Star className="h-4 w-4 fill-accent text-accent" />
-                                                <span className="font-semibold text-foreground">{broker.rating}</span>
-                                                <span className="text-sm text-muted-foreground">({broker.deals} deals)</span>
-                                            </div>
-                                            <div className="space-y-2 w-full mb-4">
-                                                <div className="flex items-center gap-2 text-sm text-muted-foreground justify-center">
-                                                    <Phone className="h-4 w-4" />
-                                                    <span>{broker.phone}</span>
-                                                </div>
-                                                <div className="flex items-center gap-2 text-sm text-muted-foreground justify-center">
-                                                    <Mail className="h-4 w-4" />
-                                                    <span className="truncate">{broker.email}</span>
-                                                </div>
-                                            </div>
-                                            <div className="flex gap-2 w-full">
-                                                <Button variant="default" className="flex-1" size="sm">
-                                                    <Phone className="h-4 w-4 mr-1" />
-                                                    Call
-                                                </Button>
-                                                <Button variant="outline" className="flex-1" size="sm">
-                                                    <Mail className="h-4 w-4 mr-1" />
-                                                    Email
-                                                </Button>
-                                            </div>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            ))}
-                        </div>
-                    </CardContent>
-                </Card>
-            </TabsContent>
+        {/* Upcoming Viewings & Quick Actions */}
+        <div className="space-y-6">
+          {/* Upcoming Viewings */}
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle>Upcoming Viewings</CardTitle>
+                  <CardDescription>Your scheduled visits</CardDescription>
+                </div>
+                <Button variant="ghost" size="sm">
+                  View all
+                  <ChevronRight className="h-4 w-4 ml-1" />
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {data.upcomingViewings?.slice(0, 3).map((viewing) => (
+                  <div
+                    key={viewing._id}
+                    className="p-3 border border-gray-200 rounded-lg hover:border-blue-300 transition-colors"
+                  >
+                    <div className="flex justify-between items-start mb-2">
+                      <h4 className="font-semibold text-sm text-gray-900">
+                        {viewing.property?.title}
+                      </h4>
+                      <Badge variant="success">Confirmed</Badge>
+                    </div>
+                    <div className="flex items-center text-xs text-gray-500 mb-2">
+                      <Clock className="h-3 w-3 mr-1" />
+                      {new Date(
+                        viewing.scheduledDate
+                      ).toLocaleDateString()} at {viewing.time}
+                    </div>
+                    <p className="text-xs text-gray-600 line-clamp-2">
+                      {viewing.notes}
+                    </p>
+                    {viewing.broker && (
+                      <div className="flex items-center mt-2 text-xs text-gray-500">
+                        <Users className="h-3 w-3 mr-1" />
+                        {viewing.broker.name}
+                      </div>
+                    )}
+                  </div>
+                ))}
+                {(!data.upcomingViewings ||
+                  data.upcomingViewings.length === 0) && (
+                  <div className="text-center py-6">
+                    <Calendar className="h-8 w-8 text-gray-300 mx-auto mb-2" />
+                    <p className="text-gray-500 text-sm">
+                      No upcoming viewings
+                    </p>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
 
-            {/* Activity Tab Content */}
-            <TabsContent value="activity" active={activeTab === "activity"} className="space-y-6">
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Recent Activity</CardTitle>
-                        <CardDescription>Your latest interactions and updates</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="space-y-4">
-                            {recentActivities.map((activity) => (
-                                <div 
-                                    key={activity.id} 
-                                    className="flex items-center justify-between p-4 border-b border-border last:border-b-0 hover:bg-muted/50 rounded-xl transition-colors"
-                                >
-                                    <div className="flex items-center space-x-4">
-                                        {/* Icon based on activity type */}
-                                        <div className={`p-2 rounded-full ${activity.type === 'offer' ? 'bg-primary/10 text-primary' : activity.type === 'viewing' ? 'bg-info/10 text-info' : activity.type === 'saved' ? 'bg-accent/10 text-accent' : 'bg-success/10 text-success'}`}>
-                                            {activity.type === 'offer' && <DollarSign className="h-5 w-5" />}
-                                            {activity.type === 'viewing' && <Calendar className="h-5 w-5" />}
-                                            {activity.type === 'saved' && <Star className="h-5 w-5" />}
-                                            {activity.type === 'contact' && <Phone className="h-5 w-5" />}
-                                        </div>
-                                        {/* Description */}
-                                        <div>
-                                            <p className="font-semibold text-foreground capitalize">
-                                                {activity.type} {activity.property ? "on property" : "with broker"}
-                                            </p>
-                                            <p className="text-sm text-muted-foreground">
-                                                {activity.property || activity.broker}
-                                            </p>
-                                        </div>
-                                    </div>
-                                    {/* Status and Date */}
-                                    <div className="text-right">
-                                        <Badge 
-                                            variant={activity.status === 'scheduled' || activity.status === 'pending' ? 'secondary' : 'default'}
-                                            className="mb-1"
-                                        >
-                                            {activity.status}
-                                        </Badge>
-                                        <p className="text-xs text-muted-foreground">{activity.date}</p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </CardContent>
-                </Card>
-            </TabsContent>
+          {/* Quick Actions */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Quick Actions</CardTitle>
+              <CardDescription>Manage your property journey</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 gap-3">
+                <Button variant="outline" className="flex-col h-16">
+                  <Home className="h-5 w-5 mb-1" />
+                  <span className="text-xs">Browse Properties</span>
+                </Button>
+                <Button variant="outline" className="flex-col h-16">
+                  <Heart className="h-5 w-5 mb-1" />
+                  <span className="text-xs">Saved Properties</span>
+                </Button>
+                <Button variant="outline" className="flex-col h-16">
+                  <Calendar className="h-5 w-5 mb-1" />
+                  <span className="text-xs">Schedule Viewing</span>
+                </Button>
+                <Button variant="outline" className="flex-col h-16">
+                  <BarChart3 className="h-5 w-5 mb-1" />
+                  <span className="text-xs">Portfolio Analytics</span>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
         </div>
+      </div>
     </div>
   );
 };
 
-// Rename and export the main component as App for compliance
-const App = PropertyDashboard;
-
-export default App;
+export default PropertyDashboard;
