@@ -1,32 +1,32 @@
 import React from "react";
-import { CheckCircle, Shield, Users, Building2, Star } from "lucide-react";
+import { ArrowRight, Shield, Users, Building2, Star } from "lucide-react";
 import { motion } from "framer-motion";
 
-// Features
+// Features (The company's selling points, re-framed as "News" items)
 const features = [
   {
-    icon: <Shield className="w-7 h-7" />,
-    title: "Trusted by Thousands",
+    title: "Chosen by Clients: Trusted by Thousands",
     desc: "Over 25,000 satisfied clients rely on Spaceswala for verified and secure property transactions.",
+    icon: <Shield className="w-6 h-6" />,
   },
   {
-    icon: <Users className="w-7 h-7" />,
-    title: "Expert Team",
+    title: "Launching Today: Expert Team Ready",
     desc: "A dedicated team of consultants and support staff ready to help you at every step.",
+    icon: <Users className="w-6 h-6" />,
   },
   {
-    icon: <Building2 className="w-7 h-7" />,
-    title: "Verified Listings",
+    title: "Spaceswala Announces Verified Listings",
     desc: "Every property is verified by our in-house team for authenticity and legal clearance.",
+    icon: <Building2 className="w-6 h-6" />,
   },
   {
-    icon: <Star className="w-7 h-7" />,
-    title: "Top Ratings",
+    title: "Top-Tier: Consistent High Ratings",
     desc: "Consistent 4.8+ ratings across users for transparency and service quality.",
+    icon: <Star className="w-6 h-6" />,
   },
 ];
 
-// Stats
+// Stats (Transformed into the large, centered display like the Q2 results)
 const stats = [
   { value: "25K+", label: "Happy Clients" },
   { value: "10K+", label: "Verified Properties" },
@@ -34,102 +34,215 @@ const stats = [
   { value: "4.8/5", label: "Average Rating" },
 ];
 
+// Background Images for the large blocks
+const bgImages = {
+  newsSection:
+    "https://media.istockphoto.com/id/2197568906/photo/real-estate-agent-delivering-sample-homes-to-customers-mortgage-loan-contracts-make-a.jpg?s=1024x1024&w=is&k=20&c=JCoGo29R-PUDGPMudA-D7PdGG9ER6zURXYcqSKDftaw=",
+  metrics:
+    "https://media.istockphoto.com/id/2198966747/photo/couple-closing-real-estate-contract-with-real-estate-agent.jpg?s=2048x2048&w=is&k=20&c=Nw6RVxH2yisDs-9cZ4Vi0vl0O0zfRDW9-8V8cN-woBA=",
+  testimonial:
+    "https://media.istockphoto.com/id/2174014921/photo/real-estate-agent-giving-a-man-the-keys-to-his-new-home.jpg?s=2048x2048&w=is&k=20&c=9UyNNMQkiuGtxilm-YdHe51mFce-KpFb5qcSpifzyNY=",
+  cta:
+    "https://media.istockphoto.com/id/2207356701/photo/business-hand-showing-futuristic-skyline-with-finance-graph-smart-city-concept-economic.jpg?s=2048x2048&w=is&k=20&c=pEFw8aVs6x0VoMiBtFZFXgYU56TUWZTqr5OGIGGfa3k=",
+  statsSection:
+    "https://media.istockphoto.com/id/1483319549/photo/percentage-and-house-sign-symbol-icon-wooden-on-wood-table-concepts-of-home-interest-real.jpg?s=2048x2048&w=is&k=20&c=SQbDE3ydGcVqRIIasnpxk9EUn5wnQT24wjYzGzwwJS0=",
+};
+
+// Animation variants for staggered appearance (used for the whole grid)
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 },
+  },
+};
+
+// Animation variants for individual items (slide up and fade in)
+const itemVariants = {
+  hidden: { y: 20, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
+
+// Framer Motion Hover Effects
+const hoverScale = { scale: 1.03, transition: { duration: 0.3 } };
+const statHoverScale = { scale: 1.05, boxShadow: "0 8px 25px rgba(0,0,0,0.15)", transition: { duration: 0.3 } };
+const listHover = { x: 5, backgroundColor: "rgba(255, 255, 255, 0.1)", transition: { duration: 0.3 } };
+
 export default function CompanySection() {
   return (
-    <section className="bg-white py-16 font-inter">
+    <section className="bg-white py-16 font-sans">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Title */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
         >
-          <h2 className="text-5xl font-extrabold text-gray-900 mb-4">
-            Why choose Spaceswala?
-          </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            We simplify property buying, selling, and renting — with verified listings, experienced agents, transparent processes, and exceptional client support.
-          </p>
-        </motion.div>
-
-        {/* Feature Cards */}
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          {features.map((f, idx) => (
-            <motion.div
-              key={idx}
-              whileHover={{ scale: 1.05 }}
-              className="flex flex-col gap-4 items-start bg-gray-50 p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300"
-            >
-              <div className="p-4 rounded-lg bg-white shadow text-blue-600">
-                {f.icon}
-              </div>
-              <h4 className="text-lg font-semibold text-gray-900">{f.title}</h4>
-              <p className="text-sm text-gray-600">{f.desc}</p>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Blue Stats Card + Buttons */}
-        <motion.div
-          className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-8 shadow-lg flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 flex-1">
-            {stats.map((s, i) => (
-              <div
-                key={i}
-                className="bg-white/20 rounded-lg p-4 text-center flex flex-col items-center justify-center"
+          {/* Left – News Section (Staggered Children for list items) */}
+          <div
+            className="lg:col-span-1 p-8 text-white bg-cover bg-center relative"
+            style={{ backgroundImage: `url("${bgImages.newsSection}")` }}
+          >
+            <div className="absolute inset-0 bg-black opacity-60"></div>
+            <div className="relative z-10">
+              <h2 className="text-3xl font-extrabold mb-6 border-b border-amber-500 pb-3">
+                In the news 📰
+              </h2>
+              {/* Feature items use staggering and hover animation */}
+              <motion.div 
+                variants={containerVariants} 
+                initial="hidden" 
+                animate="visible"
               >
-                <div className="text-2xl md:text-3xl font-extrabold">{s.value}</div>
-                <div className="text-xs md:text-sm opacity-90 mt-1">{s.label}</div>
-              </div>
-            ))}
-          </div>
-
-          {/* Buttons */}
-          <div className="flex gap-4 justify-center md:justify-end mt-4 md:mt-0">
-            <button className="px-6 py-3 rounded-full bg-white text-blue-600 font-medium shadow hover:bg-gray-100 transition duration-300">
-              Get Started
-            </button>
-            <button className="px-6 py-3 rounded-full border border-white text-white font-medium hover:bg-white hover:text-blue-600 transition duration-300">
-              Contact Sales
-            </button>
-          </div>
-        </motion.div>
-
-        {/* Testimonial / Review Section */}
-        <motion.div
-          className="rounded-xl p-6 bg-gray-50 flex flex-col md:flex-row items-center justify-between gap-4"
-          initial={{ y: 50, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8 }}
-        >
-          <div className="flex items-center gap-4">
-            <img
-              src="https://i.pravatar.cc/64?img=12"
-              alt="avatar"
-              className="w-12 h-12 rounded-full shadow"
-            />
-            <div>
-              <div className="font-semibold text-gray-900">Sneha R.</div>
-              <div className="text-xs text-gray-600">Homeowner</div>
+                {features.map((f, idx) => (
+                  <motion.div
+                    key={idx}
+                    variants={itemVariants}
+                    whileHover={listHover}
+                    className="group cursor-pointer py-6 px-4 border-b border-amber-700 last:border-b-0"
+                  >
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <h3 className="text-sm font-semibold">{f.title}</h3>
+                        <p className="text-xs text-amber-200 mt-1">{f.desc}</p>
+                      </div>
+                      <ArrowRight className="w-5 h-5 opacity-70 group-hover:translate-x-1 transition duration-300" />
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
             </div>
           </div>
-          <p className="text-sm md:text-base text-gray-700 max-w-2xl">
-            “The agent assigned was professional and very responsive — closing was quick and paperwork was handled end-to-end. Their team supported us throughout the process and ensured we had a seamless experience.”
-          </p>
-          <div className="flex gap-2 items-center">
-            <Star className="w-5 h-5 text-yellow-400" />
-            <div className="text-sm font-semibold">4.9 / 5</div>
+
+          {/* Middle Column */}
+          <div className="lg:col-span-1 grid grid-rows-2">
+            {/* Metrics (Uses itemVariants for initial entrance) */}
+            <motion.div
+              variants={itemVariants}
+              whileHover={hoverScale}
+              className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center items-center"
+              style={{ backgroundImage: `url("${bgImages.metrics}")` }}
+            >
+              <div className="absolute inset-0 bg-purple-900 opacity-80"></div>
+              <div className="relative z-10 text-center">
+                <h3 className="text-sm font-semibold uppercase text-purple-200 mb-1 tracking-wide">
+                  Spaceswala Impact
+                </h3>
+                <h2 className="text-2xl font-bold leading-tight">
+                  Client & Property Metrics
+                </h2>
+                <p className="text-xs mt-1 text-purple-300">
+                  Updated: October 2025
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Testimonial (Uses itemVariants for initial entrance) */}
+            <motion.div
+              variants={itemVariants}
+              whileHover={hoverScale}
+              className="p-6 text-white bg-cover bg-center relative"
+              style={{ backgroundImage: `url("${bgImages.testimonial}")` }}
+            >
+              <div className="absolute inset-0 bg--950 opacity-85"></div>
+              <div className="relative z-10">
+                <div className="flex items-center gap-2 mb-3">
+                  <Star className="text-yellow-400" />
+                  <span className="text-sm text-gray-900 font-semibold">4.9 / 5 Review</span>
+                </div>
+                <p className="text-sm text-gray-900 italic mb-4">
+                  “Professional service, fast response, smooth documentation.
+                  Highly recommend Spaceswala!”
+                </p>
+                <div className="flex items-center gap-3">
+                  <img
+                    src="https://i.pravatar.cc/64?img=12"
+                    className="w-8 h-8 rounded-full"
+                    alt="client"
+                  />
+                  <div>
+                    <h4 className="text-sm text-gray-900 font-semibold">Sneha R.</h4>
+                    <p className="text-xs text-gray-900 text-purple-300">Homeowner</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right Column */}
+          <div className="lg:col-span-1 grid grid-rows-2">
+            {/* CTA (Uses itemVariants for initial entrance) */}
+            <motion.div
+              variants={itemVariants}
+              whileHover={hoverScale}
+              className="p-8 text-white bg-cover bg-center relative"
+              style={{ backgroundImage: `url("${bgImages.cta}")` }}
+            >
+              <div className="absolute inset-0 bg-gray-900 opacity-70"></div>
+              <div className="relative z-10">
+                <h3 className="text-xl font-bold mb-3">
+                  The Future of Property: Simplified
+                </h3>
+                <p className="text-sm mb-6">
+                  Verified listings | Legal support | Transparent deals.
+
+                  <Users className="w-5 h-5 text-green-400 mt-1" />
+                  <p className="text-xs">
+                    Dedicated support team ready to assist you through every step of your property journey.
+                  </p>
+
+                  <Building2 className="w-5 h-5 text-blue-400 mt-1" />
+                  <p className="text-xs">
+                    Transparent property deals with clear pricing and documentation.
+                  </p>
+
+                  <Star className="w-5 h-5 text-pink-400 mt-1" />
+                  <p className="text-xs">
+                    Consistently high-rated services by thousands of happy clients.
+                  </p>
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Stats (Uses itemVariants for initial entrance, inner stats use hover animation) */}
+            <motion.div
+              variants={itemVariants}
+              className="p-6 bg-cover bg-center relative"
+              style={{ backgroundImage: `url("${bgImages.statsSection}")` }}
+            >
+              <div className="absolute inset-0 bg-gray opacity-80"></div>
+              <div className="relative z-10">
+                <h3 className="text-lg font-bold mb-4">
+                  Why choose Spaceswala?
+                </h3>
+                {/* Stat cards use staggering and individual hover animation */}
+                <motion.div 
+                    className="grid grid-cols-2 gap-4"
+                    variants={containerVariants}
+                    initial="hidden"
+                    animate="visible"
+                >
+                  {stats.map((s, i) => (
+                    <motion.div 
+                        key={i} 
+                        variants={itemVariants}
+                        whileHover={statHoverScale}
+                        className="text-center bg-gray-100 p-3 rounded shadow-md cursor-pointer"
+                    >
+                      <p className="text-xl font-bold text-blue-600">
+                        {s.value}
+                      </p>
+                      <p className="text-xs">{s.label}</p>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </div>
+            </motion.div>
           </div>
         </motion.div>
       </div>
