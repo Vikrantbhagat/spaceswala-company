@@ -35,6 +35,8 @@ import OwnerPage from "./components/packages/owner/Owner";
 import CustomerForm from "./components/packages/CustomerForm";
 import PremiumPlans from "./components/packages/primium/Primiumplans";
 
+import Buyresidential from "./components/properties/buyresidential/Buyresidential";
+
 // Protected Route
 const ProtectedRoute = ({ role, children }) => {
   const token = sessionStorage.getItem("token");
@@ -78,6 +80,78 @@ function App() {
   };
 
   return (
+    <HelmetProvider>
+      <div className="font-sans">
+        <Helmet>
+          <title>{defaultMeta.title}</title>
+          <meta name="description" content={defaultMeta.description} />
+          <meta name="keywords" content="real estate, buy, sell, rent, lease, properties, broker, developer, owner" />
+          <meta name="author" content="SpaceswalaS Team" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <link rel="icon" type="image/png" href={defaultMeta.image} />
+          <meta property="og:title" content={defaultMeta.title} />
+          <meta property="og:description" content={defaultMeta.description} />
+          <meta property="og:image" content={defaultMeta.image} />
+          <meta property="og:url" content={defaultMeta.url} />
+          <meta property="og:type" content="website" />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={defaultMeta.title} />
+          <meta name="twitter:description" content={defaultMeta.description} />
+          <meta name="twitter:image" content={defaultMeta.image} />
+        </Helmet>
+
+        {!shouldHideNavAndFooter && <Navbar />}
+
+        <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/contact" element={<Contactus />} />
+          <Route path="/properties" element={<Properties />} />
+          <Route path="/property/:id" element={<PropertyDetails />} />
+          <Route path="/aboutus" element={<AboutUs />} />
+          <Route path="/payrent" element={<PayRent />} />
+          <Route path="/services" element={<Servicess />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:title" element={<BlogDetails />} />
+          <Route path="/homefeature" element={<HomeFeature />} />
+          <Route path="/homesidebar" element={<Homesidebar />} />
+          <Route path="/enquiry" element={<EnquiryForm />} />
+
+          {/* Packages */}
+          <Route path="/developer" element={<Developer />} />
+          <Route path="/broker" element={<BrokerPage />} />
+          <Route path="/owner" element={<OwnerPage />} />
+          <Route path="/primium" element={<PremiumPlans />} />
+          {/* <Route path="/customer" element={<CustomerForm />} /> */}
+            <Route path="/buyresidential" element={<Buyresidential />} />
+
+          {/* Protected Routes */}
+          <Route
+            path="/brokerpanel/*"
+            element={
+              <ProtectedRoute role="broker">
+                <BrokerPanel />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/customerdashboard"
+            element={
+              <ProtectedRoute role="customer">
+                <CustomerDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* 404 */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+
+        {!shouldHideNavAndFooter && <Footer />}
+      </div>
+    </HelmetProvider>
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
       <HelmetProvider>
         <div className="font-sans">
