@@ -3,10 +3,42 @@ import { Check, X } from "lucide-react";
 
 // Plans Data
 const plansData = [
-  { name: "Sachet", contacts: 5, price: 659, originalPrice: 1198, badge: "", isFeatured: false, discount: "10%" },
-  { name: "Connect", contacts: 15, price: 1209, originalPrice: 2198, badge: "", isFeatured: false, discount: "30%" },
-  { name: "Connect+", contacts: 25, price: 1539, originalPrice: 2798, badge: "Most Popular", isFeatured: true, discount: "45%" },
-  { name: "Relax", contacts: 50, price: 2309, originalPrice: 4198, badge: "", isFeatured: false, discount: "" },
+  { 
+    name: "Sachet", 
+    contacts: { 45: 5, 90: 10 }, 
+    price: { 45: 659, 90: 1199 }, 
+    originalPrice: { 45: 1198, 90: 2198 }, 
+    badge: "", 
+    isFeatured: false, 
+    discount: { 45: "10%", 90: "15%" } 
+  },
+  { 
+    name: "Connect", 
+    contacts: { 45: 15, 90: 30 }, 
+    price: { 45: 1209, 90: 2199 }, 
+    originalPrice: { 45: 2198, 90: 3998 }, 
+    badge: "", 
+    isFeatured: false, 
+    discount: { 45: "30%", 90: "35%" } 
+  },
+  { 
+    name: "Connect+", 
+    contacts: { 45: 25, 90: 50 }, 
+    price: { 45: 1539, 90: 2799 }, 
+    originalPrice: { 45: 2798, 90: 4998 }, 
+    badge: "Most Popular", 
+    isFeatured: true, 
+    discount: { 45: "45%", 90: "50%" } 
+  },
+  { 
+    name: "Relax", 
+    contacts: { 45: 50, 90: 100 }, 
+    price: { 45: 2309, 90: 4199 }, 
+    originalPrice: { 45: 4198, 90: 7998 }, 
+    badge: "", 
+    isFeatured: false, 
+    discount: { 45: "", 90: "10%" } 
+  },
 ];
 
 // Features Data
@@ -54,135 +86,135 @@ const IncludedStatus = ({ included, isFeatured }) => {
 
 export default function PremiumPlans() {
   const [days, setDays] = useState(45);
-  const [deadlineText, setDeadlineText] = useState("09 hrs : 31 mins : 19 secs");
-
-  const BG_COLOR = "#350b4a";
+  const [deadlineText] = useState("09 hrs : 31 mins : 19 secs");
   const ACCENT_COLOR = "#e83e89";
 
   return (
-    <div className="min-h-screen flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: BG_COLOR }}>
-      <div className="max-w-[1200px] mx-auto flex flex-col items-center">
-        
-        {/* Header Section */}
-        <div className="w-full p-8 rounded-2xl relative" style={{ backgroundColor: '#2b083a' }}>
-          {/* Top Right: Plan Validity Selector */}
-          <div className="absolute top-4 right-4 flex space-x-2 p-1 rounded-full bg-gray-700">
+    <div className="min-h-screen bg-[#350b4a] py-10 px-4">
+      {/* Main Container */}
+      <div className="max-w-[1200px] mx-auto space-y-16">
+
+        {/* Navbar */}
+        <div className="flex justify-center space-x-12 text-white font-semibold text-lg">
+          <a href="#plans" className="hover:text-[#e83e89] transition"></a>
+          <a href="#features" className="hover:text-[#e83e89] transition"></a>
+          <a href="#testimonials" className="hover:text-[#e83e89] transition"></a>
+        </div>
+        <hr className="border-gray-700 my-4" />
+
+        {/* Days Selector / Header Info */}
+        <div className="bg-[#2b083a] rounded-2xl p-8 relative space-y-6">
+          <div className="absolute top-4 right-4 flex space-x-2">
             {[45, 90].map(d => (
               <button
                 key={d}
                 onClick={() => setDays(d)}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition ${days === d ? 'bg-white text-gray-900 shadow-md' : 'text-gray-400 hover:text-white'}`}
-              >{d} days</button>
+                className={`px-4 py-2 rounded-full text-sm font-semibold transition ${days === d ? 'bg-white text-gray-900 shadow-md' : 'bg-gray-700 text-gray-300 hover:text-white'}`}
+              >
+                {d} days
+              </button>
             ))}
           </div>
 
-          {/* Left Header Content */}
-          <div className="flex items-start mb-6">
-            <div className="p-2 mr-3 rounded-full" style={{ border: `1px solid ${ACCENT_COLOR}` }}>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke={ACCENT_COLOR} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+          <div className="flex items-center space-x-4">
+            <div className="p-2 rounded-full border" style={{ borderColor: ACCENT_COLOR }}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke={ACCENT_COLOR} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 16v-4"></path>
+                <path d="M12 8h.01"></path>
+              </svg>
             </div>
             <div>
-              <h2 className="text-xl font-bold mb-1 text-white">Hey there!</h2>
-              <p className="text-sm text-gray-300">
+              <h2 className="text-xl font-bold text-white">Hey there!</h2>
+              <p className="text-gray-300 text-sm mt-1">
                 Get access to 64 Zero Brokerage owner properties in <span className="font-semibold">Ravet, Pune</span>
               </p>
             </div>
           </div>
 
-          {/* Discount/Timer Bar */}
-          <div className="flex items-center text-sm py-3 px-4 rounded-lg self-start" style={{ backgroundColor: '#1a0628' }}>
-            <Check className="w-4 h-4 mr-2" style={{ color: ACCENT_COLOR }} />
-            <span className="text-gray-300 mr-4">Hurry, Purchase a plan before your exclusive discount expires!</span>
+          <div className="flex items-center bg-[#1a0628] rounded-lg py-3 px-4 mt-4">
+            <Check className="w-4 h-4 mr-2 text-[#e83e89]" />
+            <span className="text-gray-300 mr-4 text-sm">Hurry, Purchase a plan before your exclusive discount expires!</span>
             <span className="font-bold text-yellow-400">{deadlineText}</span>
           </div>
 
-          {/* Discount Buttons Row */}
-          <div className="mt-4 flex space-x-4 justify-center">
-            {plansData.map((plan, index) => (
-              <div key={index} className="text-center">
-                {plan.discount && (
-                  <button className={`px-4 py-1 rounded-full text-xs font-bold text-white transition hover:scale-[1.05]`} style={{ backgroundColor: ACCENT_COLOR }}>
-                    {plan.discount} OFF
-                  </button>
-                )}
-              </div>
+          <div className="flex space-x-4 justify-center mt-4">
+            {plansData.map((plan, index) => plan.discount[days] && (
+              <span key={index} className="px-4 py-1 rounded-full text-xs font-bold text-white" style={{ backgroundColor: ACCENT_COLOR }}>
+                {plan.discount[days]} OFF
+              </span>
             ))}
           </div>
         </div>
 
-        {/* Pricing Table Section */}
-        <div className="mt-8 flex justify-center w-full">
-          <div className="grid grid-cols-5 gap-0 rounded-xl overflow-hidden shadow-2xl">
-            {/* Left Feature Column */}
-            <div className="col-span-1 p-6" style={{ backgroundColor: '#2b083a' }}>
-              <div className="h-[120px]"></div>
-              {features.map((feature, index) => (
-                <div key={index} className={`py-3 flex items-center border-t border-gray-700 ${index === 0 ? 'mt-4 border-none' : ''}`}>
-                  <FeatureIcon icon={feature.icon} />
-                  <span className="text-gray-300 ml-2 text-sm">{feature.label}</span>
-                </div>
-              ))}
-              <button className="text-sm font-semibold mt-4" style={{ color: ACCENT_COLOR }}>See additional benefits &gt;</button>
-              <div className="h-4"></div>
+        {/* Pricing Table */}
+        <section id="plans" className="overflow-x-auto">
+          <div className="min-w-[900px] grid grid-cols-5 rounded-xl overflow-hidden shadow-2xl">
+            {/* Features Column */}
+            <div className="col-span-1 bg-[#2b083a] p-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-4 mt-6">
+                {features.map((feature, idx) => (
+                  <div key={idx} className="flex items-center space-x-2 py-3 border-t border-gray-700 first:border-none">
+                    <FeatureIcon icon={feature.icon} />
+                    <span className="text-gray-300 text-sm">{feature.label}</span>
+                  </div>
+                ))}
+              </div>
+              <button className="mt-6 text-sm font-semibold text-[#e83e89]">See additional benefits &gt;</button>
               <div className="mt-6 pt-4 border-t border-gray-700">
-                  <button className="w-full py-2 rounded-md font-semibold text-white transition hover:brightness-110" style={{ backgroundColor: '#21072f' }}>Apply Coupon</button>
+                <button className="w-full py-2 rounded-md font-semibold text-white bg-[#21072f] hover:brightness-110 transition">Apply Coupon</button>
               </div>
             </div>
 
             {/* Plan Columns */}
-            {plansData.map((plan, index) => {
+            {plansData.map((plan, idx) => {
               const planKey = plan.name.toLowerCase().replace('+', 'plus');
               return (
-                <div key={index} className={`col-span-1 flex flex-col p-6 text-center transition duration-300 ${plan.isFeatured ? 'bg-[#3b0a4f] shadow-lg' : 'bg-[#21072f]'}`} style={{ borderRight: index < plansData.length - 1 ? '1px solid #4a1c5d' : 'none' }}>
-                  {/* Plan Header */}
-                  <div className="h-[120px] mb-4 flex flex-col items-center justify-center">
+                <div key={idx} className={`col-span-1 flex flex-col p-6 text-center ${plan.isFeatured ? 'bg-[#3b0a4f] shadow-lg' : 'bg-[#21072f]'} transition`} style={{ borderRight: idx < plansData.length - 1 ? '1px solid #4a1c5d' : 'none' }}>
+                  <div className="flex flex-col items-center justify-center h-[120px] mb-4 relative space-y-1">
                     {plan.badge && <span className="bg-pink-600 text-xs font-bold px-3 py-1 rounded-full mb-2 text-white">{plan.badge}</span>}
-                    {plan.name === 'Sachet' && <span className="absolute top-[-20px] px-3 py-1 rounded-full text-xs font-bold text-white bg-yellow-500">Instant Trial Plan</span>}
-                    <h2 className="text-xl font-bold mb-2 text-white mt-1">{plan.name}</h2>
-                    <div className="text-3xl font-extrabold text-white">{plan.contacts}</div>
+                    {plan.name === 'Sachet' && <span className="absolute -top-4 px-3 py-1 rounded-full text-xs font-bold text-white bg-yellow-500">Instant Trial Plan</span>}
+                    <h3 className="text-xl font-bold text-white mt-1">{plan.name}</h3>
+                    <div className="text-3xl font-extrabold text-white">{plan.contacts[days]}</div>
                     <span className="text-gray-400 text-sm">contacts</span>
                   </div>
 
-                  {/* Features */}
-                  {features.map((feature, fIndex) => {
+                  {features.map((feature, fIdx) => {
                     const isValue = feature.isValue;
                     const included = feature[planKey];
                     return (
-                      <div key={fIndex} className="py-3 border-t border-gray-700 flex items-center justify-center">
-                        {isValue ? <span className="text-lg font-bold text-white">{plan.contacts}</span> : <IncludedStatus included={included} isFeatured={plan.isFeatured} />}
+                      <div key={fIdx} className="py-3 border-t border-gray-700 flex items-center justify-center">
+                        {isValue ? <span className="text-lg font-bold text-white">{plan.contacts[days]}</span> : <IncludedStatus included={included} isFeatured={plan.isFeatured} />}
                       </div>
                     );
                   })}
 
-                  {/* Pricing & CTA */}
-                  <div className="mt-auto pt-4 border-t border-gray-700">
+                  <div className="mt-auto pt-4 border-t border-gray-700 space-y-2">
                     <div className="text-2xl font-bold text-white">
-                      ₹{plan.price}<span className="text-gray-400 text-sm line-through ml-2">₹{plan.originalPrice}</span>
+                      ₹{plan.price[days]} <span className="text-gray-400 text-sm line-through ml-2">₹{plan.originalPrice[days]}</span>
                     </div>
                     <div className="text-gray-400 text-sm mt-1">+ 18% GST</div>
-                    <button className={`mt-4 w-full py-2.5 rounded-md font-semibold text-white transition hover:brightness-110 ${plan.isFeatured ? 'bg-pink-600' : 'bg-gray-700'}`}>
-                      Choose Plan
-                    </button>
+                    <button className={`mt-4 w-full py-2.5 rounded-md font-semibold text-white hover:brightness-110 transition ${plan.isFeatured ? 'bg-pink-600' : 'bg-gray-700'}`}>Choose Plan</button>
                     {plan.isFeatured && <button className="mt-2 w-full text-xs py-1 rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition">Get AI Recommended Properties at just ₹199</button>}
                   </div>
                 </div>
               );
             })}
           </div>
-        </div>
+        </section>
 
-        {/* Scrollable Testimonials Section */}
-        <div className="mt-12 w-full">
+        {/* Testimonials */}
+        <section id="testimonials" className="space-y-6">
           <h2 className="text-white text-2xl font-bold mb-6 text-center">What Our Users Say</h2>
-          <div className="flex space-x-4 overflow-x-auto pb-4 justify-center">
-            {testimonials.map((t, index) => (
-              <div key={index} className="flex-shrink-0 w-72 p-4 rounded-xl bg-[#2b083a] border border-gray-700 shadow-md">
+          <div className="flex space-x-6 overflow-x-auto pb-4">
+            {testimonials.map((t, idx) => (
+              <div key={idx} className="flex-shrink-0 w-72 p-4 rounded-xl bg-[#2b083a] border border-gray-700 shadow-md">
                 <p className="text-gray-300 text-sm mb-2">"{t.feedback}"</p>
                 <p className="text-white font-semibold text-sm text-right">- {t.name}</p>
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
       </div>
     </div>

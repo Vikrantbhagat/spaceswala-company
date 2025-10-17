@@ -1,14 +1,13 @@
-import React, { useState, useEffect } from "react";
-import { Home, KeyRound, DollarSign, TrendingUp, Search } from "lucide-react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // --- Button Component ---
 const Button = ({ children, onClick, variant = "default", size = "md", className = "" }) => {
-  const baseStyles = "inline-flex items-center justify-center font-semibold transition-all duration-300 focus:outline-none rounded-lg font-sans";
+  const baseStyles =
+    "inline-flex items-center justify-center font-semibold transition-all duration-300 focus:outline-none rounded-lg font-sans";
   const variants = {
     default: "bg-[#3BAFDA] text-white hover:bg-[#2E9CC8]",
     hero: "bg-[#3BAFDA] text-white hover:bg-[#2E9CC8] shadow-md",
-    professional: "border-2 border-[#3BAFDA] text-[#3BAFDA] hover:bg-[#3BAFDA]/10",
   };
   const sizes = {
     sm: "px-3 py-2 text-sm",
@@ -27,22 +26,34 @@ const Button = ({ children, onClick, variant = "default", size = "md", className
   );
 };
 
+// --- Animated Background Helper ---
+const AnimatedBackground = ({ backgroundImage, imageFit = "cover" }) => (
+  <motion.div
+    className="absolute inset-0 z-0"
+    style={{
+      backgroundImage: `url(${backgroundImage})`,
+      backgroundSize: imageFit,
+      backgroundPosition: "center",
+      backgroundRepeat: "no-repeat",
+      imageRendering: "crisp-edges",
+    }}
+    animate={{ scale: [1, 1.1, 1] }}
+    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+  />
+);
+
 // --- Main MultiHero Component ---
 export default function MultiHero() {
   const [activeSlide, setActiveSlide] = useState(0);
 
-  const slides = [
-    <SlideOne key={0} />,
-    <SlideTwo key={1} />,
-    <SlideThree key={2} />,
-  ];
+  const slides = [<SlideOne key={0} />, <SlideTwo key={1} />, <SlideThree key={2} />];
 
-  // Auto-scroll logic
-  useEffect(() => {
+  // Optional: Auto-slide every 7 seconds
+  React.useEffect(() => {
     const interval = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
-    }, 7000); // change slide every 7 seconds
-    return () => clearInterval(interval); // cleanup
+      setActiveSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+    }, 7000); // 7 seconds per slide
+    return () => clearInterval(interval);
   }, [slides.length]);
 
   return (
@@ -52,10 +63,10 @@ export default function MultiHero() {
           activeSlide === index ? (
             <motion.div
               key={index}
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
-              transition={{ duration: 0.8, ease: "easeInOut" }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8 }}
               className="absolute inset-0 w-full h-full"
             >
               {slide}
@@ -82,217 +93,91 @@ export default function MultiHero() {
 
 // --- Slide 1 ---
 const SlideOne = () => {
-  const [activeTab, setActiveTab] = useState("buy");
-
-  const bgImages = {
-    buy: "https://i.pinimg.com/736x/7d/1f/df/7d1fdf262042490ca8a01c312dca55e2.jpg",
-    rent: "https://i.pinimg.com/1200x/f4/e3/65/f4e3652e2665e45a8f62be6482f893bf.jpg",
-    sell: "https://i.pinimg.com/736x/80/6c/03/806c0304bc90a3faaaa31cee0a2f5ba1.jpg",
-    investment: "https://i.pinimg.com/736x/84/aa/40/84aa40b0771fece5e960a52c1a30a234.jpg",
-  };
+  const bgImage =
+    "https://i.pinimg.com/1200x/2f/72/74/2f72745e0317f48ca420041d41bdc4e8.jpg";
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col items-center justify-center text-center overflow-hidden font-sans">
-      {/* Background Image */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${bgImages[activeTab]})` }}
-        />
-      </AnimatePresence>
-      <div className="absolute inset-0 bg-black/50" /> {/* Overlay */}
-
-      <div className="relative z-10 w-full max-w-4xl px-6 flex flex-col items-center gap-6">
-        {/* Title */}
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg leading-snug text-center">
-          Find Your <span className="block mt-2 tracking-wide">Dream Property</span>
-          <span className="block mt-4 text-[#3BAFDA] bg-white/20 px-3 py-1 rounded-lg shadow-sm">
+    <section className="relative w-full min-h-screen flex flex-col items-center justify-center text-center overflow-hidden">
+      <AnimatedBackground backgroundImage={bgImage} />
+      <div className="absolute inset-0 bg-black/50" />
+      <motion.div
+        className="relative z-10 w-full max-w-4xl px-6 flex flex-col items-center gap-6"
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.3 }}
+      >
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-white drop-shadow-lg leading-snug text-center">
+          Find Your <span className="block mt-2 tracking-wide font-normal">Dream Property</span>
+          <span className="block mt-4 text-[#3BAFDA] bg-white/20 px-3 py-1 rounded-lg shadow-sm font-normal">
             SpacesWala
           </span>
         </h1>
-
-        {/* Search Bar */}
-        <div className="w-full max-w-2xl flex gap-2 mt-4">
+        <motion.div
+          className="w-full max-w-2xl flex gap-2 mt-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+        >
           <input
             type="text"
             placeholder="Search properties..."
-            className="flex-1 px-4 py-3 rounded-l-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#3BAFDA]"
+            className="flex-1 px-4 py-3 rounded-l-lg border border-gray-200 bg-transparent text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-[#3BAFDA] font-normal"
           />
           <button className="px-6 py-3 bg-[#3BAFDA] text-white rounded-r-lg font-semibold hover:bg-[#2E9CC8] transition-all duration-300">
             Search
           </button>
-        </div>
-
-        {/* Buttons */}
-        <div className="flex gap-4 mt-6 flex-wrap justify-center">
-          {["buy", "rent", "sell", "investment"].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
-                activeTab === tab
-                  ? "bg-[#3BAFDA] text-white"
-                  : "bg-white/30 text-white hover:bg-white/50"
-              }`}
-            >
-              {tab.charAt(0).toUpperCase() + tab.slice(1)}
-            </button>
-          ))}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 };
 
 // --- Slide 2 ---
 const SlideTwo = () => {
-  const slide2BgURL = "https://i.pinimg.com/1200x/90/ea/52/90ea521a6ccbb61c77fca6904890cab2.jpg";
-  const img1URL = "https://i.pinimg.com/736x/42/2b/4a/422b4ae242e33729a61e98c9cf388301.jpg";
+  const bgImage = "https://i.pinimg.com/1200x/ae/3e/57/ae3e57a041999e2467feb4e0e6c22ffe.jpg";
 
   return (
-    <section className="relative w-full h-full flex items-center overflow-hidden text-left px-6 font-sans">
-      <div className="absolute inset-0">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${slide2BgURL})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1931]/90 via-transparent to-[#0A1931]/80" />
-      </div>
-
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 py-20 flex flex-col lg:flex-row items-start gap-12">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex-1 max-w-xl space-y-8 text-white font-sans"
-        >
-          <motion.p
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-xl font-medium text-white/80 flex items-center gap-2 font-sans"
-          >
-            <DollarSign className="w-6 h-6 text-[#3BAFDA]" /> Investment Focus
-          </motion.p>
-
-          <motion.h2
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight drop-shadow-xl font-sans"
-          >
-            Unlock Your <span className="text-[#3BAFDA]">Commercial</span> Potential
-          </motion.h2>
-
-          <motion.p
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-xl md:text-2xl leading-relaxed font-light max-w-lg font-sans"
-          >
-            Secure high-performing assets, from office spaces to retail hubs. Your path to passive income starts here.
-          </motion.p>
-
-          <motion.div className="flex flex-wrap gap-4 pt-4">
-            <Button variant="hero" size="lg" className="gap-2 shadow-xl shadow-[#3BAFDA]/40 flex items-center font-sans">
-              Start Investing <TrendingUp className="w-5 h-5" />
-            </Button>
-            <Button variant="professional" size="lg" className="text-white border-white hover:bg-white/20">
-              Book a Strategy Call
-            </Button>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 200 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.6 }}
-          className="flex-1 w-full lg:w-[700px] h-[550px] mt-16 ml-16 shadow-2xl overflow-hidden"
-        >
-          <img src={img1URL} alt="Featured Property" className="w-full h-full object-cover" />
-        </motion.div>
-      </div>
+    <section className="relative w-full min-h-screen flex items-center justify-center text-center overflow-hidden">
+      <AnimatedBackground backgroundImage={bgImage} />
+      <div className="absolute inset-0 bg-black/50" />
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.3 }}
+        className="relative z-10 max-w-3xl text-white space-y-6 px-6"
+      >
+        <h2 className="text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight drop-shadow-xl">
+          Unlock Your <span className="text-[#3BAFDA]">Commercial</span> Potential
+        </h2>
+        <p className="text-xl md:text-2xl font-normal leading-relaxed">
+          Secure high-performing assets, from office spaces to retail hubs. Your path to passive income starts here.
+        </p>
+      </motion.div>
     </section>
   );
 };
 
 // --- Slide 3 ---
 const SlideThree = () => {
-  const confidencePoints = [
-    { icon: Search, text: "Personalized Search Filters" },
-    { icon: Home, text: "Virtual Home Tours" },
-    { icon: KeyRound, text: "Instant Pre-Approval" },
-  ];
-
-  const slide3BgURL = "https://i.pinimg.com/1200x/86/8f/30/868f30a4cf28c1bd73946fc0f1c5ffc5.jpg";
-  const mainBlue = "#3BAFDA";
+  const bgImage = "https://i.pinimg.com/1200x/fa/09/26/fa0926e1a56aaa1c1d5eb8bb84f3f29f.jpg";
 
   return (
-    <section className="relative w-full h-full flex items-center overflow-hidden text-left px-6 font-sans">
-      <div className="absolute inset-0">
-        <img src={slide3BgURL} alt="Slide 3 Background" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-white/10 backdrop-blur-sm" />
-        <div className="absolute left-0 top-0 h-full w-1/2 bg-gradient-to-r from-white/30 to-transparent" />
-      </div>
-
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 py-20 flex flex-col lg:flex-row items-center lg:items-start gap-12">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex-1 max-w-xl space-y-8 text-white font-sans"
-        >
-          <p className="text-xl font-medium text-white/80 flex items-center gap-2 font-sans">
-            <Home className="w-6 h-6 text-[#3BAFDA]" /> Residential Focus
-          </p>
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight drop-shadow-xl font-sans">
-            Find Your <span className="text-[#3BAFDA]">Perfect</span> Residence
-          </h2>
-          <p className="text-xl md:text-2xl leading-relaxed font-light max-w-lg font-sans">
-            Browse thousands of verified homes, schedule tours, and get approved faster than ever before.
-          </p>
-
-          <div className="flex flex-wrap gap-4 pt-4">
-            <Button variant="hero" size="lg" className="gap-2 shadow-xl shadow-[#3BAFDA]/40 font-sans">
-              Start Home Search <Search className="w-5 h-5" />
-            </Button>
-            <Button variant="professional" size="lg" className="text-white border-white hover:bg-white/20 font-sans">
-              Book a Viewing
-            </Button>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="w-full max-w-sm lg:mt-20 p-8 bg-white/95 rounded-2xl shadow-2xl space-y-6 font-sans"
-          style={{ borderLeft: `6px solid ${mainBlue}` }}
-        >
-          <h3 className="text-2xl font-bold text-[#0A1931] border-b pb-3 font-sans">
-            Search with Confidence
-          </h3>
-          <ul className="space-y-4 font-sans">
-            {confidencePoints.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <li key={index} className="flex items-start gap-4 font-sans">
-                  <Icon className="w-5 h-5 flex-shrink-0 mt-1 text-[#3BAFDA]" />
-                  <span className="text-base text-[#0A1931]/90 font-medium font-sans">{item.text}</span>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="pt-4 text-center font-sans">
-            <Button variant="hero" size="md">View Buying Guide</Button>
-          </div>
-        </motion.div>
-      </div>
+    <section className="relative w-full min-h-screen flex items-center justify-center text-center overflow-hidden">
+      <AnimatedBackground backgroundImage={bgImage} />
+      <div className="absolute inset-0 bg-black/50" />
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.3 }}
+        className="relative z-10 max-w-3xl text-white space-y-6 px-6"
+      >
+        <h2 className="text-5xl md:text-6xl lg:text-7xl font-semibold leading-tight drop-shadow-xl">
+          Find Your <span className="text-[#3BAFDA]">Perfect</span> Residence
+        </h2>
+        <p className="text-xl md:text-2xl font-normal leading-relaxed">
+          Browse thousands of verified homes, schedule tours, and get approved faster than ever before.
+        </p>
+      </motion.div>
     </section>
   );
 };
