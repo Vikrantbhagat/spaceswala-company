@@ -39,6 +39,8 @@ import CustomerForm from "./components/packages/CustomerForm";
 import faviconImg from "./assets/home/spaceswalalogo.png";
 import PremiumPlans from "./components/packages/primium/Primiumplans";
 
+import Buyresidential from "./components/properties/buyresidential/Buyresidential";
+
 // Protected Route
 const ProtectedRoute = ({ role, children }) => {
   const token = sessionStorage.getItem("token");
@@ -117,7 +119,8 @@ function App() {
           <Route path="/broker" element={<BrokerPage />} />
           <Route path="/owner" element={<OwnerPage />} />
           <Route path="/primium" element={<PremiumPlans />} />
-          <Route path="/customer" element={<CustomerForm />} />
+          {/* <Route path="/customer" element={<CustomerForm />} /> */}
+            <Route path="/buyresidential" element={<Buyresidential />} />
 
           {/* Protected Routes */}
           <Route

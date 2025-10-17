@@ -1,37 +1,13 @@
-import React, { useState, useMemo, useCallback } from "react";
-import {
-  MapPin,
-  Bed,
-  Bath,
-  Ruler,
-  Search,
-  ArrowRight,
-  X,
-  Users,
-  ChevronDown,
-  Layers3,
-} from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useMemo } from "react";
+import { MapPin, Bed, Bath, Ruler, ArrowRight, Users } from "lucide-react";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import propertiesData from "./PropertiesData";
 
-// --- Utility ---
-const formatPrice = (price) => {
-  const numPrice = parseFloat(price.replace(/[^0-9.]/g, ""));
-  if (!isNaN(numPrice)) {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(numPrice);
-  }
-  return price;
-};
-
 // --- Small reusable detail icon ---
 const DetailItem = ({ Icon, value }) => (
-  <div className="flex items-center text-gray-600 text-xs font-medium space-x-1">
-    <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-500 flex-shrink-0" />
+  <div className="flex items-center text-gray-600 text-xs font-light space-x-1">
+    <Icon className="w-3.5 h-3.5 text-indigo-500 flex-shrink-0" />
     <span className="truncate">{value}</span>
   </div>
 );
@@ -72,10 +48,9 @@ const PropertyCard = ({ property }) => {
           }}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        {/* Tag badge */}
         {property.tags?.length > 0 && (
           <div className="absolute top-3 left-3">
-            <span className="bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+            <span className="bg-indigo-600 text-white text-xs font-medium px-3 py-1 rounded-full shadow-md">
               {property.tags[0]}
             </span>
           </div>
@@ -83,23 +58,21 @@ const PropertyCard = ({ property }) => {
       </div>
 
       {/* Content */}
-      <div className="p-5">
-        <h2 className="text-lg sm:text-xl font-bold text-gray-900 line-clamp-1 mb-1">
+      <div className="p-5 font-sans">
+        <h2 className="text-base font-light text-gray-900 line-clamp-1 mb-1">
           {property.title}
         </h2>
-        <p className="text-gray-500 flex items-center gap-1 text-sm mb-3">
+        <p className="text-gray-500 flex items-center gap-1 text-sm font-light mb-3">
           <MapPin className="w-4 h-4 text-indigo-500 flex-shrink-0" />
           <span className="truncate">{property.location}</span>
         </p>
 
-        {/* Details */}
-        <div className="grid grid-cols-3 gap-y-2 border-t border-gray-100 pt-3">
+        <div className="grid grid-cols-3 gap-y-2 border-t border-gray-100 pt-3 mt-2">
           {property.details?.bhk && (
             <DetailItem Icon={Bed} value={`${property.details.bhk} BHK`} />
           )}
           {property.details?.baths && (
             <DetailItem Icon={Bath} value={`${property.details.baths} Bath`} />
-            
           )}
           {property.details?.sharedStatus ? (
             <DetailItem Icon={Users} value={property.details.sharedStatus} />
@@ -115,9 +88,9 @@ const PropertyCard = ({ property }) => {
           }}
           whileHover={{ y: -1 }}
           whileTap={{ scale: 0.97 }}
-          className="mt-5 w-full bg-indigo-600 hover:bg-white hover:text-indigo-600 text-white py-2.5 rounded-lg font-bold text-sm border-2 border-indigo-600 flex items-center justify-center gap-2 transition-all"
+          className="mt-5 w-full bg-indigo-600 hover:bg-white hover:text-indigo-600 text-white py-2.5 rounded-lg font-light text-xs border-2 border-indigo-600 flex items-center justify-center gap-2 transition-all"
         >
-          View Details <ArrowRight className="w-4 h-4" />
+          View Details <ArrowRight className="w-3.5 h-3.5" />
         </motion.button>
       </div>
     </motion.div>
@@ -135,193 +108,78 @@ const containerVariants = {
 
 // --- Main Properties Component ---
 const Properties = () => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [activeTab, setActiveTab] = useState("BUY");
-  const [selectedCity, setSelectedCity] = useState("Pune");
-  const navigate = useNavigate();
+  const [selectedCity] = useState("Pune");
+  const [selectedType] = useState("All");
+  const [searchTriggered] = useState(false);
 
-  const tabs = ["BUY", "RENT", "COMMERCIAL", "PG/CO-LIVING", "PLOTS"];
-
-  const cityLocalities = {
-    Pune: ["Ravet", "Baner", "Wakad", "Wagholi", "Punawale"],
-    Mumbai: ["Andheri", "Bandra", "Juhu", "Powai", "Borivali"],
-    Bangalore: ["Whitefield", "Indiranagar", "Koramangala", "HSR Layout"],
-    Delhi: ["Dwarka", "Saket", "Rohini", "Vasant Kunj"],
-  };
-
-  const localities = cityLocalities[selectedCity];
-
-  const backgroundMap = {
-    BUY: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1600&q=80",
-    RENT: "https://images.unsplash.com/photo-1551966775-a4ddc8df052b?auto=format&fit=crop&w=1600&q=80",
-    COMMERCIAL:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80",
-    "PG/CO-LIVING":
-      "https://i.pinimg.com/736x/40/84/b1/4084b1eec0b2882dc9a2260f8b762577.jpg",
-    PLOTS:
-      "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=1600&q=80",
-  };
-
-  const filteredProperties = useMemo(() => {
-    let filtered = propertiesData;
-
-    if (activeTab !== "BUY") {
-      if (activeTab === "PG/CO-LIVING") {
-        filtered = filtered.filter(
-          (p) => p.details.type === "PG / Co-living"
-        );
-      } else if (activeTab === "RENT") {
-        filtered = filtered.filter((p) => p.purpose === "Rent");
-      } else if (activeTab === "COMMERCIAL") {
-        filtered = filtered.filter((p) => p.details.type === "Commercial");
-      } else if (activeTab === "PLOTS") {
-        filtered = filtered.filter((p) => p.details.type === "Plot (Residential)");
-      }
-    }
-
-    if (searchTerm) {
-      const lower = searchTerm.toLowerCase();
-      filtered = filtered.filter(
-        (p) =>
-          p.title.toLowerCase().includes(lower) ||
-          p.location.toLowerCase().includes(lower) ||
-          p.tags?.some((tag) => tag.toLowerCase().includes(lower))
-      );
-    }
-
-    return filtered;
-  }, [searchTerm, activeTab]);
-
-  const handleSearch = useCallback(() => {
-    if (searchTerm.trim()) {
-      navigate(`/search?city=${selectedCity}&query=${encodeURIComponent(searchTerm)}`);
-    }
-  }, [navigate, searchTerm, selectedCity]);
+  // --- Filtered Data ---
+  const filteredProperties = useMemo(() => propertiesData, []);
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-inter">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="font-sans"
+    >
       {/* Hero Section */}
-      <section className="relative w-full min-h-[650px] flex flex-col items-center justify-center overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${backgroundMap[activeTab]})`, filter: "brightness(0.5)" }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8 }}
-          />
-        </AnimatePresence>
+      <section className="relative w-full min-h-[400px] flex flex-col items-center justify-center overflow-hidden bg-indigo-900">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-60"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80')",
+          }}
+        />
 
-        <div className="z-10 w-full flex flex-col items-center px-4 md:px-8 lg:px-16">
-          <motion.div
-            className="text-center max-w-4xl"
-            initial={{ y: -30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.2 }}
+        <div className="z-10 text-center text-white px-6">
+          {/* Animated Heading */}
+          <motion.h1
+            className="text-5xl sm:text-6xl font-extralight mb-3 flex justify-center flex-wrap gap-2"
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
+            }}
           >
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4">
-              Discover Your <span className="text-blue-400">Perfect Property</span>
-            </h1>
-            <p className="text-base sm:text-xl text-gray-200 font-medium mb-10">
-              64,000+ verified listings. Top developers. A seamless search experience.
-            </p>
-          </motion.div>
-
-          {/* Tabs */}
-          <div className="flex flex-wrap justify-center bg-white rounded-full p-1 shadow-2xl z-20 gap-2 mb-8">
-            {tabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-6 py-3 text-sm font-semibold rounded-full ${
-                  activeTab === tab
-                    ? "bg-blue-600 text-white shadow-md"
-                    : "text-gray-700 hover:bg-blue-50"
-                }`}
+            {["Find", "Your", "Dream", "Property"].map((word, index) => (
+              <motion.span
+                key={index}
+                className={word === "Dream" ? "text-blue-300 font-normal" : ""}
+                variants={{
+                  hidden: { opacity: 0, y: 20 },
+                  visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 120 } },
+                }}
+                whileHover={{ scale: 1.1, color: "#93c5fd" }}
               >
-                {tab}
-              </button>
+                {word}
+              </motion.span>
             ))}
-          </div>
+          </motion.h1>
 
-          {/* Search Bar */}
-          <motion.div
-            className="w-full max-w-5xl bg-white rounded-2xl shadow-2xl p-6 flex flex-col z-20"
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.4 }}
+          {/* Animated Paragraph */}
+          <motion.p
+            className="text-gray-200 text-base font-light mb-8"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 0.6 }}
           >
-            <div className="flex flex-col sm:flex-row items-stretch gap-4">
-              <div className="relative flex items-center w-full sm:w-1/4 min-w-[180px] px-4 py-3 border border-gray-200 rounded-xl bg-white hover:border-blue-400">
-                <MapPin className="w-5 h-5 text-blue-600 mr-3" />
-                <select
-                  value={selectedCity}
-                  onChange={(e) => setSelectedCity(e.target.value)}
-                  className="w-full text-base font-medium text-gray-800 bg-transparent outline-none cursor-pointer"
-                >
-                  {Object.keys(cityLocalities).map((city) => (
-                    <option key={city} value={city}>
-                      {city}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="absolute right-4 w-4 h-4 text-gray-500 pointer-events-none" />
-              </div>
-
-              <div className="relative flex-1 flex items-center px-4 py-3 border border-gray-200 rounded-xl bg-white focus-within:border-blue-400">
-                <Search className="w-5 h-5 text-gray-500 mr-3" />
-                <input
-                  type="text"
-                  placeholder={`Search in ${selectedCity} for locality, project, or builder...`}
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                  className="w-full text-base text-gray-700 bg-transparent outline-none placeholder-gray-500"
-                />
-                {searchTerm && (
-                  <button onClick={() => setSearchTerm("")} className="p-1 rounded-full text-gray-500 hover:text-red-500">
-                    <X className="w-5 h-5" />
-                  </button>
-                )}
-              </div>
-
-              <button
-                onClick={handleSearch}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-base rounded-xl px-8 py-3 transition-colors shadow-md hover:shadow-lg w-full sm:w-auto"
-              >
-                Search
-              </button>
-            </div>
-
-            {/* Popular Localities */}
-            <div className="flex flex-wrap items-center mt-4 pt-4 border-t border-gray-100 gap-2">
-              <Layers3 className="w-4 h-4 text-gray-500" />
-              <span className="text-sm font-medium text-gray-600">Popular Localities:</span>
-              {localities.slice(0, 5).map((loc) => (
-                <button
-                  key={loc}
-                  onClick={() => setSearchTerm(loc)}
-                  className="px-4 py-2 text-xs font-medium rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100"
-                >
-                  {loc}
-                </button>
-              ))}
-            </div>
-          </motion.div>
+            Explore top properties across cities and property types.
+          </motion.p>
         </div>
       </section>
 
       {/* Properties Section */}
       <div className="p-6 md:p-10 bg-gray-50 min-h-screen">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 pt-8">
+          <div className="flex justify-between items-center mb-6">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
-                {activeTab === "BUY" ? "All Properties" : `${activeTab} Properties`}
+              <h2 className="text-2xl sm:text-3xl font-extralight text-gray-900">
+                Explore Properties
               </h2>
-              <p className="text-gray-600 mt-2">{filteredProperties.length} properties found</p>
+              <p className="text-gray-600 mt-1 text-sm font-light">
+                {filteredProperties.length} properties found
+              </p>
             </div>
           </div>
 
@@ -331,7 +189,7 @@ const Properties = () => {
               initial="hidden"
               animate="visible"
               layout
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"
             >
               {filteredProperties.map((property) => (
                 <PropertyCard key={property.id} property={property} />
@@ -342,13 +200,13 @@ const Properties = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4 }}
-              className="text-center p-10 bg-white rounded-xl shadow-lg mt-10"
+              className="text-center p-6 bg-white rounded-xl shadow-lg mt-6"
             >
-              <h2 className="text-2xl sm:text-3xl font-bold text-red-500 mb-3">
+              <h2 className="text-2xl sm:text-3xl font-light text-red-500 mb-2">
                 No Properties Found 😞
               </h2>
-              <p className="text-gray-600 text-base sm:text-lg">
-                We couldn't find any properties matching your criteria.
+              <p className="text-gray-600 text-sm sm:text-base font-light">
+                Try checking back later.
               </p>
             </motion.div>
           )}
