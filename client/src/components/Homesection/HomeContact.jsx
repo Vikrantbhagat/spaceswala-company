@@ -1,74 +1,88 @@
 import React from "react";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
 
+// Contact details
 const contactInfo = [
-  { icon: Mail, text: "spaceswala@gmail.com", href: "mailto:support@spaceswala.com" },
-  { icon: Phone, text: "+919270033002", href: "tel:+91 9270033002" },
-  { icon: MapPin, text: "SpacesWala HQ : Saiplaza Telco Road Pimpri,Pune", href: "#" },
+  { icon: Mail, text: "spaceswala@gmail.com", href: "mailto:spaceswala@gmail.com" },
+  { icon: Phone, text: "+91 92700 33002", href: "tel:+919270033002" },
+  { icon: MapPin, text: "SpacesWala HQ:\nSaiplaza, Telco Road, Pimpri, Pune", href: "#" },
 ];
+
+const CONTACT_IMAGE_URL = "https://i.pinimg.com/1200x/0c/13/c9/0c13c97a2c24a66d270d7fa50a40695f.jpg";
+
+// Animation variants
+const itemVariants = {
+  hidden: { y: 20, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { type: "spring", stiffness: 100 } },
+};
 
 const HomeContact = () => {
   return (
-    <section className="relative py-14 px-6 sm:px-10 bg-gradient-to-b from-blue-50 via-white to-gray-50 overflow-hidden">
-      {/* Decorative gradient orbs */}
+    <section className="relative py-14 px-6 sm:px-10 bg-gradient-to-b from-blue-50 via-white to-gray-50 overflow-hidden font-sans">
+      {/* Decorative Orbs */}
       <div className="absolute top-0 left-0 w-72 h-72 bg-blue-200/30 rounded-full blur-3xl -translate-x-20 -translate-y-20"></div>
       <div className="absolute bottom-0 right-0 w-64 h-64 bg-teal-200/40 rounded-full blur-3xl translate-x-20 translate-y-20"></div>
 
+      {/* Title */}
       <div className="relative max-w-5xl mx-auto text-center mb-10">
-        <h2 className="text-4xl font-extrabold text-gray-900">
+        <h2 className="text-4xl md:text-5xl font-semibold text-gray-900 tracking-wide">
           Let’s <span className="text-blue-600">Connect</span>
         </h2>
-        <p className="text-gray-600 mt-3 text-lg">
-          We’d love to hear from you — drop a quick message or reach us directly.
+        <p className="text-gray-700 mt-3 text-lg md:text-xl font-normal">
+          We’d love to hear from you — reach us directly using the details below.
         </p>
       </div>
 
-      <div className="relative max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-        {/* Contact Info */}
-        <div className="space-y-4">
-          {contactInfo.map(({ icon: Icon, text, href }, idx) => (
-            <a
-              key={idx}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-4 p-4 bg-white/70 backdrop-blur-lg border border-gray-100 rounded-xl shadow-sm hover:shadow-lg hover:border-blue-400 transition-all duration-300 group"
-            >
-              <div className="p-3 bg-blue-600 text-white rounded-lg group-hover:scale-105 transition">
-                <Icon className="w-5 h-5" />
-              </div>
-              <p className="text-gray-800 font-medium">{text}</p>
-            </a>
-          ))}
-        </div>
+      {/* Main Container */}
+      <div className="relative max-w-6xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-between gap-12">
+        
+        {/* Image */}
+        <motion.div
+          className="relative overflow-hidden group w-full md:w-[60%]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+        >
+          <motion.img
+            src={CONTACT_IMAGE_URL}
+            alt="SpacesWala Contact Office"
+            className="w-full h-96 md:h-[480px] object-cover rounded-lg shadow-xl transform transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+        </motion.div>
 
-        {/* Compact Contact Form */}
-        <div className="bg-white/80 backdrop-blur-xl rounded-2xl p-6 sm:p-8 shadow-lg border border-gray-100">
-          <h3 className="text-xl font-semibold text-gray-900 mb-4">Quick Message</h3>
-          <form className="space-y-3">
-            <input
-              type="text"
-              placeholder="Your Name"
-              className="w-full p-3 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              className="w-full p-3 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-            />
-            <textarea
-              rows="3"
-              placeholder="Message"
-              className="w-full p-3 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition resize-none"
-            ></textarea>
-            <button
-              type="submit"
-              className="w-full flex items-center justify-center bg-blue-600 text-white py-3 rounded-lg font-medium shadow-md hover:bg-blue-700 hover:shadow-blue-400/40 hover:scale-[1.02] transition"
+        {/* Contact Details with horizontal lines */}
+        <motion.div
+          className="flex flex-col text-center md:text-left w-full md:w-[40%] md:pt-10"
+          initial="hidden"
+          animate="visible"
+          variants={{ visible: { transition: { staggerChildren: 0.3 } } }}
+        >
+          <h3 className="text-2xl md:text-3xl font-semibold text-gray-900 hidden md:block mb-4">
+            Our Details
+          </h3>
+
+          {contactInfo.map(({ icon: Icon, text, href }, idx) => (
+            <motion.div
+              key={idx}
+              className={`flex items-start md:items-center gap-3 text-gray-800 text-lg md:text-xl font-normal py-4 ${
+                idx < contactInfo.length - 1 ? "border-b border-gray-300" : ""
+              }`}
+              variants={itemVariants}
             >
-              <Send className="w-4 h-4 mr-2" /> Send
-            </button>
-          </form>
-        </div>
+              <Icon className="w-6 h-6 text-blue-600 flex-shrink-0 mt-1 md:mt-0" />
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="whitespace-pre-line leading-relaxed hover:text-blue-600 transition"
+              >
+                {text}
+              </a>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

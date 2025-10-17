@@ -59,17 +59,15 @@ const CompactPropertyShowcase = () => {
     setIndex((prev) => (prev === 0 ? allProperties.length - 1 : prev - 1));
 
   return (
-    <section className="flex justify-center items-center px-0 py-8 bg-gray-50 relative">
-      {/* Left Button - next to image */}
+    <section className="w-full max-w-7xl mx-auto flex justify-center items-center px-6 py-10 bg-gray-50 relative">
       <button
         onClick={prevSlide}
-        className="bg-white border border-gray-300 hover:bg-amber-100 text-gray-800 h-10 w-10 flex items-center justify-center shadow-md transition z-20 mr-2"
+        className="bg-white border border-gray-300 hover:bg-amber-100 text-gray-800 h-12 w-12 flex items-center justify-center shadow-md transition z-20 mr-4 rounded-md"
       >
-        <ChevronLeft className="w-5 h-5" />
+        <ChevronLeft className="w-6 h-6" />
       </button>
 
-      {/* Image Container */}
-      <div className="relative w-full max-w-5xl h-[420px] md:h-[480px] overflow-hidden shadow-lg bg-black border border-gray-300 rounded-md">
+      <div className="relative w-full h-[600px] overflow-hidden shadow-xl bg-black border border-gray-300 rounded-md">
         {allProperties.map((property, i) => (
           <div
             key={property.id}
@@ -80,45 +78,42 @@ const CompactPropertyShowcase = () => {
             <img
               src={property.image}
               alt={property.title}
-              className="w-full h-full object-cover brightness-[0.8]"
+              className="w-full h-full object-cover brightness-[0.85]"
             />
 
-            {/* Overlay Box */}
-            <div className="absolute bottom-3 right-3 bg-white/90 border border-gray-400 p-4 max-w-sm rounded-md">
-              <h3 className="text-lg md:text-xl font-semibold text-gray-900 mb-1">
+            <div className="absolute bottom-5 right-5 bg-white/95 border border-gray-400 p-5 max-w-md rounded-md shadow-lg">
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
                 {property.title}
               </h3>
-              <div className="flex items-center text-gray-600 mb-2 text-sm md:text-base">
-                <MapPin className="w-4 h-4 text-amber-500 mr-1" />
+              <div className="flex items-center text-gray-600 mb-2 text-base">
+                <MapPin className="w-5 h-5 text-amber-500 mr-2" />
                 {property.location}
               </div>
-              <p className="text-gray-700 italic text-sm md:text-base leading-relaxed">
+              <p className="text-gray-700 italic text-base leading-relaxed">
                 “{property.quote}”
               </p>
             </div>
           </div>
         ))}
 
-        {/* Dots */}
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
           {allProperties.map((_, i) => (
             <button
               key={i}
               onClick={() => setIndex(i)}
-              className={`w-2.5 h-2.5 rounded-full transition-all ${
-                index === i ? "bg-amber-500 w-4" : "bg-white/60"
+              className={`w-3 h-3 rounded-full transition-all ${
+                index === i ? "bg-amber-500 w-5" : "bg-white/70"
               }`}
             />
           ))}
         </div>
       </div>
 
-      {/* Right Button - next to image */}
       <button
         onClick={nextSlide}
-        className="bg-white border border-gray-300 hover:bg-amber-100 text-gray-800 h-10 w-10 flex items-center justify-center shadow-md transition z-20 ml-2"
+        className="bg-white border border-gray-300 hover:bg-amber-100 text-gray-800 h-12 w-12 flex items-center justify-center shadow-md transition z-20 ml-4 rounded-md"
       >
-        <ChevronRight className="w-5 h-5" />
+        <ChevronRight className="w-6 h-6" />
       </button>
     </section>
   );

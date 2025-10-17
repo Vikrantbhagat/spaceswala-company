@@ -91,7 +91,7 @@ export default function CompanySection() {
             <div className="absolute inset-0 bg-black opacity-60"></div>
             <div className="relative z-10">
               <h2 className="text-3xl font-extrabold mb-6 border-b border-amber-500 pb-3">
-                In the news 📰
+                In the news 
               </h2>
               {/* Feature items use staggering and hover animation */}
               <motion.div 
