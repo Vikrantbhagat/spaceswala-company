@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
 import spaceswalalogo from "../../assets/home/spaceswalalogo.png";
 import img1 from "../../assets/login/img1.png";
@@ -7,7 +7,15 @@ import { loginUser, loginWithGoogleToken } from "../../Api/authService";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
+  const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [googleError, setGoogleError] = useState("");
   const navigate = useNavigate();
+
+  // Clear Google error when component mounts or user retries
+  useEffect(() => {
+    setGoogleError("");
+  }, []);
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -22,37 +30,71 @@ export default function Login() {
   // ✅ Manual login
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+
     try {
       const response = await loginUser(form);
       if (response?.data?.token && response.data.user) {
         const { token, user } = response.data;
-        sessionStorage.setItem("token", token); // store token
+        sessionStorage.setItem("token", token);
         sessionStorage.setItem("role", user.role);
+        sessionStorage.setItem("user", JSON.stringify(user));
         redirectByRole(user.role);
       } else {
         alert("Login failed: Invalid server response");
       }
     } catch (err) {
       alert(err.response?.data?.message || "Login failed. Try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
   // ✅ Google login
   const handleGoogleSuccess = async (credentialResponse) => {
+    setGoogleLoading(true);
+    setGoogleError("");
+
     try {
       const { credential } = credentialResponse;
+
+      if (!credential) {
+        setGoogleError("No credential received from Google");
+        return;
+      }
+
+      console.log("Sending Google token to backend...");
       const response = await loginWithGoogleToken(credential);
+
       if (response?.data?.token && response.data.user) {
         const { token, user } = response.data;
         sessionStorage.setItem("token", token);
         sessionStorage.setItem("role", user.role);
+        sessionStorage.setItem("user", JSON.stringify(user));
+        console.log("Google login successful, redirecting to:", user.role);
         redirectByRole(user.role);
       } else {
-        alert("Google login failed: Invalid response");
+        setGoogleError("Google login failed: Invalid response from server");
       }
     } catch (err) {
-      alert("Google login failed. Try again.");
+      console.error("Google login error:", err);
+      const errorMessage =
+        err.response?.data?.message || "Google login failed. Try again.";
+      setGoogleError(errorMessage);
+    } finally {
+      setGoogleLoading(false);
     }
+  };
+
+  const handleGoogleError = () => {
+    const errorMsg =
+      "Google login failed. Please make sure:\n• You're using http://localhost:5173\n• This domain is authorized in Google Cloud Console\n• Your Google OAuth client ID is properly configured";
+    setGoogleError(errorMsg);
+    console.error("Google OAuth configuration error");
+  };
+
+  const retryGoogleLogin = () => {
+    setGoogleError("");
   };
 
   return (
@@ -99,6 +141,7 @@ export default function Login() {
               onChange={handleChange}
               required
               className="w-full border p-2.5 rounded-lg focus:ring-2 focus:ring-blue-500"
+              disabled={loading || googleLoading}
             />
             <input
               type="password"
@@ -108,14 +151,29 @@ export default function Login() {
               onChange={handleChange}
               required
               className="w-full border p-2.5 rounded-lg focus:ring-2 focus:ring-blue-500"
+              disabled={loading || googleLoading}
             />
             <button
               type="submit"
-              className="w-full bg-teal-600 text-white py-2.5 rounded-lg hover:bg-teal-700 transition"
+              disabled={loading || googleLoading}
+              className="w-full bg-teal-600 text-white py-2.5 rounded-lg hover:bg-teal-700 disabled:bg-teal-400 transition"
             >
-              Login
+              {loading ? "Logging in..." : "Login"}
             </button>
           </form>
+
+          {/* Registration Link */}
+          <div className="text-center mt-4">
+            <p className="text-gray-600 text-sm">
+              Don't have an account?{" "}
+              <Link
+                to="/register"
+                className="text-blue-600 hover:text-blue-800 font-semibold underline transition-colors"
+              >
+                Sign up here
+              </Link>
+            </p>
+          </div>
 
           <div className="flex items-center my-4">
             <hr className="flex-grow border-gray-200" />
@@ -123,11 +181,50 @@ export default function Login() {
             <hr className="flex-grow border-gray-200" />
           </div>
 
-          <GoogleLogin
-            onSuccess={handleGoogleSuccess}
-            onError={() => alert("Google login failed.")}
-            useOneTap
-          />
+          {/* Google Login Section */}
+          <div className="space-y-3">
+            <div className="w-full flex justify-center">
+              <GoogleLogin
+                onSuccess={handleGoogleSuccess}
+                onError={handleGoogleError}
+                text="continue_with"
+                shape="rectangular"
+                theme="filled_blue"
+                size="large"
+                locale="en"
+              />
+            </div>
+
+            {googleLoading && (
+              <p className="text-center text-gray-600 text-sm">
+                🔐 Processing Google login...
+              </p>
+            )}
+
+            {googleError && (
+              <div className="space-y-2">
+                <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
+                  <p className="text-xs text-red-800 text-center whitespace-pre-line">
+                    {googleError}
+                  </p>
+                </div>
+                <button
+                  onClick={retryGoogleLogin}
+                  className="w-full text-xs text-blue-600 hover:text-blue-800 underline"
+                >
+                  Try Google Login Again
+                </button>
+
+                {/* Configuration Help */}
+                <div className="p-2 bg-yellow-50 border border-yellow-200 rounded-lg">
+                  <p className="text-xs text-yellow-800 text-center">
+                    <strong>Note:</strong> Make sure localhost:5173 is
+                    authorized in Google Cloud Console
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

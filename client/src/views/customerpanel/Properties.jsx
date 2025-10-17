@@ -12,15 +12,139 @@ import {
   Zap,
   Tag,
   Clock,
-  BarChart,
+  BarChart3,
   Filter,
-  ChevronsUpDown,
-  Wallet,
+  ChevronDown,
+  Building,
+  Heart,
+  Search,
+  Plus,
+  MoreHorizontal,
 } from "lucide-react";
 
-/* --------------------------
-   Mock Data
-   -------------------------- */
+// Custom Components with Professional Styling
+const Card = ({ children, className = "" }) => (
+  <div
+    className={`bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow ${className}`}
+  >
+    {children}
+  </div>
+);
+
+const CardHeader = ({ children, className = "" }) => (
+  <div className={`p-6 pb-4 ${className}`}>{children}</div>
+);
+
+const CardTitle = ({ children, className = "" }) => (
+  <h3 className={`text-lg font-semibold text-gray-900 ${className}`}>
+    {children}
+  </h3>
+);
+
+const CardDescription = ({ children, className = "" }) => (
+  <p className={`text-sm text-gray-600 mt-1 ${className}`}>{children}</p>
+);
+
+const CardContent = ({ children, className = "" }) => (
+  <div className={`p-6 pt-0 ${className}`}>{children}</div>
+);
+
+const Button = ({
+  children,
+  className = "",
+  variant = "default",
+  size = "default",
+  onClick,
+  ...props
+}) => {
+  const baseClasses =
+    "inline-flex items-center justify-center rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2";
+
+  const variants = {
+    default: "bg-blue-600 text-white hover:bg-blue-700 shadow-sm",
+    secondary:
+      "bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-300",
+    outline: "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50",
+    ghost: "bg-transparent text-gray-600 hover:bg-gray-100",
+  };
+
+  const sizes = {
+    default: "px-4 py-2 text-sm",
+    sm: "px-3 py-1.5 text-xs",
+    lg: "px-6 py-3 text-base",
+  };
+
+  return (
+    <button
+      onClick={onClick}
+      className={`${baseClasses} ${variants[variant]} ${sizes[size]} ${className}`}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+};
+
+const Badge = ({ children, className = "", variant = "default" }) => {
+  const variants = {
+    default: "bg-blue-100 text-blue-700",
+    secondary: "bg-gray-100 text-gray-700",
+    success: "bg-green-100 text-green-700",
+    warning: "bg-yellow-100 text-yellow-700",
+    error: "bg-red-100 text-red-700",
+  };
+
+  return (
+    <span
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${variants[variant]} ${className}`}
+    >
+      {children}
+    </span>
+  );
+};
+
+// Metric Card Component
+const MetricCard = ({
+  title,
+  value,
+  description,
+  icon: Icon,
+  trend,
+  className = "",
+}) => (
+  <Card className={className}>
+    <CardContent className="p-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-sm font-medium text-gray-600">{title}</p>
+          <p className="text-2xl font-bold text-gray-900 mt-1">{value}</p>
+          {description && (
+            <p className="text-xs text-gray-500 mt-1">{description}</p>
+          )}
+          {trend && (
+            <div
+              className={`flex items-center mt-2 text-xs ${
+                trend.value > 0 ? "text-green-600" : "text-red-600"
+              }`}
+            >
+              {trend.value > 0 ? (
+                <TrendingUp className="h-3 w-3 mr-1" />
+              ) : (
+                <TrendingUp className="h-3 w-3 mr-1 transform rotate-180" />
+              )}
+              {Math.abs(trend.value)}% {trend.period}
+            </div>
+          )}
+        </div>
+        <div className="p-3 bg-blue-50 rounded-lg">
+          <Icon className="h-6 w-6 text-blue-600" />
+        </div>
+      </div>
+    </CardContent>
+  </Card>
+);
+
+// Mock Data
 const mockProperties = [
   {
     id: 1,
@@ -33,12 +157,15 @@ const mockProperties = [
     currentValue: 62000000,
     yoyGain: 0.127,
     rentalIncome: 180000,
-    priceDisplay: "₹ 5.5 Cr",
-    currentValueDisplay: "₹ 6.2 Cr",
+    priceDisplay: "₹5.5 Cr",
+    currentValueDisplay: "₹6.2 Cr",
     yoyGainDisplay: "+12.7%",
-    rentalIncomeDisplay: "₹ 1.8 Lac/Mo",
+    rentalIncomeDisplay: "₹1.8 Lac/Mo",
     image:
-      "https://i.pinimg.com/1200x/95/6a/7c/956a7ce082690edcc3190f0f048ed078.jpg",
+      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=300&fit=crop",
+    beds: 3,
+    baths: 3,
+    area: "2800 sq ft",
   },
   {
     id: 2,
@@ -51,12 +178,15 @@ const mockProperties = [
     currentValue: null,
     yoyGain: null,
     rentalIncome: null,
-    priceDisplay: "₹ 2.1 Cr",
+    priceDisplay: "₹2.1 Cr",
     currentValueDisplay: "N/A",
     yoyGainDisplay: "N/A",
     rentalIncomeDisplay: "N/A",
     image:
-      "https://i.pinimg.com/474x/49/92/43/499243c94ce0910404c37653dc5bf900.jpg",
+      "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=300&fit=crop",
+    beds: 4,
+    baths: 3,
+    area: "3200 sq ft",
   },
   {
     id: 3,
@@ -69,421 +199,418 @@ const mockProperties = [
     currentValue: null,
     yoyGain: null,
     rentalIncome: null,
-    priceDisplay: "₹ 85 Lac",
+    priceDisplay: "₹85 Lac",
     currentValueDisplay: "N/A",
     yoyGainDisplay: "N/A",
     rentalIncomeDisplay: "N/A",
     image:
-      "https://i.pinimg.com/1200x/de/a9/80/dea980956c39dce81de1e008fccf9f8b.jpg",
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&h=300&fit=crop",
+    beds: null,
+    baths: null,
+    area: "2400 sq yd",
+  },
+  {
+    id: 4,
+    title: "Commercial Space",
+    location: "Delhi, NCR",
+    price: 32000000,
+    type: "Commercial",
+    status: "Owned",
+    date: "2021-08-12",
+    currentValue: 38000000,
+    yoyGain: 0.187,
+    rentalIncome: 250000,
+    priceDisplay: "₹3.2 Cr",
+    currentValueDisplay: "₹3.8 Cr",
+    yoyGainDisplay: "+18.7%",
+    rentalIncomeDisplay: "₹2.5 Lac/Mo",
+    image:
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=400&h=300&fit=crop",
+    beds: null,
+    baths: null,
+    area: "5000 sq ft",
   },
 ];
 
-/* --------------------------
-   Utility formatter
-   -------------------------- */
 const formatCurrency = (amount) => {
   if (!amount && amount !== 0) return "N/A";
-  if (amount >= 10000000) return `₹ ${(amount / 10000000).toFixed(1)} Cr`;
-  if (amount >= 100000) return `₹ ${(amount / 100000).toFixed(1)} Lac`;
-  return `₹ ${amount.toLocaleString("en-IN")}`;
+  if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(1)} Cr`;
+  if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)} Lac`;
+  return `₹${amount.toLocaleString("en-IN")}`;
 };
 
-/* --------------------------
-   Stat Card
-   -------------------------- */
-const StatCard = ({ icon: Icon, label, value, accent }) => (
-  <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0a1a2a] to-[#021224] border border-white/10 shadow-lg backdrop-blur-sm">
-    <div className="flex items-center gap-3">
-      <div
-        className={`p-2 rounded-lg bg-white/5 ring-1 ring-white/10 ${
-          accent && "ring-teal-400/50"
-        }`}
-      >
-        <Icon size={26} className="text-teal-400" />
-      </div>
-      <div>
-        <p className="text-xs text-gray-400 uppercase tracking-wider">{label}</p>
-        <p className="text-xl font-extrabold text-white mt-1">{value}</p>
-      </div>
-    </div>
-  </div>
-);
-
-/* --------------------------
-   Mini metric inside property card
-   -------------------------- */
-const MiniMetric = ({ label, value, accent, trend }) => {
-  const isGain = trend && trend > 0;
-  return (
-    <div className="p-2 bg-white/5 rounded-md text-center backdrop-blur-sm">
-      <div className="text-xs text-gray-400">{label}</div>
-      <div className={`font-bold mt-1 ${accent ? "text-teal-400" : "text-white"}`}>
-        {value}
-      </div>
-      {trend !== undefined && trend !== null && (
-        <div className={`text-xs mt-1 ${isGain ? "text-emerald-400" : "text-rose-400"}`}>
-          {isGain ? `+${(trend * 100).toFixed(1)}%` : `${(trend * 100).toFixed(1)}%`}
-        </div>
-      )}
-    </div>
-  );
-};
-
-const TagIconMini = () => <Tag size={12} className="inline-block text-teal-400" />;
-
-/* --------------------------
-   Property Card
-   -------------------------- */
-const PropertyCard = ({ property, onOpen }) => {
+// Property Card Component
+const PropertyCard = ({ property, onViewDetails }) => {
   const isOwned = property.status === "Owned";
+
   return (
-    <article className="bg-gradient-to-br from-[#071426] to-[#021224] border border-white/10 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1 hover:scale-[1.02]">
-      <div className="md:flex">
-        {/* Image */}
-        <div className="md:w-80 w-full h-44 md:h-auto relative overflow-hidden">
-          <img
-            src={property.image}
-            alt={property.title}
-            className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-            onError={(e) => {
-              e.target.onerror = null;
-              e.target.src = `https://placehold.co/800x600/0b1220/ffffff?text=No+Image`;
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+    <Card className="overflow-hidden hover:shadow-lg transition-all duration-300">
+      <div className="relative">
+        <img
+          src={property.image}
+          alt={property.title}
+          className="w-full h-48 object-cover"
+        />
+        <div className="absolute top-3 left-3">
+          <Badge
+            variant={
+              property.status === "Owned"
+                ? "success"
+                : property.status === "Viewing Scheduled"
+                ? "warning"
+                : "default"
+            }
+          >
+            {property.status}
+          </Badge>
+        </div>
+        <div className="absolute top-3 right-3">
+          <Button variant="ghost" size="sm" className="p-1">
+            <Heart className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
 
-          <div className="absolute left-4 top-4">
-            <span
-              className={`px-3 py-1 rounded-full text-xs font-bold ${
-                isOwned ? "bg-teal-400 text-black" : "bg-amber-500 text-black"
-              }`}
-            >
-              {property.status}
-            </span>
+      <CardContent className="p-4">
+        <div className="flex justify-between items-start mb-3">
+          <div className="flex-1">
+            <h3 className="font-semibold text-gray-900 text-lg mb-1">
+              {property.title}
+            </h3>
+            <p className="text-gray-600 text-sm flex items-center">
+              <MapPin className="h-3 w-3 mr-1" />
+              {property.location}
+            </p>
           </div>
-
-          <div className="absolute left-4 bottom-4">
-            <div className="bg-black/50 px-3 py-1 rounded-md text-white text-sm font-bold">
-              {property.priceDisplay}
-            </div>
-          </div>
+          <Badge variant="secondary" className="ml-2">
+            {property.type}
+          </Badge>
         </div>
 
-        {/* Content */}
-        <div className="flex-1 p-4 md:p-6">
-          <div className="flex items-start justify-between">
-            <div className="pr-3">
-              <h3 className="text-white text-lg md:text-2xl font-extrabold truncate">
-                {property.title}
-              </h3>
-              <p className="text-sm text-gray-300 mt-1 flex items-center gap-2">
-                <MapPin size={14} className="text-gray-400" /> {property.location}
-                <span className="ml-2 inline-flex items-center gap-1 bg-white/5 text-teal-400 text-xs px-2 py-0.5 rounded">
-                  <TagIconMini /> {property.type}
-                </span>
-              </p>
-            </div>
-
-            <div className="text-right hidden md:block">
-              <p className="text-sm text-gray-400">Acquired</p>
-              <p className="text-xs text-gray-300">{property.date}</p>
-            </div>
-          </div>
-
-          {/* Metrics */}
-          {isOwned ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
-              <MiniMetric label="Initial" value={property.priceDisplay} />
-              <MiniMetric label="Current" value={property.currentValueDisplay} accent />
-              <MiniMetric label="YOY" value={property.yoyGainDisplay} trend={property.yoyGain} />
-              <MiniMetric label="Rent" value={property.rentalIncomeDisplay} />
-            </div>
-          ) : (
-            <div className="mt-4 p-3 rounded-xl bg-white/5 border border-white/10 text-sm text-gray-300 backdrop-blur-sm">
-              {property.status === "Viewing Scheduled" ? (
-                <div className="flex items-center gap-2">
-                  <Clock size={16} className="text-amber-300" />
-                  Viewing confirmed for <strong className="text-gray-100 ml-1">{property.date}</strong>
-                </div>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <Zap size={16} className="text-indigo-300" />
-                  Saved to watchlist
-                </div>
-              )}
+        <div className="grid grid-cols-3 gap-2 mb-4 text-center">
+          {property.beds && (
+            <div className="text-sm text-gray-600">
+              <div className="font-semibold text-gray-900">{property.beds}</div>
+              <div className="text-xs">Beds</div>
             </div>
           )}
-
-          {/* CTA */}
-          <div className="mt-4 flex gap-3">
-            <button
-              onClick={() => onOpen(property)}
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-teal-400 text-black font-bold py-2 px-4 hover:brightness-110 transition"
-            >
-              <Eye size={16} /> View details
-            </button>
-
-            <div className="inline-flex gap-2">
-              <button className="p-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition">
-                <Edit2 size={16} />
-              </button>
-              <button className="p-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition">
-                <Trash2 size={16} />
-              </button>
+          {property.baths && (
+            <div className="text-sm text-gray-600">
+              <div className="font-semibold text-gray-900">
+                {property.baths}
+              </div>
+              <div className="text-xs">Baths</div>
             </div>
+          )}
+          <div className="text-sm text-gray-600">
+            <div className="font-semibold text-gray-900">{property.area}</div>
+            <div className="text-xs">Area</div>
           </div>
         </div>
-      </div>
-    </article>
+
+        <div className="flex justify-between items-center mb-4">
+          <div className="text-lg font-bold text-gray-900">
+            {property.priceDisplay}
+          </div>
+          {isOwned && (
+            <div className="text-right">
+              <div className="text-sm font-semibold text-green-600">
+                {property.yoyGainDisplay}
+              </div>
+              <div className="text-xs text-gray-500">YOY Gain</div>
+            </div>
+          )}
+        </div>
+
+        {!isOwned && (
+          <div className="mb-4 p-3 bg-gray-50 rounded-md text-sm text-gray-600">
+            {property.status === "Viewing Scheduled" ? (
+              <div className="flex items-center">
+                <Clock className="h-4 w-4 mr-2 text-yellow-600" />
+                Viewing scheduled for {property.date}
+              </div>
+            ) : (
+              <div className="flex items-center">
+                <Zap className="h-4 w-4 mr-2 text-blue-600" />
+                Saved to watchlist
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="flex gap-2">
+          <Button
+            className="flex-1"
+            size="sm"
+            onClick={() => onViewDetails(property)}
+          >
+            <Eye className="h-4 w-4 mr-2" />
+            View Details
+          </Button>
+          <Button variant="outline" size="sm" className="p-2">
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
   );
 };
 
-/* --------------------------
-   Main Component
-   -------------------------- */
-export default function PropertiesDark() {
+// Main Properties Component
+export default function Properties() {
   const [properties, setProperties] = useState(mockProperties);
   const [filterStatus, setFilterStatus] = useState("All");
   const [sortBy, setSortBy] = useState("date");
-  const [sortOrder, setSortOrder] = useState("desc");
+  const [searchTerm, setSearchTerm] = useState("");
   const [selectedProperty, setSelectedProperty] = useState(null);
   const [showModal, setShowModal] = useState(false);
 
-  const owned = properties.filter((p) => p.status === "Owned");
-  const totalCurrent = owned.reduce((s, p) => s + (p.currentValue || 0), 0);
-  const totalInitial = owned.reduce((s, p) => s + (p.price || 0), 0);
-  const totalGain = totalCurrent - totalInitial;
-
-  useEffect(() => {}, []);
-
-  const filtered = properties.filter(
-    (p) => filterStatus === "All" || p.status === filterStatus
+  // Calculate portfolio metrics
+  const ownedProperties = properties.filter((p) => p.status === "Owned");
+  const totalCurrentValue = ownedProperties.reduce(
+    (sum, p) => sum + (p.currentValue || 0),
+    0
   );
+  const totalInitialValue = ownedProperties.reduce(
+    (sum, p) => sum + (p.price || 0),
+    0
+  );
+  const totalGain = totalCurrentValue - totalInitialValue;
+  const averageYoyGain =
+    ownedProperties.length > 0
+      ? ownedProperties.reduce((sum, p) => sum + (p.yoyGain || 0), 0) /
+        ownedProperties.length
+      : 0;
 
-  const sorted = [...filtered].sort((a, b) => {
-    let aVal, bVal;
-    if (sortBy === "date") {
-      aVal = new Date(a.date).getTime();
-      bVal = new Date(b.date).getTime();
-    } else if (sortBy === "price") {
-      aVal = a.price || 0;
-      bVal = b.price || 0;
-    } else if (sortBy === "currentValue") {
-      aVal = a.currentValue || -Infinity;
-      bVal = b.currentValue || -Infinity;
-    } else if (sortBy === "yoyGain") {
-      aVal = a.yoyGain || -Infinity;
-      bVal = b.yoyGain || -Infinity;
-    } else {
-      aVal = 0;
-      bVal = 0;
-    }
-    return sortOrder === "asc" ? aVal - bVal : bVal - aVal;
-  });
+  // Filter and sort properties
+  const filteredProperties = properties
+    .filter((property) => {
+      const matchesStatus =
+        filterStatus === "All" || property.status === filterStatus;
+      const matchesSearch =
+        property.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        property.location.toLowerCase().includes(searchTerm.toLowerCase());
+      return matchesStatus && matchesSearch;
+    })
+    .sort((a, b) => {
+      if (sortBy === "price") return b.price - a.price;
+      if (sortBy === "date") return new Date(b.date) - new Date(a.date);
+      if (sortBy === "value" && a.currentValue && b.currentValue) {
+        return b.currentValue - a.currentValue;
+      }
+      return 0;
+    });
 
-  const openModal = (p) => {
-    setSelectedProperty(p);
+  const handleViewDetails = (property) => {
+    setSelectedProperty(property);
     setShowModal(true);
-    document.body.style.overflow = "hidden";
   };
+
   const closeModal = () => {
-    setSelectedProperty(null);
     setShowModal(false);
-    document.body.style.overflow = "unset";
+    setSelectedProperty(null);
   };
 
   return (
-    <div className="min-h-screen w-full relative text-white font-sans">
-      {/* Animated Gradient Background */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#02111b] via-[#021827] to-[#041033] opacity-100"></div>
-        <svg
-          className="absolute inset-0 w-full h-full opacity-30 animate-lines"
-          preserveAspectRatio="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <linearGradient id="lineGrad" x1="0" x2="1">
-              <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.06" />
-              <stop offset="50%" stopColor="#60a5fa" stopOpacity="0.06" />
-              <stop offset="100%" stopColor="#7c3aed" stopOpacity="0.06" />
-            </linearGradient>
-          </defs>
-          <g stroke="url(#lineGrad)" strokeWidth="0.8" strokeLinecap="round">
-            {Array.from({ length: 20 }).map((_, i) => {
-              const offset = i * 120;
-              return (
-                <line
-                  key={i}
-                  x1={-120 + offset}
-                  y1="100%"
-                  x2={120 + offset}
-                  y2="-20%"
-                  transform="translate(0,0)"
+    <div className="min-h-screen bg-gray-50 p-6">
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-gray-900">Property Portfolio</h1>
+        <p className="text-gray-600 mt-1">
+          Manage and track your real estate investments
+        </p>
+      </div>
+
+      {/* Portfolio Metrics */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <MetricCard
+          title="Portfolio Value"
+          value={formatCurrency(totalCurrentValue)}
+          description="Current market value"
+          icon={DollarSign}
+        />
+        <MetricCard
+          title="Total Properties"
+          value={properties.length.toString()}
+          description="Across all categories"
+          icon={Building}
+        />
+        <MetricCard
+          title="Net Gain"
+          value={formatCurrency(totalGain)}
+          description="Since acquisition"
+          icon={TrendingUp}
+          trend={{
+            value: (averageYoyGain * 100).toFixed(1),
+            period: "avg YOY",
+          }}
+        />
+        <MetricCard
+          title="Owned Properties"
+          value={ownedProperties.length.toString()}
+          description="In your portfolio"
+          icon={Key}
+        />
+      </div>
+
+      {/* Controls */}
+      <Card className="mb-6">
+        <CardContent className="p-4">
+          <div className="flex flex-col md:flex-row gap-4 items-center">
+            <div className="flex-1 w-full">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <input
+                  type="text"
+                  placeholder="Search properties..."
+                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
                 />
-              );
-            })}
-          </g>
-        </svg>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Header */}
-        <header className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">
-              <span className="text-teal-400">Portfolio</span> & Properties
-            </h1>
-            <p className="text-sm text-gray-300 mt-1">
-              Dark-themed view of your tracked properties — live values & actions.
-            </p>
-          </div>
-
-          <div className="flex gap-3 w-full md:w-auto">
-            <div className="hidden md:grid md:grid-cols-3 md:gap-3">
-              <StatCard
-                icon={Wallet}
-                label="Total Current Value"
-                value={formatCurrency(totalCurrent)}
-              />
-              <StatCard
-                icon={TrendingUp}
-                label="Net Gain"
-                value={formatCurrency(Math.abs(totalGain))}
-              />
-              <StatCard icon={Calendar} label="Tracked" value={`${properties.length}`} />
-            </div>
-            <div className="md:hidden flex gap-2">
-              <StatCard icon={Wallet} label="Value" value={formatCurrency(totalCurrent)} />
-            </div>
-          </div>
-        </header>
-
-        {/* Controls */}
-        <div className="mt-8 bg-white/5 border border-white/10 rounded-xl p-4 flex flex-col md:flex-row gap-3 items-center backdrop-blur-sm">
-          <div className="flex items-center gap-3">
-            <Filter className="text-teal-400" />
-            <span className="text-sm text-gray-300">Filter</span>
-            <select
-              value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
-              className="ml-2 bg-transparent border border-white/10 px-3 py-2 rounded-md text-sm text-white"
-            >
-              <option value="All">All</option>
-              <option value="Owned">Owned</option>
-              <option value="Viewing Scheduled">Viewing Scheduled</option>
-              <option value="Saved">Saved</option>
-            </select>
-          </div>
-
-          <div className="ml-auto flex items-center gap-3">
-            <span className="text-sm text-gray-300 hidden sm:inline">Sort by</span>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="bg-transparent border border-white/10 px-3 py-2 rounded-md text-sm text-white"
-            >
-              <option value="date">Acquired Date</option>
-              <option value="currentValue">Current Value</option>
-              <option value="price">Initial Price</option>
-              <option value="yoyGain">YOY Gain</option>
-            </select>
-            <button
-              onClick={() => setSortOrder((s) => (s === "asc" ? "desc" : "asc"))}
-              className="px-3 py-2 rounded-md bg-white/5 text-white text-sm flex items-center gap-2"
-            >
-              <ChevronsUpDown size={16} />
-              {sortOrder === "asc" ? "Asc" : "Desc"}
-            </button>
-          </div>
-        </div>
-
-        {/* Properties */}
-        <main className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {sorted.map((p) => (
-            <PropertyCard key={p.id} property={p} onOpen={openModal} />
-          ))}
-        </main>
-
-        {/* CTA Band */}
-        <div className="mt-10 p-6 rounded-2xl bg-gradient-to-r from-[#041a28] to-[#021229] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div>
-            <h3 className="text-xl font-extrabold">Hungry for more deals?</h3>
-            <p className="text-gray-300 text-sm mt-1">Browse latest curated listings.</p>
-          </div>
-          <div className="flex gap-3">
-            <button className="px-5 py-2 bg-teal-400 text-black rounded-lg font-bold hover:brightness-110">
-              Browse New Listings
-            </button>
-            <button className="px-5 py-2 border border-white/10 rounded-lg text-white/90 hover:bg-white/5">
-              Add External Property
-            </button>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <footer className="mt-10 text-sm text-gray-400 text-center">
-          © {new Date().getFullYear()} Spaceswala — premium dark UI
-        </footer>
-      </div>
-
-      {/* Modal */}
-      {showModal && selectedProperty && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-          onClick={closeModal}
-        >
-          <div
-            className="max-w-lg w-full bg-[#05202b] border border-white/10 rounded-2xl p-6 shadow-2xl backdrop-blur-sm"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex justify-between items-start gap-4">
-              <div>
-                <h2 className="text-xl font-extrabold">{selectedProperty.title}</h2>
-                <p className="text-sm text-gray-300 mt-1">{selectedProperty.location}</p>
               </div>
-              <button onClick={closeModal} className="text-gray-400 hover:text-white">
-                ✕
-              </button>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <StatCard icon={BarChart} label="Initial Price" value={selectedProperty.priceDisplay} />
-              <StatCard icon={DollarSign} label="Current Value" value={selectedProperty.currentValueDisplay} />
-            </div>
+            <div className="flex gap-3 w-full md:w-auto">
+              <select
+                value={filterStatus}
+                onChange={(e) => setFilterStatus(e.target.value)}
+                className="flex-1 md:flex-none border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="All">All Status</option>
+                <option value="Owned">Owned</option>
+                <option value="Viewing Scheduled">Viewing Scheduled</option>
+                <option value="Saved">Saved</option>
+              </select>
 
-            <div className="mt-4 text-gray-300">
-              <p><strong>Status:</strong> {selectedProperty.status}</p>
-              <p className="mt-2"><strong>Type:</strong> {selectedProperty.type}</p>
-              <p className="mt-2">
-                <strong>Notes:</strong>{" "}
-                {selectedProperty.yoyGainDisplay !== "N/A"
-                  ? `YOY ${selectedProperty.yoyGainDisplay}`
-                  : "No analytics available"}
-              </p>
-            </div>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="flex-1 md:flex-none border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="date">Sort by Date</option>
+                <option value="price">Sort by Price</option>
+                <option value="value">Sort by Value</option>
+              </select>
 
-            <div className="mt-6 flex gap-3">
-              <button className="flex-1 bg-teal-400 text-black font-bold py-2 rounded-lg hover:brightness-110">
-                Contact Agent
-              </button>
-              <button className="flex-1 border border-white/10 rounded-lg py-2 text-white hover:bg-white/5">
-                Schedule Visit
-              </button>
+              <Button>
+                <Plus className="h-4 w-4 mr-2" />
+                Add Property
+              </Button>
             </div>
           </div>
-        </div>
+        </CardContent>
+      </Card>
+
+      {/* Properties Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        {filteredProperties.map((property) => (
+          <PropertyCard
+            key={property.id}
+            property={property}
+            onViewDetails={handleViewDetails}
+          />
+        ))}
+      </div>
+
+      {filteredProperties.length === 0 && (
+        <Card>
+          <CardContent className="p-12 text-center">
+            <Building className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              No properties found
+            </h3>
+            <p className="text-gray-600 mb-4">
+              {searchTerm || filterStatus !== "All"
+                ? "Try adjusting your search or filter criteria"
+                : "Get started by adding your first property"}
+            </p>
+            <Button>
+              <Plus className="h-4 w-4 mr-2" />
+              Add Property
+            </Button>
+          </CardContent>
+        </Card>
       )}
 
-      {/* Animated lines CSS */}
-      <style>{`
-        @keyframes slideLines {
-          0% { transform: translateX(0); opacity: 0.25 }
-          50% { transform: translateX(-120px); opacity: 0.35 }
-          100% { transform: translateX(0); opacity: 0.25 }
-        }
-        .animate-lines { animation: slideLines 8s linear infinite; }
-      `}</style>
+      {/* Property Details Modal */}
+      {showModal && selectedProperty && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <Card className="max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <CardHeader>
+              <div className="flex justify-between items-start">
+                <div>
+                  <CardTitle>{selectedProperty.title}</CardTitle>
+                  <CardDescription>{selectedProperty.location}</CardDescription>
+                </div>
+                <Button variant="ghost" onClick={closeModal} className="p-1">
+                  ✕
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <img
+                src={selectedProperty.image}
+                alt={selectedProperty.title}
+                className="w-full h-64 object-cover rounded-lg"
+              />
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-3">
+                  <div>
+                    <label className="text-sm font-medium text-gray-600">
+                      Property Type
+                    </label>
+                    <p className="text-gray-900">{selectedProperty.type}</p>
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium text-gray-600">
+                      Status
+                    </label>
+                    <Badge
+                      variant={
+                        selectedProperty.status === "Owned"
+                          ? "success"
+                          : selectedProperty.status === "Viewing Scheduled"
+                          ? "warning"
+                          : "default"
+                      }
+                    >
+                      {selectedProperty.status}
+                    </Badge>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div>
+                    <label className="text-sm font-medium text-gray-600">
+                      Purchase Price
+                    </label>
+                    <p className="text-gray-900 font-semibold">
+                      {selectedProperty.priceDisplay}
+                    </p>
+                  </div>
+                  {selectedProperty.currentValue && (
+                    <div>
+                      <label className="text-sm font-medium text-gray-600">
+                        Current Value
+                      </label>
+                      <p className="text-gray-900 font-semibold">
+                        {selectedProperty.currentValueDisplay}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex gap-3">
+                <Button className="flex-1">Contact Agent</Button>
+                <Button variant="outline" className="flex-1">
+                  Schedule Visit
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }

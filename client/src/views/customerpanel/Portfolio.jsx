@@ -1,416 +1,481 @@
 import React, { useState, useEffect } from "react";
-import { TrendingUp, DollarSign, Target, Zap, MapPin, Box, Home, ShoppingBag, BarChart } from "lucide-react";
+import { 
+  TrendingUp, 
+  DollarSign, 
+  Target, 
+  Zap, 
+  MapPin, 
+  Box, 
+  Home, 
+  ShoppingBag, 
+  BarChart3,
+  Building,
+  PieChart,
+  AlertCircle,
+  ChevronRight
+} from "lucide-react";
 
-// --- Mock Portfolio Data ---
-const portfolioMetrics = [
-  { label: "Total Return (Lifetime)", value: "+₹ 92.5 Lac", icon: <TrendingUp size={24} />, color: "text-green-600", border: "border-green-500" },
-  { label: "Annualized Return (Last 12 Mo)", value: "14.2% p.a.", icon: <Target size={24} />, color: "text-blue-600", border: "border-blue-500" },
-  { label: "Total Invested Capital", value: "₹ 6.5 Cr", icon: <DollarSign size={24} />, color: "text-purple-600", border: "border-purple-500" },
-  { label: "Current Rental Yield", value: "4.8%", icon: <Zap size={24} />, color: "text-yellow-600", border: "border-yellow-500" },
-];
+// Custom Components with Professional Styling
+const Card = ({ children, className = "" }) => (
+  <div
+    className={`bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow ${className}`}
+  >
+    {children}
+  </div>
+);
 
-const assetAllocation = [
-  { type: "Apartment", value: 45, color: "#3b82f6", icon: <Box size={16} /> }, // blue-500
-  { type: "Row House", value: 30, color: "#14b8a6", icon: <Home size={16} /> }, // teal-500
-  { type: "Plot", value: 15, color: "#f59e0b", icon: <MapPin size={16} /> }, // amber-500
-  { type: "Commercial", value: 10, color: "#ef4444", icon: <ShoppingBag size={16} /> }, // red-500
-];
+const CardHeader = ({ children, className = "" }) => (
+  <div className={`p-6 pb-4 ${className}`}>{children}</div>
+);
 
-const geographicalDiversification = [
-    { city: "Mumbai, MH", percentage: 50 },
-    { city: "Bangalore, KA", percentage: 30 },
-    { city: "Gurgaon, HR", percentage: 20 },
-];
+const CardTitle = ({ children, className = "" }) => (
+  <h3 className={`text-lg font-semibold text-gray-900 ${className}`}>
+    {children}
+  </h3>
+);
 
-const monthlyPerformance = [
-  { month: "Jan", gain: 0.5, heightPercent: 25, isPositive: true },
-  { month: "Feb", gain: 1.2, heightPercent: 60, isPositive: true },
-  { month: "Mar", gain: 0.8, heightPercent: 40, isPositive: true },
-  { month: "Apr", gain: 1.5, heightPercent: 75, isPositive: true },
-  { month: "May", gain: -0.3, heightPercent: 15, isPositive: false }, // Negative value
-  { month: "Jun", gain: 1.9, heightPercent: 95, isPositive: true },
-  { month: "Jul", gain: 1.0, heightPercent: 50, isPositive: true },
-  { month: "Aug", gain: 0.6, heightPercent: 30, isPositive: true },
-];
+const CardDescription = ({ children, className = "" }) => (
+  <p className={`text-sm text-gray-600 mt-1 ${className}`}>{children}</p>
+);
 
-const historicalGrowth = [
-  { year: '2020', value: 100, label: '₹ 4.5 Cr' },
-  { year: '2021', value: 110, label: '₹ 4.95 Cr' },
-  { year: '2022', value: 125, label: '₹ 5.62 Cr' },
-  { year: '2023', value: 135, label: '₹ 6.07 Cr' },
-  { year: '2024', value: 150, label: '₹ 6.75 Cr' },
-];
+const CardContent = ({ children, className = "" }) => (
+  <div className={`p-6 pt-0 ${className}`}>{children}</div>
+);
 
-// --- Sub Components for Visualization ---
-
-// 1. CSS Pie Chart Approximation (Donut Chart)
-const AssetAllocationChart = ({ hasAnimated }) => {
-  // Calculate total percentage for CSS conic-gradient
-  let gradientValue = "conic-gradient(";
-  let start = 0;
-  assetAllocation.forEach((asset, index) => {
-    const end = start + asset.value;
-    gradientValue += `${asset.color} ${start}% ${end}%${index < assetAllocation.length - 1 ? ', ' : ''}`;
-    start = end;
-  });
-  gradientValue += ")";
+const Badge = ({ children, className = "", variant = "default" }) => {
+  const variants = {
+    default: "bg-blue-100 text-blue-700",
+    secondary: "bg-gray-100 text-gray-700",
+    success: "bg-green-100 text-green-700",
+    warning: "bg-yellow-100 text-yellow-700",
+    error: "bg-red-100 text-red-700",
+  };
 
   return (
-    <div 
-      className={`flex flex-col lg:flex-row items-center justify-between p-6 bg-white rounded-xl shadow-lg h-full transition duration-1000 ${hasAnimated ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-      style={{ transitionDelay: '200ms' }} // Delayed entry for the whole card
+    <span
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${variants[variant]} ${className}`}
     >
-      <div className="lg:w-1/2 w-full flex justify-center mb-6 lg:mb-0">
-        <div 
-          className="w-48 h-48 rounded-full shadow-inner relative transition-all duration-1000" 
-          // The scale is animated to "grow" the chart on load
-          style={{ 
-            background: gradientValue, 
-            transform: hasAnimated ? 'scale(1)' : 'scale(0.8)',
-          }}
-        >
-          {/* Inner circle to make it a donut chart */}
-          <div className="absolute inset-4 bg-white rounded-full flex items-center justify-center">
-            <span className="text-xl font-bold text-gray-700">100%</span>
-          </div>
-        </div>
-      </div>
-      
-      <div className="lg:w-1/2 w-full space-y-3">
-        <h3 className="text-lg font-semibold text-gray-800 border-b pb-2 mb-2">Portfolio Mix</h3>
-        {assetAllocation.map((asset, index) => (
-          <div key={asset.type} className={`flex items-center justify-between text-gray-700 transition duration-500`}
-               style={{ opacity: hasAnimated ? 1 : 0, transitionDelay: `${400 + index * 100}ms` }}
-          >
-            <div className="flex items-center">
-              <span className="w-3 h-3 rounded-full mr-3" style={{ backgroundColor: asset.color }}></span>
-              <span className="font-medium">{asset.type}</span>
-            </div>
-            <span className="font-bold">{asset.value}%</span>
-          </div>
-        ))}
-      </div>
-    </div>
+      {children}
+    </span>
   );
 };
 
-// 2. CSS Bar Chart for Monthly Performance - ENHANCED FOR ATTRACTIVENESS
-const PerformanceChart = ({ hasAnimated }) => {
-    
-    // The zero line should be positioned to allow space for both positive and negative bars.
-    // Based on the mock data (+1.9 max, -0.3 min), we'll set the zero line at 80% from the top (20% from the bottom)
-    const zeroLinePosition = '80%'; // 80% down from the top of the h-48 container
+// --- Mock Portfolio Data ---
+const portfolioMetrics = [
+  { 
+    label: "Total Return", 
+    value: "+₹92.5L", 
+    description: "Lifetime returns",
+    icon: TrendingUp, 
+    color: "text-green-600",
+    trend: "+14.2%"
+  },
+  { 
+    label: "Annual Return", 
+    value: "14.2%", 
+    description: "Last 12 months",
+    icon: Target, 
+    color: "text-blue-600",
+    trend: "+2.1%"
+  },
+  { 
+    label: "Invested Capital", 
+    value: "₹6.5Cr", 
+    description: "Total investment",
+    icon: DollarSign, 
+    color: "text-purple-600",
+    trend: "Stable"
+  },
+  { 
+    label: "Rental Yield", 
+    value: "4.8%", 
+    description: "Current yield",
+    icon: Zap, 
+    color: "text-yellow-600",
+    trend: "+0.3%"
+  },
+];
 
-    return (
-        <div 
-          className={`p-6 bg-white rounded-xl shadow-lg transition duration-1000 ${hasAnimated ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-          style={{ transitionDelay: '300ms' }}
-        >
-            <h3 className="text-lg font-semibold text-gray-800 mb-6 border-b pb-2">Monthly Performance (YoY Change)</h3>
-            
-            {/* Chart Area Container */}
-            <div className="flex justify-between items-end h-48 w-full relative pt-2">
-                
-                {/* Zero Line - Clearly marked at 0.0% */}
-                <div 
-                    className="absolute w-full border-t-2 border-dashed border-gray-400 z-10" 
-                    style={{ top: zeroLinePosition }}
-                ></div>
-                <span className="absolute text-xs text-gray-500 -left-10" style={{ top: `calc(${zeroLinePosition} - 0.5rem)` }}>0.0%</span>
-                
-                {/* Y-Axis Labels (Mock, for context) */}
-                <div className="absolute left-0 h-full flex flex-col justify-between text-xs text-gray-500 -ml-10 pr-2">
-                    <span className="pt-2">Max</span>
-                    <span style={{ position: 'absolute', top: '50%' }}>~1.0%</span>
-                    <span className="pb-2">Min</span>
-                </div>
+const assetAllocation = [
+  { type: "Apartment", value: 45, color: "#3b82f6", icon: Home },
+  { type: "Row House", value: 30, color: "#14b8a6", icon: Building },
+  { type: "Plot", value: 15, color: "#f59e0b", icon: MapPin },
+  { type: "Commercial", value: 10, color: "#ef4444", icon: ShoppingBag },
+];
 
-                {/* Bars Container - positioned to the right of the Y-axis labels */}
-                <div className="flex justify-around w-full h-full pl-6">
-                    {monthlyPerformance.map((data, index) => {
-                        const barColor = data.isPositive 
-                            ? 'bg-gradient-to-t from-teal-400 to-teal-600'
-                            : 'bg-gradient-to-t from-red-400 to-red-600';
-                        
-                        const barDirection = data.isPositive 
-                            ? 'origin-bottom' // Positive bars grow up from the zero line
-                            : 'origin-top';    // Negative bars grow down from the zero line
+const geographicalDiversification = [
+  { city: "Mumbai, MH", percentage: 50, trend: "+5.2%" },
+  { city: "Bangalore, KA", percentage: 30, trend: "+8.1%" },
+  { city: "Gurgaon, HR", percentage: 20, trend: "+3.4%" },
+];
 
-                        const barTopStyle = data.isPositive 
-                            ? { bottom: `calc(100% - ${zeroLinePosition})` } // Bottom of bar aligns with zero line
-                            : { top: zeroLinePosition }; // Top of bar aligns with zero line
+const monthlyPerformance = [
+  { month: "Jan", gain: 0.5, isPositive: true },
+  { month: "Feb", gain: 1.2, isPositive: true },
+  { month: "Mar", gain: 0.8, isPositive: true },
+  { month: "Apr", gain: 1.5, isPositive: true },
+  { month: "May", gain: -0.3, isPositive: false },
+  { month: "Jun", gain: 1.9, isPositive: true },
+  { month: "Jul", gain: 1.0, isPositive: true },
+  { month: "Aug", gain: 0.6, isPositive: true },
+];
 
-                        const animationStyle = {
-                            // ScaleY is set to 0 initially and 1 when hasAnimated is true
-                            transform: hasAnimated ? 'scaleY(1)' : 'scaleY(0)',
-                            transition: `transform 0.8s cubic-bezier(0.25, 1, 0.5, 1) ${400 + index * 100}ms, box-shadow 0.2s`,
-                            height: `${data.heightPercent}%`
-                        };
+const historicalGrowth = [
+  { year: '2020', value: 100, amount: '₹4.5 Cr' },
+  { year: '2021', value: 110, amount: '₹4.95 Cr' },
+  { year: '2022', value: 125, amount: '₹5.62 Cr' },
+  { year: '2023', value: 135, amount: '₹6.07 Cr' },
+  { year: '2024', value: 150, amount: '₹6.75 Cr' },
+];
 
-                        return (
-                            <div 
-                                key={data.month} 
-                                className="flex flex-col items-center h-full w-1/8 group relative"
-                            >
-                                {/* The Bar */}
-                                <div 
-                                    className={`absolute w-6 rounded-t-lg rounded-b-lg shadow-lg hover:shadow-xl transition-all duration-300 ${barColor} ${barDirection} cursor-pointer`}
-                                    style={{ ...barTopStyle, ...animationStyle }}
-                                    // Make the negative bar round at the bottom, positive at the top
-                                    onClick={() => console.log(`${data.month}: ${data.gain}%`)}
-                                ></div>
-                                
-                                {/* Tooltip-like value above/below the bar */}
-                                <span className={`absolute font-bold text-xs p-1 rounded-md transition duration-300 pointer-events-none 
-                                  ${data.isPositive ? 'text-teal-700 -top-6' : 'text-red-700 -bottom-6'}
-                                  ${hasAnimated ? 'opacity-100' : 'opacity-0'}`}
-                                  style={{ transitionDelay: `${800 + index * 100}ms` }}
-                                >
-                                    {data.gain > 0 ? '+' : ''}{data.gain}%
-                                </span>
-
-                                {/* X-Axis Label */}
-                                <span className="absolute bottom-[-2.5rem] text-sm text-gray-600">{data.month}</span>
-                            </div>
-                        );
-                    })}
-                </div>
-
+// Metric Card Component
+const MetricCard = ({ title, value, description, icon: Icon, trend, className = "" }) => (
+  <Card className={className}>
+    <CardContent className="p-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-sm font-medium text-gray-600">{title}</p>
+          <p className="text-2xl font-bold text-gray-900 mt-1">{value}</p>
+          <p className="text-xs text-gray-500 mt-1">{description}</p>
+          {trend && (
+            <div className={`flex items-center mt-2 text-xs ${
+              trend.includes('+') ? 'text-green-600' : trend.includes('-') ? 'text-red-600' : 'text-gray-600'
+            }`}>
+              {trend}
             </div>
-            <div className="h-6"></div> {/* Space for X-axis labels */}
+          )}
         </div>
-    );
-};
-
-// 3. Historical Growth Chart (SVG Line Drawing Animation)
-const HistoricalGrowthChart = ({ hasAnimated }) => {
-    // Normalization: Min value is 100, Max value is 150. Range is 50.
-    const minValue = 100;
-    const valueRange = 50;
-
-    // 1. Normalize values to a 0-100 SVG viewbox scale (Y-axis is inverted: 0 is top, 100 is bottom)
-    const normalizedData = historicalGrowth.map(data => ({
-        ...data,
-        // Calculate Y: (Value - Min) / Range * 100. Then invert (100 - Y)
-        normalizedY: 100 - ((data.value - minValue) / valueRange) * 100 
-    }));
-
-    // 2. Generate SVG path 'd' attribute
-    const pathD = normalizedData.map((data, index) => {
-        const x = (index / (normalizedData.length - 1)) * 100; // X is spread evenly 0 to 100
-        const command = index === 0 ? 'M' : 'L';
-        return `${command}${x},${data.normalizedY}`;
-    }).join('');
-
-    // A sufficiently large number to act as the path length for animation
-    const pathLength = 300; 
-
-    return (
-        <div 
-            className={`p-6 bg-white rounded-xl shadow-lg transition duration-1000 my-12 ${hasAnimated ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-            style={{ transitionDelay: '600ms' }}
-        >
-            <h3 className="text-xl font-semibold text-gray-800 flex items-center mb-6 border-b pb-2">
-                <BarChart size={20} className="mr-2 text-green-500"/> Historical Portfolio Growth (Index: 2020=100)
-            </h3>
-            
-            <div className="relative w-full h-64">
-                {/* Y-Axis Grid Lines (Simplified) */}
-                <div className="absolute inset-0 border-l border-b border-gray-300">
-                    <div className="absolute w-full border-t border-dashed border-gray-200" style={{ top: '20%' }}></div>
-                    <div className="absolute w-full border-t border-dashed border-gray-200" style={{ top: '40%' }}></div>
-                    <div className="absolute w-full border-t border-dashed border-gray-200" style={{ top: '60%' }}></div>
-                    <div className="absolute w-full border-t border-dashed border-gray-200" style={{ top: '80%' }}></div>
-                </div>
-
-                {/* SVG for the Animated Line */}
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-full h-full absolute top-0 left-0">
-                    <path 
-                        d={pathD} 
-                        fill="none" 
-                        stroke="#0d9488" // Teal color
-                        strokeWidth="1.5" 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round"
-                        // Line Drawing Animation
-                        style={{
-                            strokeDasharray: pathLength,
-                            strokeDashoffset: hasAnimated ? 0 : pathLength,
-                            transition: 'stroke-dashoffset 2s ease-out 800ms',
-                        }}
-                    />
-                </svg>
-
-                {/* Data Points and Labels */}
-                {normalizedData.map((data, index) => {
-                    const left = (index / (normalizedData.length - 1)) * 100;
-                    const top = data.normalizedY;
-                    return (
-                        <div 
-                            key={data.year} 
-                            className={`absolute flex flex-col items-center transition-opacity duration-700`}
-                            style={{ 
-                                left: `calc(${left}%)`, 
-                                top: `${top}%`,
-                                transform: 'translate(-50%, -50%)',
-                                transitionDelay: `${1500 + index * 100}ms`, // Delayed fade-in after line is drawn
-                                opacity: hasAnimated ? 1 : 0
-                            }}
-                        >
-                            {/* Value Label */}
-                            <span className="absolute -top-6 text-xs font-bold text-gray-800 bg-white px-2 py-0.5 rounded-md shadow-sm border border-gray-200 whitespace-nowrap">
-                                {data.label}
-                            </span>
-                            {/* Data Point Dot */}
-                            <div className="w-3 h-3 bg-teal-600 rounded-full ring-4 ring-white shadow-md"></div>
-                            {/* Year Label (X-Axis) */}
-                            <span className="absolute bottom-[-2.5rem] text-sm text-gray-500 whitespace-nowrap">
-                                {data.year}
-                            </span>
-                        </div>
-                    );
-                })}
-            </div>
-            {/* Legend/Context */}
-            <div className="text-xs text-gray-500 pt-10 mt-2 text-center">
-                The **150** index value in **2024** indicates a 50% appreciation from the 2020 base value of **100**.
-            </div>
+        <div className="p-3 bg-blue-50 rounded-lg">
+          <Icon className="h-6 w-6 text-blue-600" />
         </div>
-    );
-};
-
-
-// 4. Diversification Card
-const DiversificationCard = ({ hasAnimated }) => (
-    <div 
-      className={`p-6 bg-white rounded-xl shadow-lg space-y-4 transition duration-1000 ${hasAnimated ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-      style={{ transitionDelay: '400ms' }}
-    >
-        <h3 className="text-lg font-semibold text-gray-800 flex items-center mb-4 border-b pb-2">
-            <MapPin size={20} className="mr-2 text-indigo-500"/> Geographical Risk
-        </h3>
-        
-        {geographicalDiversification.map((cityData, index) => (
-            <div key={cityData.city}>
-                <div className="flex justify-between text-sm font-medium text-gray-700 mb-1">
-                    <span>{cityData.city}</span>
-                    <span 
-                       className="transition duration-500"
-                       style={{ opacity: hasAnimated ? 1 : 0, transitionDelay: `${600 + index * 100}ms` }}
-                    >
-                      {cityData.percentage}%
-                    </span>
-                </div>
-                <div className="w-full bg-gray-200 rounded-full h-2.5">
-                    <div 
-                        className="h-2.5 rounded-full bg-indigo-500 transition-all duration-1000" 
-                        // Animate progress bar width from 0%
-                        style={{ 
-                          width: hasAnimated ? `${cityData.percentage}%` : '0%',
-                          transitionDelay: `${500 + index * 100}ms`
-                        }} 
-                    ></div>
-                </div>
-            </div>
-        ))}
-        
-        <p className="text-xs text-gray-500 pt-3">
-            Your investments show good regional diversity, reducing localized market risk.
-        </p>
-    </div>
+      </div>
+    </CardContent>
+  </Card>
 );
 
-
-// --- Main Portfolio Component ---
-export default function Portfolio() {
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  useEffect(() => {
-    // Trigger animations after component mounts
-    const timer = setTimeout(() => {
-      setHasAnimated(true);
-    }, 50); // Small delay to ensure component is painted before animation starts
-
-    return () => clearTimeout(timer);
-  }, []);
+// Asset Allocation Chart
+const AssetAllocationChart = () => {
+  const totalRadius = 80;
+  const innerRadius = 50;
+  let currentAngle = 0;
 
   return (
-    <div className="p-4 md:p-8 bg-gray-50 min-h-screen w-full font-sans">
-      
-      {/* Header */}
-      <header 
-        className={`mb-8 transition duration-700 ${hasAnimated ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}
-      >
-        <h1 className="text-3xl font-bold text-gray-900">Portfolio Insights</h1>
-        <p className="text-gray-500 mt-1">Detailed charts and analysis of your real estate investments and performance.</p>
-      </header>
-
-      {/* --- 1. Key Performance Indicators --- */}
-      <h2 className="text-xl font-semibold text-gray-800 mb-4 flex items-center">
-          <TrendingUp size={20} className="mr-2 text-red-600"/> Performance Metrics
-      </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-        {portfolioMetrics.map((metric, index) => (
-          <div key={index} 
-            className={`bg-white rounded-xl p-6 shadow-xl overflow-hidden border-l-4 ${metric.border} 
-            transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl cursor-pointer group
-            ${hasAnimated ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-            style={{ transitionDelay: `${index * 100}ms` }} // Staggered fade-up effect
-          >
-            <div className="flex items-center justify-between mb-3">
-              <p className="text-sm font-semibold uppercase tracking-wider text-gray-500">{metric.label}</p>
-              {React.cloneElement(metric.icon, { className: `${metric.color} transform transition-transform duration-300 group-hover:rotate-12` })}
+    <Card>
+      <CardHeader>
+        <CardTitle>Asset Allocation</CardTitle>
+        <CardDescription>Portfolio distribution by property type</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-col lg:flex-row items-center space-y-6 lg:space-y-0 lg:space-x-8">
+          {/* Chart */}
+          <div className="relative">
+            <svg width="160" height="160" viewBox="0 0 160 160" className="transform -rotate-90">
+              {assetAllocation.map((asset, index) => {
+                const angle = (asset.value / 100) * 360;
+                const largeArcFlag = angle > 180 ? 1 : 0;
+                
+                const x1 = 80 + totalRadius * Math.cos(currentAngle * Math.PI / 180);
+                const y1 = 80 + totalRadius * Math.sin(currentAngle * Math.PI / 180);
+                
+                const x2 = 80 + totalRadius * Math.cos((currentAngle + angle) * Math.PI / 180);
+                const y2 = 80 + totalRadius * Math.sin((currentAngle + angle) * Math.PI / 180);
+                
+                const innerX1 = 80 + innerRadius * Math.cos(currentAngle * Math.PI / 180);
+                const innerY1 = 80 + innerRadius * Math.sin(currentAngle * Math.PI / 180);
+                
+                const innerX2 = 80 + innerRadius * Math.cos((currentAngle + angle) * Math.PI / 180);
+                const innerY2 = 80 + innerRadius * Math.sin((currentAngle + angle) * Math.PI / 180);
+                
+                const path = `M ${innerX1} ${innerY1} 
+                             L ${x1} ${y1} 
+                             A ${totalRadius} ${totalRadius} 0 ${largeArcFlag} 1 ${x2} ${y2}
+                             L ${innerX2} ${innerY2} 
+                             A ${innerRadius} ${innerRadius} 0 ${largeArcFlag} 0 ${innerX1} ${innerY1} Z`;
+                
+                const segment = (
+                  <path
+                    key={asset.type}
+                    d={path}
+                    fill={asset.color}
+                    className="transition-all duration-300 hover:opacity-80 cursor-pointer"
+                  />
+                );
+                
+                currentAngle += angle;
+                return segment;
+              })}
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="text-center">
+                <div className="text-lg font-bold text-gray-900">100%</div>
+                <div className="text-xs text-gray-500">Total</div>
+              </div>
             </div>
-            <p className={`text-3xl font-extrabold ${metric.color}`}>{metric.value}</p>
+          </div>
+
+          {/* Legend */}
+          <div className="space-y-3">
+            {assetAllocation.map((asset) => (
+              <div key={asset.type} className="flex items-center justify-between text-sm">
+                <div className="flex items-center space-x-3">
+                  <div 
+                    className="w-3 h-3 rounded-full" 
+                    style={{ backgroundColor: asset.color }}
+                  />
+                  <span className="font-medium text-gray-700">{asset.type}</span>
+                </div>
+                <span className="font-semibold text-gray-900">{asset.value}%</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
+
+// Performance Chart
+const PerformanceChart = () => {
+  const maxGain = Math.max(...monthlyPerformance.map(d => Math.abs(d.gain)));
+  
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Monthly Performance</CardTitle>
+        <CardDescription>Year-over-year change in portfolio value</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="h-64">
+          <div className="flex items-end justify-between h-48 space-x-2">
+            {monthlyPerformance.map((month) => {
+              const height = (Math.abs(month.gain) / maxGain) * 80;
+              return (
+                <div key={month.month} className="flex flex-col items-center flex-1">
+                  <div
+                    className={`w-full rounded-t transition-all duration-300 hover:opacity-80 cursor-pointer ${
+                      month.isPositive 
+                        ? 'bg-green-500 hover:bg-green-600' 
+                        : 'bg-red-500 hover:bg-red-600'
+                    }`}
+                    style={{ height: `${height}%` }}
+                  />
+                  <div className="mt-2 text-xs text-gray-600 font-medium">
+                    {month.month}
+                  </div>
+                  <div className={`text-xs font-semibold mt-1 ${
+                    month.isPositive ? 'text-green-600' : 'text-red-600'
+                  }`}>
+                    {month.gain > 0 ? '+' : ''}{month.gain}%
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
+
+// Geographical Diversification
+const GeographicalDiversification = () => (
+  <Card>
+    <CardHeader>
+      <CardTitle>Geographical Distribution</CardTitle>
+      <CardDescription>Portfolio allocation across cities</CardDescription>
+    </CardHeader>
+    <CardContent>
+      <div className="space-y-4">
+        {geographicalDiversification.map((city) => (
+          <div key={city.city}>
+            <div className="flex justify-between text-sm mb-2">
+              <span className="font-medium text-gray-700">{city.city}</span>
+              <div className="flex items-center space-x-2">
+                <span className="font-semibold text-gray-900">{city.percentage}%</span>
+                <Badge variant="success" className="text-xs">
+                  {city.trend}
+                </Badge>
+              </div>
+            </div>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div
+                className="h-2 rounded-full bg-blue-600 transition-all duration-1000"
+                style={{ width: `${city.percentage}%` }}
+              />
+            </div>
           </div>
         ))}
       </div>
+    </CardContent>
+  </Card>
+);
 
-      {/* --- 2. Allocation & Performance Charts --- */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
-        {/* Asset Allocation (Donut Chart) */}
-        <div className="lg:col-span-1">
-            <AssetAllocationChart hasAnimated={hasAnimated} />
+// Historical Growth
+const HistoricalGrowth = () => {
+  const minValue = Math.min(...historicalGrowth.map(d => d.value));
+  const maxValue = Math.max(...historicalGrowth.map(d => d.value));
+  const valueRange = maxValue - minValue;
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Historical Growth</CardTitle>
+        <CardDescription>Portfolio value trend since 2020</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="h-64 relative">
+          {/* Grid lines */}
+          <div className="absolute inset-0 border-l border-b border-gray-300">
+            {[0, 25, 50, 75, 100].map((percent) => (
+              <div
+                key={percent}
+                className="absolute w-full border-t border-dashed border-gray-200"
+                style={{ top: `${percent}%` }}
+              />
+            ))}
+          </div>
+
+          {/* Line chart */}
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-full h-full">
+            <path
+              d={historicalGrowth.map((point, index) => {
+                const x = (index / (historicalGrowth.length - 1)) * 100;
+                const y = 100 - ((point.value - minValue) / valueRange) * 100;
+                return `${index === 0 ? 'M' : 'L'} ${x} ${y}`;
+              }).join(' ')}
+              fill="none"
+              stroke="#3b82f6"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* Data points */}
+          <div className="absolute inset-0">
+            {historicalGrowth.map((point, index) => {
+              const x = (index / (historicalGrowth.length - 1)) * 100;
+              const y = 100 - ((point.value - minValue) / valueRange) * 100;
+              
+              return (
+                <div
+                  key={point.year}
+                  className="absolute flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2"
+                  style={{ left: `${x}%`, top: `${y}%` }}
+                >
+                  <div className="w-3 h-3 bg-blue-600 rounded-full border-2 border-white shadow-lg" />
+                  <div className="mt-6 text-center">
+                    <div className="text-xs font-semibold text-gray-900 bg-white px-2 py-1 rounded border shadow-sm">
+                      {point.amount}
+                    </div>
+                    <div className="text-sm text-gray-600 mt-1">{point.year}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
+
+// Recommendations Card
+const RecommendationsCard = () => (
+  <Card>
+    <CardHeader>
+      <CardTitle>Portfolio Recommendations</CardTitle>
+      <CardDescription>Optimize your investment strategy</CardDescription>
+    </CardHeader>
+    <CardContent>
+      <div className="space-y-4">
+        <div className="flex items-start space-x-3">
+          <AlertCircle className="h-5 w-5 text-yellow-500 mt-0.5" />
+          <div>
+            <p className="font-medium text-gray-900">Increase Commercial Exposure</p>
+            <p className="text-sm text-gray-600 mt-1">
+              Your commercial property allocation is low (10%). Consider adding 15-20% for balanced growth.
+            </p>
+          </div>
         </div>
         
-        {/* Monthly Performance (Bar Chart) - ENHANCED */}
-        <div className="lg:col-span-2">
-            <PerformanceChart hasAnimated={hasAnimated} />
+        <div className="flex items-start space-x-3">
+          <TrendingUp className="h-5 w-5 text-green-500 mt-0.5" />
+          <div>
+            <p className="font-medium text-gray-900">Explore Pune Market</p>
+            <p className="text-sm text-gray-600 mt-1">
+              Pune market shows high growth potential. Consider diversifying into this region.
+            </p>
+          </div>
         </div>
+        
+        <div className="flex items-start space-x-3">
+          <Target className="h-5 w-5 text-blue-500 mt-0.5" />
+          <div>
+            <p className="font-medium text-gray-900">Excellent Performance</p>
+            <p className="text-sm text-gray-600 mt-1">
+              Your 14.2% annual return exceeds the regional average of 11.5%.
+            </p>
+          </div>
+        </div>
+        
+        <button className="w-full mt-4 px-4 py-2 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition-colors flex items-center justify-center">
+          View Recommended Properties
+          <ChevronRight className="h-4 w-4 ml-2" />
+        </button>
+      </div>
+    </CardContent>
+  </Card>
+);
+
+// Main Portfolio Component
+export default function Portfolio() {
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold text-gray-900">Portfolio Analytics</h1>
+        <p className="text-gray-600 mt-1">
+          Comprehensive analysis of your real estate investments and performance metrics
+        </p>
       </div>
 
-      {/* --- 3. Historical Growth Chart (The Extra Feature!) --- */}
-      <HistoricalGrowthChart hasAnimated={hasAnimated} />
-      
-      {/* --- 4. Risk & Diversification --- */}
-      <h2 className="text-xl font-semibold text-gray-800 mb-4 flex items-center">
-          <Box size={20} className="mr-2 text-red-600"/> Risk and Diversification
-      </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-        {/* Geographical Diversification Card */}
-        <DiversificationCard hasAnimated={hasAnimated} />
+      {/* Key Metrics */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        {portfolioMetrics.map((metric, index) => (
+          <MetricCard
+            key={index}
+            title={metric.label}
+            value={metric.value}
+            description={metric.description}
+            icon={metric.icon}
+            trend={metric.trend}
+          />
+        ))}
+      </div>
 
-        {/* Next Steps / Recommendations Card */}
-        <div 
-          className={`p-6 bg-white rounded-xl shadow-lg space-y-4 border-t-4 border-teal-500 transition duration-1000 ${hasAnimated ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-          style={{ transitionDelay: '700ms' }} // Further delayed entry
-        >
-            <h3 className="text-lg font-semibold text-gray-800">Portfolio Recommendations</h3>
-            <ul className="list-disc pl-5 text-gray-600 space-y-2 text-sm">
-                <li>Your exposure to **Commercial** property is currently low (10%). Consider allocating an additional **15-20%** for balanced growth.</li>
-                <li>The **Pune, MH** market is showing high growth potential. Explore new listings in that region to improve geographical yield.</li>
-                <li>Your current **Annualized Return (14.2%)** exceeds the regional average of 11.5%. Good job!</li>
-            </ul>
-            <button className="mt-4 px-4 py-2 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 active:scale-95">
-                View Recommended Listings
-            </button>
-        </div>
+      {/* Charts Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <AssetAllocationChart />
+        <PerformanceChart />
+      </div>
+
+      {/* Historical Growth */}
+      <div className="mb-8">
+        <HistoricalGrowth />
+      </div>
+
+      {/* Risk & Recommendations */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <GeographicalDiversification />
+        <RecommendationsCard />
       </div>
 
       {/* Footer */}
-      <footer className="text-center text-gray-400 text-xs py-4 mt-12 border-t border-gray-200">
-          Analytics Powered by Spaceswala Data Engine.
-      </footer>
+      <div className="mt-12 pt-6 border-t border-gray-200">
+        <p className="text-center text-gray-500 text-sm">
+          Analytics powered by Spaceswala Data Engine • Updated today
+        </p>
+      </div>
     </div>
   );
 }

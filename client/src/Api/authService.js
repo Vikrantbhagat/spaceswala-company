@@ -1,14 +1,28 @@
 import API from "./axiosConfig";
 
-// Manual registration
-export const registerUser = (formData) => API.post("/auth/v1/signup", formData);
+export const registerUser = (userData) => API.post("/auth/signup", userData);
 
-// Manual login
-export const loginUser = (formData) => API.post("/auth/v1/login", formData);
+export const loginUser = (credentials) => API.post("/auth/login", credentials);
 
-// Google login
 export const loginWithGoogleToken = (tokenId) =>
-  API.post("/auth/v1/google-login", { token: tokenId });
+  API.post("/auth/google-login", { token: tokenId });
 
-// Get user profile (protected route)
-export const getProfile = () => API.get("/auth/v1/profile");
+export const getProfile = () => API.get("/auth/profile");
+
+// Utility function to check if user is authenticated
+export const isAuthenticated = () => {
+  return !!sessionStorage.getItem("token");
+};
+
+// Utility function to get user info
+export const getUserInfo = () => {
+  const token = sessionStorage.getItem("token");
+  const role = sessionStorage.getItem("role");
+  const user = sessionStorage.getItem("user");
+
+  return {
+    token,
+    role,
+    user: user ? JSON.parse(user) : null,
+  };
+};
