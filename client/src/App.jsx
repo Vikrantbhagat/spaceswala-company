@@ -1,4 +1,3 @@
-// src/App.jsx
 import React from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { HelmetProvider, Helmet } from "react-helmet-async";
@@ -7,7 +6,7 @@ import { HelmetProvider, Helmet } from "react-helmet-async";
 import Navbar from "./common/Navbar";
 import Footer from "./common/Footer";
 
-// Pages
+// Core Pages
 import HomePage from "./components/Homesection/HomePage";
 import HomeFeature from "./components/Homesection/HomeFeature";
 import Homesidebar from "./components/Homesection/Homesidebar";
@@ -27,23 +26,22 @@ import Register from "./components/Login/Register";
 
 // Dashboards & Forms
 import CustomerDashboard from "./views/customerpanel/CustomerDashboard";
-import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 import EnquiryForm from "./components/enquiryform/EnquiryForm";
+import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 
 // Packages
-import Developer from "./components/packages/Developer";
-import BrokerPage from "./components/packages/Broker";
+import Developer from "./components/packages/developer/Developer";
+import BrokerPage from "./components/packages/broker/Broker";
 import OwnerPage from "./components/packages/owner/Owner";
-import CustomerForm from "./components/packages/CustomerForm";
+// import CustomerForm from "./components/packages/CustomerForm";
 
-// Assets
+// Favicon
 import faviconImg from "./assets/home/spaceswalalogo.png";
-import Rental from "./components/properties/rent/Rental";
-import RentalDetails from "./components/properties/rent/RentalDetails";
+import PremiumPlans from "./components/packages/primium/Primiumplans";
+import Projects from "./components/properties/project/Projects";
+import ProjectDetail from "./components/properties/project/ProjectDetails";
 
-
-
-// 🔹 Protected Route Component
+// Protected Route
 const ProtectedRoute = ({ role, children }) => {
   const token = sessionStorage.getItem("token");
   const userRole = sessionStorage.getItem("role");
@@ -64,7 +62,7 @@ function App() {
   const location = useLocation();
 
   const NO_NAV_FOOTER_PATHS = ["/brokerpanel", "/customerdashboard", "/adminpanel"];
-  const shouldHideNavAndFooter = NO_NAV_FOOTER_PATHS.some(path =>
+  const shouldHideNavAndFooter = NO_NAV_FOOTER_PATHS.some((path) =>
     location.pathname.startsWith(path)
   );
 
@@ -79,7 +77,6 @@ function App() {
   return (
     <HelmetProvider>
       <div className="font-sans">
-        {/* SEO */}
         <Helmet>
           <title>{defaultMeta.title}</title>
           <meta name="description" content={defaultMeta.description} />
@@ -98,10 +95,8 @@ function App() {
           <meta name="twitter:image" content={defaultMeta.image} />
         </Helmet>
 
-        {/* Navbar */}
         {!shouldHideNavAndFooter && <Navbar />}
 
-        {/* Routes */}
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<HomePage />} />
@@ -118,12 +113,17 @@ function App() {
           <Route path="/homefeature" element={<HomeFeature />} />
           <Route path="/homesidebar" element={<Homesidebar />} />
           <Route path="/enquiry" element={<EnquiryForm />} />
+
+          {/* Packages */}
           <Route path="/developer" element={<Developer />} />
           <Route path="/broker" element={<BrokerPage />} />
           <Route path="/owner" element={<OwnerPage />} />
-          <Route path="/customer" element={<CustomerForm />} /> {/* fixed typo */}
-          <Route path="/rental" element={<Rental />} />
-           <Route path="/rental/:id" element={<RentalDetails />} />
+          <Route path="/primium" element={<PremiumPlans />} />
+          {/* <Route path="/customer" element={<CustomerForm />} /> */}
+
+           <Route path="/projects" element={<Projects/>} />
+           <Route path="/projects/:id" element={<ProjectDetail />} />
+
           {/* Protected Routes */}
           <Route
             path="/brokerpanel/*"
@@ -141,13 +141,11 @@ function App() {
               </ProtectedRoute>
             }
           />
-          {/* Admin panel route can be added similarly */}
 
           {/* 404 */}
           <Route path="*" element={<NotFound />} />
         </Routes>
 
-        {/* Footer */}
         {!shouldHideNavAndFooter && <Footer />}
       </div>
     </HelmetProvider>

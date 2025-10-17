@@ -1,18 +1,16 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowRight } from "lucide-react";
+import { X, ArrowRight, Instagram, Facebook, Twitter, Linkedin } from "lucide-react";
 
 const menuData = [
   {
     title: "Signup",
     subItems: ["Owner Signup", "Broker Signup", "Developer Signup"],
-    link: "/register",
   },
   {
     title: "Login",
     subItems: ["Owner Login", "Broker Login", "Developer Login"],
-    link: "/login",
   },
   {
     title: "Explore Properties",
@@ -49,16 +47,15 @@ const menuData = [
       "Developer Membership",
       "Benefits for Members",
       "Pricing & Plans",
+      "Premium",
     ],
   },
 ];
 
 const MegaSidebar = ({ isOpen, onClose }) => {
   const [activeItem, setActiveItem] = useState(null);
-  const [isSidebarVisible, setIsSidebarVisible] = useState(true);
   const navigate = useNavigate();
-
-  const isMobile = window.innerWidth < 640; // mobile check
+  const isMobile = window.innerWidth < 640;
 
   const getColumns = (items, numCols = 3) => {
     const cols = Array.from({ length: numCols }, () => []);
@@ -70,21 +67,52 @@ const MegaSidebar = ({ isOpen, onClose }) => {
 
   const handleFullScreenClick = () => {
     setActiveItem(null);
-    setIsSidebarVisible(true);
     onClose();
   };
 
-  const handleRedirect = (link) => {
-    if (link) {
-      navigate(link);
-      onClose();
-      setIsSidebarVisible(true);
+  const handleRedirect = (subItem) => {
+    switch (subItem) {
+      case "Owner Signup":
+        navigate("/register/owner");
+        break;
+      case "Broker Signup":
+        navigate("/register/broker");
+        break;
+      case "Developer Signup":
+        navigate("/register/developer");
+        break;
+      case "Owner Login":
+        navigate("/login/owner");
+        break;
+      case "Broker Login":
+        navigate("/login/broker");
+        break;
+      case "Developer Login":
+        navigate("/login/developer");
+        break;
+      case "Owner Membership":
+        navigate("/owner");
+        break;
+      case "Broker Membership":
+        navigate("/broker");
+        break;
+      case "Developer Membership":
+        navigate("/developer");
+        break;
+      case "Benefits for Members":
+      case "Pricing & Plans":
+      case "Premium":
+        navigate("/primium");
+        break;
+      default:
+        break;
     }
+    onClose();
   };
 
   return (
     <>
-      {/* Full-screen overlay */}
+      {/* Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -97,37 +125,33 @@ const MegaSidebar = ({ isOpen, onClose }) => {
         )}
       </AnimatePresence>
 
-      {/* Right Sidebar */}
+      {/* Sidebar */}
       <AnimatePresence>
-        {isOpen && isSidebarVisible && (
+        {isOpen && (
           <motion.div
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{
-              type: "spring",
-              stiffness: 300,
-              damping: 30,
-            }}
-            className="fixed top-0 right-0 h-full shadow-2xl z-50 flex flex-col w-full sm:w-80"
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            className="fixed top-0 right-0 h-full shadow-2xl z-50 flex flex-col w-full sm:w-96"
             style={{
-              backgroundColor: "#f8f8f8",
-              backgroundImage: `repeating-linear-gradient(
-                45deg, 
-                #e0e0e0, 
-                #e0e0e0 1px, 
-                #f8f8f8 1px, 
-                #f8f8f8 8px
-              )`,
+              backgroundColor: "#fff",
+              backgroundImage:
+                "repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 8px)",
+              backgroundSize: "10px 10px",
             }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-200">
-              <h2 className="text-lg font-bold text-gray-800 tracking-tight">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-300">
+              <h2 className="text-base font-normal text-gray-800 tracking-tight">
                 {activeItem && isMobile ? activeItem : "Menu"}
               </h2>
               <button
-                onClick={() => (activeItem && isMobile ? setActiveItem(null) : handleFullScreenClick())}
+                onClick={() =>
+                  activeItem && isMobile
+                    ? setActiveItem(null)
+                    : handleFullScreenClick()
+                }
                 className="p-1.5 hover:bg-gray-100 rounded-sm transition-colors"
               >
                 <X size={20} className="text-gray-800" />
@@ -135,76 +159,81 @@ const MegaSidebar = ({ isOpen, onClose }) => {
             </div>
 
             {/* Menu Items */}
-            <div className="flex-1 flex flex-col items-center w-full overflow-auto">
+            <div className="flex-1 flex flex-col w-full overflow-auto px-4 sm:px-6 py-6">
               {menuData.map((item) => {
-                // On mobile, show only subitems if active
-                if (isMobile && activeItem && activeItem !== item.title) return null;
+                if (isMobile && activeItem && activeItem !== item.title)
+                  return null;
 
                 return (
                   <div
                     key={item.title}
-                    className="relative w-full"
+                    className="relative w-full mb-4"
                     onMouseEnter={() => !isMobile && setActiveItem(item.title)}
                     onMouseLeave={() => !isMobile && setActiveItem(null)}
                   >
-                    {/* Main Menu */}
+                    {/* Main Menu - Right Sidebar */}
                     {!activeItem || !isMobile ? (
                       <div
-                        className="flex items-center justify-between px-4 sm:px-5 py-3 cursor-pointer transition-all w-full group"
+                        className="flex items-center justify-between px-5 py-4 cursor-pointer rounded hover:bg-gray-100 transition-all"
                         onClick={() =>
-                          isMobile ? setActiveItem(item.title) : handleRedirect(item.link)
+                          isMobile
+                            ? setActiveItem(item.title)
+                            : item.link && navigate(item.link)
                         }
                       >
-                        <span className="text-gray-800 font-extrabold text-lg text-center flex-1 group-hover:text-blue-600 transition-colors">
+                        <span className="text-gray-800 font-sans font-bold tracking-wide leading-relaxed text-base sm:text-lg">
                           {item.title}
                         </span>
                         <ArrowRight
-                          size={20}
-                          className="text-gray-400 group-hover:text-blue-600 transition-colors"
+                          size={18}
+                          className="text-blue-500 hover:text-blue-600 transition-colors"
                         />
                       </div>
                     ) : null}
 
-                    {/* SubItems */}
+                    {/* Left SubItem Screen */}
                     <AnimatePresence>
                       {activeItem === item.title && (
                         <motion.div
-                          initial={{ opacity: 0, x: -50 }}
+                          initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -50 }}
+                          exit={{ opacity: 0, x: -20 }}
                           transition={{ duration: 0.25 }}
                           className={`${
-                            isMobile ? "relative w-full h-full bg-white" : "fixed top-0 left-0 h-full bg-white shadow-2xl z-40"
+                            isMobile
+                              ? "relative w-full h-full bg-white"
+                              : "fixed top-0 left-0 h-full bg-white shadow-2xl z-40"
                           }`}
                           style={{
-                            width: isMobile ? "100%" : "calc(100vw - 20rem)",
+                            width: isMobile ? "100%" : "calc(100vw - 24rem)",
                           }}
                         >
-                          <div className="px-4 sm:px-10 py-6 w-full h-full overflow-auto">
-                            {/* Back button for mobile */}
-                            {/* {isMobile && (
-                              <button
-                                onClick={() => setActiveItem(null)}
-                                className="mb-4 flex items-center text-gray-800 hover:text-blue-600 font-bold"
-                              >
-                                <X size={20} className="mr-2" /> 
-                              </button>
-                            )} */}
+                          <div className="px-6 py-8 w-full h-full overflow-auto">
+                            <h2 className="text-2xl sm:text-3xl md:text-4xl font-sans font-bold italic tracking-wide leading-relaxed text-gray-800 mb-8">
+                              {item.title}
+                            </h2>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 w-full h-full">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-gray-200 pt-4">
                               {getColumns(item.subItems).map((col, colIdx) => (
-                                <div key={colIdx} className="flex flex-col gap-2">
+                                <div key={colIdx} className="flex flex-col">
                                   {col.map((sub, idx) => (
                                     <a
                                       key={idx}
                                       href="#"
-                                      className="py-2 px-2 text-gray-800 text-lg font-bold hover:text-blue-600 hover:bg-gray-100 rounded-md flex items-center justify-between transition-all"
-                                      onClick={(e) => e.preventDefault()}
+                                      className={`group py-4 px-4 text-gray-700 text-sm font-normal hover:text-blue-600 hover:bg-gray-50 rounded flex items-center justify-between font-sans transition-all ${
+                                        idx < col.length - 1
+                                          ? "border-b border-gray-200"
+                                          : ""
+                                      }`}
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        handleRedirect(sub);
+                                      }}
                                     >
                                       {sub}
                                       <ArrowRight
-                                        size={16}
-                                        className="text-gray-400 group-hover:text-blue-600 transition-colors"
+                                        size={14}
+                                        className="text-blue-500 group-hover:text-blue-600 transition-colors"
                                       />
                                     </a>
                                   ))}
@@ -218,6 +247,36 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                   </div>
                 );
               })}
+
+              {/* Social Links */}
+              <div className="mt-8 border-t border-gray-300 pt-6">
+                <div className="flex items-center justify-center gap-6 text-gray-600">
+                  <a href="#" className="transition-colors">
+                    <Instagram
+                      size={20}
+                      className="text-pink-500 hover:text-pink-600 transition-colors"
+                    />
+                  </a>
+                  <a href="#" className="transition-colors">
+                    <Facebook
+                      size={20}
+                      className="text-blue-700 hover:text-blue-600 transition-colors"
+                    />
+                  </a>
+                  <a href="#" className="transition-colors">
+                    <Twitter
+                      size={20}
+                      className="text-sky-400 hover:text-sky-500 transition-colors"
+                    />
+                  </a>
+                  <a href="#" className="transition-colors">
+                    <Linkedin
+                      size={20}
+                      className="text-blue-600 hover:text-blue-700 transition-colors"
+                    />
+                  </a>
+                </div>
+              </div>
             </div>
           </motion.div>
         )}
