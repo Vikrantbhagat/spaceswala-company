@@ -2,9 +2,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const FAQSection = () => {
-  // Keeping the original FAQ data
   const faqs = [
-    // Questions from the image
     {
       question: "Can I post my property as an owner for free?",
       answer:
@@ -39,37 +37,30 @@ const FAQSection = () => {
   };
 
   return (
-    // Removed 'py-20 bg-purple-50' for a white background and simpler padding
-    <section className="py-12 md:py-20 font-sans bg-white">
-      {/* Reduced max-width for a narrower, centered look like the image */}
+    <section className="py-12 md:py-20 font-sans bg-white tracking-wide">
       <div className="max-w-4xl mx-auto px-6 lg:px-8">
-        
-        {/* Title to match the image style */}
-        <div className="mb-8 md:mb-12">
-          {/* 'FAQs' in small purple text */}
-          <p className="text-sm font-semibold uppercase text-purple-600 mb-2">
+        {/* Title */}
+        <div className="mb-8 md:mb-12 text-center">
+          <p className="text-sm font-normal uppercase text-purple-600 mb-2 tracking-wide">
             FAQs
           </p>
-          {/* Main title text */}
-          <h4 className="text-3xl md:text-4xl font-semibold text-gray-900">
+          <h4 className="text-3xl md:text-4xl font-normal text-gray-900 leading-relaxed tracking-wide">
             Kindly find answers to some common doubts
           </h4>
         </div>
 
-        {/* FAQ List - Removed the two-column grid and gap */}
+        {/* FAQ List */}
         <div className="border-t border-gray-200">
           {faqs.map((faq, index) => (
-            // Removed card-specific styles (bg-white, shadow, border, rounded)
             <div
               key={index}
               className="py-4 md:py-5 border-b border-gray-200 cursor-pointer"
               onClick={() => toggleFAQ(index)}
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-base md:text-lg font-normal text-gray-900">
+                <h3 className="text-base md:text-lg font-normal text-gray-900 leading-relaxed tracking-wide">
                   {faq.question}
                 </h3>
-                {/* Plus/Minus icon, styled to match the subtle gray '+' from the image */}
                 <motion.span
                   animate={{ rotate: openIndex === index ? 45 : 0 }}
                   className="text-2xl text-gray-500 transition-transform duration-300 ml-4"
@@ -85,7 +76,7 @@ const FAQSection = () => {
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="mt-3 text-gray-600 text-sm md:text-base pr-8"
+                    className="mt-3 text-gray-600 text-sm md:text-base font-light leading-relaxed tracking-wide pr-8"
                   >
                     {faq.answer}
                   </motion.p>
