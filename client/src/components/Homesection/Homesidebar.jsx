@@ -23,7 +23,10 @@ const Homesidebar = ({
       let current = sections[0]?.id;
 
       sections.forEach((section) => {
-        if (section.ref.current && section.ref.current.offsetTop <= scrollPosition) {
+        if (
+          section.ref.current &&
+          section.ref.current.offsetTop <= scrollPosition
+        ) {
           current = section.id;
         }
       });
@@ -31,12 +34,13 @@ const Homesidebar = ({
       setActiveSection(current);
 
       // Change text color based on section
-      if (current === "contact") {
-        setTextColor("black"); // Contact section is always black
-      } else if (
+      if (
+        current === "contact" ||
         current === "whyus" ||
         current === "properties" ||
-        current === "features"
+        current === "features" ||
+        current === "home" ||
+        current === "innovative"
       ) {
         setTextColor("black");
       } else {
@@ -68,7 +72,10 @@ const Homesidebar = ({
                 className="h-1 rounded-full"
                 style={{ backgroundColor: defaultLineColor }}
                 initial={{ width: 18, opacity: 0.7 }}
-                animate={{ width: isActive ? 60 : 18, opacity: isActive ? 1 : 0.7 }}
+                animate={{
+                  width: isActive ? 60 : 18,
+                  opacity: isActive ? 1 : 0.7,
+                }}
                 whileHover={{ width: isActive ? 65 : 35, opacity: 1 }}
                 transition={springTransition}
               />
@@ -76,7 +83,16 @@ const Homesidebar = ({
               {/* Label */}
               <motion.span
                 className="absolute left-1/2 top-[calc(100%+8px)] font-semibold whitespace-nowrap text-xs uppercase tracking-wider"
-                style={{ color: item.id === "contact" ? "black" : textColor }}
+                style={{
+                  color:
+                    item.id === "contact" ||
+                    item.id === "whyus" ||
+                    item.id === "home" ||
+                    item.id === "features" ||
+                    item.id === "innovative"
+                      ? "black"
+                      : textColor,
+                }}
                 initial={{ opacity: 0, y: -5, x: "-50%" }}
                 animate={{
                   opacity: isActive ? 1 : 0,
@@ -87,7 +103,14 @@ const Homesidebar = ({
                   opacity: 1,
                   y: 0,
                   x: "-50%",
-                  color: item.id === "contact" ? "black" : textColor,
+                  color:
+                    item.id === "contact" ||
+                    item.id === "whyus" ||
+                    item.id === "home" ||
+                    item.id === "features" ||
+                    item.id === "innovative"
+                      ? "black"
+                      : textColor,
                 }}
                 transition={{ duration: 0.3 }}
               >

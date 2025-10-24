@@ -39,6 +39,12 @@ import ProjectDetail from "./components/properties/project/ProjectDetails";
 import Buyresidential from "./components/properties/buyresidential/Buyresidential";
 import Pricing from "./components/packages/pricingplans/Pricing"
 
+// All About Us
+import CompanyOverview from "./components/allaboutus/CompanyOverview";
+import LeadershipTeamPage from "./components/allaboutus/leadershipTeam";
+import Sustainability from "./components/allaboutus/Sustainability";
+import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
+
 // Protected Route
 const ProtectedRoute = ({ role, children }) => {
   const token = sessionStorage.getItem("token");
@@ -85,6 +91,7 @@ function App() {
             <meta name="keywords" content="real estate, buy, sell, rent, lease, properties, broker, developer, owner" />
             <meta name="author" content="SpaceswalaS Team" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <link rel="icon" type="image/png" href={defaultMeta.image} />
             <link rel="icon" type="image/png" href={defaultMeta.favicon} />
             <meta property="og:title" content={defaultMeta.title} />
             <meta property="og:description" content={defaultMeta.description} />
@@ -123,6 +130,12 @@ function App() {
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
+
+            {/* All About Us */}
+            <Route path="/companyoverview" element={<CompanyOverview />} />
+            <Route path="/leadershipteam" element={<LeadershipTeamPage />} />
+            <Route path="/sustainability" element={<Sustainability />} />
+            <Route path="/corporategovernance" element={<CorporateGovernance />} />
               <Route path="/pricing" element={<Pricing />} />
 
             {/* Protected Routes */}
@@ -145,6 +158,7 @@ function App() {
 
             {/* 404 */}
             <Route path="*" element={<NotFound />} />
+
           </Routes>
 
           {!shouldHideNavAndFooter && <Footer />}
