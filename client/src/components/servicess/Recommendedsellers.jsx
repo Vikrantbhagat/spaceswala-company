@@ -222,7 +222,6 @@
 //     </section>
 //   );
 // }
-
 import { Heart, MapPin, ChevronRight } from "lucide-react";
 import React from "react";
 import { motion } from "framer-motion";
@@ -317,38 +316,31 @@ const cardVariants = {
 export default function RecommendedSellers() {
   return (
     <section className="w-screen bg-gradient-to-br from-gray-900 via-gray-900 to-blue-900 py-14 px-6 sm:px-10 relative overflow-hidden font-inter">
-      {" "}
-      {/* Added font-inter */}
       {/* Header */}
       <motion.div
         className="mb-10 border-b border-teal-500/30 pb-5"
         initial={{ y: -30, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6, type: "spring", damping: 12 }}
+        transition={{ duration: 0.6, type: 'spring', damping: 12 }}
       >
-        <h2 className="text-4xl font-extrabold text-white mb-1 tracking-tight text-center font-inter">
-          {" "}
-          {/* Added font-inter */}
+        <h2 className="text-4xl font-extrabold text-white mb-2 tracking-tight text-center">
           Meet the Expert Tier 🌟
         </h2>
-        <p className="text-lg text-teal-300 text-center font-inter">
-          {" "}
-          {/* Added font-inter */}
+        <p className="text-lg text-teal-300 text-center font-medium">
           The top 1% of certified brokers, vetted for excellence and results.
         </p>
-        <div className="flex justify-center mt-2">
+        <div className="flex justify-center mt-3">
           <a
             href="#"
-            className="flex items-center text-teal-400 hover:text-teal-200 transition font-inter"
+            className="flex items-center text-teal-400 hover:text-teal-200 transition"
           >
-            {" "}
-            {/* Added font-inter */}
             View All Vetted Agents <ChevronRight className="w-5 h-5 ml-1" />
           </a>
         </div>
       </motion.div>
-      {/* Full-width Responsive Grid */}
+
+      {/* Grid Section */}
       <motion.div
         className="max-w-[95%] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
         variants={containerVariants}
@@ -356,17 +348,17 @@ export default function RecommendedSellers() {
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
       >
-        {sellers.map((seller, idx) => (
+        {sellers.map((seller) => (
           <motion.div
-            key={seller.id || idx}
-            className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 flex flex-col justify-between border border-white/20 shadow-lg relative overflow-hidden group font-inter" /* Added font-inter */
+            key={seller.id}
+            className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 flex flex-col justify-between border border-white/20 shadow-lg relative overflow-hidden group"
             variants={cardVariants}
             whileHover="hover"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-teal-500/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
 
             <div className="relative z-10">
-              {/* Top: Avatar + Name + Badge */}
+              {/* Avatar + Info */}
               <div className="flex items-start justify-between mb-6">
                 <div className="flex items-center gap-4">
                   <div className="p-0.5 bg-gradient-to-r from-teal-400 to-blue-500 rounded-full shadow-md">
@@ -377,13 +369,11 @@ export default function RecommendedSellers() {
                     />
                   </div>
                   <div>
-                    <h3 className="font-bold text-white text-base font-inter">
-                      {" "}
-                      {/* Added font-inter */}
+                    <h3 className="font-semibold text-white text-base">
                       {seller.name}
                     </h3>
                     <span
-                      className={`inline-block px-3 py-1 text-[10px] font-bold uppercase rounded-full mt-1 font-inter ${
+                      className={`inline-block px-3 py-1 text-[10px] font-semibold uppercase rounded-full mt-1 ${
                         seller.badge.includes("PRO")
                           ? "bg-teal-500 text-gray-900 shadow-md"
                           : "bg-gray-700 text-gray-300"
@@ -404,9 +394,7 @@ export default function RecommendedSellers() {
 
               {/* Locations */}
               <div className="mb-5 border-t border-white/20 pt-3">
-                <div className="flex items-center text-sm text-teal-400 font-semibold mb-1 font-inter">
-                  {" "}
-                  {/* Added font-inter */}
+                <div className="flex items-center text-sm text-teal-400 font-semibold mb-1">
                   <MapPin className="w-4 h-4 mr-2" />
                   Service Areas
                 </div>
@@ -414,7 +402,7 @@ export default function RecommendedSellers() {
                   {seller.locations.slice(0, 2).map((loc, i) => (
                     <span
                       key={i}
-                      className="bg-white/10 text-teal-300 px-3 py-1 rounded-full text-xs border border-teal-500/40 hover:bg-white/20 transition font-inter" /* Added font-inter */
+                      className="bg-white/10 text-teal-300 px-3 py-1 rounded-full text-xs border border-teal-500/40 hover:bg-white/20 transition"
                     >
                       {loc}
                     </span>
@@ -425,36 +413,28 @@ export default function RecommendedSellers() {
               {/* Stats */}
               <div className="flex justify-around items-center border-t border-white/20 pt-3">
                 <div className="text-center">
-                  <span className="block text-2xl font-extrabold text-teal-400 font-inter">
-                    {" "}
-                    {/* Added font-inter */}
+                  <span className="block text-2xl font-extrabold text-teal-400">
                     {seller.experience.replace(" years", "")}
                   </span>
-                  <span className="block text-xs text-gray-400 uppercase tracking-wide font-inter">
-                    {" "}
-                    {/* Added font-inter */}
+                  <span className="block text-xs text-gray-400 uppercase tracking-wide">
                     Years Exp
                   </span>
                 </div>
                 <div className="h-8 w-px bg-white/20"></div>
                 <div className="text-center">
-                  <span className="block text-2xl font-extrabold text-teal-400 font-inter">
-                    {" "}
-                    {/* Added font-inter */}
+                  <span className="block text-2xl font-extrabold text-teal-400">
                     {seller.properties}
                   </span>
-                  <span className="block text-xs text-gray-400 uppercase tracking-wide font-inter">
-                    {" "}
-                    {/* Added font-inter */}
+                  <span className="block text-xs text-gray-400 uppercase tracking-wide">
                     Listings
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Contact Button */}
+            {/* Button */}
             <motion.button
-              className="mt-6 w-full bg-transparent border-2 border-teal-500 text-teal-400 font-semibold py-2.5 rounded-lg transition duration-300 text-sm hover:bg-teal-500 hover:text-gray-900 hover:shadow-lg hover:shadow-teal-500/40 font-inter" /* Added font-inter */
+              className="mt-6 w-full bg-transparent border-2 border-teal-500 text-teal-400 font-semibold py-2.5 rounded-lg transition duration-300 text-sm hover:bg-teal-500 hover:text-gray-900 hover:shadow-lg hover:shadow-teal-500/40"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -466,3 +446,4 @@ export default function RecommendedSellers() {
     </section>
   );
 }
+

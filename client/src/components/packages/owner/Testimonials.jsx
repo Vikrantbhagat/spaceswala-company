@@ -1,5 +1,5 @@
 import React from "react";
-import TestimonialCard from "./TestimonialCard"; // Make sure the path is correct
+import TestimonialCard from "./TestimonialCard"; // Ensure correct path
 
 const TestimonialsSection = () => {
   const testimonials = [
@@ -42,18 +42,17 @@ const TestimonialsSection = () => {
 
   const scroll = (direction) => {
     if (scrollRef.current) {
-      if (direction === "left") {
-        scrollRef.current.scrollLeft -= scrollAmount;
-      } else {
-        scrollRef.current.scrollLeft += scrollAmount;
-      }
+      scrollRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
     }
   };
 
   return (
     <section className="py-20 bg-gray-50 font-sans border-t border-gray-200">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Section Title */}
+        {/* Section Header */}
         <h2 className="text-xs font-bold tracking-widest uppercase text-center text-purple-600 mb-2">
           TESTIMONIALS
         </h2>
@@ -61,15 +60,14 @@ const TestimonialsSection = () => {
           Boost your sales with our incredible packages
         </p>
 
+        {/* Scrollable Cards */}
         <div className="relative">
-          {/* Scrollable Testimonial Cards */}
           <div
             ref={scrollRef}
             className="flex overflow-x-scroll space-x-6 pb-4 scroll-smooth no-scrollbar"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {testimonials.map((testimonial, index) => (
-              <TestimonialCard key={index} {...testimonial} />
+            {testimonials.map((testimonial, idx) => (
+              <TestimonialCard key={idx} {...testimonial} />
             ))}
           </div>
 
@@ -84,21 +82,20 @@ const TestimonialsSection = () => {
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
             >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
                 d="M15 19l-7-7 7-7"
-              ></path>
+              />
             </svg>
           </button>
 
           {/* Right Arrow */}
           <button
             onClick={() => scroll("right")}
-            className="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-1/2 w-12 h-12 bg-white rounded-full shadow-md border border-gray-200 flex items-center justify-center text-gray-700 hover:bg-gray-100 transition duration-150 z-10"
+            className="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-1/2 w-10 h-10 bg-white rounded-full shadow-md border border-gray-200 flex items-center justify-center text-gray-700 hover:bg-gray-100 transition duration-150 z-10"
             aria-label="Scroll right"
           >
             <svg
@@ -106,25 +103,28 @@ const TestimonialsSection = () => {
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
             >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
                 d="M9 5l7 7-7 7"
-              ></path>
+              />
             </svg>
           </button>
         </div>
-
-        {/* Optional: hide scrollbars globally */}
-        <style jsx global>{`
-          .no-scrollbar::-webkit-scrollbar {
-            display: none;
-          }
-        `}</style>
       </div>
+
+      {/* Hide scrollbars */}
+      <style jsx global>{`
+        .no-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+        .no-scrollbar {
+          -ms-overflow-style: none; /* IE and Edge */
+          scrollbar-width: none; /* Firefox */
+        }
+      `}</style>
     </section>
   );
 };
