@@ -97,16 +97,20 @@ const BenefitsSection = () => {
   ];
 
   return (
-    <section className="py-20 bg-purple-50 font-sans">
+    <section className="py-20 bg-purple-50 font-sans tracking-wide">
       <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
-        <h2 className="text-xs font-bold tracking-widest uppercase text-purple-600 mb-2">BENEFITS</h2>
-        <p className="text-4xl font-extrabold text-gray-900 mb-16">Unlock these benefits with a package purchase</p>
+        <h2 className="text-xs font-normal tracking-wide uppercase text-purple-600 mb-2">BENEFITS</h2>
+        <p className="text-4xl font-normal text-gray-900 mb-16 leading-relaxed tracking-wide">
+          Unlock these benefits with a package purchase
+        </p>
 
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-6">
           {benefits.map((benefit, index) => (
             <div key={index} className="flex flex-col items-center text-center gap-4">
               {benefit.iconComponent}
-              <p className="text-base font-medium text-gray-700 max-w-xs">{benefit.title}</p>
+              <p className="text-base font-light text-gray-700 max-w-xs leading-relaxed tracking-wide">
+                {benefit.title}
+              </p>
             </div>
           ))}
         </div>

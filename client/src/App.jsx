@@ -37,6 +37,7 @@ import PremiumPlans from "./components/packages/primium/Primiumplans";
 import Projects from "./components/properties/project/Projects";
 import ProjectDetail from "./components/properties/project/ProjectDetails";
 import Buyresidential from "./components/properties/buyresidential/Buyresidential";
+import Pricing from "./components/packages/pricingplans/Pricing"
 
 // All About Us
 import CompanyOverview from "./components/allaboutus/CompanyOverview";
@@ -64,11 +65,7 @@ const ProtectedRoute = ({ role, children }) => {
 function App() {
   const location = useLocation();
 
-  const NO_NAV_FOOTER_PATHS = [
-    "/brokerpanel",
-    "/customerdashboard",
-    "/adminpanel",
-  ];
+  const NO_NAV_FOOTER_PATHS = ["/brokerpanel", "/customerdashboard", "/adminpanel"];
   const shouldHideNavAndFooter = NO_NAV_FOOTER_PATHS.some((path) =>
     location.pathname.startsWith(path)
   );
@@ -95,6 +92,7 @@ function App() {
             <meta name="author" content="SpaceswalaS Team" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             <link rel="icon" type="image/png" href={defaultMeta.image} />
+            <link rel="icon" type="image/png" href={defaultMeta.favicon} />
             <meta property="og:title" content={defaultMeta.title} />
             <meta property="og:description" content={defaultMeta.description} />
             <meta property="og:image" content={defaultMeta.image} />
@@ -138,6 +136,7 @@ function App() {
             <Route path="/leadershipteam" element={<LeadershipTeamPage />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
+              <Route path="/pricing" element={<Pricing />} />
 
             {/* Protected Routes */}
             <Route
