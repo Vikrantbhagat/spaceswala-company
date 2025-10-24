@@ -37,7 +37,7 @@ const HomeContact = () => {
       {/* Main Container */}
       <div className="relative max-w-6xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-between gap-12">
         
-        {/* Image */}
+        {/* Image with animation */}
         <motion.div
           className="relative overflow-hidden group w-full md:w-[60%]"
           initial={{ opacity: 0 }}
@@ -47,8 +47,10 @@ const HomeContact = () => {
           <motion.img
             src={CONTACT_IMAGE_URL}
             alt="SpacesWala Contact Office"
-            className="w-full h-96 md:h-[480px] object-cover rounded-lg shadow-xl transform transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-96 md:h-[480px] object-cover rounded-lg shadow-xl"
             loading="lazy"
+            animate={{ scale: [1, 1.05, 1] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
           />
         </motion.div>
 

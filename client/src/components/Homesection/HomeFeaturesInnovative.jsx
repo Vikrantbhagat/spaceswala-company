@@ -48,196 +48,213 @@ const bgImages = {
     "https://media.istockphoto.com/id/1483319549/photo/percentage-and-house-sign-symbol-icon-wooden-on-wood-table-concepts-of-home-interest-real.jpg?s=2048x2048&w=is&k=20&c=SQbDE3ydGcVqRIIasnpxk9EUn5wnQT24wjYzGzwwJS0=",
 };
 
-// Animation variants for staggered appearance (used for the whole grid)
+// --- Animation Variants: Delayed Bounce and Tilt Entrance ---
+
+// Animation variants for the overall grid (staggered appearance)
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.1 },
+    // Stagger children creates the "building up" effect
+    transition: { staggerChildren: 0.1, duration: 0.6 },
   },
 };
 
-// Animation variants for individual items (slide up and fade in)
-const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
+// New transition settings for a slower, more deliberate feel
+// Decreased stiffness (120 -> 60) and increased damping (10 -> 15) for a slower, smoother spring
+const transitionSettings = { type: "spring", stiffness: 60, damping: 15 };
+
+// Unified Delayed Bounce and Tilt variant for all blocks
+const itemBounceVariant = {
+  hidden: { 
+    y: -50, // Start slightly above
+    opacity: 0,
+    scale: 0.8, // Start smaller
+    rotate: -5, // Slight tilt
+    boxShadow: "0 5px 15px rgba(0,0,0,0)"
+  },
   visible: {
     y: 0,
     opacity: 1,
-    transition: { duration: 0.5, ease: "easeOut" },
+    scale: 1,
+    rotate: 0,
+    boxShadow: "0 15px 40px rgba(0,0,0,0.25)", // Stronger final shadow
+    transition: transitionSettings,
   },
 };
 
 // Framer Motion Hover Effects
-const hoverScale = { scale: 1.03, transition: { duration: 0.3 } };
-const statHoverScale = { scale: 1.05, boxShadow: "0 8px 25px rgba(0,0,0,0.15)", transition: { duration: 0.3 } };
+const hoverScale = { scale: 1.02, transition: { duration: 0.3 } };
+const statHoverScale = { scale: 1.05, boxShadow: "0 8px 25px rgba(0,0,0,0.25)", transition: { duration: 0.3 } };
 const listHover = { x: 5, backgroundColor: "rgba(255, 255, 255, 0.1)", transition: { duration: 0.3 } };
 
-export default function CompanySection() {
+const App = () => {
   return (
-    <section className="bg-white py-16 font-sans">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section className="bg-gray-50 py-16 font-sans min-h-[100vh] flex items-center justify-center">
+      <div className="max-w-7xl mx-auto px-4 lg:px-8 w-full">
+        {/*
+          The overall grid uses the containerVariants and is set to replay (once: false) on scroll
+        */}
         <motion.div
-          className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl rounded-xl"
           variants={containerVariants}
           initial="hidden"
+          // This ensures the animation plays when the user scrolls the element into view and replays (once: false)
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: false, amount: 0.1 }}
         >
-          {/* Left – News Section (Staggered Children for list items) */}
-          <div
-            className="lg:col-span-1 p-8 text-white bg-cover bg-center relative"
+          {/* 1. Left – News Section (Uses the new Bounce variant) */}
+          <motion.div
+            variants={itemBounceVariant}
+            className="lg:col-span-1 p-8 text-white bg-cover bg-center relative min-h-[500px]"
             style={{ backgroundImage: `url("${bgImages.newsSection}")` }}
           >
-            <div className="absolute inset-0 bg-black opacity-60"></div>
+            <div className="absolute inset-0 bg-black opacity-70 rounded-l-xl lg:rounded-l-none"></div>
             <div className="relative z-10">
-              <h2 className="text-3xl font-extrabold mb-6 border-b border-amber-500 pb-3">
-                In the news 
+              {/* Changed font-extrabold to font-semibold */}
+              <h2 className="text-3xl font-semibold mb-6 border-b border-amber-500 pb-3">
+                In the News
               </h2>
-              {/* Feature items use staggering and hover animation */}
-              <motion.div 
-                variants={containerVariants} 
-                initial="hidden" 
+              {/* Internal list stagger animation */}
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
                 animate="visible"
               >
                 {features.map((f, idx) => (
                   <motion.div
                     key={idx}
-                    variants={itemVariants}
+                    variants={{ hidden: { y: 20, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.5, ease: "easeOut" } } }}
                     whileHover={listHover}
-                    className="group cursor-pointer py-6 px-4 border-b border-amber-700 last:border-b-0"
+                    className="group cursor-pointer py-4 px-3 border-b border-amber-700 last:border-b-0 rounded-md"
                   >
                     <div className="flex justify-between items-start">
                       <div>
                         <h3 className="text-sm font-semibold">{f.title}</h3>
-                        <p className="text-xs text-amber-200 mt-1">{f.desc}</p>
+                        <p className="text-xs text-amber-200 mt-1 opacity-80">{f.desc}</p>
                       </div>
-                      <ArrowRight className="w-5 h-5 opacity-70 group-hover:translate-x-1 transition duration-300" />
+                      <ArrowRight className="w-5 h-5 opacity-70 group-hover:translate-x-1 transition duration-300 ml-4" />
                     </div>
                   </motion.div>
                 ))}
               </motion.div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Middle Column */}
+          {/* 2. Middle Column Container (Grid of 2 items) */}
           <div className="lg:col-span-1 grid grid-rows-2">
-            {/* Metrics (Uses itemVariants for initial entrance) */}
+            {/* 2a. Metrics (Uses the new Bounce variant) */}
             <motion.div
-              variants={itemVariants}
+              variants={itemBounceVariant}
               whileHover={hoverScale}
-              className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center items-center"
+              className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center items-center cursor-pointer min-h-[250px]"
               style={{ backgroundImage: `url("${bgImages.metrics}")` }}
             >
               <div className="absolute inset-0 bg-purple-900 opacity-80"></div>
               <div className="relative z-10 text-center">
-                <h3 className="text-sm font-semibold uppercase text-purple-200 mb-1 tracking-wide">
+                <h3 className="text-sm font-semibold uppercase text-purple-200 mb-1 tracking-widest">
                   Spaceswala Impact
                 </h3>
-                <h2 className="text-2xl font-bold leading-tight">
+                {/* Changed font-extrabold to font-semibold */}
+                <h2 className="text-3xl font-semibold leading-tight">
                   Client & Property Metrics
                 </h2>
-                <p className="text-xs mt-1 text-purple-300">
+                <p className="text-xs mt-2 text-purple-300 opacity-75">
                   Updated: October 2025
                 </p>
               </div>
             </motion.div>
 
-            {/* Testimonial (Uses itemVariants for initial entrance) */}
+            {/* 2b. Testimonial (Uses the new Bounce variant) */}
             <motion.div
-              variants={itemVariants}
+              variants={itemBounceVariant}
               whileHover={hoverScale}
-              className="p-6 text-white bg-cover bg-center relative"
+              className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center min-h-[250px]"
               style={{ backgroundImage: `url("${bgImages.testimonial}")` }}
             >
-              <div className="absolute inset-0 bg--950 opacity-85"></div>
+              {/* Adjusted overlay and text color for readability */}
+              <div className="absolute inset-0 bg-blue-950 opacity-85"></div>
               <div className="relative z-10">
                 <div className="flex items-center gap-2 mb-3">
-                  <Star className="text-yellow-400" />
-                  <span className="text-sm text-gray-900 font-semibold">4.9 / 5 Review</span>
+                  <Star className="text-yellow-400 fill-yellow-400" />
+                  <span className="text-sm text-white font-semibold">4.9 / 5 Review</span>
                 </div>
-                <p className="text-sm text-gray-900 italic mb-4">
-                  “Professional service, fast response, smooth documentation.
-                  Highly recommend Spaceswala!”
+                {/* Changed font-light to font-normal */}
+                <p className="text-lg text-white italic mb-4 font-normal">
+                  “Professional service, fast response, smooth documentation. Highly recommend Spaceswala!”
                 </p>
                 <div className="flex items-center gap-3">
                   <img
                     src="https://i.pravatar.cc/64?img=12"
-                    className="w-8 h-8 rounded-full"
+                    className="w-10 h-10 rounded-full object-cover border-2 border-white"
                     alt="client"
                   />
                   <div>
-                    <h4 className="text-sm text-gray-900 font-semibold">Sneha R.</h4>
-                    <p className="text-xs text-gray-900 text-purple-300">Homeowner</p>
+                    <h4 className="text-sm text-white font-semibold">Sneha R.</h4>
+                    <p className="text-xs text-blue-200 opacity-80">Homeowner</p>
                   </div>
                 </div>
               </div>
             </motion.div>
           </div>
 
-          {/* Right Column */}
+          {/* 3. Right Column Container (Grid of 2 items) */}
           <div className="lg:col-span-1 grid grid-rows-2">
-            {/* CTA (Uses itemVariants for initial entrance) */}
+            {/* 3a. CTA (Uses the new Bounce variant) */}
             <motion.div
-              variants={itemVariants}
+              variants={itemBounceVariant}
               whileHover={hoverScale}
-              className="p-8 text-white bg-cover bg-center relative"
+              className="p-8 text-white bg-cover bg-center relative min-h-[250px]"
               style={{ backgroundImage: `url("${bgImages.cta}")` }}
             >
               <div className="absolute inset-0 bg-gray-900 opacity-70"></div>
               <div className="relative z-10">
-                <h3 className="text-xl font-bold mb-3">
+                {/* Changed font-bold to font-semibold */}
+                <h3 className="text-2xl font-semibold mb-4 leading-snug">
                   The Future of Property: Simplified
                 </h3>
-                <p className="text-sm mb-6">
+                <p className="text-sm mb-6 text-gray-300">
                   Verified listings | Legal support | Transparent deals.
-
-                  <Users className="w-5 h-5 text-green-400 mt-1" />
-                  <p className="text-xs">
-                    Dedicated support team ready to assist you through every step of your property journey.
-                  </p>
-
-                  <Building2 className="w-5 h-5 text-blue-400 mt-1" />
-                  <p className="text-xs">
-                    Transparent property deals with clear pricing and documentation.
-                  </p>
-
-                  <Star className="w-5 h-5 text-pink-400 mt-1" />
-                  <p className="text-xs">
-                    Consistently high-rated services by thousands of happy clients.
-                  </p>
                 </p>
+                <button className="flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 shadow-lg">
+                    Start Your Search <ArrowRight className="w-5 h-5 ml-2" />
+                </button>
               </div>
             </motion.div>
 
-            {/* Stats (Uses itemVariants for initial entrance, inner stats use hover animation) */}
+            {/* 3b. Stats (Uses the new Bounce variant) */}
             <motion.div
-              variants={itemVariants}
-              className="p-6 bg-cover bg-center relative"
+              variants={itemBounceVariant}
+              className="p-8 bg-cover bg-center relative text-white min-h-[250px] flex flex-col justify-center"
               style={{ backgroundImage: `url("${bgImages.statsSection}")` }}
             >
-              <div className="absolute inset-0 bg-gray opacity-80"></div>
+              {/* Enforced darker background for contrast with stat cards */}
+              <div className="absolute inset-0 bg-slate-900 opacity-85"></div>
               <div className="relative z-10">
-                <h3 className="text-lg font-bold mb-4">
+                {/* Changed font-bold to font-semibold */}
+                <h3 className="text-xl font-semibold mb-6 border-b border-slate-700 pb-2">
                   Why choose Spaceswala?
                 </h3>
-                {/* Stat cards use staggering and individual hover animation */}
-                <motion.div 
-                    className="grid grid-cols-2 gap-4"
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
+                {/* Internal stat card stagger animation */}
+                <motion.div
+                  className="grid grid-cols-2 gap-4"
+                  variants={containerVariants}
+                  initial="hidden"
+                  animate="visible"
                 >
                   {stats.map((s, i) => (
-                    <motion.div 
-                        key={i} 
-                        variants={itemVariants}
-                        whileHover={statHoverScale}
-                        className="text-center bg-gray-100 p-3 rounded shadow-md cursor-pointer"
+                    <motion.div
+                      key={i}
+                      variants={{ hidden: { y: 20, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.5, ease: "easeOut" } } }}
+                      whileHover={statHoverScale}
+                      className="text-center bg-white p-4 rounded-lg shadow-xl cursor-pointer text-gray-800"
                     >
-                      <p className="text-xl font-bold text-blue-600">
+                      {/* Changed font-bold to font-semibold */}
+                      <p className="text-2xl font-semibold text-indigo-600 mb-1">
                         {s.value}
                       </p>
-                      <p className="text-xs">{s.label}</p>
+                      {/* Changed font-medium to font-normal */}
+                      <p className="text-xs font-normal">{s.label}</p>
                     </motion.div>
                   ))}
                 </motion.div>
@@ -248,4 +265,6 @@ export default function CompanySection() {
       </div>
     </section>
   );
-}
+};
+
+export default App;

@@ -31,13 +31,12 @@ const menuData = [
     title: "About Us",
     subItems: [
       "Company Overview",
-      "Careers",
-      "Contact Us",
       "Leadership Team",
       "Sustainability",
       "Corporate Governance",
+      "Careers",
+      "Contact Us",
     ],
-    link: "/aboutus",
   },
   {
     title: "Get Memberships",
@@ -72,24 +71,29 @@ const MegaSidebar = ({ isOpen, onClose }) => {
 
   const handleRedirect = (subItem) => {
     switch (subItem) {
+      // Signups
       case "Owner Signup":
-        navigate("/register/owner");
+        navigate("/register");
         break;
       case "Broker Signup":
-        navigate("/register/broker");
+        navigate("/register");
         break;
       case "Developer Signup":
-        navigate("/register/developer");
+        navigate("/register");
         break;
+
+      // Logins
       case "Owner Login":
-        navigate("/login/owner");
+        navigate("/login");
         break;
       case "Broker Login":
-        navigate("/login/broker");
+        navigate("/login");
         break;
       case "Developer Login":
-        navigate("/login/developer");
+        navigate("/login");
         break;
+
+      // Memberships
       case "Owner Membership":
         navigate("/owner");
         break;
@@ -104,6 +108,27 @@ const MegaSidebar = ({ isOpen, onClose }) => {
       case "Premium":
         navigate("/primium");
         break;
+
+      // About Us Pages
+      case "Company Overview":
+        navigate("/companyoverview");
+        break;
+      case "Leadership Team":
+        navigate("/leadershipteam");
+        break;
+      case "Sustainability":
+        navigate("/sustainability");
+        break;
+      case "Corporate Governance":
+        navigate("/corporategovernance");
+        break;
+      case "Careers":
+        navigate("/aboutus"); // you can make a careers page if needed
+        break;
+      case "Contact Us":
+        navigate("/contact");
+        break;
+
       default:
         break;
     }
@@ -171,7 +196,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                     onMouseEnter={() => !isMobile && setActiveItem(item.title)}
                     onMouseLeave={() => !isMobile && setActiveItem(null)}
                   >
-                    {/* Main Menu - Right Sidebar */}
+                    {/* Main Menu */}
                     {!activeItem || !isMobile ? (
                       <div
                         className="flex items-center justify-between px-5 py-4 cursor-pointer rounded hover:bg-gray-100 transition-all"
@@ -191,7 +216,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                       </div>
                     ) : null}
 
-                    {/* Left SubItem Screen */}
+                    {/* SubItem Screen */}
                     <AnimatePresence>
                       {activeItem === item.title && (
                         <motion.div
