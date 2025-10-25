@@ -37,13 +37,13 @@ import PremiumPlans from "./components/packages/primium/Primiumplans";
 import Projects from "./components/properties/project/Projects";
 import ProjectDetail from "./components/properties/project/ProjectDetails";
 import Buyresidential from "./components/properties/buyresidential/Buyresidential";
-import Pricing from "./components/packages/pricingplans/Pricing";
+import Pricing from "./components/packages/pricingplans/pricing";
 
 // All About Us
-import CompanyOverview from "./components/allaboutus/Companyoverview";
+import CompanyOverview from "./components/allaboutus/companyoverview";
 import LeadershipTeamPage from "./components/allaboutus/leadershipteam";
-import Sustainability from "./components/allaboutus/Sustainability";
-import CorporateGovernance from "./components/allaboutus/Corporategovernance";
+import Sustainability from "./components/allaboutus/sustainability";
+import CorporateGovernance from "./components/allaboutus/corporategovernance";
 
 // Protected Route
 const ProtectedRoute = ({ role, children }) => {
