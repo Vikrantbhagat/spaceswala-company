@@ -37,13 +37,13 @@ import PremiumPlans from "./components/packages/primium/Primiumplans";
 import Projects from "./components/properties/project/Projects";
 import ProjectDetail from "./components/properties/project/ProjectDetails";
 import Buyresidential from "./components/properties/buyresidential/Buyresidential";
-import Pricing from "./components/packages/pricingplans/Pricing"
+import Pricing from "./components/packages/pricingplans/Pricing";
 
 // All About Us
-import CompanyOverview from "./components/allaboutus/CompanyOverview";
-import LeadershipTeamPage from "./components/allaboutus/leadershipTeam";
+import CompanyOverview from "./components/allaboutus/Companyoverview";
+import LeadershipTeamPage from "./components/allaboutus/leadershipteam";
 import Sustainability from "./components/allaboutus/Sustainability";
-import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
+import CorporateGovernance from "./components/allaboutus/Corporategovernance";
 
 // Protected Route
 const ProtectedRoute = ({ role, children }) => {
@@ -54,7 +54,8 @@ const ProtectedRoute = ({ role, children }) => {
 
   if (role && userRole !== role) {
     if (userRole === "broker") return <Navigate to="/brokerpanel" replace />;
-    if (userRole === "customer") return <Navigate to="/customerdashboard" replace />;
+    if (userRole === "customer")
+      return <Navigate to="/customerdashboard" replace />;
     if (userRole === "admin") return <Navigate to="/adminpanel" replace />;
     return <Navigate to="/" replace />;
   }
@@ -65,7 +66,11 @@ const ProtectedRoute = ({ role, children }) => {
 function App() {
   const location = useLocation();
 
-  const NO_NAV_FOOTER_PATHS = ["/brokerpanel", "/customerdashboard", "/adminpanel"];
+  const NO_NAV_FOOTER_PATHS = [
+    "/brokerpanel",
+    "/customerdashboard",
+    "/adminpanel",
+  ];
   const shouldHideNavAndFooter = NO_NAV_FOOTER_PATHS.some((path) =>
     location.pathname.startsWith(path)
   );
@@ -88,9 +93,15 @@ function App() {
           <Helmet>
             <title>{defaultMeta.title}</title>
             <meta name="description" content={defaultMeta.description} />
-            <meta name="keywords" content="real estate, buy, sell, rent, lease, properties, broker, developer, owner" />
+            <meta
+              name="keywords"
+              content="real estate, buy, sell, rent, lease, properties, broker, developer, owner"
+            />
             <meta name="author" content="SpaceswalaS Team" />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <meta
+              name="viewport"
+              content="width=device-width, initial-scale=1.0"
+            />
             <link rel="icon" type="image/png" href={defaultMeta.image} />
             <link rel="icon" type="image/png" href={defaultMeta.favicon} />
             <meta property="og:title" content={defaultMeta.title} />
@@ -100,7 +111,10 @@ function App() {
             <meta property="og:type" content="website" />
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:title" content={defaultMeta.title} />
-            <meta name="twitter:description" content={defaultMeta.description} />
+            <meta
+              name="twitter:description"
+              content={defaultMeta.description}
+            />
             <meta name="twitter:image" content={defaultMeta.image} />
           </Helmet>
 
@@ -135,8 +149,11 @@ function App() {
             <Route path="/companyoverview" element={<CompanyOverview />} />
             <Route path="/leadershipteam" element={<LeadershipTeamPage />} />
             <Route path="/sustainability" element={<Sustainability />} />
-            <Route path="/corporategovernance" element={<CorporateGovernance />} />
-              <Route path="/pricing" element={<Pricing />} />
+            <Route
+              path="/corporategovernance"
+              element={<CorporateGovernance />}
+            />
+            <Route path="/pricing" element={<Pricing />} />
 
             {/* Protected Routes */}
             <Route
@@ -158,7 +175,6 @@ function App() {
 
             {/* 404 */}
             <Route path="*" element={<NotFound />} />
-
           </Routes>
 
           {!shouldHideNavAndFooter && <Footer />}
