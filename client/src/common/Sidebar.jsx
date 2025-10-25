@@ -13,20 +13,21 @@ const menuData = [
     subItems: ["Owner Login", "Broker Login", "Developer Login"],
   },
   {
-    title: "Explore Properties",
-    subItems: [
-      "Buy Residential",
-      "Buy Commercial",
-      "Rent Residential",
-      "Rent Commercial",
-      "New Projects",
-      "Featured Properties",
-      "Luxury Homes",
-      "Affordable Housing",
-      "Luxury Apartments and Flats",
-    ],
-    link: "/properties",
-  },
+  title: "Explore Properties",
+  subItems: [
+    "Buy Properties",
+    "Rent Properties",
+    "Buy Commercial spaces",
+    "New Projects",
+    "Luxury Apartments",
+    "Affordable Housing",
+    "Featured Properties",
+    "PG/Co-living",
+    "Sell Properties",
+  ],
+  link: "/properties",
+}
+,
   {
     title: "About Us",
     subItems: [
