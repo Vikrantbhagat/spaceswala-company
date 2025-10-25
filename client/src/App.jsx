@@ -40,10 +40,10 @@ import Buyresidential from "./components/properties/buyresidential/Buyresidentia
 import Pricing from "./components/packages/pricingplans/Pricing";
 
 // All About Us
-import Companyoverview from "./components/allaboutus/Companyoverview";
-import Leadershipteam from "./components/allaboutus/Leadershipteam";
+import CompanyOverview from "./components/allaboutus/CompanyOverview";
+import LeadershipTeam from "./components/allaboutus/LeadershipTeam";
 import Sustainability from "./components/allaboutus/Sustainability";
-import Corporategovernance from "./components/allaboutus/Corporategovernance";
+import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 
 // Protected Route
 const ProtectedRoute = ({ role, children }) => {
@@ -146,12 +146,12 @@ function App() {
             <Route path="/buyresidential" element={<Buyresidential />} />
 
             {/* All About Us */}
-            <Route path="/companyoverview" element={<Companyoverview />} />
-            <Route path="/leadershipteam" element={<Leadershipteam />} />
+            <Route path="/companyoverview" element={<CompanyOverview />} />
+            <Route path="/leadershipteam" element={<LeadershipTeam />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route
               path="/corporategovernance"
-              element={<Corporategovernance />}
+              element={<CorporateGovernance />}
             />
             <Route path="/pricing" element={<Pricing />} />
 
