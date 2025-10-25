@@ -37,7 +37,7 @@ import PremiumPlans from "./components/packages/primium/Primiumplans";
 import Projects from "./components/properties/project/Projects";
 import ProjectDetail from "./components/properties/project/ProjectDetails";
 import Buyresidential from "./components/properties/buyresidential/Buyresidential";
-import Pricing from "./components/packages/pricingplans/pricing";
+import Pricing from "./components/packages/pricingplans/Pricing";
 
 // All About Us
 import Companyoverview from "./components/allaboutus/companyoverview";
