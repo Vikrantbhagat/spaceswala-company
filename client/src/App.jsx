@@ -44,6 +44,7 @@ import CompanyOverview from "./components/allaboutus/CompanyOverview";
 import LeadershipTeam from "./components/allaboutus/LeadershipTeam";
 import Sustainability from "./components/allaboutus/Sustainability";
 import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
+import Luxury from "./components/exploreproperties/luxury/LuxuryProperties";
 
 // Protected Route
 const ProtectedRoute = ({ role, children }) => {
@@ -144,10 +145,12 @@ function App() {
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
+                <Route path="/luxury" element={<Luxury/>} />
+           
 
             {/* All About Us */}
-            <Route path="/companyoverview" element={<CompanyOverview />} />
-            <Route path="/leadershipteam" element={<LeadershipTeam />} />
+            <Route path="/companyove
+            hipteam" element={<LeadershipTeam />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route
               path="/corporategovernance"
