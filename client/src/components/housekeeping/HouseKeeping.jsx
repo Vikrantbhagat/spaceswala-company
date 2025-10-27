@@ -23,11 +23,11 @@ const HouseKeeping = () => {
 
   {/* Hero Content */}
   <div className="relative z-10 max-w-3xl text-white text-center space-y-5 px-6 font-inter">
-    <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight drop-shadow-xl">
+    <h1 className="text-2xl sm:text-3xl font-extralight text-gray-1500">
       Spaceswala <span className="text-[#3BAFDA]">Housekeeping</span> Services
     </h1>
 
-    <p className="text-lg md:text-xl font-normal leading-relaxed text-gray-200">
+    <p className="text-lg md:text-xl font-normal leading-relaxed text-gray-100">
       Premium cleaning and property care — because your space deserves
       nothing less than perfection.
     </p>
