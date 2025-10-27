@@ -90,7 +90,7 @@ const HomeStats = React.forwardRef((props, ref) => {
 
             <div className="relative overflow-hidden rounded-3xl shadow-xl shadow-slate-800/80 group transition-transform duration-500 hover:scale-[1.01] z-10">
               <img
-                src="https://i.pinimg.com/736x/1b/d2/4b/1bd24b0ba6dc7cc7395a78cc7ffe127b.jpg"
+                src="https://i.pinimg.com/1200x/77/d7/18/77d718f3889e3bba59f1e3afba6b51d5.jpg"
                 alt="Corporate Building"
                 className="w-full h-[450px] object-cover transition-transform duration-700 group-hover:scale-[1.05]"
               />

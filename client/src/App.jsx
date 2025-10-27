@@ -32,7 +32,6 @@ import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 import Developer from "./components/packages/developer/Developer";
 import BrokerPage from "./components/packages/broker/Broker";
 import OwnerPage from "./components/packages/owner/Owner";
-// import CustomerForm from "./components/packages/CustomerForm";
 import PremiumPlans from "./components/packages/primium/Primiumplans";
 import Projects from "./components/properties/project/Projects";
 import ProjectDetail from "./components/properties/project/ProjectDetails";
@@ -45,7 +44,7 @@ import LeadershipTeam from "./components/allaboutus/LeadershipTeam";
 import Sustainability from "./components/allaboutus/Sustainability";
 import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 
-// Protected Route
+// ✅ Protected Route Component
 const ProtectedRoute = ({ role, children }) => {
   const token = sessionStorage.getItem("token");
   const userRole = sessionStorage.getItem("role");
@@ -66,60 +65,65 @@ const ProtectedRoute = ({ role, children }) => {
 function App() {
   const location = useLocation();
 
-  const NO_NAV_FOOTER_PATHS = [
-    "/brokerpanel",
-    "/customerdashboard",
-    "/adminpanel",
-  ];
+  // Hide Navbar & Footer on specific dashboard paths
+  const NO_NAV_FOOTER_PATHS = ["/brokerpanel", "/customerdashboard", "/adminpanel"];
   const shouldHideNavAndFooter = NO_NAV_FOOTER_PATHS.some((path) =>
     location.pathname.startsWith(path)
   );
 
+  // ✅ Base Meta Info (You can modify this)
   const baseUrl = import.meta.env.VITE_BASE_URL || window.location.origin;
-
   const defaultMeta = {
     title: "SpaceswalaS | Real Estate Platform",
     description:
       "SpaceswalaS is your trusted real estate platform to buy, sell, rent, or lease properties with ease. Explore verified listings today!",
     url: baseUrl,
-    image: `${baseUrl}/logo.png`,
-    favicon: `${baseUrl}/favicon.ico`,
+    image: `${baseUrl}/thumbnail.png`, // ✅ Must exist in /public/
+    favicon: `${baseUrl}/favicon.ico`, // ✅ Must exist in /public/
   };
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
       <HelmetProvider>
         <div className="font-sans">
+          {/* ✅ Global SEO + Favicon + Social Meta */}
           <Helmet>
+            {/* Standard Meta */}
             <title>{defaultMeta.title}</title>
             <meta name="description" content={defaultMeta.description} />
             <meta
               name="keywords"
-              content="real estate, buy, sell, rent, lease, properties, broker, developer, owner"
+              content="real estate, buy, sell, rent, lease, properties, broker, developer, owner, homes, apartments"
             />
             <meta name="author" content="SpaceswalaS Team" />
-            <meta
-              name="viewport"
-              content="width=device-width, initial-scale=1.0"
-            />
-            <link rel="icon" type="image/png" href={defaultMeta.image} />
-            <link rel="icon" type="image/png" href={defaultMeta.favicon} />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+            {/* ✅ Favicon and App Icons */}
+            <link rel="icon" type="image/x-icon" href={defaultMeta.favicon} />
+            <link rel="apple-touch-icon" href={defaultMeta.image} />
+            <meta name="theme-color" content="#ffffff" />
+
+            {/* ✅ Open Graph (Facebook, WhatsApp, LinkedIn) */}
             <meta property="og:title" content={defaultMeta.title} />
             <meta property="og:description" content={defaultMeta.description} />
             <meta property="og:image" content={defaultMeta.image} />
             <meta property="og:url" content={defaultMeta.url} />
             <meta property="og:type" content="website" />
+            <meta property="og:site_name" content="SpaceswalaS" />
+            <meta property="og:locale" content="en_US" />
+
+            {/* ✅ Twitter / X Card */}
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:title" content={defaultMeta.title} />
-            <meta
-              name="twitter:description"
-              content={defaultMeta.description}
-            />
+            <meta name="twitter:description" content={defaultMeta.description} />
             <meta name="twitter:image" content={defaultMeta.image} />
+            <meta name="twitter:site" content="@spaceswalas" />
           </Helmet>
 
+          {/* ✅ Navbar and Footer Conditional Rendering */}
           {!shouldHideNavAndFooter && <Navbar />}
 
+          {/* ✅ Application Routes */}
           <Routes>
             {/* Public Routes */}
             <Route path="/" element={<HomePage />} />
@@ -140,20 +144,16 @@ function App() {
             <Route path="/broker" element={<BrokerPage />} />
             <Route path="/owner" element={<OwnerPage />} />
             <Route path="/primium" element={<PremiumPlans />} />
-            {/* <Route path="/customer" element={<CustomerForm />} /> */}
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
+            <Route path="/pricing" element={<Pricing />} />
 
             {/* All About Us */}
             <Route path="/companyoverview" element={<CompanyOverview />} />
             <Route path="/leadershipteam" element={<LeadershipTeam />} />
             <Route path="/sustainability" element={<Sustainability />} />
-            <Route
-              path="/corporategovernance"
-              element={<CorporateGovernance />}
-            />
-            <Route path="/pricing" element={<Pricing />} />
+            <Route path="/corporategovernance" element={<CorporateGovernance />} />
 
             {/* Protected Routes */}
             <Route
@@ -173,7 +173,7 @@ function App() {
               }
             />
 
-            {/* 404 */}
+            {/* 404 Page */}
             <Route path="*" element={<NotFound />} />
           </Routes>
 

@@ -9,7 +9,7 @@ const contactInfo = [
   { icon: MapPin, text: "SpacesWala HQ:\nSaiplaza, Telco Road, Pimpri, Pune", href: "#" },
 ];
 
-const CONTACT_IMAGE_URL = "https://i.pinimg.com/1200x/0c/13/c9/0c13c97a2c24a66d270d7fa50a40695f.jpg";
+const CONTACT_IMAGE_URL = "https://i.pinimg.com/1200x/ba/2d/1a/ba2d1a5ed51d6995c060c23cf1e46d8b.jpg";
 
 // Animation variants
 const itemVariants = {

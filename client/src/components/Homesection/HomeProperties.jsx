@@ -1,14 +1,14 @@
 import React, { useRef, useState } from "react";
-import { MapPin, TrendingUp, DollarSign } from "lucide-react";
+import { MapPin, TrendingUp } from "lucide-react";
 import { motion } from "framer-motion";
 
 // --- Property Data ---
 const properties = [
-  { id: 1, title: "Luxury Penthouse with Skyline Views", location: "Mumbai, Maharashtra", image: "https://i.pinimg.com/736x/bb/03/f3/bb03f35f3b41bd23cc0e9bd64297cb6f.jpg", price: "₹8.5 Cr", type: "Residential" },
-  { id: 2, title: "Smart Villa with Home Automation", location: "Bangalore, Karnataka", image: "https://i.pinimg.com/736x/ea/10/55/ea1055ed539c7d08f199ab351bb02296.jpg", price: "₹5.2 Cr", type: "Residential" },
-  { id: 3, title: "Premium Retail Space", location: "Delhi, NCR", image: "https://images.pexels.com/photos/208736/pexels-photo-208736.jpeg?auto=compress&cs=tinysrgb&w=1600", price: "₹12 Cr", type: "Commercial" },
-  { id: 4, title: "Coastal Beachfront Plot", location: "Goa, Candolim Beach", image: "https://i.pinimg.com/736x/26/d8/30/26d830aad6666cfb41a2a81ccbb7fa14.jpg", price: "₹9.5 Cr", type: "Land Plot" },
-  { id: 5, title: "Heritage Townhouse", location: "Kolkata, Alipore", image: "https://i.pinimg.com/1200x/68/a4/1f/68a41f18627ba8fa5988098d6fd07a6f.jpg", price: "₹5.5 Cr", type: "Townhouse" },
+  { id: 1, title: "Luxury Penthouse with Skyline Views", location: "Mumbai, Maharashtra", image: "https://i.pinimg.com/736x/bb/03/f3/bb03f35f3b41bd23cc0e9bd64297cb6f.jpg", price: "8.5 Cr", type: "Residential" },
+  { id: 2, title: "Smart Villa with Home Automation", location: "Bangalore, Karnataka", image: "https://i.pinimg.com/736x/ea/10/55/ea1055ed539c7d08f199ab351bb02296.jpg", price: "5.2 Cr", type: "Residential" },
+  { id: 3, title: "Premium Retail Space", location: "Delhi, NCR", image: "https://images.pexels.com/photos/208736/pexels-photo-208736.jpeg?auto=compress&cs=tinysrgb&w=1600", price: "12 Cr", type: "Commercial" },
+  { id: 4, title: "Coastal Beachfront Plot", location: "Pune, Maharashtra", image: "https://i.pinimg.com/736x/26/d8/30/26d830aad6666cfb41a2a81ccbb7fa14.jpg", price: "9.5 Cr", type: "Land Plot" },
+  { id: 5, title: "Heritage Townhouse", location: "Kolkata, Alipore", image: "https://i.pinimg.com/1200x/68/a4/1f/68a41f18627ba8fa5988098d6fd07a6f.jpg", price: "5.5 Cr", type: "Townhouse" },
 ];
 
 // --- Property Card Component ---
@@ -82,8 +82,8 @@ const PropertyCard = ({ prop }) => {
           <p className="flex items-center text-xs sm:text-sm font-medium text-gray-500">
             <MapPin size={14} className="mr-1 sm:mr-2 text-blue-500" /> {prop.location}
           </p>
-          <p className="text-sm sm:text-xl font-semibold text-green-500 flex items-center">
-            <DollarSign size={16} className="mr-1" /> {prop.price}
+          <p className="text-sm sm:text-xl font-semibold text-green-500">
+            {prop.price}
           </p>
         </div>
       </div>
@@ -104,7 +104,6 @@ export default function FeaturedPropertyCarousel() {
 
   return (
     <section className="py-16 md:py-24 max-w-7xl mx-auto px-4 relative bg-gray-50 font-sans">
-      
       {/* Header */}
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-gray-900 mb-8 md:mb-12">Featured Properties</h2>
 

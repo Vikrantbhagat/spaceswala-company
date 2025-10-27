@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Helmet } from "react-helmet-async"; // ✅ SEO + OG Meta support
 
 // --- Button Component ---
 const Button = ({ children, onClick, variant = "default", size = "md", className = "" }) => {
@@ -48,16 +49,56 @@ export default function MultiHero() {
 
   const slides = [<SlideOne key={0} />, <SlideTwo key={1} />, <SlideThree key={2} />];
 
-  // Optional: Auto-slide every 7 seconds
-  React.useEffect(() => {
+  // Auto-slide every 7 seconds
+  useEffect(() => {
     const interval = setInterval(() => {
       setActiveSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-    }, 7000); // 7 seconds per slide
+    }, 7000);
     return () => clearInterval(interval);
   }, [slides.length]);
 
   return (
     <div className="relative w-full min-h-screen overflow-hidden font-sans">
+
+      {/* ✅ SEO + OG + WhatsApp Meta Tags */}
+      <Helmet>
+        {/* --- Basic Meta --- */}
+        <title>SpacesWala – Find Your Dream Property</title>
+        <meta
+          name="description"
+          content="SpacesWala helps you find your dream property. Browse residential and commercial properties with verified listings."
+        />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+
+        {/* --- Open Graph Meta (WhatsApp / Facebook / LinkedIn) --- */}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="SpacesWala – Find Your Dream Property" />
+        <meta
+          property="og:description"
+          content="Find verified residential and commercial properties with SpacesWala – India’s trusted real estate platform."
+        />
+        <meta property="og:url" content="https://www.spaceswala.com/" />
+        <meta
+          property="og:image"
+          content="https://i.pinimg.com/1200x/2f/72/74/2f72745e0317f48ca420041d41bdc4e8.jpg"
+        />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:site_name" content="SpacesWala Real Estate" />
+
+        {/* --- Twitter Meta --- */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="SpacesWala – Find Your Dream Property" />
+        <meta
+          name="twitter:description"
+          content="Find residential and commercial spaces with SpacesWala. Verified listings, best prices, and easy search."
+        />
+        <meta
+          name="twitter:image"
+          content="https://i.pinimg.com/1200x/2f/72/74/2f72745e0317f48ca420041d41bdc4e8.jpg"
+        />
+      </Helmet>
+
       <AnimatePresence>
         {slides.map((slide, index) =>
           activeSlide === index ? (
@@ -93,9 +134,7 @@ export default function MultiHero() {
 
 // --- Slide 1 ---
 const SlideOne = () => {
-  const bgImage =
-    "https://i.pinimg.com/1200x/2f/72/74/2f72745e0317f48ca420041d41bdc4e8.jpg";
-
+  const bgImage = "https://i.pinimg.com/1200x/2f/72/74/2f72745e0317f48ca420041d41bdc4e8.jpg";
   return (
     <section className="relative w-full min-h-screen flex flex-col items-center justify-center text-center overflow-hidden">
       <AnimatedBackground backgroundImage={bgImage} />
@@ -135,7 +174,6 @@ const SlideOne = () => {
 // --- Slide 2 ---
 const SlideTwo = () => {
   const bgImage = "https://i.pinimg.com/1200x/ae/3e/57/ae3e57a041999e2467feb4e0e6c22ffe.jpg";
-
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center text-center overflow-hidden">
       <AnimatedBackground backgroundImage={bgImage} />
@@ -150,7 +188,8 @@ const SlideTwo = () => {
           Unlock Your <span className="text-[#3BAFDA]">Commercial</span> Potential
         </h2>
         <p className="text-xl md:text-2xl font-normal leading-relaxed">
-          Secure high-performing assets, from office spaces to retail hubs. Your path to passive income starts here.
+          Secure high-performing assets, from office spaces to retail hubs. Your path to passive
+          income starts here.
         </p>
       </motion.div>
     </section>
@@ -160,7 +199,6 @@ const SlideTwo = () => {
 // --- Slide 3 ---
 const SlideThree = () => {
   const bgImage = "https://i.pinimg.com/1200x/fa/09/26/fa0926e1a56aaa1c1d5eb8bb84f3f29f.jpg";
-
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center text-center overflow-hidden">
       <AnimatedBackground backgroundImage={bgImage} />
@@ -175,7 +213,8 @@ const SlideThree = () => {
           Find Your <span className="text-[#3BAFDA]">Perfect</span> Residence
         </h2>
         <p className="text-xl md:text-2xl font-normal leading-relaxed">
-          Browse thousands of verified homes, schedule tours, and get approved faster than ever before.
+          Browse thousands of verified homes, schedule tours, and get approved faster than ever
+          before.
         </p>
       </motion.div>
     </section>
