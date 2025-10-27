@@ -34,11 +34,15 @@ import BrokerPage from "./components/packages/broker/Broker";
 import OwnerPage from "./components/packages/owner/Owner";
 // import CustomerForm from "./components/packages/CustomerForm";
 import PremiumPlans from "./components/packages/primium/Primiumplans";
-import Projects from "./components/properties/project/Projects";
-import ProjectDetail from "./components/properties/project/ProjectDetails";
+
 import Buyresidential from "./components/properties/buyresidential/Buyresidential";
-import AffordableHousing from "./components/properties/affortablehousing/AffordableHousing";
-import HousingDetail from "./components/properties/affortablehousing/HousingDetail";
+import AffordableHousing from "./components/ExploreProperties/affordablehousing/AffordableHousing";
+import AffordableDetail from "./components/ExploreProperties/affordablehousing/HousingDetail";
+import ProjectDetail from "./components/ExploreProperties/newproject/ProjectDetails";
+import Projects from "./components/ExploreProperties/newproject/Projects";
+import HouseKeeping from "./components/housekeeping/HouseKeeping";
+import HouseKeepingDetail from "./components/housekeeping/HouseKeepingDetails";
+
 
 // Protected Route
 const ProtectedRoute = ({ role, children }) => {
@@ -125,12 +129,17 @@ function App() {
             <Route path="/owner" element={<OwnerPage />} />
             <Route path="/primium" element={<PremiumPlans />} />
             {/* <Route path="/customer" element={<CustomerForm />} /> */}
-            <Route path="/projects" element={<Projects />} />
+            {/* <Route path="/project" element={<projects />} /> */}
+           <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
-             <Route path="/affordable" element={<AffordableHousing />} />
-              <Route path="/affordable/:id" element={<HousingDetail />} />
-
+             
+            <Route path="/affordable" element={<AffordableHousing/>} />
+            <Route path="/affordable/:id" element={<AffordableDetail/>} />
+            <Route path="/housekeeping" element={<HouseKeeping />} />
+            <Route path="/housekeeping/:id" element={<HouseKeepingDetail />} />
+        
+        
             {/* Protected Routes */}
             <Route
               path="/brokerpanel/*"
