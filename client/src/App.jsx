@@ -138,7 +138,7 @@ function App() {
             <Route path="/affordable/:id" element={<AffordableDetail/>} />
             <Route path="/housekeeping" element={<HouseKeeping />} />
             <Route path="/housekeeping/:id" element={<HouseKeepingDetail />} />
-        
+            
         
             {/* Protected Routes */}
             <Route
