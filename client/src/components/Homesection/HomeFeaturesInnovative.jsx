@@ -37,13 +37,13 @@ const stats = [
 // Background Images for the large blocks
 const bgImages = {
   newsSection:
-    "https://media.istockphoto.com/id/2197568906/photo/real-estate-agent-delivering-sample-homes-to-customers-mortgage-loan-contracts-make-a.jpg?s=1024x1024&w=is&k=20&c=JCoGo29R-PUDGPMudA-D7PdGG9ER6zURXYcqSKDftaw=",
+    "https://i.pinimg.com/1200x/2c/a2/ba/2ca2ba10a2ad91537007bd1fe48898c1.jpg",
   metrics:
-    "https://media.istockphoto.com/id/2198966747/photo/couple-closing-real-estate-contract-with-real-estate-agent.jpg?s=2048x2048&w=is&k=20&c=Nw6RVxH2yisDs-9cZ4Vi0vl0O0zfRDW9-8V8cN-woBA=",
+    "https://i.pinimg.com/1200x/1e/50/9d/1e509d84215ae9013852345e1d1177d9.jpg",
   testimonial:
     "https://media.istockphoto.com/id/2174014921/photo/real-estate-agent-giving-a-man-the-keys-to-his-new-home.jpg?s=2048x2048&w=is&k=20&c=9UyNNMQkiuGtxilm-YdHe51mFce-KpFb5qcSpifzyNY=",
   cta:
-    "https://media.istockphoto.com/id/2207356701/photo/business-hand-showing-futuristic-skyline-with-finance-graph-smart-city-concept-economic.jpg?s=2048x2048&w=is&k=20&c=pEFw8aVs6x0VoMiBtFZFXgYU56TUWZTqr5OGIGGfa3k=",
+    "https://media.ist",
   statsSection:
     "https://media.istockphoto.com/id/1483319549/photo/percentage-and-house-sign-symbol-icon-wooden-on-wood-table-concepts-of-home-interest-real.jpg?s=2048x2048&w=is&k=20&c=SQbDE3ydGcVqRIIasnpxk9EUn5wnQT24wjYzGzwwJS0=",
 };
