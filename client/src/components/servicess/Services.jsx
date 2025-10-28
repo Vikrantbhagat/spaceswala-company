@@ -372,21 +372,16 @@
 //     </div>
 //   );
 // }
-
 import React, { useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  MapPin,
-  Search,
-  ChevronDown,
-  Phone,
-  Layers3,
-} from "lucide-react";
+import { MapPin, Search, ChevronDown, Phone, Layers3 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Helmet } from "react-helmet-async"; // ✅ for meta tags
 
 import ServicessEdge from "./ServicessEdge";
 import FeatureDevelopers from "./FeatureDevelopers";
 import RecommendedSellers from "./Recommendedsellers";
+
 import Image1 from "../../assets/servicess/Image_1.avif";
 import Image2 from "../../assets/servicess/Image_2.avif";
 import Image3 from "../../assets/servicess/Image_3.avif";
@@ -440,6 +435,7 @@ export default function PropertySearch() {
     },
   ];
 
+  // ✅ Background image (also used as OG thumbnail)
   const backgroundMap = {
     BUY: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1600&q=80",
     RENT: "https://i.pinimg.com/1200x/03/49/33/0349339106685f7023fc1c28403e27d2.jpg",
@@ -447,6 +443,8 @@ export default function PropertySearch() {
     "PG/CO-LIVING": "https://i.pinimg.com/736x/f6/4f/41/f64f414d6e78cb4c8d836e2e9d43f0ca.jpg",
     PLOTS: "https://i.pinimg.com/1200x/cf/7b/19/cf7b19b373101899db16f6ed6b82afd5.jpg",
   };
+
+  const shareThumbnail = backgroundMap[activeTab];
 
   const handleSearch = useCallback(() => {
     if (searchQuery.trim())
@@ -459,6 +457,7 @@ export default function PropertySearch() {
     setIsModalOpen(true);
     document.body.style.overflow = "hidden";
   };
+
   const closeModal = () => {
     setIsModalOpen(false);
     setSelectedBuilder(null);
@@ -467,6 +466,39 @@ export default function PropertySearch() {
 
   return (
     <div className="font-sans font-light tracking-wide leading-relaxed text-gray-900 w-full overflow-x-hidden">
+      {/* ✅ SEO & OG META TAGS */}
+      <Helmet>
+        <title>{`${activeTab} Properties in ${selectedCity} | Spaceswala`}</title>
+        <meta
+          name="description"
+          content={`Explore top ${activeTab.toLowerCase()} properties in ${selectedCity}. Verified listings with top developers on Spaceswala.`}
+        />
+        <meta
+          name="keywords"
+          content={`${activeTab} properties, ${selectedCity} real estate, buy apartments, rent homes, plots, commercial spaces`}
+        />
+
+        {/* --- Open Graph (Facebook / WhatsApp / LinkedIn) --- */}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={`${activeTab} Properties in ${selectedCity} | Spaceswala`} />
+        <meta
+          property="og:description"
+          content={`Find ${activeTab.toLowerCase()} properties, verified developers, and exclusive offers in ${selectedCity}.`}
+        />
+        <meta property="og:image" content={shareThumbnail} />
+        <meta property="og:url" content={`https://usystem.solutions/${activeTab.toLowerCase()}`} />
+        <meta property="og:site_name" content="Spaceswala" />
+
+        {/* --- Twitter Card --- */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${activeTab} Properties in ${selectedCity} | Spaceswala`} />
+        <meta
+          name="twitter:description"
+          content={`Find ${activeTab.toLowerCase()} properties and verified listings in ${selectedCity} on Spaceswala.`}
+        />
+        <meta name="twitter:image" content={shareThumbnail} />
+      </Helmet>
+
       {/* HERO SECTION */}
       <section className="relative w-full min-h-[650px] flex flex-col items-center justify-center overflow-hidden">
         <AnimatePresence mode="wait">
@@ -650,7 +682,6 @@ export default function PropertySearch() {
               onClick={(e) => e.stopPropagation()}
             >
               <button
-              
                 onClick={closeModal}
                 className="absolute top-3 right-3 text-gray-500 text-2xl font-light"
               >
@@ -715,10 +746,10 @@ export default function PropertySearch() {
           </motion.div>
         )}
       </AnimatePresence>
+
       <ServicessEdge />
       <FeatureDevelopers />
       <RecommendedSellers />
     </div>
   );
 }
-

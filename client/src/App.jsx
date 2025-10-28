@@ -56,10 +56,14 @@ import CompanyOverview from "./components/allaboutus/CompanyOverview";
 import LeadershipTeam from "./components/allaboutus/LeadershipTeam";
 import Sustainability from "./components/allaboutus/Sustainability";
 import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
-import BuyCommercial from "./components/ExploreProperties/buycomercial/BuyCommercial";
-import CommercialDetail from "./components/ExploreProperties/buycomercial/CommercialDetail";
-import HouseKeepingDetail from "./components/housekeeping/HouseKeepingDetails";
+import Luxury from "./components/exploreproperties/luxury/LuxuryProperties";
+import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
 
+// exploreproperties
+import FeatureProperties from "./components/exploreproperties/featured/FeaturedProperties";
+import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
+import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
+import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
 
 // ✅ Protected Route Component.
 const ProtectedRoute = ({ role, children }) => {
@@ -185,6 +189,10 @@ function App() {
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
+                <Route path="/luxury" element={<Luxury/>} />
+                  <Route path="/featuredproperties" element={<FeaturedProperties/>} />
+                
+           
             <Route path="/pricing" element={<Pricing />} />
 
             {/* All About Us */}
@@ -203,6 +211,14 @@ function App() {
                 </ProtectedRoute>
               }
             />
+
+            {/*exploreproperties*/}
+            <Route path="/featuredproperties" element={<FeaturedProperties/>} />
+            <Route path="/luxuryproperties" element={<LuxuryProperties/>} />
+            <Route path="/pgcoliving" element={<PGColiving/>} />
+            <Route path="/sellproperties" element={<SellProperties/>} />
+
+
             <Route
               path="/customerdashboard"
               element={
