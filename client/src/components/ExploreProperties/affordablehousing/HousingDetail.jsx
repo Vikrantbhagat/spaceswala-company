@@ -1,160 +1,189 @@
 // src/components/affordable/AffordableDetail.jsx
-import React, { useState } from "react";
+import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import affordableData from "./AffordableData";
 import {
   ArrowLeft,
   MapPin,
   Home,
   Bath,
   Maximize,
-  Coins,
-  Percent,
-  Clock,
-} from "lucide-react"; // added Coins, Percent, Clock icons
+  Phone,
+  Mail,
+  Calendar,
+} from "lucide-react";
+import affordableData from "../affordablehousing/AffordableData";
 
 const AffordableDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const property = affordableData.find((p) => p.id.toString() === id);
 
-  const [principal, setPrincipal] = useState(1000000);
-  const [rate, setRate] = useState(10);
-  const [tenure, setTenure] = useState(30);
-
-  const monthlyRate = rate / 12 / 100;
-  const months = tenure * 12;
-
-  const emi =
-    (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) /
-    (Math.pow(1 + monthlyRate, months) - 1);
-
-  const totalPayable = emi * months;
-  const interestAmount = totalPayable - principal;
-
   if (!property) {
     return <div className="text-center text-red-600 py-20">Property not found.</div>;
   }
 
   return (
-    <div className="w-full min-h-screen bg-gray-50 font-sans">
-      {/* Property Image */}
-      <div className="relative">
+    <div className="bg-gray-50 min-h-screen font-['Inter']">
+      {/* 🏠 Hero Section */}
+      <div className="relative mt-20">
         <img
           src={property.image}
           alt={property.title}
-          className="w-full h-[70vh] object-cover"
+          className="w-full h-[70vh] object-cover rounded-b-3xl shadow-lg"
         />
+
+        {/* 🔙 Back Button */}
         <button
-          onClick={() => navigate(-1)}
-          className="absolute top-6 left-6 bg-white/80 hover:bg-white text-gray-700 px-4 py-2 rounded-full shadow-lg flex items-center"
+          onClick={() => navigate("/affordable")}
+          className="absolute top-6 left-6 bg-white/80 hover:bg-white text-gray-800 font-medium px-4 py-2 rounded-full shadow-lg flex items-center gap-2 transition"
         >
-          <ArrowLeft className="mr-2" size={18} /> Back
+          <ArrowLeft size={18} /> Back to Listings
         </button>
       </div>
 
-      {/* Property Details */}
-      <div className="max-w-6xl mx-auto px-6 py-10">
-        <h1 className="text-4xl font-semibold mb-4">{property.title}</h1>
-        <p className="text-gray-600 mb-6">{property.description}</p>
+      {/* 🏗️ Main Section */}
+      <div className="max-w-7xl mx-auto px-6 mt-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Left Side: Property Info */}
+        <div className="lg:col-span-2 space-y-6">
+          {/* Property Header */}
+          <div className="bg-white p-6 rounded-2xl shadow">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <h1 className="text-3xl font-semibold text-gray-800">{property.title}</h1>
+                <p className="flex items-center text-gray-500 mt-1">
+                  <MapPin size={16} className="text-red-500 mr-1" />
+                  {property.location}
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-2xl font-bold text-green-600">₹{property.price} L</p>
+                <span className="text-sm text-gray-500">For Sale</span>
+              </div>
+            </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="flex items-center gap-2 text-gray-700">
-            <MapPin size={18} className="text-blue-600" /> {property.location}
+            {/* Tabs */}
+            <div className="flex gap-6 border-b mt-6 text-gray-600 font-medium">
+              <button className="pb-2 border-b-2 border-red-500 text-red-500">Overview</button>
+              <button className="pb-2 hover:text-red-500">Amenities</button>
+              <button className="pb-2 hover:text-red-500">Location</button>
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-gray-700">
-            <Home size={18} className="text-green-600" /> {property.bedrooms} BHK
+
+          {/* About Section */}
+          <div className="bg-white p-6 rounded-2xl shadow">
+            <h2 className="text-xl font-semibold mb-2">About This Property</h2>
+            <p className="text-gray-600 leading-relaxed">{property.description}</p>
           </div>
-          <div className="flex items-center gap-2 text-gray-700">
-            <Bath size={18} className="text-yellow-600" /> {property.bathrooms} Bathrooms
-          </div>
-          <div className="flex items-center gap-2 text-gray-700">
-            <Maximize size={18} className="text-purple-600" /> {property.area} sqft
+
+          {/* Property Details */}
+          <div className="bg-blue-500 text-white rounded-2xl shadow p-6">
+            <h2 className="text-xl font-semibold mb-4">Property Details</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+              <div>
+                <Home className="mx-auto mb-1" size={22} />
+                <p className="font-semibold text-lg">{property.bedrooms}</p>
+                <p className="text-sm">Beds</p>
+              </div>
+              <div>
+                <Bath className="mx-auto mb-1" size={22} />
+                <p className="font-semibold text-lg">{property.bathrooms}</p>
+                <p className="text-sm">Baths</p>
+              </div>
+              <div>
+                <Maximize className="mx-auto mb-1" size={22} />
+                <p className="font-semibold text-lg">{property.area} sqft</p>
+                <p className="text-sm">Area</p>
+              </div>
+              <div>
+                <p className="font-semibold text-lg">7 of 12</p>
+                <p className="text-sm">Floor</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <p className="text-2xl text-indigo-600 font-bold mb-8">
-          Price: ₹{property.price} L
-        </p>
-
-        <button className="bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-700 transition mb-16">
-          Book a Visit
-        </button>
-
-        {/* Home Loan EMI Calculator */}
-        <section className="bg-gray-50 py-12">
-          <h2 className="text-3xl font-semibold text-center mb-8">
-            Home Loan EMI Calculator
-          </h2>
-
-          <div className="bg-white p-8 rounded-2xl shadow-md max-w-3xl mx-auto space-y-6">
-            <div className="grid sm:grid-cols-3 gap-4">
-              <div className="flex flex-col">
-                <label className="flex items-center gap-2 text-gray-700 font-medium mb-1">
-                  <Coins size={18} className="text-green-600" /> Principal Amount
-                </label>
-                <input
-                  type="number"
-                  value={principal}
-                  onChange={(e) => setPrincipal(Number(e.target.value))}
-                  className="w-full border rounded px-3 py-2"
-                />
+        {/* Right Side: Agent / Tour */}
+        <div className="space-y-6">
+          {/* Agent Info */}
+          <div className="bg-white p-6 rounded-2xl shadow space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 bg-red-500 text-white flex items-center justify-center rounded-full text-lg font-bold">
+                RK
               </div>
-
-              <div className="flex flex-col">
-                <label className="flex items-center gap-2 text-gray-700 font-medium mb-1">
-                  <Percent size={18} className="text-red-600" /> Interest Rate (% p.a)
-                </label>
-                <input
-                  type="number"
-                  value={rate}
-                  step="0.01"
-                  onChange={(e) => setRate(Number(e.target.value))}
-                  className="w-full border rounded px-3 py-2"
-                />
-              </div>
-
-              <div className="flex flex-col">
-                <label className="flex items-center gap-2 text-gray-700 font-medium mb-1">
-                  <Clock size={18} className="text-blue-600" /> Tenure (Years)
-                </label>
-                <input
-                  type="number"
-                  value={tenure}
-                  onChange={(e) => setTenure(Number(e.target.value))}
-                  className="w-full border rounded px-3 py-2"
-                />
+              <div>
+                <h3 className="font-semibold text-gray-800">Amol kabmle</h3>
+                <p className="text-sm text-gray-500">Certified Agent</p>
               </div>
             </div>
 
-            <div className="bg-gray-100 p-6 rounded-lg text-center space-y-3">
-              <p className="text-lg font-medium">Your Equated Monthly Instalment (EMI) is</p>
-              <h3 className="text-3xl font-bold text-indigo-600">₹{Math.round(emi).toLocaleString()}</h3>
+            <button className="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition flex items-center justify-center gap-2">
+              <Phone size={16} /> Call Agent
+            </button>
 
-              <div className="grid sm:grid-cols-2 gap-4 mt-4">
-                <div className="bg-white p-4 rounded-lg shadow flex flex-col items-center">
-                  <Coins size={20} className="text-green-600 mb-1" />
-                  <p className="text-gray-500 text-sm">Principal Amount</p>
-                  <p className="font-semibold text-lg">₹{principal.toLocaleString()}</p>
-                </div>
-                <div className="bg-white p-4 rounded-lg shadow flex flex-col items-center">
-                  <Percent size={20} className="text-red-600 mb-1" />
-                  <p className="text-gray-500 text-sm">Interest Amount</p>
-                  <p className="font-semibold text-lg">₹{Math.round(interestAmount).toLocaleString()}</p>
-                </div>
-              </div>
+            {/* <button className="w-full border border-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-50 transition flex items-center justify-center gap-2">
+              <Mail size={16} /> Email Agent
+            </button> */}
+          </div>
 
-              <div className="mt-4 text-sm text-gray-500">
-                <p>Total Amount Payable: ₹{Math.round(totalPayable).toLocaleString()}</p>
-                <p className="mt-1">*Indicative interest rates for calculation only.</p>
-              </div>
-
-              <button className="mt-4 bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition">
-                Apply Now
+          {/* Schedule Tour */}
+          <div className="bg-white p-6 rounded-2xl shadow space-y-4">
+            <h3 className="font-semibold text-gray-800">Schedule a Tour</h3>
+            <div className="flex flex-col gap-3">
+              <input
+                type="date"
+                className="border rounded-lg px-3 py-2 w-full text-gray-700"
+              />
+              <input
+                type="time"
+                className="border rounded-lg px-3 py-2 w-full text-gray-700"
+              />
+              <button className="bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition flex items-center justify-center gap-2">
+                <Calendar size={16} /> Schedule Tour
               </button>
             </div>
           </div>
-        </section>
+
+          {/* Property Facts */}
+         <div className="bg-red-600 p-6 rounded-2xl shadow space-y-3 text-white">
+  <h3 className="font-semibold">Property Facts</h3>
+  <p className="flex justify-between">
+    <span>Type:</span> <span>Apartment</span>
+  </p>
+  <p className="flex justify-between">
+    <span>Furnishing:</span> <span>Semi Furnished</span>
+  </p>
+  <p className="flex justify-between">
+    <span>Floor Level:</span> <span>7 of 12</span>
+  </p>
+  <p className="flex justify-between">
+    <span>Availability:</span> <span className="text-green-200 font-medium">Immediate</span>
+  </p>
+</div>
+        </div>
+      </div>
+
+      {/* Similar Properties */}
+      <div className="max-w-7xl mx-auto px-6 py-12">
+        <h2 className="text-2xl font-semibold mb-6">Similar Properties</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {affordableData.slice(0, 3).map((p) => (
+            <div
+              key={p.id}
+              className="bg-white rounded-xl shadow hover:shadow-lg transition"
+            >
+              <img
+                src={p.image}
+                alt={p.title}
+                className="h-48 w-full object-cover rounded-t-xl"
+              />
+              <div className="p-4">
+                <h3 className="font-semibold text-gray-800">{p.title}</h3>
+                <p className="text-sm text-gray-500">{p.location}</p>
+                <p className="text-red-600 font-bold mt-1">₹{p.price} L</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -16,24 +16,47 @@ import { motion, AnimatePresence } from "framer-motion";
 import spaceswalalogo from "../assets/home/spaceswalalogo.png";
 import Sidebar from "./Sidebar";
 
-const HamburgerIcon = ({ size = 28, className = "" }) => {
-  const lineClass = "bg-white group-hover:bg-blue-300";
-  const transitionClass = "transition-colors duration-300";
-
+// ✅ Hamburger icon that adapts color dynamically
+const HamburgerIcon = ({ size = 28, color = "white" }) => {
   return (
     <div
-      className={`flex flex-col items-end justify-center space-y-1 ${className}`}
-      style={{ width: size * 0.7, height: size * 0.55 }}
+      style={{
+        width: size * 0.7,
+        height: size * 0.55,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "flex-end",
+        gap: "4px",
+      }}
     >
       <span
-        className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}
-      ></span>
+        style={{
+          width: "100%",
+          height: "2px",
+          backgroundColor: color,
+          borderRadius: "2px",
+          transition: "background-color 0.3s",
+        }}
+      />
       <span
-        className={`w-1/2 h-0.5 rounded ${lineClass} ${transitionClass}`}
-      ></span>
+        style={{
+          width: "50%",
+          height: "2px",
+          backgroundColor: color,
+          borderRadius: "2px",
+          transition: "background-color 0.3s",
+        }}
+      />
       <span
-        className={`w-full h-0.5 rounded ${lineClass} ${transitionClass}`}
-      ></span>
+        style={{
+          width: "100%",
+          height: "2px",
+          backgroundColor: color,
+          borderRadius: "2px",
+          transition: "background-color 0.3s",
+        }}
+      />
     </div>
   );
 };
@@ -55,9 +78,27 @@ function Navbar() {
     return () => document.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const getCurrentUrl = () => {
-    return window.location.href;
-  };
+  const darkBackgroundPaths = [
+    "/",
+    "/services",
+    "/aboutus",
+    "/properties",
+    "/companyoverview",
+    "/corporategovernance",
+    "/leadershipteam",
+    "/sustainability",
+    "/register",
+    "/primium",
+    "/broker",
+    "/developer",
+  ];
+
+  const isOverDarkHero =
+    !isScrolled && darkBackgroundPaths.includes(location.pathname);
+
+  const iconColor = isOverDarkHero ? "white" : "black"; // ✅ Dynamic icon color
+
+  const getCurrentUrl = () => window.location.href;
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(getCurrentUrl());
@@ -84,12 +125,13 @@ function Navbar() {
     setShowShareMenu(false);
   };
 
+  // ✅ Utility buttons (Search, Share, Menu)
   const UtilityButton = ({
     icon: Icon,
     onClick,
     label,
     sizeClass = "w-10 h-10",
-    iconSize = 20,
+    iconSize = 22,
   }) => (
     <button
       className={`flex items-center justify-center ${sizeClass} rounded-full transition-all duration-300 group hover:scale-110`}
@@ -98,20 +140,19 @@ function Navbar() {
     >
       <Icon
         size={iconSize}
-        className="text-white group-hover:text-blue-300 transition-colors duration-300"
+        className={`transition-colors duration-300`}
+        color={iconColor}
       />
     </button>
   );
 
+  // ✅ Navbar menu items (Home, About, etc.)
   const MenuItem = ({ to, icon: Icon, label }) => {
-    const darkBackgroundPaths = ["/", "/services", "/aboutus"];
-    const isOverDarkHero =
-      !isScrolled && darkBackgroundPaths.includes(location.pathname);
     const baseTextColor = isOverDarkHero ? "text-white" : "text-gray-900";
     const hoverTextColor = isOverDarkHero
       ? "hover:text-blue-300"
       : "hover:text-blue-600";
-    const iconColor = isOverDarkHero
+    const iconColorClass = isOverDarkHero
       ? "text-white group-hover:text-blue-300"
       : "text-gray-700 group-hover:text-blue-600";
     const underlineColor = isOverDarkHero
@@ -121,17 +162,11 @@ function Navbar() {
     return (
       <button
         onClick={() => navigate(to)}
-        className={`relative flex items-center gap-2 px-3 py-1 font-medium text-base xl:text-lg transition-all duration-300 group font-inter 
-          ${baseTextColor} ${hoverTextColor}`}
+        className={`relative flex items-center gap-2 px-3 py-1 font-medium text-base xl:text-lg transition-all duration-300 group font-inter ${baseTextColor} ${hoverTextColor}`}
       >
-        <Icon
-          size={18}
-          className={`transition-colors duration-300 ${iconColor}`}
-        />
+        <Icon size={18} className={`transition-colors duration-300 ${iconColorClass}`} />
         <span
-          className={`after:content-[''] after:absolute after:left-0 after:-bottom-1 
-            after:w-0 after:h-[2px] ${underlineColor}
-            after:transition-all after:duration-300 group-hover:after:w-full`}
+          className={`after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] ${underlineColor} after:transition-all after:duration-300 group-hover:after:w-full`}
         >
           {label}
         </span>
@@ -142,8 +177,7 @@ function Navbar() {
   return (
     <>
       <nav
-        className={`flex items-center justify-between px-6 sm:px-10 h-20 fixed top-0 w-full z-50 transition-all duration-500 ease-in-out font-inter
-        ${
+        className={`flex items-center justify-between px-6 sm:px-10 h-20 fixed top-0 w-full z-50 transition-all duration-500 ease-in-out font-inter ${
           isScrolled
             ? "bg-white/30 backdrop-blur-lg border-b border-gray-200 shadow-xl"
             : "bg-transparent"
@@ -154,11 +188,7 @@ function Navbar() {
           className="flex items-center space-x-2 transition-transform duration-300 hover:scale-[1.05] cursor-pointer"
           onClick={() => navigate("/")}
         >
-          <img
-            src={spaceswalalogo}
-            alt="SpacesWala Logo"
-            className="h-20 sm:h-25"
-          />
+          <img src={spaceswalalogo} alt="SpacesWala Logo" className="h-20 sm:h-25" />
         </div>
 
         {/* Desktop Menu */}
@@ -180,13 +210,8 @@ function Navbar() {
         <div className="flex items-center space-x-3 relative">
           {/* Share Button */}
           <div className="relative flex items-center">
-            <UtilityButton
-              icon={Share2}
-              onClick={handleShareClick}
-              label="Share Page"
-            />
+            <UtilityButton icon={Share2} onClick={handleShareClick} label="Share Page" />
 
-            {/* Right-to-Left Slide-in Share Menu */}
             <AnimatePresence>
               {showShareMenu && (
                 <motion.div
@@ -196,102 +221,70 @@ function Navbar() {
                   transition={{ duration: 0.35, ease: "easeOut" }}
                   className="absolute right-12 top-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl px-3 py-2 flex space-x-3 shadow-lg z-50"
                 >
-                  <button
+                  <Linkedin
+                    size={20}
+                    className="cursor-pointer hover:scale-110 transition-transform"
+                    color={iconColor}
                     onClick={() => shareOnSocialMedia("linkedin")}
-                    className="transition-transform duration-200 hover:scale-110"
-                    title="Share on LinkedIn"
-                  >
-                    <Linkedin
-                      size={20}
-                      className="text-white hover:text-blue-400 cursor-pointer transition-colors"
-                    />
-                  </button>
-                  <button
+                  />
+                  <Facebook
+                    size={20}
+                    className="cursor-pointer hover:scale-110 transition-transform"
+                    color={iconColor}
                     onClick={() => shareOnSocialMedia("facebook")}
-                    className="transition-transform duration-200 hover:scale-110"
-                    title="Share on Facebook"
-                  >
-                    <Facebook
-                      size={20}
-                      className="text-white hover:text-blue-400 cursor-pointer transition-colors"
-                    />
-                  </button>
-                  <button
+                  />
+                  <FaWhatsapp
+                    size={20}
+                    className="cursor-pointer hover:scale-110 transition-transform"
+                    color={iconColor}
                     onClick={() => shareOnSocialMedia("whatsapp")}
-                    className="transition-transform duration-200 hover:scale-110"
-                    title="Share on WhatsApp"
-                  >
-                    <FaWhatsapp
-                      size={20}
-                      className="text-white hover:text-green-400 cursor-pointer transition-colors"
-                    />
-                  </button>
-                  <button
+                  />
+                  <Copy
+                    size={20}
+                    className="cursor-pointer hover:scale-110 transition-transform"
+                    color={iconColor}
                     onClick={handleCopyLink}
-                    className="transition-transform duration-200 hover:scale-110"
-                    title="Copy Link"
-                  >
-                    <Copy
-                      size={20}
-                      className="text-white hover:text-blue-400 cursor-pointer transition-colors"
-                    />
-                  </button>
+                  />
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          <UtilityButton
-            icon={Search}
-            onClick={handleSearchClick}
-            label="Search"
-          />
+          {/* Search Button */}
+          <UtilityButton icon={Search} onClick={handleSearchClick} label="Search" />
 
           {/* Sidebar Toggle */}
-          <UtilityButton
-            icon={() => <HamburgerIcon size={28} className="lg:hidden" />}
+          <button
             onClick={toggleSidebar}
-            label="Open Menu"
-            sizeClass="w-12 h-12 lg:hidden"
-            iconSize={28}
-          />
-          <UtilityButton
-            icon={() => <HamburgerIcon size={24} />}
+            className="lg:hidden flex items-center justify-center w-12 h-12"
+            title="Open Menu"
+          >
+            <HamburgerIcon size={28} color={iconColor} />
+          </button>
+          <button
             onClick={toggleSidebar}
-            label="Open Menu"
-            sizeClass="w-10 h-10 hidden lg:flex"
-            iconSize={24}
-          />
+            className="hidden lg:flex items-center justify-center w-10 h-10"
+            title="Open Menu"
+          >
+            <HamburgerIcon size={24} color={iconColor} />
+          </button>
         </div>
       </nav>
 
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
-      {/* FIXED: Replace styled-jsx with regular CSS-in-JS */}
-      <style>
-        {`
-          @keyframes border-spin {
-            0% {
-              clip-path: inset(0 100% 0 0);
-            }
-            25% {
-              clip-path: inset(0 0 100% 0);
-            }
-            50% {
-              clip-path: inset(100% 0 0 0);
-            }
-            75% {
-              clip-path: inset(0 0 0 100%);
-            }
-            100% {
-              clip-path: inset(0 100% 0 0);
-            }
-          }
-          .animate-border-spin {
-            animation: border-spin 3s linear infinite;
-          }
-        `}
-      </style>
+      <style>{`
+        @keyframes border-spin {
+          0% { clip-path: inset(0 100% 0 0); }
+          25% { clip-path: inset(0 0 100% 0); }
+          50% { clip-path: inset(100% 0 0 0); }
+          75% { clip-path: inset(0 0 0 100%); }
+          100% { clip-path: inset(0 100% 0 0); }
+        }
+        .animate-border-spin {
+          animation: border-spin 3s linear infinite;
+        }
+      `}</style>
     </>
   );
 }

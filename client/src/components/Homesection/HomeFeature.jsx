@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 
+// Property data
 const allProperties = [
   {
     id: 1,
@@ -44,79 +45,145 @@ const allProperties = [
   },
 ];
 
-const CompactPropertyShowcase = () => {
+const CoverflowPropertyShowcase = () => {
   const [index, setIndex] = useState(0);
+  const total = allProperties.length;
 
+  // Auto-scroll
   useEffect(() => {
     const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % allProperties.length);
-    }, 6000);
+      setIndex((prev) => (prev + 1) % total);
+    }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [total]);
 
-  const nextSlide = () => setIndex((prev) => (prev + 1) % allProperties.length);
+  const nextSlide = () => setIndex((prev) => (prev + 1) % total);
   const prevSlide = () =>
-    setIndex((prev) => (prev === 0 ? allProperties.length - 1 : prev - 1));
+    setIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
+
+  const getCardStyle = (i) => {
+    const distance = i - index;
+    let scale = 0.85;
+    let rotate = 0;
+    let translateZ = -150;
+    let translateX = 0;
+    let opacity = 0;
+    let zIndex = 0;
+
+    if (distance === 0) {
+      scale = 1;
+      translateZ = 0;
+      opacity = 1;
+      zIndex = 10;
+    } else if (distance === -1) {
+      rotate = 15;
+      translateX = -40;
+      zIndex = 5;
+      opacity = 1;
+    } else if (distance === 1) {
+      rotate = -15;
+      translateX = 40;
+      zIndex = 5;
+      opacity = 1;
+    } else if (distance < -1) {
+      translateX = -50;
+      opacity = 0;
+    } else if (distance > 1) {
+      translateX = 50;
+      opacity = 0;
+    }
+
+    return {
+      transform: `translateX(${translateX}%) rotateY(${rotate}deg) translateZ(${translateZ}px) scale(${scale})`,
+      opacity,
+      zIndex,
+      transition: "transform 700ms ease, opacity 700ms ease",
+    };
+  };
 
   return (
-    <section className="w-full max-w-7xl mx-auto flex justify-center items-center px-6 py-10 bg-gray-50 relative">
-      <button
-        onClick={prevSlide}
-        className="bg-white border border-gray-300 hover:bg-amber-100 text-gray-800 h-12 w-12 flex items-center justify-center shadow-md transition z-20 mr-4 rounded-md"
+    <section className="w-full max-w-7xl mx-auto p-4 md:p-10 bg-gray-50 overflow-hidden font-sans">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-gray-900 mb-10 text-center">
+        Property Showcase
+      </h2>
+
+      {/* Perspective Container */}
+      <div
+        className="relative w-full h-[400px] sm:h-[500px] md:h-[600px] flex justify-center items-center"
+        style={{ perspective: "1000px" }}
       >
-        <ChevronLeft className="w-6 h-6" />
-      </button>
+        {allProperties.map((property, i) => {
+          const isActive = i === index;
+          const style = getCardStyle(i);
 
-      <div className="relative w-full h-[600px] overflow-hidden shadow-xl bg-black border border-gray-300 rounded-md">
-        {allProperties.map((property, i) => (
-          <div
-            key={property.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              i === index ? "opacity-100 z-10" : "opacity-0 z-0"
-            }`}
-          >
-            <img
-              src={property.image}
-              alt={property.title}
-              className="w-full h-full object-cover brightness-[0.85]"
-            />
-
-            <div className="absolute bottom-5 right-5 bg-white/95 border border-gray-400 p-5 max-w-md rounded-md shadow-lg">
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                {property.title}
-              </h3>
-              <div className="flex items-center text-gray-600 mb-2 text-base">
-                <MapPin className="w-5 h-5 text-amber-500 mr-2" />
-                {property.location}
-              </div>
-              <p className="text-gray-700 italic text-base leading-relaxed">
-                “{property.quote}”
-              </p>
-            </div>
-          </div>
-        ))}
-
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
-          {allProperties.map((_, i) => (
-            <button
-              key={i}
+          return (
+            <div
+              key={property.id}
+              className="absolute w-3/4 sm:w-2/3 md:w-1/2 h-full rounded-xl overflow-hidden shadow-2xl bg-white cursor-pointer"
+              style={style}
               onClick={() => setIndex(i)}
-              className={`w-3 h-3 rounded-full transition-all ${
-                index === i ? "bg-amber-500 w-5" : "bg-white/70"
-              }`}
-            />
-          ))}
-        </div>
+            >
+              <img
+                src={property.image}
+                alt={property.title}
+                className="w-full h-full object-cover brightness-[0.85] transition-all duration-500"
+              />
+
+              {/* Info Block */}
+              <div
+                className={`absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-white/90 to-transparent text-gray-900 transition-opacity duration-500 ${
+                  isActive ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <h3 className="text-xl sm:text-2xl font-semibold mb-1">
+                  {property.title}
+                </h3>
+                <div className="flex items-center text-gray-600 text-sm sm:text-base mb-2 font-medium">
+                  <MapPin className="w-4 h-4 mr-2" />
+                  {property.location}
+                </div>
+                <p className="text-gray-700 italic text-sm line-clamp-2 font-normal">
+                  “{property.quote}”
+                </p>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
-      <button
-        onClick={nextSlide}
-        className="bg-white border border-gray-300 hover:bg-amber-100 text-gray-800 h-12 w-12 flex items-center justify-center shadow-md transition z-20 ml-4 rounded-md"
-      >
-        <ChevronRight className="w-6 h-6" />
-      </button>
+      {/* Navigation Controls */}
+      <div className="flex justify-center gap-4 mt-10">
+        <button
+          onClick={prevSlide}
+          className="p-3 bg-gray-200/50 text-gray-800 rounded-full hover:bg-gray-300 transition backdrop-blur-sm"
+          aria-label="Previous property"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button
+          onClick={nextSlide}
+          className="p-3 bg-gray-200/50 text-gray-800 rounded-full hover:bg-gray-300 transition backdrop-blur-sm"
+          aria-label="Next property"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
+      </div>
+
+      {/* Dots Navigation */}
+      <div className="mt-6 flex justify-center gap-2">
+        {allProperties.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setIndex(i)}
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${
+              index === i ? "bg-blue-500 w-4" : "bg-gray-300 hover:bg-gray-400"
+            }`}
+            aria-label={`Go to slide ${i + 1}`}
+          />
+        ))}
+      </div>
     </section>
   );
 };
 
-export default CompactPropertyShowcase;
+export default CoverflowPropertyShowcase;

@@ -64,7 +64,7 @@ export default function Developer() {
   };
 
   return (
-    <div className="bg-white text-gray-900 font-sans">
+    <div className="bg-white text-gray-900 font-sans tracking-wide leading-relaxed">
       {/* Hero Section */}
       <section
         className="relative h-[65vh] bg-cover bg-center flex items-center justify-center"
@@ -72,13 +72,13 @@ export default function Developer() {
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/0"></div>
         <div className="relative z-10 text-center px-6">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 drop-shadow-lg">
+          <h1 className="text-4xl md:text-5xl font-light text-white mb-4 drop-shadow-lg tracking-wide">
             Showcase Your Properties. Reach Genuine Buyers.
           </h1>
-          <p className="text-gray-200 text-lg max-w-2xl mx-auto mb-6">
+          <p className="text-gray-200 text-lg font-light max-w-2xl mx-auto mb-6 leading-relaxed">
             Partner with Spaceswala to present your real estate projects with stunning visual appeal.
           </p>
-          <button className="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">
+          <button className="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition tracking-wide">
             Get Started Today
           </button>
         </div>
@@ -87,7 +87,7 @@ export default function Developer() {
       {/* Hero Buttons to switch tabs */}
       <div className="max-w-6xl mx-auto text-center py-12 flex justify-center gap-4">
         <button
-          className={`px-6 py-2 rounded-lg font-semibold transition ${
+          className={`px-6 py-2 rounded-lg font-light transition tracking-wide ${
             activeTab === "content" ? "bg-indigo-600 text-white" : "bg-gray-200 text-gray-700"
           }`}
           onClick={() => setActiveTab("content")}
@@ -95,7 +95,7 @@ export default function Developer() {
           Content Products
         </button>
         <button
-          className={`px-6 py-2 rounded-lg font-semibold transition ${
+          className={`px-6 py-2 rounded-lg font-light transition tracking-wide ${
             activeTab === "developer" ? "bg-indigo-600 text-white" : "bg-gray-200 text-gray-700"
           }`}
           onClick={() => setActiveTab("developer")}
@@ -103,37 +103,6 @@ export default function Developer() {
           Developer Plans
         </button>
       </div>
-
-      {/* Featured Properties Slider */}
-      {/* <section className="px-6 md:px-12 py-16 bg-gray-50">
-        <div className="max-w-6xl mx-auto text-center mb-12">
-          <h2 className="text-4xl font-bold text-gray-900 mb-3">Featured Properties</h2>
-          <p className="text-gray-600">
-            Explore our curated collection of top-tier real estate properties, handpicked for premium visibility.
-          </p>
-        </div>
-
-        <div className="max-w-4xl mx-auto">
-          <Slider {...sliderSettings}>
-            {creativeProperties.map((property, idx) => (
-              <div key={idx} className="relative rounded-2xl overflow-hidden shadow-lg">
-                <img
-                  src={property.img}
-                  alt={property.title}
-                  className="w-full h-[350px] object-cover"
-                />
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-white">
-                  <h3 className="text-2xl font-bold">{property.title}</h3>
-                  <p className="text-sm mt-1">{property.location}</p>
-                  <button className="mt-4 bg-indigo-600 px-5 py-2 rounded-lg font-medium hover:bg-indigo-700 transition">
-                    View Details
-                  </button>
-                </div>
-              </div>
-            ))}
-          </Slider>
-        </div>
-      </section> */}
 
       {/* Tabbed Section */}
       <section>

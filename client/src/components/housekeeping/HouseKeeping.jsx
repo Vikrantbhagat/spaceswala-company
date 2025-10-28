@@ -1,46 +1,48 @@
-// src/components/HouseKeeping.jsx
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { X, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import React from "react";
+import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import housekeepingData from "./HouseKeepingData";
+import HousekeepingPlans from "./HousekeepingPlans";
 
 const HouseKeeping = () => {
-  const [selectedService, setSelectedService] = useState(null);
+  const navigate = useNavigate();
+
+  const handleCardClick = (id) => {
+    navigate(`/housekeeping/${id}`);
+  };
 
   return (
     <div className="mt-20">
-      {/* Hero Section */}
-         <section
-  className="relative h-[70vh] flex items-center justify-center bg-cover bg-center"
-  style={{
-    backgroundImage:
-      "url('https://i.pinimg.com/1200x/40/4e/a9/404ea942258441ef89d52ed5e4923c68.jpg')",
-  }}
->
-  {/* Overlay with gradient tint */}
-  <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-blue-900/30 to-black/70"></div>
+      {/* 🏠 Hero Section */}
+      <section
+        className="relative h-[70vh] flex items-center justify-center bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "url('https://i.pinimg.com/1200x/40/4e/a9/404ea942258441ef89d52ed5e4923c68.jpg')",
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-blue-900/30 to-black/70"></div>
 
-  {/* Hero Content */}
-  <div className="relative z-10 max-w-3xl text-white text-center space-y-5 px-6 font-inter">
-    <h1 className="text-2xl sm:text-3xl font-extralight text-gray-1500">
-      Spaceswala <span className="text-[#3BAFDA]">Housekeeping</span> Services
-    </h1>
+        <motion.div
+          className="relative z-10 max-w-3xl text-center space-y-6 px-6"
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <h1 className="text-5xl sm:text-6xl font-extralight text-white">
+            Spaceswala <span className="text-[#3BAFDA]">Housekeeping</span> Services
+          </h1>
+          <p className="text-xl sm:text-2xl font-light leading-relaxed text-gray-200">
+            Premium cleaning and property care — because your space deserves nothing less than perfection.
+          </p>
+        </motion.div>
+      </section>
 
-    <p className="text-lg md:text-xl font-normal leading-relaxed text-gray-100">
-      Premium cleaning and property care — because your space deserves
-      nothing less than perfection.
-    </p>
-  </div>
-</section>
-
-
-
-      {/* Services Grid */}
+      {/* 🧹 Services Grid */}
       <section id="packages" className="py-16 px-6 max-w-7xl mx-auto">
         <h2 className="text-3xl font-semibold text-center mb-10 text-blue-800">
           Our Housekeeping Packages
-        </h2><br></br>
+        </h2>
 
         <div className="grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-8">
           {housekeepingData.map((service) => (
@@ -48,7 +50,7 @@ const HouseKeeping = () => {
               key={service.id}
               whileHover={{ scale: 1.05 }}
               className="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transition-all cursor-pointer"
-              onClick={() => setSelectedService(service)}
+              onClick={() => handleCardClick(service.id)}
             >
               <img
                 src={service.image}
@@ -68,13 +70,16 @@ const HouseKeeping = () => {
         </div>
       </section>
 
-      {/* WHY CHOOSE US Section */}
+      {/* ✅ Include Housekeeping Plans Section */}
+      <HousekeepingPlans />
+
+      {/* ⭐ WHY CHOOSE US Section */}
       <section className="bg-pink-50 py-20">
         <div className="max-w-6xl mx-auto text-center px-6">
           <p className="text-blue-500 font-semibold uppercase tracking-wide mb-2">
             Why Choose Us
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-12">
+          <h2 className="text-lg md:text-2xl font-light text-gray-800 mb-12 font-['Outfit'] tracking-wide">
             Spaceswala provides premium housekeeping and residential cleaning
             services for your comfort and peace of mind.
           </h2>
@@ -111,121 +116,10 @@ const HouseKeeping = () => {
               </div>
             ))}
           </div>
-
-          <Link
-            to="/services"
-            className="inline-block bg-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-white-600 transition-all shadow-md"
-          >
-            View Our Services
-          </Link>
         </div>
       </section>
 
-      {/* Modal */}
-      <AnimatePresence>
-        {selectedService && (
-          <motion.div
-            className="fixed inset-0 bg-black/70 flex justify-center items-center z-50"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <motion.div
-              className="bg-white rounded-2xl shadow-2xl w-[90%] md:w-[80%] lg:w-[70%] h-[80vh] flex overflow-hidden relative"
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.9 }}
-            >
-              {/* Close Button */}
-              <button
-                onClick={() => setSelectedService(null)}
-                className="absolute top-3 right-3 bg-gray-200 p-2 rounded-full hover:bg-gray-300"
-              >
-                <X size={20} />
-              </button>
-
-              {/* Left Sidebar - Related */}
-              <div className="hidden md:flex flex-col w-1/4 bg-gray-100 p-4 overflow-y-auto">
-                <h3 className="text-lg font-semibold mb-4 text-gray-800">
-                  Related Services
-                </h3>
-                {housekeepingData
-                  .filter((s) => s.id !== selectedService.id)
-                  .map((related) => (
-                    <div
-                      key={related.id}
-                      onClick={() => setSelectedService(related)}
-                      className="cursor-pointer mb-4 group"
-                    >
-                      <img
-                        src={related.image}
-                        alt={related.title}
-                        className="h-24 w-full object-cover rounded-lg group-hover:opacity-80 transition"
-                      />
-                      <p className="text-sm mt-2 font-medium text-gray-700 group-hover:text-yellow-600">
-                        {related.title}
-                      </p>
-                    </div>
-                  ))}
-              </div>
-
-              {/* Right Content */}
-              <div className="flex-1 p-6 overflow-y-auto">
-                <img
-                  src={selectedService.image}
-                  alt={selectedService.title}
-                  className="w-full h-60 object-cover rounded-lg mb-6"
-                />
-                <h2 className="text-2xl font-bold mb-3 text-gray-800">
-                  {selectedService.title}
-                </h2>
-                <p className="text-gray-700 mb-4">{selectedService.description}</p>
-
-                <p className="text-yellow-600 font-semibold mb-3">
-                  ₹{selectedService.price} • {selectedService.duration}
-                </p>
-
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2 text-gray-800">
-                      Features
-                    </h3>
-                    <ul className="list-disc list-inside text-gray-700 text-sm">
-                      {selectedService.features.map((f, i) => (
-                        <li key={i}>{f}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2 text-gray-800">
-                      Benefits
-                    </h3>
-                    <ul className="list-disc list-inside text-gray-700 text-sm">
-                      {selectedService.benefits.map((b, i) => (
-                        <li key={i}>{b}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="mt-5">
-                  <h3 className="text-lg font-semibold mb-2 text-gray-800">
-                    How It Works
-                  </h3>
-                  <ol className="list-decimal list-inside text-gray-700 text-sm">
-                    {selectedService.howItWorks.map((step, i) => (
-                      <li key={i}>{step}</li>
-                    ))}
-                  </ol>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* ✅ FAQ Section */}
+      {/* 💬 FAQ Section */}
       <section className="py-20 bg-white border-t">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 px-6 items-center">
           <div>
@@ -255,11 +149,17 @@ const HouseKeeping = () => {
                   a: "Our focus on satisfaction, transparent pricing, and professional quality makes us stand out.",
                 },
               ].map((item, index) => (
-                <details key={index} className="border-b border-gray-200 pb-4 group">
+                <details
+                  key={index}
+                  className="border-b border-gray-200 pb-4 group"
+                >
                   <summary className="flex justify-between items-center text-lg font-medium text-gray-800 cursor-pointer">
                     {item.q}
-                    <span className="text-yellow-500 group-open:rotate-45 transition-transform duration-200">
+                    <span className="text-yellow-500 text-xl font-bold transition-all duration-200 group-open:hidden">
                       +
+                    </span>
+                    <span className="text-yellow-500 text-xl font-bold transition-all duration-200 hidden group-open:inline">
+                      –
                     </span>
                   </summary>
                   <p className="mt-2 text-gray-600 text-sm leading-relaxed">
@@ -268,100 +168,15 @@ const HouseKeeping = () => {
                 </details>
               ))}
             </div>
-
-            {/* <a
-              href="/faq"
-              className="inline-block mt-8 border border-yellow-500 text-yellow-600 px-6 py-2 rounded-full font-semibold hover:bg-yellow-500 hover:text-white transition-all"
-            >
-              ALL FAQS
-            </a> */}
           </div>
 
-          {/* Right Side - Image */}
           <div className="flex justify-center">
             <img
-              src="https://i.pinimg.com/1200x/63/55/d1/6355d191c4dee728a8e3f8bfa0445a78.jpg"
+              src="https://i.pinimg.com/736x/86/50/58/865058f402bca433833084105d020f8d.jpg"
               alt="Housekeeping help"
               className="rounded-2xl shadow-xl w-full max-w-lg h-[450px] object-cover"
             />
           </div>
-        </div>
-      </section>
-
-      {/* ✅ Testimonials Carousel */}
-      <section className="bg-pink-50 py-20">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <p className="text-blue-500 font-semibold uppercase tracking-wide mb-3">
-            Customer Testimonials
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-12">
-            What Our Clients Say
-          </h2>
-
-          <div className="relative overflow-hidden">
-            <div className="flex animate-scroll gap-8">
-              {[
-                {
-                  name: "Aarav Mehta",
-                  location: "Mumbai, IN",
-                  review:
-                    "Spaceswala transformed my flat! The team was punctual, professional, and left everything spotless.",
-                },
-                {
-                  name: "Priya Sharma",
-                  location: "Pune, IN",
-                  review:
-                    "Fantastic service! The staff was polite and efficient. My kitchen and bathrooms have never been cleaner.",
-                },
-                {
-                  name: "Rahul Nair",
-                  location: "Bangalore, IN",
-                  review:
-                    "Very happy with their professional cleaning team. The results exceeded my expectations!",
-                },
-                {
-                  name: "Sneha Kapoor",
-                  location: "Delhi, IN",
-                  review:
-                    "Excellent housekeeping! They use eco-friendly products and deliver a five-star experience every time.",
-                },
-                {
-                  name: "Rohan Patel",
-                  location: "Ahmedabad, IN",
-                  review:
-                    "I've tried many services before, but Spaceswala stands out for its attention to detail.",
-                },
-              ].map((t, i) => (
-                <div
-                  key={i}
-                  className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all w-[300px] flex-shrink-0"
-                >
-                  <h3 className="text-lg font-semibold text-gray-900 mb-1">{t.name}</h3>
-                  <p className="text-sm text-gray-500 mb-3">{t.location}</p>
-                  <div className="flex justify-center mb-3 text-blue-500">
-                    {"★★★★★".split("").map((s, index) => (
-                      <span key={index}>{s}</span>
-                    ))}
-                  </div>
-                  <p className="text-gray-600 text-sm leading-relaxed">{t.review}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <style>
-            {`
-              @keyframes scroll {
-                0% { transform: translateX(0); }
-                100% { transform: translateX(-50%); }
-              }
-              .animate-scroll {
-                display: flex;
-                width: max-content;
-                animation: scroll 25s linear infinite;
-              }
-            `}
-          </style>
         </div>
       </section>
     </div>

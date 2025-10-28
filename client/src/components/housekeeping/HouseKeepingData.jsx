@@ -32,16 +32,6 @@ const housekeepingData = [
       "Full cleaning as per your checklist.",
       "Final inspection and feedback collection.",
     ],
-    faqs: [
-      {
-        q: "How often should I schedule home cleaning?",
-        a: "Weekly or bi-weekly cleaning is ideal for maintaining hygiene.",
-      },
-      {
-        q: "Do I need to stay home during cleaning?",
-        a: "Not necessary, but preferred for feedback during first service.",
-      },
-    ],
   },
   {
     id: 2,
@@ -76,21 +66,11 @@ const housekeepingData = [
       "Polish and disinfect as per surface type.",
       "Final rinse and dry.",
     ],
-    faqs: [
-      {
-        q: "Can you clean marble and wooden floors?",
-        a: "Yes, we handle marble, granite, and hardwood with appropriate methods.",
-      },
-      {
-        q: "Will polishing damage the floor?",
-        a: "No, we use pH-balanced polishers safe for all surfaces.",
-      },
-    ],
   },
   {
     id: 3,
     title: "Office Cleaning",
-    image: "https://images.unsplash.com/photo-1588702547923-7093a6c3ba33?auto=format&fit=crop&w=1200&q=80",
+    image: "https://i.pinimg.com/736x/46/50/c7/4650c795e4c0e73b8c72f7c154a448b8.jpg",
     description:
       "Professional cleaning for corporate spaces ensuring a spotless and germ-free environment.",
     price: 3999,
@@ -119,16 +99,6 @@ const housekeepingData = [
       "Cleaning team performs scheduled service.",
       "Complete sanitization of work zones.",
       "Final check with admin or client representative.",
-    ],
-    faqs: [
-      {
-        q: "Do you clean after working hours?",
-        a: "Yes, we provide cleaning during non-working hours or weekends.",
-      },
-      {
-        q: "Are products safe for office equipment?",
-        a: "Yes, we use anti-static, non-corrosive cleaning agents.",
-      },
     ],
   },
   {
@@ -164,20 +134,6 @@ const housekeepingData = [
       "Shampoo and scrub the upholstery.",
       "Steam clean and let dry for 3-4 hours.",
     ],
-    faqs: [
-      {
-        q: "How often should I get my sofa shampooed?",
-        a: "We suggest getting sofa shampooing done twice a year.",
-      },
-      {
-        q: "How long does it take for the sofa to dry?",
-        a: "Usually 3-4 hours depending on the fabric type.",
-      },
-      {
-        q: "Can all stains be removed?",
-        a: "No 100% guarantee — some deep stains may remain faintly visible.",
-      },
-    ],
   },
   {
     id: 5,
@@ -211,16 +167,6 @@ const housekeepingData = [
       "Deep clean using vacuum and shampoo.",
       "Steam sanitize and dry.",
       "Final quality check.",
-    ],
-    faqs: [
-      {
-        q: "Will cleaning cause carpet shrinkage?",
-        a: "No, our low-moisture method prevents shrinkage.",
-      },
-      {
-        q: "Do you remove pet stains?",
-        a: "Yes, special treatment used for pet urine and odor.",
-      },
     ],
   },
   {
@@ -256,17 +202,9 @@ const housekeepingData = [
       "Rinse, disinfect, and polish.",
       "Perform final hygiene check.",
     ],
-    faqs: [
-      {
-        q: "Do you remove hard water stains?",
-        a: "Yes, special descaling agents are used to treat hard water marks.",
-      },
-      {
-        q: "How often should I book bathroom cleaning?",
-        a: "Once every 30–45 days is ideal for hygiene maintenance.",
-      },
-    ],
   },
 ];
+
+
 
 export default housekeepingData;

@@ -123,14 +123,17 @@ const TrustIndicatorsSection = () => {
 
   const scroll = (direction) => {
     if (scrollRef.current) {
-      scrollRef.current.scrollLeft += direction === "left" ? -scrollAmount : scrollAmount;
+      scrollRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
     }
   };
 
   return (
-    <section className="py-12 bg-gray-100 font-sans relative">
+    <section className="py-12 bg-gray-50 font-sans relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
+        <h2 className="text-3xl font-semibold text-gray-900 text-center mb-10 tracking-tight">
           Trusted by Thousands of Property Owners
         </h2>
 
@@ -139,22 +142,22 @@ const TrustIndicatorsSection = () => {
           {/* Left Button */}
           <button
             onClick={() => scroll("left")}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-2 bg-white rounded-full shadow-md hover:bg-gray-50 transition"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-2 bg-white rounded-full shadow-md hover:bg-gray-100 active:scale-95 transition"
           >
             ◀
           </button>
 
           <div
             ref={scrollRef}
-            className="flex overflow-x-auto scrollbar-hide space-x-8 py-4 px-8"
+            className="flex overflow-x-auto scrollbar-hide space-x-8 py-4 px-10 snap-x snap-mandatory"
           >
             {trustLogos.map((logo, index) => (
               <div
                 key={index}
-                className="flex-shrink-0 flex flex-col items-center bg-white p-4 rounded-2xl shadow-md min-w-[150px]"
+                className="flex-shrink-0 flex flex-col items-center bg-white p-6 rounded-2xl shadow hover:shadow-lg transition-shadow duration-300 snap-center min-w-[150px]"
               >
                 {logo.icon}
-                <p className="mt-2 text-sm font-medium text-gray-700 text-center">
+                <p className="mt-3 text-sm font-semibold text-gray-800 text-center">
                   {logo.name}
                 </p>
               </div>
@@ -164,7 +167,7 @@ const TrustIndicatorsSection = () => {
           {/* Right Button */}
           <button
             onClick={() => scroll("right")}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-2 bg-white rounded-full shadow-md hover:bg-gray-50 transition"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-2 bg-white rounded-full shadow-md hover:bg-gray-100 active:scale-95 transition"
           >
             ▶
           </button>

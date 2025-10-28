@@ -232,7 +232,6 @@ import {
   Building2,
 } from "lucide-react";
 
-// Assuming these image imports are correct in your environment
 import Image1 from "../../assets/servicess/Image_4.avif";
 import Image2 from "../../assets/servicess/Image_5.avif";
 import Image3 from "../../assets/servicess/Image_6.avif";
@@ -329,7 +328,6 @@ export default function DevelopersSlider() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Reset current index if it goes out of range after slides count changes
   useEffect(() => {
     const maxIndex = Math.max(0, developers.length - slides);
     if (current > maxIndex) setCurrent(maxIndex);
@@ -344,68 +342,53 @@ export default function DevelopersSlider() {
 
   return (
     <div className="px-4 sm:px-8 py-10 sm:py-16 w-full bg-gray-50/50 font-inter">
-      {" "}
-      {/* Added font-inter */}
+      {/* Header */}
       <div className="max-w-7xl mx-auto">
-        {/* Header Section */}
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-blue-800 tracking-tight relative pb-2 inline-block font-inter">
-          {" "}
-          {/* Added font-inter */}
+        <h2 className="text-3xl sm:text-4xl font-medium text-blue-800 tracking-wide leading-relaxed relative pb-2 inline-block">
           Featured Developers
-          {/* Accent Underline */}
           <span className="block h-1 w-1/3 bg-teal-400 absolute bottom-0 left-0 rounded-full"></span>
         </h2>
-        <p className="text-gray-600 text-lg mt-1 mb-10 font-inter">
-          {" "}
-          {/* Added font-inter */}
+        <p className="text-gray-600 text-lg mt-2 mb-10 tracking-wide leading-relaxed">
           Trusted builders shaping the future of real estate.
         </p>
 
-        {/* Slider Container */}
+        {/* Slider */}
         <div className="relative">
-          {/* Slider Arrows (Desktop Only) */}
+          {/* Arrows */}
           <button
             onClick={goPrev}
             disabled={current === 0}
-            className="absolute -left-5 top-1/2 -translate-y-1/2 z-20 bg-white border border-blue-100 rounded-full shadow-lg p-3 transition hover:bg-blue-700 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed hidden lg:block text-blue-700 font-inter" /* Added font-inter */
-            aria-label="Previous developer"
+            className="absolute -left-5 top-1/2 -translate-y-1/2 z-20 bg-white border border-blue-100 rounded-full shadow-lg p-3 transition hover:bg-blue-700 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed hidden lg:block text-blue-700"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
+
           <button
             onClick={goNext}
             disabled={current >= maxIndex}
-            className="absolute -right-5 top-1/2 -translate-y-1/2 z-20 bg-white border border-blue-100 rounded-full shadow-lg p-3 transition hover:bg-blue-700 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed hidden lg:block text-blue-700 font-inter" /* Added font-inter */
-            aria-label="Next developer"
+            className="absolute -right-5 top-1/2 -translate-y-1/2 z-20 bg-white border border-blue-100 rounded-full shadow-lg p-3 transition hover:bg-blue-700 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed hidden lg:block text-blue-700"
           >
             <ChevronRight className="w-6 h-6" />
           </button>
 
-          {/* Developers Card Container */}
+          {/* Developer Cards */}
           <div className="flex gap-4 sm:gap-6 overflow-x-auto lg:overflow-x-hidden scrollbar-hide">
             {visibleDevelopers.map((dev, i) => (
               <div
                 key={current + i}
-                className="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 border border-gray-100 rounded-xl shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 bg-white cursor-pointer font-inter" /* Added font-inter */
+                className="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 border border-gray-100 rounded-xl shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 bg-white cursor-pointer"
               >
                 <div className="p-6">
                   {/* Developer Info */}
                   <div className="flex items-start gap-4 mb-4 border-b pb-4 border-dashed border-gray-200">
-                    <div className="h-14 w-14 rounded-full bg-blue-700 text-white flex items-center justify-center font-extrabold text-2xl ring-2 ring-teal-400 ring-offset-2 font-inter">
-                      {" "}
-                      {/* Added font-inter */}
-                      {/* Logo Initial with premium ring accent */}
+                    <div className="h-14 w-14 rounded-full bg-blue-700 text-white flex items-center justify-center font-medium text-2xl tracking-wide ring-2 ring-teal-400 ring-offset-2">
                       {dev.name[0]}
                     </div>
                     <div>
-                      <h3 className="font-bold text-xl text-gray-900 font-inter">
-                        {" "}
-                        {/* Added font-inter */}
+                      <h3 className="text-xl font-medium text-gray-900 tracking-wide leading-relaxed">
                         {dev.name}
                       </h3>
-                      <div className="flex items-center text-sm text-gray-500 mt-1 space-x-3 font-inter">
-                        {" "}
-                        {/* Added font-inter */}
+                      <div className="flex items-center text-sm text-gray-500 mt-1 space-x-3 tracking-wide">
                         <span className="flex items-center">
                           <Building2 className="w-4 h-4 mr-1 text-teal-500" />
                           {dev.projects} Projects
@@ -417,9 +400,7 @@ export default function DevelopersSlider() {
                   </div>
 
                   {/* Description */}
-                  <p className="text-sm text-gray-700 line-clamp-2 mb-4 h-10 font-inter">
-                    {" "}
-                    {/* Added font-inter */}
+                  <p className="text-sm text-gray-700 line-clamp-2 mb-4 h-10 leading-relaxed tracking-wide">
                     {dev.desc}
                   </p>
 
@@ -435,28 +416,20 @@ export default function DevelopersSlider() {
                         className="w-full h-44 object-cover object-center"
                       />
                       <div className="p-4">
-                        <h4 className="text-lg font-bold text-blue-700 mb-1 font-inter">
-                          {" "}
-                          {/* Added font-inter */}
+                        <h4 className="text-lg font-medium text-blue-700 mb-1 tracking-wide">
                           {p.title}
                         </h4>
                         <div className="flex items-center justify-between text-sm mt-1">
-                          <p className="flex items-center text-gray-500 font-inter">
-                            {" "}
-                            {/* Added font-inter */}
+                          <p className="flex items-center text-gray-500 tracking-wide">
                             <MapPin className="w-4 h-4 mr-1 text-teal-500 flex-shrink-0" />
                             <span className="truncate">{p.location}</span>
                           </p>
-                          <p className="flex items-center font-extrabold text-lg text-teal-600 font-inter">
-                            {" "}
-                            {/* Added font-inter */}
+                          <p className="flex items-center font-medium text-lg text-teal-600 tracking-wide">
                             <DollarSign className="w-4 h-4 mr-1" />
                             {p.price.split("-")[0].trim()}
                           </p>
                         </div>
-                        <button className="w-full mt-4 text-center text-sm font-semibold bg-blue-700 text-white py-2 rounded-lg hover:bg-blue-800 transition font-inter">
-                          {" "}
-                          {/* Added font-inter */}
+                        <button className="w-full mt-4 text-center text-sm font-medium bg-blue-700 text-white py-2 rounded-lg hover:bg-blue-800 transition tracking-wide">
                           Explore Project
                         </button>
                       </div>
@@ -467,7 +440,7 @@ export default function DevelopersSlider() {
             ))}
           </div>
 
-          {/* Dots for mobile */}
+          {/* Dots (mobile) */}
           <div className="flex justify-center mt-8 gap-3 sm:hidden">
             {[...Array(maxIndex + 1)].map((_, idx) => (
               <button
@@ -478,7 +451,6 @@ export default function DevelopersSlider() {
                     ? "bg-blue-700"
                     : "bg-gray-300 hover:bg-teal-400"
                 }`}
-                aria-label={`Go to slide ${idx + 1}`}
               />
             ))}
           </div>
@@ -487,3 +459,5 @@ export default function DevelopersSlider() {
     </div>
   );
 }
+
+

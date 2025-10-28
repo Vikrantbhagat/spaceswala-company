@@ -8,7 +8,7 @@ const affordableData = [
     bathrooms: 2,
     area: 750,
     image:
-      "https://i.pinimg.com/736x/74/41/a2/7441a2f3acb3fa20772dcdeb592c5bd5.jpg",
+      "https://i.pinimg.com/1200x/d3/ba/44/d3ba44ce7977482b38c46b2804361eea.jpg",
   },
   {
     id: 2,
