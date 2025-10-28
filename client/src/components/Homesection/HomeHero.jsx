@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Helmet } from "react-helmet-async"; // ✅ SEO + OG Meta support
+import { Helmet } from "react-helmet-async"; // ✅ SEO + OG support
 
-// --- Button Component ---
+// --- Reusable Button ---
 const Button = ({ children, onClick, variant = "default", size = "md", className = "" }) => {
   const baseStyles =
     "inline-flex items-center justify-center font-semibold transition-all duration-300 focus:outline-none rounded-lg font-sans";
@@ -27,7 +27,7 @@ const Button = ({ children, onClick, variant = "default", size = "md", className
   );
 };
 
-// --- Animated Background Helper ---
+// --- Animated Background ---
 const AnimatedBackground = ({ backgroundImage, imageFit = "cover" }) => (
   <motion.div
     className="absolute inset-0 z-0"
@@ -36,7 +36,6 @@ const AnimatedBackground = ({ backgroundImage, imageFit = "cover" }) => (
       backgroundSize: imageFit,
       backgroundPosition: "center",
       backgroundRepeat: "no-repeat",
-      imageRendering: "crisp-edges",
     }}
     animate={{ scale: [1, 1.1, 1] }}
     transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -49,7 +48,7 @@ export default function MultiHero() {
 
   const slides = [<SlideOne key={0} />, <SlideTwo key={1} />, <SlideThree key={2} />];
 
-  // Auto-slide every 7 seconds
+  // Auto slide every 7 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
@@ -59,46 +58,47 @@ export default function MultiHero() {
 
   return (
     <div className="relative w-full min-h-screen overflow-hidden font-sans">
-
-      {/* ✅ SEO + OG + WhatsApp Meta Tags */}
+      {/* ✅ SEO + OG + Twitter + WhatsApp Meta Tags */}
       <Helmet>
         {/* --- Basic Meta --- */}
-        <title>SpacesWala – Find Your Dream Property</title>
+        <title>SpacesWala | Find Your Dream Property</title>
         <meta
           name="description"
-          content="SpacesWala helps you find your dream property. Browse residential and commercial properties with verified listings."
+          content="Find your dream property with SpacesWala. Explore verified residential and commercial listings with ease and security."
         />
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
         {/* --- Open Graph Meta (WhatsApp / Facebook / LinkedIn) --- */}
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="SpacesWala – Find Your Dream Property" />
+        <meta property="og:site_name" content="SpacesWala" />
+        <meta property="og:title" content="SpacesWala | Find Your Dream Property" />
         <meta
           property="og:description"
-          content="Find verified residential and commercial properties with SpacesWala – India’s trusted real estate platform."
+          content="Buy, sell, or rent verified residential and commercial properties with SpacesWala – India’s trusted real estate platform."
         />
-        <meta property="og:url" content="https://www.spaceswala.com/" />
+        <meta property="og:url" content="https://usystem.solutions/" />
         <meta
           property="og:image"
-          content="https://i.pinimg.com/1200x/2f/72/74/2f72745e0317f48ca420041d41bdc4e8.jpg"
+          content="https://usystem.solutions/images/homepage-thumbnail.png"
         />
+        <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:site_name" content="SpacesWala Real Estate" />
 
         {/* --- Twitter Meta --- */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="SpacesWala – Find Your Dream Property" />
+        <meta name="twitter:title" content="SpacesWala | Find Your Dream Property" />
         <meta
           name="twitter:description"
-          content="Find residential and commercial spaces with SpacesWala. Verified listings, best prices, and easy search."
+          content="Explore verified properties and invest smartly with SpacesWala – your trusted real estate partner."
         />
         <meta
           name="twitter:image"
-          content="https://i.pinimg.com/1200x/2f/72/74/2f72745e0317f48ca420041d41bdc4e8.jpg"
+          content="https://usystem.solutions/images/homepage-thumbnail.png"
         />
       </Helmet>
 
+      {/* --- Slide Transition --- */}
       <AnimatePresence>
         {slides.map((slide, index) =>
           activeSlide === index ? (
@@ -116,7 +116,7 @@ export default function MultiHero() {
         )}
       </AnimatePresence>
 
-      {/* Circle Indicators */}
+      {/* --- Circle Indicators --- */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-20">
         {slides.map((_, index) => (
           <button
@@ -146,9 +146,9 @@ const SlideOne = () => {
         transition={{ duration: 1, delay: 0.3 }}
       >
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-white drop-shadow-lg leading-snug text-center">
-          Find Your <span className="block mt-2 tracking-wide font-normal">Dream Property</span>
+          Find Your <span className="block mt-2 font-normal">Dream Property</span>
           <span className="block mt-4 text-[#3BAFDA] bg-white/20 px-3 py-1 rounded-lg shadow-sm font-normal">
-            SpacesWala
+            with SpacesWala
           </span>
         </h1>
         <motion.div
@@ -162,9 +162,7 @@ const SlideOne = () => {
             placeholder="Search properties..."
             className="flex-1 px-4 py-3 rounded-l-lg border border-gray-200 bg-transparent text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-[#3BAFDA] font-normal"
           />
-          <button className="px-6 py-3 bg-[#3BAFDA] text-white rounded-r-lg font-semibold hover:bg-[#2E9CC8] transition-all duration-300">
-            Search
-          </button>
+          <Button>Search</Button>
         </motion.div>
       </motion.div>
     </section>

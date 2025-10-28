@@ -46,6 +46,12 @@ import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 import Luxury from "./components/exploreproperties/luxury/LuxuryProperties";
 import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
 
+// exploreproperties
+import FeatureProperties from "./components/exploreproperties/featured/FeaturedProperties";
+import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
+import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
+import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
+
 // ✅ Protected Route Component
 const ProtectedRoute = ({ role, children }) => {
   const token = sessionStorage.getItem("token");
@@ -156,8 +162,8 @@ function App() {
             <Route path="/pricing" element={<Pricing />} />
 
             {/* All About Us */}
-            <Route path="/companyove
-            hipteam" element={<LeadershipTeam />} />
+            <Route path="/companyoverview" element={<CompanyOverview />} />
+            <Route path="/leadershipteam" element={<LeadershipTeam />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
 
@@ -170,6 +176,14 @@ function App() {
                 </ProtectedRoute>
               }
             />
+
+            {/*exploreproperties*/}
+            <Route path="/featuredproperties" element={<FeaturedProperties/>} />
+            <Route path="/luxuryproperties" element={<LuxuryProperties/>} />
+            <Route path="/pgcoliving" element={<PGColiving/>} />
+            <Route path="/sellproperties" element={<SellProperties/>} />
+
+
             <Route
               path="/customerdashboard"
               element={
