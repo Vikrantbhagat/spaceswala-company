@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { Helmet } from "react-helmet-async";
 import { MapPin, Bed, Bath, Ruler, ArrowRight, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
@@ -37,7 +38,6 @@ const PropertyCard = ({ property }) => {
       className="group bg-white rounded-xl border border-gray-100 shadow-lg overflow-hidden hover:shadow-xl hover:shadow-indigo-100 transition-all cursor-pointer"
       onClick={() => navigate(`/property/${property.id}`)}
     >
-      {/* Image */}
       <div className="relative w-full h-52 sm:h-56 overflow-hidden">
         <img
           src={imageUrl}
@@ -57,7 +57,6 @@ const PropertyCard = ({ property }) => {
         )}
       </div>
 
-      {/* Content */}
       <div className="p-5 font-sans">
         <h2 className="text-base font-light text-gray-900 line-clamp-1 mb-1">
           {property.title}
@@ -112,107 +111,158 @@ const Properties = () => {
   const [selectedType] = useState("All");
   const [searchTriggered] = useState(false);
 
-  // --- Filtered Data ---
   const filteredProperties = useMemo(() => propertiesData, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="font-sans"
-    >
-      {/* Hero Section */}
-      <section className="relative w-full min-h-[400px] flex flex-col items-center justify-center overflow-hidden bg-indigo-900">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-60"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80')",
-          }}
+    <>
+      {/* ✅ Dynamic SEO + OG tags for this page */}
+      <Helmet>
+        <title>Explore Properties | SpaceswalaS</title>
+        <meta
+          name="description"
+          content="Browse verified properties across top cities. Buy, sell, or rent with SpaceswalaS — India’s trusted real estate platform."
         />
 
-        <div className="z-10 text-center text-white px-6">
-          {/* Animated Heading */}
-          <motion.h1
-            className="text-5xl sm:text-6xl font-extralight mb-3 flex justify-center flex-wrap gap-2"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="SpaceswalaS" />
+        <meta
+          property="og:title"
+          content="Explore Properties | SpaceswalaS"
+        />
+        <meta
+          property="og:description"
+          content="Find premium properties for sale and rent in Pune, Mumbai, and more — only on SpaceswalaS."
+        />
+        <meta property="og:url" content="https://usystem.solutions/properties" />
+        <meta
+          property="og:image"
+          content="https://usystem.solutions/images/properties-thumbnail.png"
+        />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Explore Properties | SpaceswalaS"
+        />
+        <meta
+          name="twitter:description"
+          content="Discover verified homes, flats, and plots for sale or rent on SpaceswalaS."
+        />
+        <meta
+          name="twitter:image"
+          content="https://usystem.solutions/images/properties-thumbnail.png"
+        />
+        <link rel="canonical" href="https://usystem.solutions/properties" />
+      </Helmet>
+
+      {/* --- Page Content --- */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="font-sans"
+      >
+        {/* Hero Section */}
+        <section className="relative w-full min-h-[400px] flex flex-col items-center justify-center overflow-hidden bg-indigo-900">
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-60"
+            style={{
+              backgroundImage:
+                "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80')",
             }}
-          >
-            {["Find", "Your", "Dream", "Property"].map((word, index) => (
-              <motion.span
-                key={index}
-                className={word === "Dream" ? "text-blue-300 font-normal" : ""}
-                variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 120 } },
-                }}
-                whileHover={{ scale: 1.1, color: "#93c5fd" }}
-              >
-                {word}
-              </motion.span>
-            ))}
-          </motion.h1>
+          />
 
-          {/* Animated Paragraph */}
-          <motion.p
-            className="text-gray-200 text-base font-light mb-8"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
-          >
-            Explore top properties across cities and property types.
-          </motion.p>
-        </div>
-      </section>
-
-      {/* Properties Section */}
-      <div className="p-6 md:p-10 bg-gray-50 min-h-screen">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-center mb-6">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-extralight text-gray-900">
-                Explore Properties
-              </h2>
-              <p className="text-gray-600 mt-1 text-sm font-light">
-                {filteredProperties.length} properties found
-              </p>
-            </div>
-          </div>
-
-          {filteredProperties.length > 0 ? (
-            <motion.div
-              variants={containerVariants}
+          <div className="z-10 text-center text-white px-6">
+            <motion.h1
+              className="text-5xl sm:text-6xl font-extralight mb-3 flex justify-center flex-wrap gap-2"
               initial="hidden"
               animate="visible"
-              layout
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+                },
+              }}
             >
-              {filteredProperties.map((property) => (
-                <PropertyCard key={property.id} property={property} />
+              {["Find", "Your", "Dream", "Property"].map((word, index) => (
+                <motion.span
+                  key={index}
+                  className={
+                    word === "Dream" ? "text-blue-300 font-normal" : ""
+                  }
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { type: "spring", stiffness: 120 },
+                    },
+                  }}
+                  whileHover={{ scale: 1.1, color: "#93c5fd" }}
+                >
+                  {word}
+                </motion.span>
               ))}
-            </motion.div>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4 }}
-              className="text-center p-6 bg-white rounded-xl shadow-lg mt-6"
+            </motion.h1>
+
+            <motion.p
+              className="text-gray-200 text-base font-light mb-8"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.6 }}
             >
-              <h2 className="text-2xl sm:text-3xl font-light text-red-500 mb-2">
-                No Properties Found 😞
-              </h2>
-              <p className="text-gray-600 text-sm sm:text-base font-light">
-                Try checking back later.
-              </p>
-            </motion.div>
-          )}
+              Explore top properties across cities and property types.
+            </motion.p>
+          </div>
+        </section>
+
+        {/* Properties Section */}
+        <div className="p-6 md:p-10 bg-gray-50 min-h-screen">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex justify-between items-center mb-6">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-extralight text-gray-900">
+                  Explore Properties
+                </h2>
+                <p className="text-gray-600 mt-1 text-sm font-light">
+                  {filteredProperties.length} properties found
+                </p>
+              </div>
+            </div>
+
+            {filteredProperties.length > 0 ? (
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                layout
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"
+              >
+                {filteredProperties.map((property) => (
+                  <PropertyCard key={property.id} property={property} />
+                ))}
+              </motion.div>
+            ) : (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4 }}
+                className="text-center p-6 bg-white rounded-xl shadow-lg mt-6"
+              >
+                <h2 className="text-2xl sm:text-3xl font-light text-red-500 mb-2">
+                  No Properties Found 😞
+                </h2>
+                <p className="text-gray-600 text-sm sm:text-base font-light">
+                  Try checking back later.
+                </p>
+              </motion.div>
+            )}
+          </div>
         </div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </>
   );
 };
 

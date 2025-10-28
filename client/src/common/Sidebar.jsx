@@ -130,6 +130,36 @@ const MegaSidebar = ({ isOpen, onClose }) => {
         navigate("/contact");
         break;
 
+      // Explore Properties
+      case "Buy Properties":
+        navigate("/buyresidential");  
+        break;
+      case "Rent Properties":
+        navigate("/properties");
+        break;  
+      case "Buy Commercial spaces":
+        navigate("/buycommercial");
+        break;
+      case "New Projects":
+        navigate("/projects");
+        break;
+      case "Luxury Apartments":
+        navigate("/luxuryproperties");
+        break;
+      case "Affordable Housing":
+        navigate("/affordable");
+        break;
+      case "Featured Properties":
+        navigate("/featuredproperties");
+        break;
+      case "PG/Co-living":
+        navigate("/pgcoliving");
+        break;
+      case "Sell Properties":
+        navigate("/sellproperties");
+        break;
+        
+
       default:
         break;
     }
