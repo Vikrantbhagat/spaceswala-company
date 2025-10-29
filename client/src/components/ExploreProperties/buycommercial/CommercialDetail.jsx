@@ -162,22 +162,22 @@ const CommercialDetails = () => {
       </div>
 
       {/* ===== RIGHT SIDEBAR ===== */}
-      <div className="lg:w-1/4 flex flex-col gap-5">
-        <div className="bg-white rounded-2xl shadow p-5 sticky top-24">
-          <h3 className="text-lg font-semibold text-gray-800 mb-3">
+      {/* <div className="lg:w-1/4 flex flex-col gap-5">
+        <div className="bg-white rounded-2xl shadow p-5 sticky top-24"> */}
+          {/* <h3 className="text-lg font-semibold text-gray-800 mb-3">
             Contact Agent
-          </h3>
-          <p className="text-gray-600 text-sm mb-4">+91 9000000000</p>
-          <button className="bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2.5 rounded-full w-full">
+          </h3> */}
+          {/* <p className="text-gray-600 text-sm mb-4">+91 9000000000</p> */}
+          {/* <button className="bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2.5 rounded-full w-full">
             Get Phone No.
-          </button>
-        </div>
+          </button> */}
+        {/* </div> */}
 
-        <button className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium px-5 py-3 rounded-2xl shadow-sm flex items-center justify-center gap-2">
+        {/* <button className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium px-5 py-3 rounded-2xl shadow-sm flex items-center justify-center gap-2">
           <FileDown size={18} /> Download Brochure
-        </button>
-      </div>
-    </div>
+        </button> */}
+      // </div>
+    // </div>
   );
 };
 

@@ -1,119 +1,140 @@
 // src/components/projects/ProjectsData.jsx
 const projectsData = [
-  // Residential Projects
-  // Residential Projects
+  // 🏠 Residential Projects
   {
     id: 1,
-    title: "Godrej Skyshore",
-    // location: "Koregaon Park, Pune",
+    title: "Spaceswala Skyshore Residences",
     city: "Pune",
-    // bhk: "2BHK",
     type: "2BHK",
-    status: "Possession Ready",
+    status: "Upcoming Project",
     budget: "INR 1 - 5Cr",
     category: "Residential",
-    image: "https://i.pinimg.com/1200x/dd/e7/11/dde711b69812bac9d0cbdd92d3cf2c22.jpg",
+    image:
+      "https://i.pinimg.com/1200x/dd/e7/11/dde711b69812bac9d0cbdd92d3cf2c22.jpg",
   },
   {
     id: 2,
-    title: "Skyline Towers",
-    // location: "Baner, Pune",
+    title: "Spaceswala Hillcrest Heights",
     city: "Gurugram",
-    // bhk: "3BHK",
     type: "3BHK",
-    status: "Under Construction",
+    status: "New Project Launch",
     budget: "INR 50L - 1Cr",
     category: "Residential",
-    image: "https://i.pinimg.com/1200x/43/01/04/430104f16ef87c2cdc06d27767a966a9.jpg",
+    image:
+      "https://i.pinimg.com/1200x/43/01/04/430104f16ef87c2cdc06d27767a966a9.jpg",
   },
   {
     id: 3,
-    title: "Godrej Horizon",
-    // location: "Hinjewadi, Pune",
+    title: "Spaceswala Azure Vista",
     city: "Mumbai",
-    // bhk: "4BHK",
     type: "4BHK",
-    status: "New Launch",
+    status: "Upcomming Project",
     budget: "INR 1 - 5Cr",
     category: "Residential",
-    image: "https://i.pinimg.com/1200x/e9/f4/45/e9f445b5d8f2df1eea95987776b7ce1e.jpg",
+    image:
+      "https://i.pinimg.com/1200x/e9/f4/45/e9f445b5d8f2df1eea95987776b7ce1e.jpg",
   },
-
- 
   {
     id: 4,
-    title: "Godrej Eternal Palms",
-    // location: "Koregaon Park, Pune",
+    title: "Spaceswala Eternal Palms",
     city: "Pune",
-    // bhk: "2BHK",
     type: "2BHK",
-    status: "Possession Ready",
-    budget: "INR 1 - 5Cr",
+    status: "New Project Launch",
+    budget: "INR 80L - 2Cr",
     category: "Residential",
-    image: "https://www.godrejproperties.com/_next/image?url=https%3A%2F%2Fgplwebsitecdnblob.blob.core.windows.net%2Fgodrej-cdn%2FImages%2F992768c1-10ea-49b1-85eb-ca7651169360.webp&w=1920&q=75",
+    image:
+      "https://i.pinimg.com/1200x/93/92/60/939260b9c3b58402eca686609e97ee64.jpg",
   },
   {
     id: 5,
-    title: "Godrej Aqua Vista",
-    // location: "Baner, Pune",
-    city: "Mumbai",
-    // bhk: "3BHK",
-    type: "5BHK",
-    status: "Under Construction",
-    budget: "INR 50L - 1Cr",
+    title: "Spaceswala Aqua Retreat",
+    city: "Bengaluru",
+    type: "3BHK",
+    status: "New Project Launch",
+    budget: "INR 1 - 3Cr",
     category: "Residential",
-    image: "https://i.pinimg.com/1200x/3d/43/5a/3d435a79bb38a12a03b94e12203eaeb1.jpg",
+    image:
+      "https://i.pinimg.com/1200x/3d/43/5a/3d435a79bb38a12a03b94e12203eaeb1.jpg",
   },
   {
     id: 6,
-    title: "Godrej Regal Pavilion",
-    // location: "Hinjewadi, Pune",
+    title: "Spaceswala Regal Pavilion",
     city: "Pune",
-    // bhk: "4BHK",
-    type: "3BHK",
-    status: "New Launch",
-    budget: "INR 1 - 5Cr",
+    type: "4BHK",
+    status: "New Project Launch",
+    budget: "INR 2 - 6Cr",
     category: "Residential",
-    image: "https://www.godrejproperties.com/_next/image?url=https%3A%2F%2Fgplwebsitecdnblob.blob.core.windows.net%2Fgodrej-cdn%2FImages%2Fdesktop-banner-image-cmeb411vn0011c8ph267tajv0.webp&w=1920&q=75",
+    image:
+      "https://i.pinimg.com/1200x/59/3e/28/593e28c5be2031c99556f705bcc3630b.jpg",
   },
 
-  // Commercial Projects
+  // 🏢 Commercial Projects
   {
     id: 7,
-    title: "Godrej Zen Estate",
-  
-    city: "pune",
-    type: "1BHK",
-    status: "Possession Ready",
-    budget: "INR 20L - 50L",
+    title: "Spaceswala Zenith Business Park",
+    city: "Pune",
+    type: "Office Spaces",
+    status: "Upcoming Project",
+    budget: "INR 50L - 5Cr",
     category: "Commercial",
-    image: "https://i.pinimg.com/1200x/c9/46/14/c9461438974cde601f570ba85f587e94.jpg",
+    image:
+      "https://i.pinimg.com/1200x/c9/46/14/c9461438974cde601f570ba85f587e94.jpg",
   },
   {
     id: 8,
-    title: "Godrej Hora",
-   
+    title: "Spaceswala Horizon Square",
     city: "Gurugram",
-   
-    type: "2BHK",
+    type: "Upcoming Project",
     status: "Under Construction",
-    budget: "INR 5 - 20Cr",
+    budget: "INR 1 - 10Cr",
     category: "Commercial",
-    image: "https://i.pinimg.com/736x/3b/1a/9a/3b1a9a9fb1e53c25e0c6f7c927b8d6a0.jpg",
+    image:
+      "https://i.pinimg.com/736x/cf/6a/7e/cf6a7ecd584ce7fec1b32ae9c4a10bc3.jpg",
   },
   {
     id: 9,
-    title: "Godrej Avenue 9",
-    // location: "Noida",
+    title: "Spaceswala Avenue 9 Corporate",
     city: "Noida",
-   
-    type: "4BHK",
-    status: "New Launch",
-    budget: "INR 0 - 20L",
+    type: "Office Spaces",
+    status: "New Project Launch",
+    budget: "INR 70L - 4Cr",
     category: "Commercial",
-    image: "https://i.pinimg.com/1200x/ab/64/51/ab6451aa64d901089e17852dedbdf2b1.jpg",
+    image:
+      "https://i.pinimg.com/736x/59/4e/07/594e0771a21e51c078657404adb1ae2a.jpg",
   },
-    
+  {
+    id: 10,
+    title: "Spaceswala Orion Trade Center",
+    city: "Mumbai",
+    type: "Shops & Offices",
+    status: "Upcoming Project",
+    budget: "INR 1 - 5Cr",
+    category: "Commercial",
+    image:
+      "https://i.pinimg.com/1200x/94/b9/d3/94b9d3dafbac5b1b941ffcf0ac40be9b.jpg",
+  },
+  {
+    id: 11,
+    title: "Spaceswala Platinum Plaza",
+    city: "Bengaluru",
+    type: "Showrooms",
+    status: "Upcoming Project",
+    budget: "INR 3 - 8Cr",
+    category: "Commercial",
+    image:
+      "https://i.pinimg.com/736x/cf/c7/f5/cfc7f501b5b7baaea14e1bd975b97f90.jpg",
+  },
+  {
+    id: 12,
+    title: "Spaceswala Infinity Park",
+    city: "Hyderabad",
+    type: "Corporate Offices",
+    status: "New Project Launch",
+    budget: "INR 2 - 10Cr",
+    category: "Commercial",
+    image:
+      "https://i.pinimg.com/736x/4e/3e/f3/4e3ef311507f35f347c1f6f6206fc7e8.jpg",
+  },
 ];
 
 export default projectsData;

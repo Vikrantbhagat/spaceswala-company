@@ -7,28 +7,31 @@ const BuyCommercial = () => {
     "https://img.freepik.com/free-vector/modern-office-building-flat-style_23-2147502524.jpg";
 
   return (
-    <div className="mt-16">
-      {/* ✅ Hero Section */}
-      <section
-        className="relative h-[50vh] flex items-center justify-center text-center text-white"
-        style={{
-          backgroundImage:
-            "url('https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="absolute inset-0 bg-black/60"></div>
-        <div className="relative z-10 px-6">
-          <h1 className="text-3xl md:text-5xl font-bold mb-4 font-['Outfit']">
-            Spaceswala Commercial Properties
-          </h1>
-          <p className="text-gray-200 max-w-2xl mx-auto text-sm md:text-base font-light">
-            Explore premium office spaces, shops, and showrooms available for sale in
-            top commercial hubs. Discover your next business address with Spaceswala.
-          </p>
-        </div>
-      </section>
+    <div className="mt-16 font-sans">
+  {/* 🏢 Hero Section */}
+  <section
+    className="relative h-[80vh] w-full bg-cover bg-center bg-no-repeat flex items-center justify-center"
+    style={{
+      backgroundImage:
+        "url('https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg')",
+    }}
+  >
+    <div className="absolute inset-0 bg-black/60"></div>
+
+    <div className="relative text-center px-6 max-w-3xl mx-auto text-white">
+      <h1 className="text-5xl md:text-6xl font-light mb-6 leading-tight drop-shadow-lg">
+        <span className="text-yellow-400">Spaceswala</span> Commercial <br />
+        Properties
+      </h1>
+
+      <p className="text-lg font-semibold text-blue-50 drop-shadow-md">
+        Explore premium offices, shops, and showrooms in top business hubs. <br />
+        Discover your next business address with Spaceswala.
+      </p>
+    </div>
+  </section>
+
+
 
       {/* ✅ Main Content */}
       <div className="max-w-7xl mx-auto mt-16 px-4 md:px-6">

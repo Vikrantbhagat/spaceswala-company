@@ -37,10 +37,7 @@ import OwnerPage from "./components/packages/owner/Owner";
 import PremiumPlans from "./components/packages/primium/Primiumplans";
 
 import Buyresidential from "./components/properties/buyresidential/Buyresidential";
-import AffordableHousing from "./components/ExploreProperties/affordablehousing/AffordableHousing";
-import AffordableDetail from "./components/ExploreProperties/affordablehousing/HousingDetail";
-import ProjectDetail from "./components/ExploreProperties/newproject/ProjectDetails";
-import Projects from "./components/ExploreProperties/newproject/Projects";
+
 import HouseKeeping from "./components/housekeeping/HouseKeeping";
 
 
@@ -64,6 +61,12 @@ import FeatureProperties from "./components/exploreproperties/featured/FeaturedP
 import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
 import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
 import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
+import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
+import BuyCommercial from "./components/exploreproperties/buycommercial/BuyCommercial";
+import CommercialDetails from "./components/exploreproperties/buycommercial/CommercialDetail";
+import AffordableHousing from "./components/exploreproperties/affordablehousing/AffordableHousing";
+import Projects from "./components/exploreproperties/newproject/Projects";
+import ProjectDetail from "./components/exploreproperties/newproject/ProjectDetails";
 
 // ✅ Protected Route Component.
 const ProtectedRoute = ({ role, children }) => {
@@ -172,18 +175,19 @@ function App() {
             <Route path="/primium" element={<PremiumPlans />} />
             {/* <Route path="/customer" element={<CustomerForm />} /> */}
             {/* <Route path="/project" element={<projects />} /> */}
+
+            <Route path="/housekeeping" element={<HouseKeeping />} />
+            <Route path="/housekeeping/:id" element={<HouseKeepingDetails/>} />
+
            <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
-             
-            <Route path="/affordable" element={<AffordableHousing />} />
-            <Route path="/affordable/:id" element={<AffordableDetail />} />
 
-            
-            <Route path="/housekeeping" element={<HouseKeeping />} />
-            <Route path="/housekeeping/:id" element={<HouseKeepingDetail />} />
-           <Route path="/buycommercial" element={<BuyCommercial />} />
-          <Route path="/commercial/:id" element={<CommercialDetail />} />
+             {/* //exploreproperties  */}
+            <Route path="/affordable" element={<AffordableHousing />} />
+            <Route path="/affordable/:id" element={<HouseKeepingDetails />} />
+            <Route path="/buycommercial" element={<BuyCommercial />} />
+            <Route path="/commercial/:id" element={<CommercialDetails />} />
             
         
             <Route path="/projects" element={<Projects />} />
