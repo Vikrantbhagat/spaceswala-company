@@ -76,7 +76,8 @@ const listHover = {
 const NewsSection = () => {
   return (
     // 💜 Main background changed from bg-sky-700 → bg-purple-700
-    <section className="bg-purple-700 py-16 font-sans min-h-[100vh] flex items-center justify-center">
+<section className="bg-gradient-to-br from-purple-600 via-purple-400 to-white py-16 font-sans min-h-[100vh] flex items-center justify-center">
+
       <div className="max-w-7xl mx-auto px-4 lg:px-8 w-full">
         <motion.div
           className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl rounded-xl border border-purple-800"
