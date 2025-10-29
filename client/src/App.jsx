@@ -62,6 +62,7 @@ import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProper
 import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
 import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
 import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
+import RentProperties from "./components/exploreproperties/rentproperties/RentProperties";
 // import BuyCommercial from "./components/exploreproperties/buycommercial/BuyCommercial";
 // import CommercialDetails from "./components/exploreproperties/buycommercial/CommercialDetail";
 // import AffordableHousing from "./components/exploreproperties/affordablehousing/AffordableHousing";
@@ -217,6 +218,7 @@ function App() {
             <Route path="/luxuryproperties" element={<LuxuryProperties/>} />
             <Route path="/pgcoliving" element={<PGColiving/>} />
             <Route path="/sellproperties" element={<SellProperties/>} />
+            <Route path="/rentproperties" element={<RentProperties/>} />
              {/* <Route path="/affordable" element={<AffordableHousing />} />
             <Route path="/affordable/:id" element={<HouseKeepingDetails />} />
             <Route path="/buycommercial" element={<BuyCommercial />} />
