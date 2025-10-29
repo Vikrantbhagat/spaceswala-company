@@ -54,12 +54,12 @@ export default function MultiHero() {
   const slides = [<SlideOne key={0} />, <SlideTwo key={1} />, <SlideThree key={2} />];
 
   // Auto slide every 7 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-    }, 7000);
-    return () => clearInterval(interval);
-  }, [slides.length]);
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     setActiveSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+  //   }, 7000);
+  //   return () => clearInterval(interval);
+  // }, [slides.length]);
 
   return (
     <div className="relative w-full min-h-screen overflow-hidden font-sans">
