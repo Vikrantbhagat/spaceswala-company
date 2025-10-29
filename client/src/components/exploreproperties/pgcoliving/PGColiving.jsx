@@ -507,41 +507,47 @@ const App = () => {
     <div className="min-h-screen bg-gray-50 font-sans">
       
       {/* Header/Hero Section - Hero section size increased to pt-40 pb-40 */}
-      <motion.header
-        className="relative text-white pt-40 pb-40 shadow-2xl overflow-hidden" // text-white is default for the area
-        initial={{ opacity: 0 }} // Initial opacity for the background
-        animate={{ opacity: 1 }} // Fade-in for the background
-        transition={{ duration: 0.8 }}
-        style={{
-          backgroundImage: `url('https://i.pinimg.com/1200x/00/96/db/0096db400b42fe3d525ee9b683173153.jpg')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        
-        {/* Animated Text Container */}
-        <motion.div 
-            className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
-            variants={heroContainerVariants}
-            initial="hidden"
-            animate="visible"
-        >
-          <motion.h1 
-            // Explicitly set text-white and added text-shadow-strong for maximum readability
-            className="text-4xl md:text-6xl text-white font-semibold text-center mb-4 leading-tight text-shadow-strong" 
-            variants={heroTextLeftVariants}
-          >
-            Premium <span className="text-teal-400">PG</span> & Co-living Homes
-          </motion.h1>
-          <motion.p 
-            // Changed from indigo-200 to gray-200 and added text-shadow-strong
-            className="text-center text-gray-200 text-xl font-normal max-w-3xl mx-auto text-shadow-strong" 
-            variants={heroTextRightVariants}
-          >
-            Discover verified, professionally managed residences tailored for students and professionals.
-          </motion.p>
-        </motion.div>
-      </motion.header>
+     <motion.header
+  className="relative text-white pt-40 pb-40 shadow-2xl overflow-hidden"
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ duration: 0.8 }}
+  style={{
+    backgroundImage: `
+      linear-gradient(
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.35)
+      ),
+      url('https://i.pinimg.com/1200x/00/96/db/0096db400b42fe3d525ee9b683173153.jpg')
+    `,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  }}
+>
+  {/* Animated Text Container */}
+  <motion.div 
+    className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
+    variants={heroContainerVariants}
+    initial="hidden"
+    animate="visible"
+  >
+    <motion.h1 
+      className="text-4xl md:text-6xl text-white font-extralight text-center mb-4 leading-tight tracking-wide"
+      variants={heroTextLeftVariants}
+    >
+      Premium <span className="text-teal-400 font-light">PG</span> & Co-living Homes
+    </motion.h1>
+
+    <motion.p 
+      className="text-center text-gray-200 text-lg md:text-xl font-light max-w-3xl mx-auto"
+      variants={heroTextRightVariants}
+    >
+      Discover verified, professionally managed residences tailored for students and professionals.
+    </motion.p>
+  </motion.div>
+</motion.header>
+
 
       {/* Main Content Area */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 mt-8 relative z-10">
