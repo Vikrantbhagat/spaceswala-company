@@ -13,21 +13,20 @@ const menuData = [
     subItems: ["Owner Login", "Broker Login", "Developer Login"],
   },
   {
-  title: "Explore Properties",
-  subItems: [
-    "Buy Properties",
-    "Rent Properties",
-    "Buy Commercial spaces",
-    "New Projects",
-    "Luxury Apartments",
-    "Affordable Housing",
-    "Featured Properties",
-    "PG/Co-living",
-    "Sell Properties",
-  ],
-  link: "/properties",
-}
-,
+    title: "Explore Properties",
+    subItems: [
+      "Buy Properties",
+      "Rent Properties",
+      "Buy Commercial spaces",
+      "New Projects",
+      "Luxury Apartments",
+      "Affordable Housing",
+      "Featured Properties",
+      "PG/Co-living",
+      "Sell Properties",
+    ],
+    link: "/properties",
+  },
   {
     title: "About Us",
     subItems: [
@@ -70,26 +69,19 @@ const MegaSidebar = ({ isOpen, onClose }) => {
     onClose();
   };
 
+  // ✅ Updated handleRedirect with Scroll-to-Top
   const handleRedirect = (subItem) => {
     switch (subItem) {
       // Signups
       case "Owner Signup":
-        navigate("/register");
-        break;
       case "Broker Signup":
-        navigate("/register");
-        break;
       case "Developer Signup":
         navigate("/register");
         break;
 
       // Logins
       case "Owner Login":
-        navigate("/login");
-        break;
       case "Broker Login":
-        navigate("/login");
-        break;
       case "Developer Login":
         navigate("/login");
         break;
@@ -110,7 +102,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
         navigate("/primium");
         break;
 
-      // About Us Pages
+      // About Us
       case "Company Overview":
         navigate("/companyoverview");
         break;
@@ -124,7 +116,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
         navigate("/corporategovernance");
         break;
       case "Careers":
-        navigate("/aboutus"); // you can make a careers page if needed
+        navigate("/aboutus");
         break;
       case "Contact Us":
         navigate("/contact");
@@ -132,11 +124,11 @@ const MegaSidebar = ({ isOpen, onClose }) => {
 
       // Explore Properties
       case "Buy Properties":
-        navigate("/buyresidential");  
+        navigate("/buyresidential");
         break;
       case "Rent Properties":
         navigate("/properties");
-        break;  
+        break;
       case "Buy Commercial spaces":
         navigate("/buycommercial");
         break;
@@ -158,11 +150,14 @@ const MegaSidebar = ({ isOpen, onClose }) => {
       case "Sell Properties":
         navigate("/sellproperties");
         break;
-        
 
       default:
         break;
     }
+
+    // ✅ Always scroll to top after navigation
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
     onClose();
   };
 
