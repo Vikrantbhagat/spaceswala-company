@@ -32,10 +32,20 @@ import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 import Developer from "./components/packages/developer/Developer";
 import BrokerPage from "./components/packages/broker/Broker";
 import OwnerPage from "./components/packages/owner/Owner";
+
+// import CustomerForm from "./components/packages/CustomerForm";
 import PremiumPlans from "./components/packages/primium/Primiumplans";
-import Projects from "./components/properties/project/Projects";
-import ProjectDetail from "./components/properties/project/ProjectDetails";
+
 import Buyresidential from "./components/properties/buyresidential/Buyresidential";
+
+import HouseKeeping from "./components/housekeeping/HouseKeeping";
+
+
+
+// import PremiumPlans from "./components/packages/primium/Primiumplans";
+// import Projects from "./components/properties/project/Projects";
+// import ProjectDetail from "./components/properties/project/ProjectDetails";
+// import Buyresidential from "./components/properties/buyresidential/Buyresidential";
 import Pricing from "./components/packages/pricingplans/Pricing";
 
 // All About Us
@@ -51,8 +61,14 @@ import FeatureProperties from "./components/exploreproperties/featured/FeaturedP
 import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
 import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
 import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
+import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
+import BuyCommercial from "./components/exploreproperties/buycommercial/BuyCommercial";
+import CommercialDetails from "./components/exploreproperties/buycommercial/CommercialDetail";
+import AffordableHousing from "./components/exploreproperties/affordablehousing/AffordableHousing";
+import Projects from "./components/exploreproperties/newproject/Projects";
+import ProjectDetail from "./components/exploreproperties/newproject/ProjectDetails";
 
-// ✅ Protected Route Component
+// ✅ Protected Route Component.
 const ProtectedRoute = ({ role, children }) => {
   const token = sessionStorage.getItem("token");
   const userRole = sessionStorage.getItem("role");
@@ -61,8 +77,7 @@ const ProtectedRoute = ({ role, children }) => {
 
   if (role && userRole !== role) {
     if (userRole === "broker") return <Navigate to="/brokerpanel" replace />;
-    if (userRole === "customer")
-      return <Navigate to="/customerdashboard" replace />;
+    if (userRole === "customer") return <Navigate to="/customerdashboard" replace />;
     if (userRole === "admin") return <Navigate to="/adminpanel" replace />;
     return <Navigate to="/" replace />;
   }
@@ -96,6 +111,12 @@ function App() {
         <div className="font-sans">
           {/* ✅ Global SEO + Favicon + Social Meta */}
           <Helmet>
+            <title>{defaultMeta.title}</title>
+            <meta name="description" content={defaultMeta.description} />
+            <meta name="keywords" content="real estate, buy, sell, rent, lease, properties, broker, developer, owner" />
+            <meta name="author" content="SpaceswalaS Team" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <link rel="icon" type="image/png" href={defaultMeta.image} />
             {/* Standard Meta */}
             <title>{defaultMeta.title}</title>
             <meta name="description" content={defaultMeta.description} />
@@ -152,6 +173,23 @@ function App() {
             <Route path="/broker" element={<BrokerPage />} />
             <Route path="/owner" element={<OwnerPage />} />
             <Route path="/primium" element={<PremiumPlans />} />
+            {/* <Route path="/customer" element={<CustomerForm />} /> */}
+            {/* <Route path="/project" element={<projects />} /> */}
+
+            <Route path="/housekeeping" element={<HouseKeeping />} />
+            <Route path="/housekeeping/:id" element={<HouseKeepingDetails/>} />
+
+           <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:id" element={<ProjectDetail />} />
+            <Route path="/buyresidential" element={<Buyresidential />} />
+
+             {/* //exploreproperties  */}
+            <Route path="/affordable" element={<AffordableHousing />} />
+            <Route path="/affordable/:id" element={<HouseKeepingDetails />} />
+            <Route path="/buycommercial" element={<BuyCommercial />} />
+            <Route path="/commercial/:id" element={<CommercialDetails />} />
+            
+        
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
@@ -166,6 +204,7 @@ function App() {
             <Route path="/leadershipteam" element={<LeadershipTeam />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
+
 
             {/* Protected Routes */}
             <Route

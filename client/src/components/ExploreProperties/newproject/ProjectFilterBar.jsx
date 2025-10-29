@@ -1,9 +1,9 @@
+// src/components/projects/ProjectFilterBar.jsx
 import React from "react";
 
 const ProjectFilterBar = ({ filters, setFilters }) => {
   const handleReset = () => {
     setFilters({
-      search: "",
       residential: "Commercial", // default back to Commercial
       city: "",
       type: "",
@@ -14,24 +14,12 @@ const ProjectFilterBar = ({ filters, setFilters }) => {
 
   return (
     <div className="mt-10 mb-12 px-4 max-w-7xl mx-auto">
-      {/* Search */}
-      <div className="relative mb-6 shadow-xl rounded-xl">
-        <input
-          type="text"
-          placeholder="Search Project Name"
-          value={filters.search}
-          onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-          className="w-full pl-4 pr-4 py-3 border-2 border-gray-100 rounded-xl focus:outline-none focus:ring-4 focus:ring-indigo-200 text-gray-800 text-sm font-sans font-normal"
-        />
-      </div>
-
-      {/* Filter Options */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 border border-gray-200 rounded-xl overflow-hidden shadow-lg divide-x divide-gray-200">
         {/* Residential / Commercial */}
         <select
-          value={filters.residential || "Commercial"} // default Commercial
+          value={filters.residential || "Commercial"}
           onChange={(e) => setFilters({ ...filters, residential: e.target.value })}
-          className="p-3 text-sm font-sans font-normal text-gray-700 bg-white hover:bg-gray-50 focus:outline-none"
+          className="p-3 text-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none"
         >
           <option value="Commercial">Commercial</option>
           <option value="Residential">Residential</option>
@@ -41,19 +29,20 @@ const ProjectFilterBar = ({ filters, setFilters }) => {
         <select
           value={filters.city}
           onChange={(e) => setFilters({ ...filters, city: e.target.value })}
-          className="p-3 text-sm font-sans font-normal text-gray-700 bg-white hover:bg-gray-50 focus:outline-none"
+          className="p-3 text-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none"
         >
           <option value="">Select City</option>
           <option value="Pune">Pune</option>
           <option value="Gurugram">Gurugram</option>
           <option value="Noida">Noida</option>
+          <option value="Mumbai">Mumbai</option>
         </select>
 
-        {/* Type / BHK */}
+        {/* Type */}
         <select
           value={filters.type}
           onChange={(e) => setFilters({ ...filters, type: e.target.value })}
-          className="p-3 text-sm font-sans font-normal text-gray-700 bg-white hover:bg-gray-50 focus:outline-none"
+          className="p-3 text-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none"
         >
           <option value="">Select Type</option>
           <option value="1BHK">1BHK</option>
@@ -68,19 +57,18 @@ const ProjectFilterBar = ({ filters, setFilters }) => {
         <select
           value={filters.status}
           onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-          className="p-3 text-sm font-sans font-normal text-gray-700 bg-white hover:bg-gray-50 focus:outline-none"
+          className="p-3 text-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none"
         >
           <option value="">Select Status</option>
-          <option value="New Launch">New Launch</option>
-          <option value="Under Construction">Under Construction</option>
-          <option value="Possession Ready">Possession Ready</option>
+          <option value="New Project Launch">New Project Launch</option>
+          <option value="Upcoming Project">Upcoming Project</option>
         </select>
 
         {/* Budget */}
         <select
           value={filters.budget}
           onChange={(e) => setFilters({ ...filters, budget: e.target.value })}
-          className="p-3 text-sm font-sans font-normal text-gray-700 bg-white hover:bg-gray-50 focus:outline-none"
+          className="p-3 text-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none"
         >
           <option value="">Select Budget</option>
           <option value="INR 0 - 20L">INR 0 - 20L</option>
@@ -93,7 +81,7 @@ const ProjectFilterBar = ({ filters, setFilters }) => {
         {/* Reset */}
         <button
           onClick={handleReset}
-          className="p-3 text-sm font-sans font-semibold text-white bg-indigo-600 hover:bg-indigo-700"
+          className="p-3 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700"
         >
           RESET
         </button>
