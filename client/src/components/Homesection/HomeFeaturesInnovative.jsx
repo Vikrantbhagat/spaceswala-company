@@ -3,11 +3,11 @@ import { ArrowRight, Shield, Users, Building2, Star } from "lucide-react";
 import { motion } from "framer-motion";
 
 // ✅ Import local background images
-import newsSectionImg from "../../assets/home/newssection.jpg";
-import metricsImg from "../../assets/home/metricsimg.jpg";
-import testimonialImg from "../../assets/home/testimonialimg.jpg";
-import ctaImg from "../../assets/home/ctaimg.jpg";
-import statsSectionImg from "../../assets/home/statssectionimg.jpg";
+import newssectionimg from "../../assets/home/newssection.jpg";
+import metricsimg from "../../assets/home/metricsimg.jpg";
+import testimonialimg from "../../assets/home/testimonialimg.jpg";
+import ctaimg from "../../assets/home/ctaimg.jpg";
+import statssectionimg from "../../assets/home/statssectionimg.jpg";
 
 // --- Features (Company highlights)
 const features = [
@@ -88,7 +88,7 @@ const App = () => {
           <motion.div
             variants={itemBounceVariant}
             className="lg:col-span-1 p-8 text-black bg-cover bg-center relative min-h-[500px]"
-            style={{ backgroundImage: `url(${newsSectionImg})` }}
+            style={{ backgroundImage: `url(${newssectionimg})` }}
           >
             <div className="absolute inset-0 bg-black opacity-30 rounded-l-xl lg:rounded-l-none"></div>
             <div className="relative z-10">
@@ -126,7 +126,7 @@ const App = () => {
               variants={itemBounceVariant}
               whileHover={hoverScale}
               className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center items-center cursor-pointer min-h-[250px]"
-              style={{ backgroundImage: `url(${metricsImg})` }}
+              style={{ backgroundImage: `url(${metricsimg})` }}
             >
               <div className="absolute inset-0 bg-sky-400 opacity-20"></div>
               <div className="relative z-10 text-center">
@@ -145,7 +145,7 @@ const App = () => {
               variants={itemBounceVariant}
               whileHover={hoverScale}
               className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center min-h-[250px]"
-              style={{ backgroundImage: `url(${testimonialImg})` }}
+              style={{ backgroundImage: `url(${testimonialimg})` }}
             >
               <div className="absolute inset-0 bg-blue-950 opacity-50"></div>
               <div className="relative z-10">
@@ -179,7 +179,7 @@ const App = () => {
               variants={itemBounceVariant}
               whileHover={hoverScale}
               className="p-8 text-white bg-cover bg-center relative min-h-[250px]"
-              style={{ backgroundImage: `url(${ctaImg})` }}
+              style={{ backgroundImage: `url(${ctaimg})` }}
             >
               <div className="absolute inset-0 bg-gray-950 opacity-50"></div>
               <div className="relative z-10">
@@ -199,7 +199,7 @@ const App = () => {
             <motion.div
               variants={itemBounceVariant}
               className="p-8 bg-cover bg-center relative text-white min-h-[250px] flex flex-col justify-center"
-              style={{ backgroundImage: `url(${statsSectionImg})` }}
+              style={{ backgroundImage: `url(${statssectionimg})` }}
             >
               <div className="absolute inset-0 bg-sky-800 opacity-50"></div>
               <div className="relative z-10">
