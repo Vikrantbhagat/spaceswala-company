@@ -3,7 +3,7 @@ import { ArrowRight, Shield, Users, Building2, Star } from "lucide-react";
 import { motion } from "framer-motion";
 
 // ✅ Import local background images
-import newssectionimg from "../../assets/home/newssection.jpg";
+import newssection from "../../assets/home/newssection.jpg";
 import metricsimg from "../../assets/home/metricsimg.jpg";
 import testimonialimg from "../../assets/home/testimonialimg.jpg";
 import ctaimg from "../../assets/home/ctaimg.jpg";
@@ -88,7 +88,7 @@ const App = () => {
           <motion.div
             variants={itemBounceVariant}
             className="lg:col-span-1 p-8 text-black bg-cover bg-center relative min-h-[500px]"
-            style={{ backgroundImage: `url(${newssectionimg})` }}
+            style={{ backgroundImage: `url(${newssection})` }}
           >
             <div className="absolute inset-0 bg-black opacity-30 rounded-l-xl lg:rounded-l-none"></div>
             <div className="relative z-10">
