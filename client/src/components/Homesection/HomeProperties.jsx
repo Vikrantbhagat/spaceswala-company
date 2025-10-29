@@ -11,23 +11,34 @@ const properties = [
   { id: 5, title: "Heritage Townhouse", location: "Kolkata, Alipore", image: "https://i.pinimg.com/1200x/68/a4/1f/68a41f18627ba8fa5988098d6fd07a6f.jpg", price: "5.5 Cr", type: "Townhouse" },
 ];
 
-// --- Property Card Component ---
+// --- Property Card ---
 const PropertyCard = ({ prop }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   const letterVariants = {
     initial: { y: 0, opacity: 1 },
-    hover: { y: -10, opacity: 0.8, transition: { duration: 0.3, type: "spring", stiffness: 100, damping: 10 } },
+    hover: {
+      y: -10,
+      opacity: 0.8,
+      transition: { duration: 0.3, type: "spring", stiffness: 100, damping: 10 },
+    },
   };
 
   const overlayVariants = {
-    initial: { opacity: 0, scaleY: 0.1, transformOrigin: 'bottom' },
-    hover: { opacity: 1, scaleY: 1, transition: { duration: 0.5, ease: [0.65, 0.05, 0.36, 1] } },
+    initial: { opacity: 0, scaleY: 0.1, transformOrigin: "bottom" },
+    hover: {
+      opacity: 1,
+      scaleY: 1,
+      transition: { duration: 0.5, ease: [0.65, 0.05, 0.36, 1] },
+    },
   };
 
   return (
     <motion.div
-      className="flex-shrink-0 w-[250px] sm:w-[300px] md:w-[350px] h-[400px] sm:h-[450px] mr-6 bg-white rounded-xl overflow-hidden border border-gray-200 cursor-pointer relative font-sans shadow-lg hover:shadow-2xl transition-shadow"
+      className="flex-shrink-0 w-[250px] sm:w-[300px] md:w-[350px] h-[420px] sm:h-[460px] mr-6 rounded-2xl overflow-hidden cursor-pointer relative
+                 border border-transparent shadow-[0_0_20px_rgba(255,255,255,0.15),0_0_40px_rgba(37,99,235,0.4)]
+                 hover:shadow-[0_0_35px_rgba(59,130,246,0.6),0_0_65px_rgba(37,99,235,0.7)]
+                 transition-all duration-500 font-poppins bg-white/10 backdrop-blur-xl"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       initial={{ opacity: 0, y: 20 }}
@@ -40,36 +51,36 @@ const PropertyCard = ({ prop }) => {
         <img
           src={prop.image}
           alt={prop.title}
-          className="w-full h-full object-cover transition-opacity duration-300"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
         {/* Liquid Overlay */}
         <motion.div
-          className="absolute inset-0 bg-blue-200/30 mix-blend-color-dodge"
+          className="absolute inset-0 bg-gradient-to-t from-blue-400/30 to-transparent mix-blend-color-dodge"
           variants={overlayVariants}
           initial="initial"
           animate={isHovered ? "hover" : "initial"}
         />
 
         {/* Type Tag */}
-        <div className="absolute top-4 left-4 text-xs font-medium px-3 py-1.5 rounded-full bg-blue-500 text-white uppercase tracking-widest">
+        <div className="absolute top-4 left-4 text-xs font-medium px-3 py-1.5 rounded-full bg-blue-600 text-white uppercase tracking-widest">
           {prop.type}
         </div>
       </div>
 
       {/* Details */}
-      <div className="p-4 sm:p-6 h-1/3 flex flex-col justify-between text-gray-900">
-        <h3 className="font-semibold leading-tight text-lg sm:text-2xl overflow-hidden">
+      <div className="p-5 sm:p-6 h-1/3 flex flex-col justify-between text-gray-900 bg-white/80 backdrop-blur-md">
+        <h3 className="font-semibold leading-tight text-lg sm:text-xl md:text-2xl overflow-hidden text-gray-800">
           <motion.span
             className="inline-block"
             initial="initial"
             animate={isHovered ? "hover" : "initial"}
             transition={{ staggerChildren: 0.02 }}
           >
-            {prop.title.split(" ").map((word, wordIndex) => (
-              <span key={wordIndex} className="inline-block mr-1 sm:mr-2">
-                {word.split("").map((letter, index) => (
-                  <motion.span key={index} variants={letterVariants} className="inline-block font-normal">
+            {prop.title.split(" ").map((word, i) => (
+              <span key={i} className="inline-block mr-1 sm:mr-2">
+                {word.split("").map((letter, j) => (
+                  <motion.span key={j} variants={letterVariants} className="inline-block">
                     {letter}
                   </motion.span>
                 ))}
@@ -78,72 +89,93 @@ const PropertyCard = ({ prop }) => {
           </motion.span>
         </h3>
 
-        <div className="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-gray-200 flex items-center justify-between">
-          <p className="flex items-center text-xs sm:text-sm font-medium text-gray-500">
-            <MapPin size={14} className="mr-1 sm:mr-2 text-blue-500" /> {prop.location}
+        <div className="mt-3 pt-2 border-t border-gray-200 flex items-center justify-between">
+          <p className="flex items-center text-xs sm:text-sm font-medium text-gray-600">
+            <MapPin size={14} className="mr-2 text-blue-500" /> {prop.location}
           </p>
-          <p className="text-sm sm:text-xl font-semibold text-green-500">
-            {prop.price}
-          </p>
+          <p className="text-sm sm:text-lg font-semibold text-green-600">{prop.price}</p>
         </div>
       </div>
     </motion.div>
   );
 };
 
-// --- Main Carousel Component ---
+// --- Main Carousel ---
 export default function FeaturedPropertyCarousel() {
   const scrollRef = useRef(null);
 
-  const scroll = (direction) => {
+  const scroll = (dir) => {
     if (scrollRef.current) {
-      const scrollAmount = direction === 'left' ? -400 : 400;
-      scrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      const amount = dir === "left" ? -400 : 400;
+      scrollRef.current.scrollBy({ left: amount, behavior: "smooth" });
     }
   };
 
   return (
-    <section className="py-16 md:py-24 max-w-7xl mx-auto px-4 relative bg-gray-50 font-sans">
-      {/* Header */}
-      <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-gray-900 mb-8 md:mb-12">Featured Properties</h2>
-
-      {/* Carousel */}
-      <div className="relative">
-        <div 
-          ref={scrollRef} 
-          className="flex overflow-x-auto scroll-smooth pb-4 sm:pb-6 custom-scrollbar-hide"
+    <div
+      className="min-h-screen py-16 md:py-24 font-poppins text-white relative"
+      style={{
+        background:
+          "linear-gradient(135deg, #0f172a 0%, #cbd3e8ff 35%, #2563eb 65%, #3b82f6 85%, #60a5fa 100%)",
+      }}
+    >
+      <div className="max-w-7xl mx-auto px-4 relative">
+        {/* Header */}
+        <motion.h2
+          className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-10 md:mb-16 tracking-tight"
+          initial={{ opacity: 0, y: -30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          {properties.map((prop) => (
-            <PropertyCard key={prop.id} prop={prop} />
-          ))}
+          Featured <span className="text-sky-300">Properties</span>
+        </motion.h2>
+
+        {/* Carousel */}
+        <div className="relative">
+          <div ref={scrollRef} className="flex overflow-x-auto scroll-smooth pb-6 custom-scrollbar-hide">
+            {properties.map((p) => (
+              <PropertyCard key={p.id} prop={p} />
+            ))}
+          </div>
+
+          {/* Floating Scroll Buttons */}
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={() => scroll("left")}
+            className="hidden sm:flex absolute left-3 md:left-0 top-1/2 -translate-y-1/2 w-10 sm:w-12 h-10 sm:h-12 rounded-full 
+                       bg-white/20 backdrop-blur-md text-white items-center justify-center shadow-lg z-20 transition-all"
+          >
+            <TrendingUp size={20} className="rotate-180" />
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={() => scroll("right")}
+            className="hidden sm:flex absolute right-3 md:right-0 top-1/2 -translate-y-1/2 w-10 sm:w-12 h-10 sm:h-12 rounded-full 
+                       bg-white/20 backdrop-blur-md text-white items-center justify-center shadow-lg z-20 transition-all"
+          >
+            <TrendingUp size={20} />
+          </motion.button>
         </div>
 
-        {/* Floating Glass Scroll Buttons */}
-        <motion.button 
-          whileHover={{ scale: 1.1, backgroundColor: "rgba(0,0,0,0.05)" }}
-          whileTap={{ scale: 0.9 }}
-          onClick={() => scroll('left')}
-          className="hidden sm:flex absolute left-2 md:left-0 top-1/2 transform -translate-y-1/2 w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-white/30 backdrop-blur-md text-gray-900 flex items-center justify-center shadow-md z-20 transition-all"
-        >
-          <TrendingUp size={20} className="rotate-180" />
-        </motion.button>
-
-        <motion.button 
-          whileHover={{ scale: 1.1, backgroundColor: "rgba(59,130,246,0.1)" }}
-          whileTap={{ scale: 0.9 }}
-          onClick={() => scroll('right')}
-          className="hidden sm:flex absolute right-2 md:right-0 top-1/2 transform -translate-y-1/2 w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-blue-100/30 backdrop-blur-md text-blue-600 flex items-center justify-center shadow-md z-20 transition-all"
-        >
-          <TrendingUp size={20} />
-        </motion.button>
+        {/* Hide scrollbar */}
+        <style jsx global>{`
+          @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+          .font-poppins {
+            font-family: "Poppins", sans-serif;
+          }
+          .custom-scrollbar-hide::-webkit-scrollbar {
+            display: none;
+          }
+          .custom-scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
+        `}</style>
       </div>
-
-      {/* Global Styles */}
-      <style jsx global>{`
-        .custom-scrollbar-hide::-webkit-scrollbar { display: none; }
-        .custom-scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-        .mix-blend-color-dodge { mix-blend-mode: color-dodge; }
-      `}</style>
-    </section>
+    </div>
   );
 }

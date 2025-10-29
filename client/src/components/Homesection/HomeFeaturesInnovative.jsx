@@ -64,17 +64,21 @@ const itemBounceVariant = {
   },
 };
 
-const hoverScale = { scale: 1.02, transition: { duration: 0.3 } };
-const statHoverScale = { scale: 1.05, transition: { duration: 0.3 } };
-const listHover = { x: 5, backgroundColor: "rgba(255,255,255,0.1)", transition: { duration: 0.3 } };
+const hoverScale = { scale: 1.03, transition: { duration: 0.3 } };
+const statHoverScale = { scale: 1.06, transition: { duration: 0.3 } };
+const listHover = {
+  x: 5,
+  backgroundColor: "rgba(255,255,255,0.1)",
+  transition: { duration: 0.3 },
+};
 
 // --- Main Component
 const App = () => {
   return (
-    <section className="bg-gray-50 py-16 font-sans min-h-[100vh] flex items-center justify-center">
+    <section className="bg-purple-500 py-16 font-sans min-h-[100vh] flex items-center justify-center">
       <div className="max-w-7xl mx-auto px-4 lg:px-8 w-full">
         <motion.div
-          className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl rounded-xl"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl rounded-xl border border-sky-700"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -83,12 +87,12 @@ const App = () => {
           {/* --- Left Section: News --- */}
           <motion.div
             variants={itemBounceVariant}
-            className="lg:col-span-1 p-8 text-white bg-cover bg-center relative min-h-[500px]"
+            className="lg:col-span-1 p-8 text-black bg-cover bg-center relative min-h-[500px]"
             style={{ backgroundImage: `url(${newsSectionImg})` }}
           >
-            <div className="absolute inset-0 bg-black opacity-70 rounded-l-xl lg:rounded-l-none"></div>
+            <div className="absolute inset-0 bg-black opacity-30 rounded-l-xl lg:rounded-l-none"></div>
             <div className="relative z-10">
-              <h2 className="text-3xl font-semibold mb-6 border-b border-amber-500 pb-3">
+              <h2 className="text-3xl font-semibold mb-6 border-b border-sky-400 pb-3">
                 In the News
               </h2>
               <motion.div variants={containerVariants} initial="hidden" animate="visible">
@@ -100,12 +104,12 @@ const App = () => {
                       visible: { y: 0, opacity: 1, transition: { duration: 0.5 } },
                     }}
                     whileHover={listHover}
-                    className="group cursor-pointer py-4 px-3 border-b border-amber-700 last:border-b-0 rounded-md"
+                    className="group cursor-pointer py-4 px-3 border-b border-sky-600 last:border-b-0 rounded-md"
                   >
                     <div className="flex justify-between items-start">
                       <div>
                         <h3 className="text-sm font-semibold">{f.title}</h3>
-                        <p className="text-xs text-amber-200 mt-1 opacity-80">{f.desc}</p>
+                        <p className="text-xs text-black mt-1 opacity-80">{f.desc}</p>
                       </div>
                       <ArrowRight className="w-5 h-5 opacity-70 group-hover:translate-x-1 transition duration-300 ml-4" />
                     </div>
@@ -124,13 +128,15 @@ const App = () => {
               className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center items-center cursor-pointer min-h-[250px]"
               style={{ backgroundImage: `url(${metricsImg})` }}
             >
-              <div className="absolute inset-0 bg-purple-900 opacity-80"></div>
+              <div className="absolute inset-0 bg-sky-400 opacity-20"></div>
               <div className="relative z-10 text-center">
-                <h3 className="text-sm font-semibold uppercase text-purple-200 mb-1 tracking-widest">
+                <h3 className="text-sm font-semibold uppercase text-black mb-1 tracking-widest">
                   Spaceswala Impact
                 </h3>
-                <h2 className="text-3xl font-semibold leading-tight">Client & Property Metrics</h2>
-                <p className="text-xs mt-2 text-purple-300 opacity-75">Updated: October 2025</p>
+                <h2 className="text-3xl font-semibold leading-tight">
+                  Client & Property Metrics
+                </h2>
+                <p className="text-xs mt-2 text-black opacity-75">Updated: October 2025</p>
               </div>
             </motion.div>
 
@@ -141,14 +147,15 @@ const App = () => {
               className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center min-h-[250px]"
               style={{ backgroundImage: `url(${testimonialImg})` }}
             >
-              <div className="absolute inset-0 bg-blue-950 opacity-85"></div>
+              <div className="absolute inset-0 bg-blue-950 opacity-50"></div>
               <div className="relative z-10">
                 <div className="flex items-center gap-2 mb-3">
                   <Star className="text-yellow-400 fill-yellow-400" />
                   <span className="text-sm text-white font-semibold">4.9 / 5 Review</span>
                 </div>
                 <p className="text-lg text-white italic mb-4 font-normal">
-                  “Professional service, fast response, smooth documentation. Highly recommend Spaceswala!”
+                  “Professional service, fast response, smooth documentation. Highly recommend
+                  Spaceswala!”
                 </p>
                 <div className="flex items-center gap-3">
                   <img
@@ -174,15 +181,15 @@ const App = () => {
               className="p-8 text-white bg-cover bg-center relative min-h-[250px]"
               style={{ backgroundImage: `url(${ctaImg})` }}
             >
-              <div className="absolute inset-0 bg-gray-900 opacity-70"></div>
+              <div className="absolute inset-0 bg-gray-950 opacity-50"></div>
               <div className="relative z-10">
                 <h3 className="text-2xl font-semibold mb-4 leading-snug">
                   The Future of Property: Simplified
                 </h3>
-                <p className="text-sm mb-6 text-gray-300">
+                <p className="text-sm mb-6 text-sky-200">
                   Verified listings | Legal support | Transparent deals.
                 </p>
-                <button className="flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 shadow-lg">
+                <button className="flex items-center justify-center bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 shadow-lg">
                   Start Your Search <ArrowRight className="w-5 h-5 ml-2" />
                 </button>
               </div>
@@ -194,9 +201,9 @@ const App = () => {
               className="p-8 bg-cover bg-center relative text-white min-h-[250px] flex flex-col justify-center"
               style={{ backgroundImage: `url(${statsSectionImg})` }}
             >
-              <div className="absolute inset-0 bg-slate-900 opacity-85"></div>
+              <div className="absolute inset-0 bg-sky-800 opacity-50"></div>
               <div className="relative z-10">
-                <h3 className="text-xl font-semibold mb-6 border-b border-slate-700 pb-2">
+                <h3 className="text-xl font-semibold mb-6 border-b border-sky-700 pb-2">
                   Why choose Spaceswala?
                 </h3>
                 <motion.div
@@ -215,7 +222,7 @@ const App = () => {
                       whileHover={statHoverScale}
                       className="text-center bg-white p-4 rounded-lg shadow-xl cursor-pointer text-gray-800"
                     >
-                      <p className="text-2xl font-semibold text-indigo-600 mb-1">{s.value}</p>
+                      <p className="text-2xl font-semibold text-sky-700 mb-1">{s.value}</p>
                       <p className="text-xs font-normal">{s.label}</p>
                     </motion.div>
                   ))}

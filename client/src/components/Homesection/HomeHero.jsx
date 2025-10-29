@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Helmet } from "react-helmet-async"; // ✅ SEO + OG support
+import { Helmet } from "react-helmet-async";
+
+// ✅ Import Local Images (adjust path based on your folder)
+import slide1 from "../../assets/home/slide1.jpg";
+import slide2 from "../../assets/home/slide2.jpg";
+import slide3 from "../../assets/home/slide3.jpg";
 
 // --- Reusable Button ---
 const Button = ({ children, onClick, variant = "default", size = "md", className = "" }) => {
@@ -60,7 +65,6 @@ export default function MultiHero() {
     <div className="relative w-full min-h-screen overflow-hidden font-sans">
       {/* ✅ SEO + OG + Twitter + WhatsApp Meta Tags */}
       <Helmet>
-        {/* --- Basic Meta --- */}
         <title>SpacesWala | Find Your Dream Property</title>
         <meta
           name="description"
@@ -68,7 +72,7 @@ export default function MultiHero() {
         />
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 
-        {/* --- Open Graph Meta (WhatsApp / Facebook / LinkedIn) --- */}
+        {/* --- Open Graph Meta --- */}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="SpacesWala" />
         <meta property="og:title" content="SpacesWala | Find Your Dream Property" />
@@ -77,11 +81,8 @@ export default function MultiHero() {
           content="Buy, sell, or rent verified residential and commercial properties with SpacesWala – India’s trusted real estate platform."
         />
         <meta property="og:url" content="https://usystem.solutions/" />
-        <meta
-          property="og:image"
-          content="https://usystem.solutions/images/homepage-thumbnail.png"
-        />
-        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image" content={slide1} />
+        <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
 
@@ -92,10 +93,7 @@ export default function MultiHero() {
           name="twitter:description"
           content="Explore verified properties and invest smartly with SpacesWala – your trusted real estate partner."
         />
-        <meta
-          name="twitter:image"
-          content="https://usystem.solutions/images/homepage-thumbnail.png"
-        />
+        <meta name="twitter:image" content={slide1} />
       </Helmet>
 
       {/* --- Slide Transition --- */}
@@ -134,10 +132,9 @@ export default function MultiHero() {
 
 // --- Slide 1 ---
 const SlideOne = () => {
-  const bgImage = "https://i.pinimg.com/1200x/2f/72/74/2f72745e0317f48ca420041d41bdc4e8.jpg";
   return (
     <section className="relative w-full min-h-screen flex flex-col items-center justify-center text-center overflow-hidden">
-      <AnimatedBackground backgroundImage={bgImage} />
+      <AnimatedBackground backgroundImage={slide1} />
       <div className="absolute inset-0 bg-black/50" />
       <motion.div
         className="relative z-10 w-full max-w-4xl px-6 flex flex-col items-center gap-6"
@@ -171,10 +168,9 @@ const SlideOne = () => {
 
 // --- Slide 2 ---
 const SlideTwo = () => {
-  const bgImage = "https://i.pinimg.com/1200x/ae/3e/57/ae3e57a041999e2467feb4e0e6c22ffe.jpg";
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center text-center overflow-hidden">
-      <AnimatedBackground backgroundImage={bgImage} />
+      <AnimatedBackground backgroundImage={slide2} />
       <div className="absolute inset-0 bg-black/50" />
       <motion.div
         initial={{ opacity: 0, y: 50 }}
@@ -196,10 +192,9 @@ const SlideTwo = () => {
 
 // --- Slide 3 ---
 const SlideThree = () => {
-  const bgImage = "https://i.pinimg.com/1200x/fa/09/26/fa0926e1a56aaa1c1d5eb8bb84f3f29f.jpg";
   return (
     <section className="relative w-full min-h-screen flex items-center justify-center text-center overflow-hidden">
-      <AnimatedBackground backgroundImage={bgImage} />
+      <AnimatedBackground backgroundImage={slide3} />
       <div className="absolute inset-0 bg-black/50" />
       <motion.div
         initial={{ opacity: 0, y: 50 }}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 
-// Property data
+// --- Property Data ---
 const allProperties = [
   {
     id: 1,
@@ -49,7 +49,7 @@ const CoverflowPropertyShowcase = () => {
   const [index, setIndex] = useState(0);
   const total = allProperties.length;
 
-  // Auto-scroll
+  // --- Auto-scroll effect ---
   useEffect(() => {
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % total);
@@ -102,85 +102,87 @@ const CoverflowPropertyShowcase = () => {
   };
 
   return (
-    <section className="w-full max-w-7xl mx-auto p-4 md:p-10 bg-gray-50 overflow-hidden font-sans">
-      <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-gray-900 mb-10 text-center">
-        Property Showcase
-      </h2>
+    <section className="w-full min-h-screen bg-gray-00 flex flex-col items-center justify-center font-sans">
+      <div className="w-full max-w-7xl mx-auto p-4 md:p-10 overflow-hidden">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-10 text-center">
+          Property Showcase
+        </h2>
 
-      {/* Perspective Container */}
-      <div
-        className="relative w-full h-[400px] sm:h-[500px] md:h-[600px] flex justify-center items-center"
-        style={{ perspective: "1000px" }}
-      >
-        {allProperties.map((property, i) => {
-          const isActive = i === index;
-          const style = getCardStyle(i);
+        {/* --- 3D Coverflow Container --- */}
+        <div
+          className="relative w-full h-[400px] sm:h-[500px] md:h-[600px] flex justify-center items-center"
+          style={{ perspective: "1000px" }}
+        >
+          {allProperties.map((property, i) => {
+            const isActive = i === index;
+            const style = getCardStyle(i);
 
-          return (
-            <div
-              key={property.id}
-              className="absolute w-3/4 sm:w-2/3 md:w-1/2 h-full rounded-xl overflow-hidden shadow-2xl bg-white cursor-pointer"
-              style={style}
-              onClick={() => setIndex(i)}
-            >
-              <img
-                src={property.image}
-                alt={property.title}
-                className="w-full h-full object-cover brightness-[0.85] transition-all duration-500"
-              />
-
-              {/* Info Block */}
+            return (
               <div
-                className={`absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-white/90 to-transparent text-gray-900 transition-opacity duration-500 ${
-                  isActive ? "opacity-100" : "opacity-0"
-                }`}
+                key={property.id}
+                className="absolute w-3/4 sm:w-2/3 md:w-1/2 h-full rounded-2xl overflow-hidden shadow-2xl bg-gray-800 cursor-pointer border border-gray-700"
+                style={style}
+                onClick={() => setIndex(i)}
               >
-                <h3 className="text-xl sm:text-2xl font-semibold mb-1">
-                  {property.title}
-                </h3>
-                <div className="flex items-center text-gray-600 text-sm sm:text-base mb-2 font-medium">
-                  <MapPin className="w-4 h-4 mr-2" />
-                  {property.location}
+                <img
+                  src={property.image}
+                  alt={property.title}
+                  className="w-full h-full object-cover brightness-[0.8] transition-all duration-500"
+                />
+
+                {/* Info Block */}
+                <div
+                  className={`absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-gray-900/90 to-transparent text-gray-100 transition-opacity duration-500 ${
+                    isActive ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <h3 className="text-xl sm:text-2xl font-semibold mb-1">
+                    {property.title}
+                  </h3>
+                  <div className="flex items-center text-gray-300 text-sm sm:text-base mb-2 font-medium">
+                    <MapPin className="w-4 h-4 mr-2" />
+                    {property.location}
+                  </div>
+                  <p className="text-gray-400 italic text-sm line-clamp-2 font-normal">
+                    “{property.quote}”
+                  </p>
                 </div>
-                <p className="text-gray-700 italic text-sm line-clamp-2 font-normal">
-                  “{property.quote}”
-                </p>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
 
-      {/* Navigation Controls */}
-      <div className="flex justify-center gap-4 mt-10">
-        <button
-          onClick={prevSlide}
-          className="p-3 bg-gray-200/50 text-gray-800 rounded-full hover:bg-gray-300 transition backdrop-blur-sm"
-          aria-label="Previous property"
-        >
-          <ChevronLeft className="w-6 h-6" />
-        </button>
-        <button
-          onClick={nextSlide}
-          className="p-3 bg-gray-200/50 text-gray-800 rounded-full hover:bg-gray-300 transition backdrop-blur-sm"
-          aria-label="Next property"
-        >
-          <ChevronRight className="w-6 h-6" />
-        </button>
-      </div>
-
-      {/* Dots Navigation */}
-      <div className="mt-6 flex justify-center gap-2">
-        {allProperties.map((_, i) => (
+        {/* --- Navigation Buttons --- */}
+        <div className="flex justify-center gap-4 mt-10">
           <button
-            key={i}
-            onClick={() => setIndex(i)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${
-              index === i ? "bg-blue-500 w-4" : "bg-gray-300 hover:bg-gray-400"
-            }`}
-            aria-label={`Go to slide ${i + 1}`}
-          />
-        ))}
+            onClick={prevSlide}
+            className="p-3 bg-gray-800 text-white rounded-full hover:bg-gray-700 transition shadow-lg"
+            aria-label="Previous property"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+          <button
+            onClick={nextSlide}
+            className="p-3 bg-gray-800 text-white rounded-full hover:bg-gray-700 transition shadow-lg"
+            aria-label="Next property"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* --- Dots Navigation --- */}
+        <div className="mt-6 flex justify-center gap-2">
+          {allProperties.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setIndex(i)}
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                index === i ? "bg-blue-500 w-4" : "bg-gray-500 hover:bg-gray-400"
+              }`}
+              aria-label={`Go to slide ${i + 1}`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
