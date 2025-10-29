@@ -151,7 +151,7 @@ const NewsSection = () => {
               <div className="relative z-10">
                 <div className="flex items-center gap-2 mb-3">
                   <Star className="text-yellow-400 fill-yellow-400" />
-                  <span className="text-sm text-white font-semibold">4.9 / 5 Review</span>
+                  <span className="text-sm text-white font-semibold">4.8 / 5 Review</span>
                 </div>
                 <p className="text-lg text-white italic mb-4 font-normal">
                   “Professional service, fast response, smooth documentation. Highly recommend
