@@ -184,7 +184,7 @@ const App = () => {
               <div className="absolute inset-0 bg-gray-950 opacity-50"></div>
               <div className="relative z-10">
                 <h3 className="text-2xl font-semibold mb-4 leading-snug">
-                  The Future of Property: Simplified
+                  The Future of Property: Simplified with Spaceswala
                 </h3>
                 <p className="text-sm mb-6 text-sky-200">
                   Verified listings | Legal support | Transparent deals.
