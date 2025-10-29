@@ -183,11 +183,7 @@ function App() {
             <Route path="/projects/:id" element={<ProjectDetail />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
 
-             {/* //exploreproperties  */}
-            <Route path="/affordable" element={<AffordableHousing />} />
-            <Route path="/affordable/:id" element={<HouseKeepingDetails />} />
-            <Route path="/buycommercial" element={<BuyCommercial />} />
-            <Route path="/commercial/:id" element={<CommercialDetails />} />
+          
             
         
             <Route path="/projects" element={<Projects />} />
@@ -221,6 +217,10 @@ function App() {
             <Route path="/luxuryproperties" element={<LuxuryProperties/>} />
             <Route path="/pgcoliving" element={<PGColiving/>} />
             <Route path="/sellproperties" element={<SellProperties/>} />
+             <Route path="/affordable" element={<AffordableHousing />} />
+            <Route path="/affordable/:id" element={<HouseKeepingDetails />} />
+            <Route path="/buycommercial" element={<BuyCommercial />} />
+            <Route path="/commercial/:id" element={<CommercialDetails />} />
 
 
             <Route
