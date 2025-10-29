@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowRight, Shield, Users, Building2, Star } from "lucide-react";
 import { motion } from "framer-motion";
 
-// ✅ Import local background images
+// ✅ Import local background images (exact lowercase names)
 import newssection from "../../assets/home/newssection.jpg";
 import metricsimg from "../../assets/home/metricsimg.jpg";
 import testimonialimg from "../../assets/home/testimonialimg.jpg";
@@ -73,12 +73,12 @@ const listHover = {
 };
 
 // --- Main Component
-const App = () => {
+const NewsSection = () => {
   return (
-    <section className="bg-purple-500 py-16 font-sans min-h-[100vh] flex items-center justify-center">
+    <section className="bg-sky-700 py-16 font-sans min-h-[100vh] flex items-center justify-center">
       <div className="max-w-7xl mx-auto px-4 lg:px-8 w-full">
         <motion.div
-          className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl rounded-xl border border-sky-700"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl rounded-xl border border-sky-800"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -236,4 +236,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default NewsSection;
