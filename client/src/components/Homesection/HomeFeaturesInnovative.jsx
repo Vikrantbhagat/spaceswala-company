@@ -3,11 +3,11 @@ import { ArrowRight, Shield, Users, Building2, Star } from "lucide-react";
 import { motion } from "framer-motion";
 
 // ✅ Import local background images
-import newsSectionImg from "../../assets/home/newsSection.jpg";
+import newsSectionImg from "../../assets/home/newssection.jpg";
 import metricsImg from "../../assets/home/metricsimg.jpg";
 import testimonialImg from "../../assets/home/testimonialimg.jpg";
 import ctaImg from "../../assets/home/ctaimg.jpg";
-import statsSectionImg from "../../assets/home/statsSectionimg.jpg";
+import statsSectionImg from "../../assets/home/statssectionimg.jpg";
 
 // --- Features (Company highlights)
 const features = [
