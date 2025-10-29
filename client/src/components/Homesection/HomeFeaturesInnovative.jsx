@@ -75,10 +75,11 @@ const listHover = {
 // --- Main Component
 const NewsSection = () => {
   return (
-    <section className="bg-sky-700 py-16 font-sans min-h-[100vh] flex items-center justify-center">
+    // 💜 Main background changed from bg-sky-700 → bg-purple-700
+    <section className="bg-purple-700 py-16 font-sans min-h-[100vh] flex items-center justify-center">
       <div className="max-w-7xl mx-auto px-4 lg:px-8 w-full">
         <motion.div
-          className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl rounded-xl border border-sky-800"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl rounded-xl border border-purple-800"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -92,7 +93,7 @@ const NewsSection = () => {
           >
             <div className="absolute inset-0 bg-black opacity-30 rounded-l-xl lg:rounded-l-none"></div>
             <div className="relative z-10">
-              <h2 className="text-3xl font-semibold mb-6 border-b border-sky-400 pb-3">
+              <h2 className="text-3xl font-semibold mb-6 border-b border-purple-400 pb-3">
                 In the News
               </h2>
               <motion.div variants={containerVariants} initial="hidden" animate="visible">
@@ -104,7 +105,7 @@ const NewsSection = () => {
                       visible: { y: 0, opacity: 1, transition: { duration: 0.5 } },
                     }}
                     whileHover={listHover}
-                    className="group cursor-pointer py-4 px-3 border-b border-sky-600 last:border-b-0 rounded-md"
+                    className="group cursor-pointer py-4 px-3 border-b border-purple-600 last:border-b-0 rounded-md"
                   >
                     <div className="flex justify-between items-start">
                       <div>
@@ -128,7 +129,7 @@ const NewsSection = () => {
               className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center items-center cursor-pointer min-h-[250px]"
               style={{ backgroundImage: `url(${pick2})` }}
             >
-              <div className="absolute inset-0 bg-sky-400 opacity-20"></div>
+              <div className="absolute inset-0 bg-purple-400 opacity-20"></div>
               <div className="relative z-10 text-center">
                 <h3 className="text-sm font-semibold uppercase text-black mb-1 tracking-widest">
                   Spaceswala Impact
@@ -147,7 +148,7 @@ const NewsSection = () => {
               className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center min-h-[250px]"
               style={{ backgroundImage: `url(${pick3})` }}
             >
-              <div className="absolute inset-0 bg-blue-950 opacity-50"></div>
+              <div className="absolute inset-0 bg-purple-950 opacity-50"></div>
               <div className="relative z-10">
                 <div className="flex items-center gap-2 mb-3">
                   <Star className="text-yellow-400 fill-yellow-400" />
@@ -165,7 +166,7 @@ const NewsSection = () => {
                   />
                   <div>
                     <h4 className="text-sm text-white font-semibold">Sneha R.</h4>
-                    <p className="text-xs text-blue-200 opacity-80">Homeowner</p>
+                    <p className="text-xs text-purple-200 opacity-80">Homeowner</p>
                   </div>
                 </div>
               </div>
@@ -186,10 +187,10 @@ const NewsSection = () => {
                 <h3 className="text-2xl font-semibold mb-4 leading-snug">
                   The Future of Property: Simplified with Spaceswala
                 </h3>
-                <p className="text-sm mb-6 text-sky-200">
+                <p className="text-sm mb-6 text-purple-200">
                   Verified listings | Legal support | Transparent deals.
                 </p>
-                <button className="flex items-center justify-center bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 shadow-lg">
+                <button className="flex items-center justify-center bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 shadow-lg">
                   Start Your Search <ArrowRight className="w-5 h-5 ml-2" />
                 </button>
               </div>
@@ -201,9 +202,9 @@ const NewsSection = () => {
               className="p-8 bg-cover bg-center relative text-white min-h-[250px] flex flex-col justify-center"
               style={{ backgroundImage: `url(${pick5})` }}
             >
-              <div className="absolute inset-0 bg-sky-800 opacity-50"></div>
+              <div className="absolute inset-0 bg-purple-800 opacity-50"></div>
               <div className="relative z-10">
-                <h3 className="text-xl font-semibold mb-6 border-b border-sky-700 pb-2">
+                <h3 className="text-xl font-semibold mb-6 border-b border-purple-700 pb-2">
                   Why choose Spaceswala?
                 </h3>
                 <motion.div
@@ -222,7 +223,7 @@ const NewsSection = () => {
                       whileHover={statHoverScale}
                       className="text-center bg-white p-4 rounded-lg shadow-xl cursor-pointer text-gray-800"
                     >
-                      <p className="text-2xl font-semibold text-sky-700 mb-1">{s.value}</p>
+                      <p className="text-2xl font-semibold text-purple-700 mb-1">{s.value}</p>
                       <p className="text-xs font-normal">{s.label}</p>
                     </motion.div>
                   ))}
