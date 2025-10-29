@@ -2,12 +2,12 @@ import React from "react";
 import { ArrowRight, Shield, Users, Building2, Star } from "lucide-react";
 import { motion } from "framer-motion";
 
-// ✅ Import local background images
-import newsSectionImg from "../../assets/home/newsSection.jpg";
-import metricsImg from "../../assets/home/metricsimg.jpg";
-import testimonialImg from "../../assets/home/testimonialimg.jpg";
-import ctaImg from "../../assets/home/ctaimg.jpg";
-import statsSectionImg from "../../assets/home/statsSectionimg.jpg";
+// ✅ Import local background images (exact lowercase names)
+import pick1 from "../../assets/home/pick1.jpg";
+import pick2 from "../../assets/home/pick2.jpg";
+import pick3 from "../../assets/home/pick3.jpg";
+import pick4 from "../../assets/home/pick4.jpg";
+import pick5 from "../../assets/home/pick5.jpg";
 
 
 // --- Features (Company highlights)
@@ -74,12 +74,14 @@ const listHover = {
 };
 
 // --- Main Component
-const App = () => {
+const NewsSection = () => {
   return (
-    <section className="bg-purple-500 py-16 font-sans min-h-[100vh] flex items-center justify-center">
+    // 💜 Main background changed from bg-sky-700 → bg-purple-700
+<section className="bg-gradient-to-br from-purple-600 via-purple-400 to-white py-16 font-sans min-h-[100vh] flex items-center justify-center">
+
       <div className="max-w-7xl mx-auto px-4 lg:px-8 w-full">
         <motion.div
-          className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl rounded-xl border border-sky-700"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl rounded-xl border border-purple-800"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -89,11 +91,11 @@ const App = () => {
           <motion.div
             variants={itemBounceVariant}
             className="lg:col-span-1 p-8 text-black bg-cover bg-center relative min-h-[500px]"
-            style={{ backgroundImage: `url(${newsSectionImg})` }}
+            style={{ backgroundImage: `url(${pick1})` }}
           >
             <div className="absolute inset-0 bg-black opacity-30 rounded-l-xl lg:rounded-l-none"></div>
             <div className="relative z-10">
-              <h2 className="text-3xl font-semibold mb-6 border-b border-sky-400 pb-3">
+              <h2 className="text-3xl font-semibold mb-6 border-b border-purple-400 pb-3">
                 In the News
               </h2>
               <motion.div variants={containerVariants} initial="hidden" animate="visible">
@@ -105,7 +107,7 @@ const App = () => {
                       visible: { y: 0, opacity: 1, transition: { duration: 0.5 } },
                     }}
                     whileHover={listHover}
-                    className="group cursor-pointer py-4 px-3 border-b border-sky-600 last:border-b-0 rounded-md"
+                    className="group cursor-pointer py-4 px-3 border-b border-purple-600 last:border-b-0 rounded-md"
                   >
                     <div className="flex justify-between items-start">
                       <div>
@@ -127,9 +129,9 @@ const App = () => {
               variants={itemBounceVariant}
               whileHover={hoverScale}
               className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center items-center cursor-pointer min-h-[250px]"
-              style={{ backgroundImage: `url(${metricsImg})` }}
+              style={{ backgroundImage: `url(${pick2})` }}
             >
-              <div className="absolute inset-0 bg-sky-400 opacity-20"></div>
+              <div className="absolute inset-0 bg-purple-400 opacity-20"></div>
               <div className="relative z-10 text-center">
                 <h3 className="text-sm font-semibold uppercase text-black mb-1 tracking-widest">
                   Spaceswala Impact
@@ -146,13 +148,13 @@ const App = () => {
               variants={itemBounceVariant}
               whileHover={hoverScale}
               className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center min-h-[250px]"
-              style={{ backgroundImage: `url(${testimonialImg})` }}
+              style={{ backgroundImage: `url(${pick3})` }}
             >
-              <div className="absolute inset-0 bg-blue-950 opacity-50"></div>
+              <div className="absolute inset-0 bg-purple-950 opacity-50"></div>
               <div className="relative z-10">
                 <div className="flex items-center gap-2 mb-3">
                   <Star className="text-yellow-400 fill-yellow-400" />
-                  <span className="text-sm text-white font-semibold">4.9 / 5 Review</span>
+                  <span className="text-sm text-white font-semibold">4.8 / 5 Review</span>
                 </div>
                 <p className="text-lg text-white italic mb-4 font-normal">
                   “Professional service, fast response, smooth documentation. Highly recommend
@@ -166,7 +168,7 @@ const App = () => {
                   />
                   <div>
                     <h4 className="text-sm text-white font-semibold">Sneha R.</h4>
-                    <p className="text-xs text-blue-200 opacity-80">Homeowner</p>
+                    <p className="text-xs text-purple-200 opacity-80">Homeowner</p>
                   </div>
                 </div>
               </div>
@@ -180,17 +182,17 @@ const App = () => {
               variants={itemBounceVariant}
               whileHover={hoverScale}
               className="p-8 text-white bg-cover bg-center relative min-h-[250px]"
-              style={{ backgroundImage: `url(${ctaImg})` }}
+              style={{ backgroundImage: `url(${pick4})` }}
             >
               <div className="absolute inset-0 bg-gray-950 opacity-50"></div>
               <div className="relative z-10">
                 <h3 className="text-2xl font-semibold mb-4 leading-snug">
-                  The Future of Property: Simplified
+                  The Future of Property: Simplified with Spaceswala
                 </h3>
-                <p className="text-sm mb-6 text-sky-200">
+                <p className="text-sm mb-6 text-purple-200">
                   Verified listings | Legal support | Transparent deals.
                 </p>
-                <button className="flex items-center justify-center bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 shadow-lg">
+                <button className="flex items-center justify-center bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 shadow-lg">
                   Start Your Search <ArrowRight className="w-5 h-5 ml-2" />
                 </button>
               </div>
@@ -200,11 +202,11 @@ const App = () => {
             <motion.div
               variants={itemBounceVariant}
               className="p-8 bg-cover bg-center relative text-white min-h-[250px] flex flex-col justify-center"
-              style={{ backgroundImage: `url(${statsSectionImg})` }}
+              style={{ backgroundImage: `url(${pick5})` }}
             >
-              <div className="absolute inset-0 bg-sky-800 opacity-50"></div>
+              <div className="absolute inset-0 bg-purple-800 opacity-50"></div>
               <div className="relative z-10">
-                <h3 className="text-xl font-semibold mb-6 border-b border-sky-700 pb-2">
+                <h3 className="text-xl font-semibold mb-6 border-b border-purple-700 pb-2">
                   Why choose Spaceswala?
                 </h3>
                 <motion.div
@@ -223,7 +225,7 @@ const App = () => {
                       whileHover={statHoverScale}
                       className="text-center bg-white p-4 rounded-lg shadow-xl cursor-pointer text-gray-800"
                     >
-                      <p className="text-2xl font-semibold text-sky-700 mb-1">{s.value}</p>
+                      <p className="text-2xl font-semibold text-purple-700 mb-1">{s.value}</p>
                       <p className="text-xs font-normal">{s.label}</p>
                     </motion.div>
                   ))}
@@ -237,4 +239,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default NewsSection;
