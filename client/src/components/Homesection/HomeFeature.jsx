@@ -104,7 +104,7 @@ const CoverflowPropertyShowcase = () => {
   return (
     <section className="w-full min-h-screen bg-gray-00 flex flex-col items-center justify-center font-sans">
       <div className="w-full max-w-7xl mx-auto p-4 md:p-10 overflow-hidden">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-10 text-center">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-10 text-center">
           Property Showcase
         </h2>
 
