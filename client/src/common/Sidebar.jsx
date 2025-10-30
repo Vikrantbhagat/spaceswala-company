@@ -31,10 +31,8 @@ const menuData = [
     title: "About Us",
     subItems: [
       "Company Overview",
-      "Leadership Team",
       "Sustainability",
       "Corporate Governance",
-      "Careers",
       "Contact Us",
     ],
   },
