@@ -163,7 +163,11 @@ function App() {
 
             <Route path="/housekeeping" element={<HouseKeeping />} />
             <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
+<<<<<<< HEAD
                      <Route path="/buyresidential" element={<Buyresidential />} />
+=======
+            <Route path="/buyresidential" element={<Buyresidential />} />
+>>>>>>> 9c276c873923d58209a77cc70aeec825e2b3c193
             <Route path="/pricing" element={<Pricing />} />
 
             {/* All About Us */}
