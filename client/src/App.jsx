@@ -39,7 +39,6 @@ import HouseKeeping from "./components/housekeeping/HouseKeeping";
 
 // All About Us
 import CompanyOverview from "./components/allaboutus/CompanyOverview";
-import LeadershipTeam from "./components/allaboutus/LeadershipTeam";
 import Sustainability from "./components/allaboutus/Sustainability";
 import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 
@@ -169,7 +168,6 @@ function App() {
 
             {/* All About Us */}
             <Route path="/companyoverview" element={<CompanyOverview />} />
-            <Route path="/leadershipteam" element={<LeadershipTeam />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
 
