@@ -11,7 +11,7 @@ const springTransition = {
 const Homesidebar = ({
   sections = [],
   scrollToSection,
-  defaultLineColor = "#888888", // gray color for the line
+  defaultLineColor = "#edeaeaff", // gray color for the line
 }) => {
   const [activeSection, setActiveSection] = useState(sections[0]?.id || null);
   const [textColor, setTextColor] = useState("white");

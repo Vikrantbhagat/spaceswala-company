@@ -31,10 +31,8 @@ const menuData = [
     title: "About Us",
     subItems: [
       "Company Overview",
-      "Leadership Team",
       "Sustainability",
       "Corporate Governance",
-      "Careers",
       "Contact Us",
     ],
   },
@@ -127,7 +125,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
         navigate("/buyresidential");
         break;
       case "Rent Properties":
-        navigate("/properties");
+        navigate("/rentproperties");
         break;
       case "Buy Commercial spaces":
         navigate("/buycommercial");
@@ -150,7 +148,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
       case "Sell Properties":
         navigate("/sellproperties");
         break;
-
+      
       default:
         break;
     }
