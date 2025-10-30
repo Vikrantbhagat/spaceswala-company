@@ -217,7 +217,7 @@ function Navbar() {
 
 
   const darkBackgroundPaths = [
-    "/", "/services", "/aboutus", "/properties", "/companyoverview", "/corporategovernance", "/pgcoliving", "/sellproperties", "/primium", 
+    "/", "/services", "/aboutus", "/properties", "/companyoverview", "/corporategovernance", "/pgcoliving", "/sellproperties", "/primium", "/projects",
     "/leadershipteam", "/sustainability", "/register", "/premiumplans", "/broker", "/developer", "/rentproperties", "/luxuryproperties", "/affordable",
   ];
 
