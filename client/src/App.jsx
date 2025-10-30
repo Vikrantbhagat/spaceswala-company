@@ -57,7 +57,8 @@ import BuyCommercial from "./components/exploreproperties/buycommercial/BuyComme
 import CommercialDetails from "./components/exploreproperties/buycommercial/CommercialDetails";
 import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
-import InteriorDesign from "./components/Interiordesign/InteriorDesign";
+import InteriorDesign from "./components/interierdesign/InteriorDesign";
+
 
 
 
@@ -211,7 +212,7 @@ function App() {
             {/* services for housekeeping / interir design */}
             <Route path="/housekeeping" element={<HouseKeeping />} />
             <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
-             <Route path="/interierdesign" element={<InteriorDesign />} />
+             <Route path="/interiordesign" element={<InteriorDesign />} />
 
 
             {/* 404 Page */}
