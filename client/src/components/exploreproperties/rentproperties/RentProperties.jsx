@@ -10,6 +10,9 @@ import {
   ChevronDown,
   SlidersHorizontal,
   Search,
+  Home,
+  Building2,
+  CalendarDays,
 } from "lucide-react";
 
 // ------------------------------
@@ -31,6 +34,10 @@ const properties = [
     area: "1650 sq.ft",
     postedBy: "Owner",
     furnishing: "Semi-Furnished",
+    propertyType: "Apartment",
+    availableFrom: "Immediately",
+    parking: "Yes",
+    facing: "East",
   },
   {
     id: 2,
@@ -46,6 +53,10 @@ const properties = [
     area: "1200 sq.ft",
     postedBy: "Agent",
     furnishing: "Fully Furnished",
+    propertyType: "Flat",
+    availableFrom: "1st Nov 2025",
+    parking: "Yes",
+    facing: "West",
   },
   {
     id: 3,
@@ -61,6 +72,10 @@ const properties = [
     area: "850 sq.ft",
     postedBy: "Owner",
     furnishing: "Unfurnished",
+    propertyType: "Studio",
+    availableFrom: "15th Nov 2025",
+    parking: "No",
+    facing: "North",
   },
   {
     id: 4,
@@ -76,6 +91,10 @@ const properties = [
     area: "2400 sq.ft",
     postedBy: "Owner",
     furnishing: "Semi-Furnished",
+    propertyType: "Villa",
+    availableFrom: "Immediately",
+    parking: "Yes",
+    facing: "South",
   },
 ];
 
@@ -126,26 +145,25 @@ const HeroSection = () => (
 );
 
 // ------------------------------
-// FILTER SIDEBAR (Functional)
+// FILTER SIDEBAR (Extended)
 // ------------------------------
 
 const FilterSidebar = ({ filters, setFilters }) => {
-  const handleBhkClick = (bhk) => {
+  const handleChange = (key, value) => {
     setFilters((prev) => ({
       ...prev,
-      bhk: prev.bhk === bhk ? "" : bhk,
-    }));
-  };
-
-  const handleFurnishingChange = (f) => {
-    setFilters((prev) => ({
-      ...prev,
-      furnishing: prev.furnishing === f ? "" : f,
+      [key]: prev[key] === value ? "" : value,
     }));
   };
 
   const clearAll = () => {
-    setFilters({ bhk: "", furnishing: "" });
+    setFilters({
+      bhk: "",
+      furnishing: "",
+      propertyType: "",
+      parking: "",
+      facing: "",
+    });
   };
 
   return (
@@ -174,7 +192,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
           {["1", "2", "3", "4"].map((num) => (
             <button
               key={num}
-              onClick={() => handleBhkClick(num)}
+              onClick={() => handleChange("bhk", num)}
               className={`px-4 py-2 text-sm rounded-full border font-light transition ${
                 filters.bhk === num
                   ? "bg-blue-600 text-white border-blue-600"
@@ -188,17 +206,65 @@ const FilterSidebar = ({ filters, setFilters }) => {
       </div>
 
       {/* FURNISHING FILTER */}
-      <div>
+      <div className="mb-6">
         <p className="text-gray-700 mb-3 font-medium">Furnishing Status</p>
         {["Fully Furnished", "Semi-Furnished", "Unfurnished"].map((f) => (
           <div key={f} className="flex items-center mb-2">
             <input
               type="checkbox"
               checked={filters.furnishing === f}
-              onChange={() => handleFurnishingChange(f)}
+              onChange={() => handleChange("furnishing", f)}
               className="w-4 h-4 text-blue-600"
             />
             <label className="ml-3 text-gray-800 text-sm">{f}</label>
+          </div>
+        ))}
+      </div>
+
+      {/* PROPERTY TYPE */}
+      <div className="mb-6">
+        <p className="text-gray-700 mb-3 font-medium">Property Type</p>
+        {["Apartment", "Flat", "Villa", "Studio"].map((t) => (
+          <div key={t} className="flex items-center mb-2">
+            <input
+              type="checkbox"
+              checked={filters.propertyType === t}
+              onChange={() => handleChange("propertyType", t)}
+              className="w-4 h-4 text-blue-600"
+            />
+            <label className="ml-3 text-gray-800 text-sm">{t}</label>
+          </div>
+        ))}
+      </div>
+
+      {/* PARKING */}
+      <div className="mb-6">
+        <p className="text-gray-700 mb-3 font-medium">Parking Availability</p>
+        {["Yes", "No"].map((p) => (
+          <div key={p} className="flex items-center mb-2">
+            <input
+              type="checkbox"
+              checked={filters.parking === p}
+              onChange={() => handleChange("parking", p)}
+              className="w-4 h-4 text-blue-600"
+            />
+            <label className="ml-3 text-gray-800 text-sm">{p}</label>
+          </div>
+        ))}
+      </div>
+
+      {/* FACING */}
+      <div>
+        <p className="text-gray-700 mb-3 font-medium">Facing Direction</p>
+        {["East", "West", "North", "South"].map((d) => (
+          <div key={d} className="flex items-center mb-2">
+            <input
+              type="checkbox"
+              checked={filters.facing === d}
+              onChange={() => handleChange("facing", d)}
+              className="w-4 h-4 text-blue-600"
+            />
+            <label className="ml-3 text-gray-800 text-sm">{d}</label>
           </div>
         ))}
       </div>
@@ -207,7 +273,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
 };
 
 // ------------------------------
-// PROPERTY CARD
+// PROPERTY CARD (Extended Details)
 // ------------------------------
 
 const PropertyCard = ({ p }) => (
@@ -229,7 +295,7 @@ const PropertyCard = ({ p }) => (
       </span>
     </div>
 
-    <div className="p-5 flex flex-col justify-between">
+    <div className="p-5 flex flex-col justify-between w-full">
       <div>
         <h3 className="text-lg text-blue-900 mb-1 font-medium">{p.title}</h3>
         <p className="flex items-center gap-1 text-gray-500 text-sm mb-3">
@@ -248,7 +314,20 @@ const PropertyCard = ({ p }) => (
           <Square size={16} className="text-blue-600" /> {p.area}
         </span>
         <span className="flex items-center gap-2">
-          <DollarSign size={16} className="text-blue-600" /> {p.furnishing}
+          <Home size={16} className="text-blue-600" /> {p.propertyType}
+        </span>
+        <span className="flex items-center gap-2">
+          <Building2 size={16} className="text-blue-600" /> {p.furnishing}
+        </span>
+        <span className="flex items-center gap-2">
+          <CalendarDays size={16} className="text-blue-600" /> {p.availableFrom}
+        </span>
+        <span className="flex items-center gap-2">
+          <DollarSign size={16} className="text-blue-600" /> Deposit: ₹
+          {p.deposit}
+        </span>
+        <span className="flex items-center gap-2">
+          <Home size={16} className="text-blue-600" /> Facing: {p.facing}
         </span>
       </div>
 
@@ -267,15 +346,32 @@ const PropertyCard = ({ p }) => (
 // ------------------------------
 
 const RentalPropertiesPage = () => {
-  const [filters, setFilters] = useState({ bhk: "", furnishing: "" });
+  const [filters, setFilters] = useState({
+    bhk: "",
+    furnishing: "",
+    propertyType: "",
+    parking: "",
+    facing: "",
+  });
 
   const filteredProperties = useMemo(() => {
     return properties.filter((p) => {
-      const matchesBhk =
-        !filters.bhk || p.bedrooms === parseInt(filters.bhk, 10);
+      const matchesBhk = !filters.bhk || p.bedrooms === parseInt(filters.bhk);
       const matchesFurnishing =
         !filters.furnishing || p.furnishing === filters.furnishing;
-      return matchesBhk && matchesFurnishing;
+      const matchesType =
+        !filters.propertyType || p.propertyType === filters.propertyType;
+      const matchesParking =
+        !filters.parking || p.parking === filters.parking;
+      const matchesFacing = !filters.facing || p.facing === filters.facing;
+
+      return (
+        matchesBhk &&
+        matchesFurnishing &&
+        matchesType &&
+        matchesParking &&
+        matchesFacing
+      );
     });
   }, [filters]);
 
@@ -307,9 +403,7 @@ const RentalPropertiesPage = () => {
           </div>
           <div className="lg:w-3/4 space-y-6">
             {filteredProperties.length > 0 ? (
-              filteredProperties.map((p) => (
-                <PropertyCard key={p.id} p={p} />
-              ))
+              filteredProperties.map((p) => <PropertyCard key={p.id} p={p} />)
             ) : (
               <p className="text-gray-600 text-center py-10">
                 No properties found matching your filters.
