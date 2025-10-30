@@ -31,11 +31,13 @@ const menuData = [
     title: "About Us",
     subItems: [
       "Company Overview",
-      "Leadership Team",
       "Sustainability",
       "Corporate Governance",
+<<<<<<< HEAD
       "Careers",
     
+=======
+>>>>>>> 1fcefb70f15c092da4a118845006f9e7b1e12b97
       "Contact Us",
     ],
   },
@@ -128,7 +130,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
         navigate("/buyresidential");
         break;
       case "Rent Properties":
-        navigate("/properties");
+        navigate("/rentproperties");
         break;
       case "Buy Commercial spaces":
         navigate("/buycommercial");
@@ -151,7 +153,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
       case "Sell Properties":
         navigate("/sellproperties");
         break;
-
+      
       default:
         break;
     }
