@@ -128,7 +128,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
         navigate("/rentproperties");
         break;
       case "Buy Commercial spaces":
-        navigate("/buycommercial");
+        navigate("/commercial");
         break;
       case "New Projects":
         navigate("/projects");

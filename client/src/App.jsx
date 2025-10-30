@@ -51,6 +51,12 @@ import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
 import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
 import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
 import RentProperties from "./components/exploreproperties/rentproperties/RentProperties";
+import AffordableHousing from "./components/exploreproperties/affordablehousing/AffordableHousing";
+import AffordableDetail from "./components/exploreproperties/affordablehousing/HousingDetails";
+import BuyCommercial from "./components/exploreproperties/buycommercial/BuyCommercial";
+import CommercialDetails from "./components/exploreproperties/buycommercial/CommercialDetails";
+import Projects from "./components/exploreproperties/newproject/Projects";
+import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
 
 
 // ✅ Protected Route Component.
@@ -163,11 +169,7 @@ function App() {
 
             <Route path="/housekeeping" element={<HouseKeeping />} />
             <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
-<<<<<<< HEAD
-                     <Route path="/buyresidential" element={<Buyresidential />} />
-=======
             <Route path="/buyresidential" element={<Buyresidential />} />
->>>>>>> 9c276c873923d58209a77cc70aeec825e2b3c193
             <Route path="/pricing" element={<Pricing />} />
 
             {/* All About Us */}
@@ -197,6 +199,13 @@ function App() {
             <Route path="/pgcoliving" element={<PGColiving />} />
             <Route path="/sellproperties" element={<SellProperties />} />
             <Route path="/rentproperties" element={<RentProperties />} />
+            <Route path="/affordable" element={<AffordableHousing />} />
+            <Route path="/affordable/:id" element={<AffordableDetail />} />
+            <Route path="/commercial" element={<BuyCommercial />} />
+            <Route path="/commercial/:id" element={<CommercialDetails />} />
+            <Route path="/projects" element={<Projects />} />
+             <Route path="/projects/:id" element={<ProjectDetails />} />
+
 
 
 
