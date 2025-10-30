@@ -58,6 +58,7 @@ import ProjectDetails from "./components/exploreproperties/newproject/ProjectDet
 import InteriorDesign from "./components/Interiordesign/InteriorDesign";
 
 
+
 // ✅ Protected Route Component.
 const ProtectedRoute = ({ role, children }) => {
   const token = sessionStorage.getItem("token");
