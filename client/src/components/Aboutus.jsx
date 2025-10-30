@@ -107,7 +107,7 @@ const AboutUs = () => {
             <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto font-light leading-relaxed tracking-wide">
               India's most trusted platform combining cutting-edge technology
               with deep market expertise to deliver unparalleled property
-              solutions.
+              solutions .
             </p>
           </motion.div>
         </div>
