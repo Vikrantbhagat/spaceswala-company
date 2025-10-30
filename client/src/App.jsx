@@ -59,7 +59,6 @@ import InteriorDesign from "./components/interierdesign/InteriorDesign";
 
 
 
-
 // ✅ Protected Route Component.
 const ProtectedRoute = ({ role, children }) => {
   const token = sessionStorage.getItem("token");
