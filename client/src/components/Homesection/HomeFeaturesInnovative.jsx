@@ -9,6 +9,7 @@ import pick3 from "../../assets/home/pick3.jpg";
 import pick4 from "../../assets/home/pick4.jpg";
 import pick5 from "../../assets/home/pick5.jpg";
 
+
 // --- Features (Company highlights)
 const features = [
   {

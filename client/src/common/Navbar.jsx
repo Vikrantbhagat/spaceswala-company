@@ -217,8 +217,8 @@ function Navbar() {
 
 
   const darkBackgroundPaths = [
-    "/", "/services", "/aboutus", "/properties", "/companyoverview", "/corporategovernance", 
-    "/leadershipteam", "/sustainability", "/register", "/premiumplans", "/broker", "/developer",
+    "/", "/services", "/aboutus", "/properties", "/companyoverview", "/corporategovernance", "/pgcoliving", "/sellproperties", "/primium", 
+    "/leadershipteam", "/sustainability", "/register", "/premiumplans", "/broker", "/developer", "/rentproperties", "/luxuryproperties", "/affordable",
   ];
 
   const isOverDarkHero =
