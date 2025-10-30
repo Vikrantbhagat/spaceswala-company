@@ -57,6 +57,8 @@ import BuyCommercial from "./components/exploreproperties/buycommercial/BuyComme
 import CommercialDetails from "./components/exploreproperties/buycommercial/CommercialDetails";
 import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
+import InteriorDesign from "./components/Interiordesign/InteriorDesign";
+
 
 
 // ✅ Protected Route Component.
@@ -166,9 +168,8 @@ function App() {
             <Route path="/primium" element={<PremiumPlans />} />
             {/* <Route path="/customer" element={<CustomerForm />} /> */}
 
+           
 
-            <Route path="/housekeeping" element={<HouseKeeping />} />
-            <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
             <Route path="/pricing" element={<Pricing />} />
 
@@ -207,6 +208,10 @@ function App() {
              <Route path="/projects/:id" element={<ProjectDetails />} />
 
 
+            {/* services for housekeeping / interir design */}
+            <Route path="/housekeeping" element={<HouseKeeping />} />
+            <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
+             <Route path="/interierdesign" element={<InteriorDesign />} />
 
 
             {/* 404 Page */}
