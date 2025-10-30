@@ -96,7 +96,7 @@ const InteriorDesign = () => {
               <ArrowRight className="ml-2 h-5 w-5" />
             </button>
             <button className="border-2 border-white text-white hover:bg-white/10 font-medium py-4 px-8 rounded-lg text-xl backdrop-blur-sm transition-all duration-300">
-              Call Us: +1 (555) 123-4567
+              Call Us: +91 (555) 123-4567
             </button>
           </div>
           <p className="mt-6 text-orange-200 text-sm font-normal">
