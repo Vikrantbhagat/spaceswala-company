@@ -33,11 +33,6 @@ const menuData = [
       "Company Overview",
       "Sustainability",
       "Corporate Governance",
-<<<<<<< HEAD
-      "Careers",
-    
-=======
->>>>>>> 1fcefb70f15c092da4a118845006f9e7b1e12b97
       "Contact Us",
     ],
   },
