@@ -5,7 +5,7 @@ import {
   Droplets,
   Sun,
   Building2,
-  Recycle, // Used for the abstract sticker
+  Recycle,
   Users,
   TreePine,
   Zap,
@@ -13,8 +13,7 @@ import {
   Award,
 } from "lucide-react";
 
-// ... (Rest of the component code, including stats, practices, and variants, remains the same) ...
-
+// --- Stats & Practices ---
 const stats = [
   { label: "Trees Planted", value: "5,000+", icon: <TreePine /> },
   { label: "Energy Saved", value: "30%", icon: <Zap /> },
@@ -70,30 +69,27 @@ const headerVariants = {
 
 const Sustainability = () => {
   return (
-    <div className="bg-gray-50 font-sans min-h-screen">
+    <div className="bg-gray-50 font-sans min-h-screen text-gray-700">
       {/* HERO SECTION */}
       <section className="relative overflow-hidden">
-        {/* Background Image */}
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('https://i.pinimg.com/1200x/49/61/1d/49611dd69a02502836fdecb0b489401a.jpg')",
+              "url('https://i.pinimg.com/1200x/16/86/8a/16868acd67b8c45788ef95587626ab67.jpg')",
             opacity: 1,
           }}
         ></div>
 
-        {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent"></div>
 
-        {/* Increased hero section height here (py-48) */}
         <div className="relative max-w-7xl mx-auto py-48 px-6 md:px-12 text-center text-white">
           <motion.h1
             variants={headerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="text-5xl md:text-7xl font-semibold mb-4 leading-tight text-shadow-lg"
+            className="text-5xl md:text-7xl font-light mb-4 leading-tight tracking-wide"
           >
             Building a <span className="text-emerald-300">Greener</span> Future
           </motion.h1>
@@ -102,26 +98,16 @@ const Sustainability = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-lg md:text-2xl max-w-3xl mx-auto font-light mt-6"
+            className="text-lg md:text-2xl max-w-3xl mx-auto font-light mt-6 leading-relaxed"
           >
-            At Spaceswala, sustainability isn’t an option — it’s a core commitment.
-            We design eco-friendly communities that protect our planet for generations.
+            At Spaceswala, sustainability isn’t an option — it’s a core
+            commitment. We design eco-friendly communities that protect our
+            planet for generations.
           </motion.p>
-
-          {/* <motion.button
-            whileHover={{
-              scale: 1.05,
-              boxShadow: "0 10px 15px rgba(16, 185, 129, 0.5)",
-            }}
-            whileTap={{ scale: 0.95 }}
-            className="mt-10 bg-emerald-500 text-white font-semibold px-8 py-4 rounded-full text-lg shadow-2xl transition duration-300"
-          >
-            Our Impact Report <Zap className="inline-block w-5 h-5 ml-2" />
-          </motion.button> */}
         </div>
       </section>
 
-      {/* MISSION & VALUE PROPOSITION */}
+      {/* MISSION */}
       <section className="py-20 px-6 md:px-12 bg-white">
         <div className="max-w-6xl mx-auto text-center">
           <motion.div
@@ -131,19 +117,20 @@ const Sustainability = () => {
             viewport={{ once: true }}
           >
             <Leaf className="w-12 h-12 text-emerald-600 mx-auto mb-4" />
-            <h2 className="text-4xl md:text-5xl font-semibold mb-6 text-gray-800">
+            <h2 className="text-4xl md:text-5xl font-light mb-6 text-gray-800">
               The Spaceswala Eco-Pledge
             </h2>
-            <p className="text-xl text-gray-600 leading-relaxed max-w-4xl mx-auto">
-              Our goal is to lead the real estate industry by integrating eco-conscious design,
-              renewable energy, and responsible community development. Every structure we build is a step
-              toward a cleaner, greener tomorrow, meeting the highest LEED standards.
+            <p className="text-xl text-gray-600 leading-relaxed max-w-4xl mx-auto font-light">
+              Our goal is to lead the real estate industry by integrating
+              eco-conscious design, renewable energy, and responsible community
+              development. Every structure we build is a step toward a cleaner,
+              greener tomorrow.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* STATS SECTION */}
+      {/* STATS */}
       <section className="py-16 bg-emerald-700 text-white shadow-inner">
         <motion.div
           className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 text-center gap-8 px-6 md:px-12"
@@ -161,10 +148,8 @@ const Sustainability = () => {
               <div className="flex justify-center mb-2 text-3xl text-emerald-300">
                 {s.icon}
               </div>
-              <h3 className="text-5xl font-semibold mb-1 drop-shadow-lg">
-                {s.value}
-              </h3>
-              <p className="text-sm uppercase tracking-widest opacity-80">
+              <h3 className="text-5xl font-light mb-1">{s.value}</h3>
+              <p className="text-sm uppercase tracking-widest opacity-80 font-extralight">
                 {s.label}
               </p>
             </motion.div>
@@ -172,9 +157,9 @@ const Sustainability = () => {
         </motion.div>
       </section>
 
-      {/* PRACTICES SECTION */}
+      {/* PRACTICES */}
       <section className="py-24 px-6 md:px-12 bg-gray-50">
-        <h2 className="text-4xl md:text-5xl font-semibold text-center mb-16 text-gray-800">
+        <h2 className="text-4xl md:text-5xl font-light text-center mb-16 text-gray-800">
           Core Green Building Practices
         </h2>
         <motion.div
@@ -193,17 +178,17 @@ const Sustainability = () => {
                 y: -5,
                 boxShadow: "0 15px 30px rgba(0, 0, 0, 0.1)",
               }}
-              className="bg-white shadow-xl rounded-2xl p-8 text-left border border-gray-200 transition duration-300 cursor-pointer hover:bg-emerald-50"
+              className="bg-white shadow-md rounded-2xl p-8 text-left border border-gray-200 transition duration-300 hover:bg-emerald-50"
             >
               <div className="flex items-center mb-4">
                 <div className="p-3 rounded-full bg-emerald-100 mr-4">
                   {item.icon}
                 </div>
-                <h3 className="font-semibold text-xl text-gray-900">
+                <h3 className="font-light text-xl text-gray-900">
                   {item.title}
                 </h3>
               </div>
-              <p className="text-gray-600 text-base leading-relaxed">
+              <p className="text-gray-600 text-base leading-relaxed font-light">
                 {item.desc}
               </p>
             </motion.div>
@@ -211,7 +196,7 @@ const Sustainability = () => {
         </motion.div>
       </section>
 
-      {/* COMMUNITY SECTION */}
+      {/* COMMUNITY */}
       <section className="py-20 px-6 md:px-12 bg-white">
         <div className="max-w-5xl mx-auto text-center">
           <motion.div
@@ -221,20 +206,20 @@ const Sustainability = () => {
             viewport={{ once: true }}
           >
             <Users className="w-14 h-14 text-emerald-600 mx-auto mb-4 p-2 border-2 border-emerald-300 rounded-full" />
-            <h2 className="text-4xl md:text-5xl font-semibold mb-6 text-gray-800">
+            <h2 className="text-4xl md:text-5xl font-light mb-6 text-gray-800">
               Community & Social Impact
             </h2>
-            <p className="text-lg text-gray-600 mb-10 leading-loose">
-              Sustainability is also about people. We actively engage in eco-initiatives like tree plantations,
-              clean-up drives, and sustainability awareness workshops. Together, we’re nurturing a community
-              that values the planet as much as comfort and connection.
+            <p className="text-lg text-gray-600 mb-10 leading-loose font-light">
+              Sustainability is also about people. We engage in eco-initiatives
+              like tree plantations, clean-up drives, and awareness workshops.
+              Together, we nurture communities that value the planet.
             </p>
             <Globe className="w-20 h-20 text-emerald-700 mx-auto animate-pulse" />
           </motion.div>
         </div>
       </section>
 
-      {/* CTA SECTION - Updated with Modern, Geometric Elements */}
+      {/* CTA */}
       <section className="relative py-20 px-6 md:px-12 bg-green-900 text-white text-center overflow-hidden">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -243,45 +228,35 @@ const Sustainability = () => {
           viewport={{ once: true }}
           className="relative z-10"
         >
-          <h2 className="text-4xl md:text-5xl font-semibold mb-4">
+          <h2 className="text-4xl md:text-5xl font-light mb-4 tracking-wide">
             Join Our Green Movement 🌱
           </h2>
-          <p className="text-xl mb-8 max-w-3xl mx-auto opacity-90">
+          <p className="text-xl mb-8 max-w-3xl mx-auto opacity-90 font-light">
             Looking for an eco-friendly home? Partner with Spaceswala and make
             sustainability your lifestyle without compromising quality.
           </p>
-          {/* <motion.button
-            whileHover={{ scale: 1.1, backgroundColor: "#d1fae5" }}
-            whileTap={{ scale: 0.98 }}
-            className="bg-emerald-300 text-green-900 font-semibold px-10 py-4 rounded-full text-lg shadow-2xl transition duration-300"
-          >
-            Explore Green Properties &rarr;
-          </motion.button> */}
         </motion.div>
 
-        {/* --- Modern, Geometric Elements --- */}
-        
-        {/* Abstract Top Left Corner Element (Recycle) */}
+        {/* Decorative elements */}
         <div className="absolute -top-16 -left-16 opacity-30 md:opacity-50">
-          <Recycle className="w-40 h-40 text-emerald-400 rotate-45" strokeWidth={0.5} />
+          <Recycle
+            className="w-40 h-40 text-emerald-400 rotate-45"
+            strokeWidth={0.5}
+          />
         </div>
-
-        {/* Abstract Bottom Right Corner Element (Leaf - as a geometric shape) */}
         <div className="absolute -bottom-20 -right-20 opacity-30 md:opacity-50">
-           <Leaf className="w-48 h-48 text-emerald-400 -rotate-45" strokeWidth={0.5} />
+          <Leaf
+            className="w-48 h-48 text-emerald-400 -rotate-45"
+            strokeWidth={0.5}
+          />
         </div>
-
-        {/* Subtle Mesh/Grid Overlay - Adds an overall modern, digital texture */}
-        <div 
-          className="absolute inset-0 z-0 opacity-5" 
-          style={{ 
+        <div
+          className="absolute inset-0 z-0 opacity-5"
+          style={{
             backgroundImage: "radial-gradient(#4ade80 0.5px, transparent 0.5px)",
             backgroundSize: "20px 20px",
           }}
         ></div>
-        
-        {/* --- End Modern, Geometric Elements --- */}
-        
       </section>
     </div>
   );

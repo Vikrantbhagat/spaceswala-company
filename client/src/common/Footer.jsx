@@ -83,22 +83,22 @@ const cityImages = [
   {
     name: "Pune",
     image:
-      "https://images.pexels.com/photos/2087362/pexels-photo-2087362.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260",
+      "https://i.pinimg.com/736x/00/20/f4/0020f4e245d76730d68e169947d412b4.jpg",
   },
   {
   name: "Bangalore",
-  image: "https://images.pexels.com/photos/374870/pexels-photo-374870.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260"
+  image: "https://t4.ftcdn.net/jpg/03/75/40/73/360_F_375407347_spt4AF5sxsIt9gBIKVzJl95tiQhEGNXy.jpg"
 }
 ,
   {
     name: "Hyderabad",
     image:
-      "https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260",
+      "https://thumbs.dreamstime.com/b/charminar-6211934.jpg",
   },
   {
     name: "Mumbai",
     image:
-      "https://images.pexels.com/photos/356830/pexels-photo-356830.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260",
+      "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bXVtYmFpJTIwY2l0eXxlbnwwfHwwfHx8MA%3D%3D&fm=jpg&q=60&w=3000",
   },
 ];
 
@@ -222,27 +222,27 @@ const Footer = () => {
                 <h2 className="text-lg font-bold mb-3 text-white">Quick Links</h2>
                 <ul className="space-y-2 text-sm">
                   <li>
-                    <a href="/about" className="hover:text-teal-400 transition-colors">
+                    <a href="/aboutus" className="hover:text-teal-400 transition-colors">
                       About Us
                     </a>
                   </li>
                   <li>
-                    <a href="#careers" className="hover:text-teal-400 transition-colors">
+                    {/* <a href="#careers" className="hover:text-teal-400 transition-colors">
                       Careers
-                    </a>
+                    </a> */}
                   </li>
                   <li>
-                    <a href="#investors" className="hover:text-teal-400 transition-colors">
+                    <a href="" className="hover:text-teal-400 transition-colors">
                       Investor Relations
                     </a>
                   </li>
                   <li>
-                    <a href="#privacy" className="hover:text-teal-400 transition-colors">
+                    <a href="" className="hover:text-teal-400 transition-colors">
                       Privacy Policy
                     </a>
                   </li>
                   <li>
-                    <a href="#terms" className="hover:text-teal-400 transition-colors">
+                    <a href="" className="hover:text-teal-400 transition-colors">
                       Terms & Conditions
                     </a>
                   </li>
