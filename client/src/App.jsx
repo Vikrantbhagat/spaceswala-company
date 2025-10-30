@@ -12,6 +12,7 @@ import HomePage from "./components/Homesection/HomePage";
 import Contactus from "./components/Contactus";
 import Properties from "./components/properties/Properties";
 import PropertyDetails from "./components/properties/PropertyDetails";
+import Buyresidential from "./components/properties/buyresidential/Buyresidential";
 import AboutUs from "./components/Aboutus";
 import PayRent from "./components/Payrent";
 import Servicess from "./components/servicess/Services";
@@ -32,42 +33,26 @@ import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 import Developer from "./components/packages/developer/Developer";
 import BrokerPage from "./components/packages/broker/Broker";
 import OwnerPage from "./components/packages/owner/Owner";
-
-// import CustomerForm from "./components/packages/CustomerForm";
 import PremiumPlans from "./components/packages/primium/Primiumplans";
-
-import Buyresidential from "./components/properties/buyresidential/Buyresidential";
-
-import HouseKeeping from "./components/housekeeping/HouseKeeping";
-
-
-
-// import PremiumPlans from "./components/packages/primium/Primiumplans";
-// import Projects from "./components/properties/project/Projects";
-// import ProjectDetail from "./components/properties/project/ProjectDetails";
-// import Buyresidential from "./components/properties/buyresidential/Buyresidential";
 import Pricing from "./components/packages/pricingplans/Pricing";
+import HouseKeeping from "./components/housekeeping/HouseKeeping";
 
 // All About Us
 import CompanyOverview from "./components/allaboutus/CompanyOverview";
 import LeadershipTeam from "./components/allaboutus/LeadershipTeam";
 import Sustainability from "./components/allaboutus/Sustainability";
 import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
-import Luxury from "./components/exploreproperties/luxury/LuxuryProperties";
-import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
+
+
 
 // exploreproperties
-import FeatureProperties from "./components/exploreproperties/featured/FeaturedProperties";
+import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
 import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
 import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
 import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
 import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
 import RentProperties from "./components/exploreproperties/rentproperties/RentProperties";
-// import BuyCommercial from "./components/exploreproperties/buycommercial/BuyCommercial";
-// import CommercialDetails from "./components/exploreproperties/buycommercial/CommercialDetail";
-// import AffordableHousing from "./components/exploreproperties/affordablehousing/AffordableHousing";
-// import Projects from "./components/exploreproperties/newproject/Projects";
-// import ProjectDetail from "./components/exploreproperties/newproject/ProjectDetails";
+
 
 // ✅ Protected Route Component.
 const ProtectedRoute = ({ role, children }) => {
@@ -175,25 +160,11 @@ function App() {
             <Route path="/owner" element={<OwnerPage />} />
             <Route path="/primium" element={<PremiumPlans />} />
             {/* <Route path="/customer" element={<CustomerForm />} /> */}
-            {/* <Route path="/project" element={<projects />} /> */}
+
 
             <Route path="/housekeeping" element={<HouseKeeping />} />
-            <Route path="/housekeeping/:id" element={<HouseKeepingDetails/>} />
-{/* 
-           <Route path="/projects" element={<Projects />} />
-            <Route path="/projects/:id" element={<ProjectDetail />} /> */}
-            {/* <Route path="/buyresidential" element={<Buyresidential />} /> */}
-
-          
-            
-{/*         
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/projects/:id" element={<ProjectDetail />} /> */}
+            <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
-                <Route path="/luxury" element={<Luxury/>} />
-                  <Route path="/featuredproperties" element={<FeaturedProperties/>} />
-                
-           
             <Route path="/pricing" element={<Pricing />} />
 
             {/* All About Us */}
@@ -204,26 +175,10 @@ function App() {
 
 
             {/* Protected Routes */}
-            <Route
-              path="/brokerpanel/*"
-              element={
-                <ProtectedRoute role="broker">
-                  <BrokerPanel />
-                </ProtectedRoute>
-              }
+            <Route path="/brokerpanel/*" element={<ProtectedRoute role="broker"> <BrokerPanel />
+            </ProtectedRoute>
+            }
             />
-
-            {/*exploreproperties*/}
-            <Route path="/featuredproperties" element={<FeaturedProperties/>} />
-            <Route path="/luxuryproperties" element={<LuxuryProperties/>} />
-            <Route path="/pgcoliving" element={<PGColiving/>} />
-            <Route path="/sellproperties" element={<SellProperties/>} />
-            <Route path="/rentproperties" element={<RentProperties/>} />
-             {/* <Route path="/affordable" element={<AffordableHousing />} />
-            <Route path="/affordable/:id" element={<HouseKeepingDetails />} />
-            <Route path="/buycommercial" element={<BuyCommercial />} />
-            <Route path="/commercial/:id" element={<CommercialDetails />} />
- */}
 
             <Route
               path="/customerdashboard"
@@ -233,6 +188,15 @@ function App() {
                 </ProtectedRoute>
               }
             />
+
+            {/*exploreproperties*/}
+            <Route path="/featuredproperties" element={<FeaturedProperties />} />
+            <Route path="/luxuryproperties" element={<LuxuryProperties />} />
+            <Route path="/pgcoliving" element={<PGColiving />} />
+            <Route path="/sellproperties" element={<SellProperties />} />
+            <Route path="/rentproperties" element={<RentProperties />} />
+
+
 
             {/* 404 Page */}
             <Route path="*" element={<NotFound />} />
