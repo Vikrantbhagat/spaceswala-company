@@ -55,6 +55,8 @@ import BuyCommercial from "./components/exploreproperties/buycommercial/BuyComme
 import CommercialDetails from "./components/exploreproperties/buycommercial/CommercialDetails";
 import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
+import InteriorDesign from "./components/Interiordesign/InteriorDesign";
+
 
 // ✅ Protected Route Component.
 const ProtectedRoute = ({ role, children }) => {

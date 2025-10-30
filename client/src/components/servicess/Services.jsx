@@ -502,118 +502,145 @@ export default function PropertySearch() {
       </Helmet>
 
       {/* HERO SECTION */}
-      <section className="relative w-full min-h-[650px] flex flex-col items-center justify-center overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: `url(${backgroundMap[activeTab]})`,
-              filter: "brightness(0.5)",
+ <section className="relative w-full min-h-[650px] flex flex-col items-center justify-center overflow-hidden">
+  <AnimatePresence mode="wait">
+    <motion.div
+      key={activeTab}
+      className="absolute inset-0 bg-cover bg-center"
+      style={{
+        backgroundImage: `url(${backgroundMap[activeTab]})`,
+        filter: "brightness(0.5)",
+      }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.8 }}
+    />
+  </AnimatePresence>
+
+  <div className="z-10 w-full flex flex-col items-center px-4 md:px-8 lg:px-16">
+    <motion.div
+      className="text-center max-w-4xl"
+      initial={{ y: -30, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 0.2, type: 'spring', stiffness: 100 }}
+    >
+      <h1 className="text-5xl md:text-6xl font-semibold text-white mb-4 leading-snug">
+        Discover Your <span className="text-blue-300">Perfect Property</span>
+      </h1>
+      <p className="text-lg text-gray-200 mb-8">
+        64,000+ verified listings. Top developers. A seamless search experience.
+      </p>
+    </motion.div>
+
+    {/* Tabs */}
+    <div className="flex flex-wrap justify-center bg-white rounded-full p-1 shadow-2xl z-20 gap-2">
+      {tabs.map((tab) => (
+        <button
+          key={tab}
+          onClick={() => setActiveTab(tab)}
+          className={`px-4 py-2 text-sm rounded-full font-medium tracking-wider transition-all duration-300 ${
+            activeTab === tab
+              ? 'bg-blue-600 text-white shadow-md'
+              : 'text-gray-700 hover:bg-blue-50'
+          }`}
+        >
+          {tab}
+        </button>
+      ))}
+    </div>
+
+    {/* Search Bar */}
+    <motion.div
+      className="w-full max-w-5xl mt-4 bg-white rounded-2xl shadow-2xl p-4 flex flex-col z-20"
+      initial={{ y: 50, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 0.4, type: 'spring', stiffness: 100 }}
+    >
+      <div className="flex flex-col sm:flex-row items-stretch gap-3">
+        <div className="relative flex items-center w-full sm:w-1/4 min-w-[150px] px-3 py-2 border border-gray-200 rounded-xl bg-white hover:border-blue-400 transition-all">
+          <MapPin className="w-5 h-5 text-blue-600 mr-2" />
+          <select
+            value={selectedCity}
+            onChange={(e) => {
+              setSelectedCity(e.target.value);
+              setSearchQuery('');
             }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8 }}
-          />
-        </AnimatePresence>
-
-        <div className="z-10 w-full flex flex-col items-center px-4 md:px-8 lg:px-16">
-          <motion.div
-            className="text-center max-w-4xl"
-            initial={{ y: -30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.2, type: "spring", stiffness: 100 }}
+            className="w-full text-base bg-transparent outline-none appearance-none cursor-pointer font-light tracking-wide"
           >
-            <h1 className="text-5xl md:text-6xl font-semibold text-white mb-4 leading-snug">
-              Discover Your <span className="text-blue-300">Perfect Property</span>
-            </h1>
-            <p className="text-lg text-gray-200 mb-10">
-              64,000+ verified listings. Top developers. A seamless search experience.
-            </p>
-          </motion.div>
-
-          {/* Tabs */}
-          <div className="flex flex-wrap justify-center bg-white rounded-full p-1 shadow-2xl z-20 gap-2">
-            {tabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-4 py-2 text-sm rounded-full font-medium tracking-wider transition-all duration-300 ${
-                  activeTab === tab
-                    ? "bg-blue-600 text-white shadow-md"
-                    : "text-gray-700 hover:bg-blue-50"
-                }`}
-              >
-                {tab}
-              </button>
+            {Object.keys(cityLocalities).map((city) => (
+              <option key={city} value={city}>
+                {city}
+              </option>
             ))}
-          </div>
-
-          {/* Search Bar */}
-          <motion.div
-            className="w-full max-w-5xl mt-4 bg-white rounded-2xl shadow-2xl p-4 flex flex-col z-20"
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.4, type: "spring", stiffness: 100 }}
-          >
-            <div className="flex flex-col sm:flex-row items-stretch gap-3">
-              <div className="relative flex items-center w-full sm:w-1/4 min-w-[150px] px-3 py-2 border border-gray-200 rounded-xl bg-white hover:border-blue-400 transition-all">
-                <MapPin className="w-5 h-5 text-blue-600 mr-2" />
-                <select
-                  value={selectedCity}
-                  onChange={(e) => {
-                    setSelectedCity(e.target.value);
-                    setSearchQuery("");
-                  }}
-                  className="w-full text-base bg-transparent outline-none appearance-none cursor-pointer font-light tracking-wide"
-                >
-                  {Object.keys(cityLocalities).map((city) => (
-                    <option key={city} value={city}>
-                      {city}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
-              </div>
-
-              <div className="relative flex-1 flex items-center px-3 py-2 border border-gray-200 rounded-xl bg-white focus-within:border-blue-400 transition-all">
-                <Search className="w-5 h-5 text-gray-500 mr-2" />
-                <input
-                  type="text"
-                  placeholder={`Search in ${selectedCity} for locality, project, or builder...`}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                  className="w-full text-base bg-transparent outline-none placeholder-gray-500 font-light tracking-wide"
-                />
-              </div>
-
-              <button
-                onClick={handleSearch}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-base rounded-xl px-6 py-3 transition-colors shadow-md hover:shadow-lg tracking-wider"
-              >
-                Search
-              </button>
-            </div>
-
-            {/* Localities */}
-            <div className="flex flex-wrap items-center mt-3 pt-3 border-t border-gray-100 gap-2 text-sm">
-              <Layers3 className="w-4 h-4 text-gray-500 flex-shrink-0" />
-              <span className="text-gray-600 mr-1 hidden sm:inline">Popular Localities:</span>
-              {localities.slice(0, 5).map((loc) => (
-                <button
-                  key={loc}
-                  onClick={() => navigate(`/search?city=${selectedCity}&query=${loc}`)}
-                  className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors tracking-wide"
-                >
-                  {loc}
-                </button>
-              ))}
-            </div>
-          </motion.div>
+          </select>
+          <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
         </div>
-      </section>
+
+        <div className="relative flex-1 flex items-center px-3 py-2 border border-gray-200 rounded-xl bg-white focus-within:border-blue-400 transition-all">
+          <Search className="w-5 h-5 text-gray-500 mr-2" />
+          <input
+            type="text"
+            placeholder={`Search in ${selectedCity} for locality, project, or builder...`}
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+            className="w-full text-base bg-transparent outline-none placeholder-gray-500 font-light tracking-wide"
+          />
+        </div>
+
+        <button
+          onClick={handleSearch}
+          className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-base rounded-xl px-6 py-3 transition-colors shadow-md hover:shadow-lg tracking-wider"
+        >
+          Search
+        </button>
+      </div>
+
+      {/* Localities */}
+      <div className="flex flex-wrap items-center mt-3 pt-3 border-t border-gray-100 gap-2 text-sm">
+        <Layers3 className="w-4 h-4 text-gray-500 flex-shrink-0" />
+        <span className="text-gray-600 mr-1 hidden sm:inline">
+          Popular Localities:
+        </span>
+        {localities.slice(0, 5).map((loc) => (
+          <button
+            key={loc}
+            onClick={() =>
+              navigate(`/search?city=${selectedCity}&query=${loc}`)
+            }
+            className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors tracking-wide"
+          >
+            {loc}
+          </button>
+        ))}
+      </div>
+    </motion.div>
+
+    {/* 🟩 Two Buttons Below Search Bar */}
+    <div className="flex flex-wrap justify-center gap-4 mt-10">
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => navigate('/housekeeping')}
+        className="bg-white text-blue-700 font-medium px-8 py-3 rounded-full shadow-lg hover:bg-blue-50 transition-all"
+      >
+        🧹 Housekeeping Services
+      </motion.button>
+
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => navigate('/interierdesign')}
+        className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 text-white font-medium px-8 py-3 rounded-full shadow-lg hover:opacity-90 transition-all"
+      >
+        🪑 Interior Designing Offers
+      </motion.button>
+    </div>
+  </div>
+</section>
+
+
 
       {/* RECOMMENDATIONS */}
       <section className="w-full py-16 bg-gray-50 px-6 md:px-10 lg:px-16">
