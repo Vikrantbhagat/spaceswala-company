@@ -631,7 +631,7 @@ export default function PropertySearch() {
       <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        onClick={() => navigate('/interierdesign')}
+        onClick={() => navigate('/interiordesign')}
         className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 text-white font-medium px-8 py-3 rounded-full shadow-lg hover:opacity-90 transition-all"
       >
         🪑 Interior Designing Offers
