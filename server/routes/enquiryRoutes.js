@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const Enquiry = require("../models/Enquiry");
+const Enquiry = require("../models/enquiry");
 
 // Create a new enquiry
 router.post("/", async (req, res) => {

@@ -10,7 +10,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-// --- Helper Components ---
+
 const StarRating = ({ rating }) => {
   const stars = [];
   for (let i = 0; i < 5; i++) {

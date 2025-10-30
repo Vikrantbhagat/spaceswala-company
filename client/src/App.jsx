@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { HelmetProvider, Helmet } from "react-helmet-async";
 import { GoogleOAuthProvider } from "@react-oauth/google";
@@ -42,8 +42,6 @@ import CompanyOverview from "./components/allaboutus/CompanyOverview";
 import Sustainability from "./components/allaboutus/Sustainability";
 import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 
-
-
 // exploreproperties
 import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
 import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
@@ -57,7 +55,6 @@ import BuyCommercial from "./components/exploreproperties/buycommercial/BuyComme
 import CommercialDetails from "./components/exploreproperties/buycommercial/CommercialDetails";
 import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
-
 
 // ✅ Protected Route Component.
 const ProtectedRoute = ({ role, children }) => {
@@ -74,6 +71,20 @@ const ProtectedRoute = ({ role, children }) => {
   }
 
   return children;
+};
+
+// ✅ ScrollToTop Component
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, [pathname]);
+
+  return null;
 };
 
 function App() {
@@ -100,7 +111,6 @@ function App() {
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
       <HelmetProvider>
         <div className="font-sans">
-          {/* ✅ Global SEO + Favicon + Social Meta */}
           <Helmet>
             <title>{defaultMeta.title}</title>
             <meta name="description" content={defaultMeta.description} />
@@ -108,7 +118,6 @@ function App() {
             <meta name="author" content="SpaceswalaS Team" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             <link rel="icon" type="image/png" href={defaultMeta.image} />
-            {/* Standard Meta */}
             <title>{defaultMeta.title}</title>
             <meta name="description" content={defaultMeta.description} />
             <meta
@@ -118,12 +127,10 @@ function App() {
             <meta name="author" content="SpaceswalaS Team" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-            {/* ✅ Favicon and App Icons */}
             <link rel="icon" type="image/x-icon" href={defaultMeta.favicon} />
             <link rel="apple-touch-icon" href={defaultMeta.image} />
             <meta name="theme-color" content="#ffffff" />
 
-            {/* ✅ Open Graph (Facebook, WhatsApp, LinkedIn) */}
             <meta property="og:title" content={defaultMeta.title} />
             <meta property="og:description" content={defaultMeta.description} />
             <meta property="og:image" content={defaultMeta.image} />
@@ -132,7 +139,6 @@ function App() {
             <meta property="og:site_name" content="SpaceswalaS" />
             <meta property="og:locale" content="en_US" />
 
-            {/* ✅ Twitter / X Card */}
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:title" content={defaultMeta.title} />
             <meta name="twitter:description" content={defaultMeta.description} />
@@ -140,7 +146,9 @@ function App() {
             <meta name="twitter:site" content="@spaceswalas" />
           </Helmet>
 
-          {/* ✅ Navbar and Footer Conditional Rendering */}
+          {/* ✅ ScrollToTop added here */}
+          <ScrollToTop />
+
           {!shouldHideNavAndFooter && <Navbar />}
 
           {/* ✅ Application Routes */}
@@ -164,9 +172,6 @@ function App() {
             <Route path="/broker" element={<BrokerPage />} />
             <Route path="/owner" element={<OwnerPage />} />
             <Route path="/primium" element={<PremiumPlans />} />
-            {/* <Route path="/customer" element={<CustomerForm />} /> */}
-
-
             <Route path="/housekeeping" element={<HouseKeeping />} />
             <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
@@ -177,11 +182,14 @@ function App() {
             <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
 
-
             {/* Protected Routes */}
-            <Route path="/brokerpanel/*" element={<ProtectedRoute role="broker"> <BrokerPanel />
-            </ProtectedRoute>
-            }
+            <Route
+              path="/brokerpanel/*"
+              element={
+                <ProtectedRoute role="broker">
+                  <BrokerPanel />
+                </ProtectedRoute>
+              }
             />
 
             <Route
@@ -193,7 +201,7 @@ function App() {
               }
             />
 
-            {/*exploreproperties*/}
+            {/* exploreproperties */}
             <Route path="/featuredproperties" element={<FeaturedProperties />} />
             <Route path="/luxuryproperties" element={<LuxuryProperties />} />
             <Route path="/pgcoliving" element={<PGColiving />} />
@@ -204,10 +212,7 @@ function App() {
             <Route path="/commercial" element={<BuyCommercial />} />
             <Route path="/commercial/:id" element={<CommercialDetails />} />
             <Route path="/projects" element={<Projects />} />
-             <Route path="/projects/:id" element={<ProjectDetails />} />
-
-
-
+            <Route path="/projects/:id" element={<ProjectDetails />} />
 
             {/* 404 Page */}
             <Route path="*" element={<NotFound />} />
