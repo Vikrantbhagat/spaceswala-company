@@ -1,60 +1,161 @@
-// src/components/projects/ProjectCard.jsx
-import React from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { 
+  FaHome, 
+  FaBuilding, 
+  FaMapMarkerAlt, 
+  FaStar,
+  FaBed,
+  FaBath,
+  FaRulerCombined,
+  FaParking,
+  FaArrowRight
+} from "react-icons/fa";
 
-const ProjectCard = ({ project }) => {
-  const navigate = useNavigate();
+const ProjectCard = ({ project, onViewDetails }) => { // ✅ Add onViewDetails prop
+  const [isHovered, setIsHovered] = useState(false);
 
-  const handleClick = () => {
-    navigate(`/projects/${project.id}`); // Navigate to ProjectDetail page
+  // ✅ Handle view details button click
+  const handleViewDetailsClick = (e) => {
+    e.stopPropagation(); // Prevent event bubbling
+    if (onViewDetails) {
+      onViewDetails();
+    }
   };
 
   return (
-    <div
-      onClick={handleClick}
-      className="relative bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-transform duration-300 cursor-pointer hover:-translate-y-1 font-sans"
+    <motion.div
+      className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300"
+      whileHover={{ y: -5 }}
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
     >
-      {/* Project Image */}
-      <img
-        src={project.image}
-        alt={project.title}
-        className="w-full h-[32rem] md:h-[36rem] object-cover transform transition-transform duration-500 hover:scale-105"
-      />
+      {/* Image Container */}
+      <div className="relative overflow-hidden">
+        <motion.img
+          src={project.image}
+          alt={project.title}
+          className="w-full h-48 object-cover"
+          whileHover={{ scale: 1.05 }}
+          transition={{ duration: 0.3 }}
+        />
+        
+        {/* Status Badge */}
+        <div className={`absolute top-4 left-4 px-3 py-1 rounded-full text-white text-sm font-semibold ${
+          project.status.includes("New") ? "bg-green-500" :
+          project.status.includes("Upcoming") ? "bg-purple-500" :
+          "bg-blue-500"
+        }`}>
+          {project.status}
+        </div>
 
-      {/* White Text Overlay */}
-      <div className="absolute bottom-0 left-0 right-0 bg-white p-5 text-black">
-        <h3 className="text-2xl font-semibold mb-1">{project.title}</h3>
-        <p className="text-sm font-normal">{project.location}</p>
+        {/* Rating Badge */}
+        {project.rating && (
+          <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full flex items-center gap-1">
+            <FaStar className="text-yellow-500 text-sm" />
+            <span className="text-sm font-bold text-gray-800">{project.rating}</span>
+          </div>
+        )}
 
-        <div className="mt-2 space-y-1 text-sm">
-          {project.status && (
-            <p className="font-normal">
-              Status: <span className="font-semibold">{project.status}</span>
-            </p>
-          )}
-          {project.type && (
-            <p className="font-normal">
-              Type: <span className="font-semibold">{project.type}</span>
-            </p>
-          )}
-          {project.bhk && (
-            <p className="font-normal">
-              BHK: <span className="font-semibold">{project.bhk}</span>
-            </p>
-          )}
-          {project.city && (
-            <p className="font-normal">
-              City: <span className="font-semibold">{project.city}</span>
-            </p>
-          )}
-          {project.budget && (
-            <p className="font-normal">
-              Budget: <span className="font-semibold">{project.budget}</span>
-            </p>
+        {/* Category Icon */}
+        <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm p-2 rounded-full">
+          {project.category === "Residential" ? (
+            <FaHome className="text-blue-600 text-lg" />
+          ) : (
+            <FaBuilding className="text-green-600 text-lg" />
           )}
         </div>
       </div>
-    </div>
+
+      {/* Content */}
+      <div className="p-6">
+        <div className="flex items-start justify-between mb-3">
+          <h3 className="text-xl font-bold text-gray-800">{project.title}</h3>
+          <FaMapMarkerAlt className="text-gray-400 mt-1 flex-shrink-0" />
+        </div>
+
+        <p className="text-gray-600 text-sm mb-4">{project.description}</p>
+
+        {/* Location */}
+        <div className="flex items-center gap-2 mb-4 text-gray-500">
+          <FaMapMarkerAlt className="text-red-500" />
+          <span className="text-sm">{project.city}</span>
+        </div>
+
+        {/* Specifications */}
+        {project.specs && (
+          <div className="grid grid-cols-2 gap-3 mb-4">
+            {project.specs.bedrooms && (
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <FaBed className="text-blue-500" />
+                <span>{project.specs.bedrooms} Beds</span>
+              </div>
+            )}
+            {project.specs.bathrooms && (
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <FaBath className="text-green-500" />
+                <span>{project.specs.bathrooms} Baths</span>
+              </div>
+            )}
+            {project.specs.area && (
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <FaRulerCombined className="text-orange-500" />
+                <span>{project.specs.area}</span>
+              </div>
+            )}
+            {project.specs.parking && (
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <FaParking className="text-purple-500" />
+                <span>{project.specs.parking} Parking</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Amenities */}
+        {project.amenities && (
+          <div className="flex flex-wrap gap-2 mb-4">
+            {project.amenities.slice(0, 3).map((amenity, index) => (
+              <span key={index} className="bg-gray-100 text-gray-700 px-2 py-1 rounded-full text-xs">
+                {amenity}
+              </span>
+            ))}
+            {project.amenities.length > 3 && (
+              <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs">
+                +{project.amenities.length - 3} more
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* Price & CTA */}
+        <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+          <div>
+            <p className="text-sm text-gray-500">Starting from</p>
+            <p className="text-xl font-bold text-gray-800">{project.budget}</p>
+          </div>
+          
+          {/* ✅ View Details Button with click handler */}
+          <motion.button
+            className="bg-blue-600 text-white px-6 py-2 rounded-full flex items-center gap-2 hover:bg-blue-700 transition-colors"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={handleViewDetailsClick} // ✅ Add click handler
+          >
+            View Details
+            <motion.span
+              animate={{ x: isHovered ? 5 : 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <FaArrowRight />
+            </motion.span>
+          </motion.button>
+        </div>
+      </div>
+    </motion.div>
   );
 };
 

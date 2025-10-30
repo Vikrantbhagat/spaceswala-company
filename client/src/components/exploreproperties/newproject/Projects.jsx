@@ -1,27 +1,33 @@
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion"; // ✅ Animation library
-import projectsData from "./ProjectData"; // ✅ Keep name consistent
+import { motion, AnimatePresence } from "framer-motion";
+import { FaHome, FaBuilding } from "react-icons/fa";
+import { useNavigate } from "react-router-dom"; // ✅ Add this import
+import projectsData from "./ProjectData";
 import ProjectCard from "./ProjectCard";
 import ProjectFilterBar from "./ProjectFilterBar";
 
 const Projects = () => {
   const [filters, setFilters] = useState({
-    residential: "Residential", // default category
+    residential: "Residential",
     city: "",
     type: "",
     status: "",
     budget: "",
   });
 
-  // 🧭 Scroll to top when page loads
+  const navigate = useNavigate(); // ✅ Initialize navigate
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
-  // 🔍 Apply all filters including status
+  // ✅ Handle project card click
+  const handleProjectClick = (projectId) => {
+    navigate(`/project/${projectId}`);
+  };
+
   const filteredProjects = projectsData.filter((project) => {
-    if (filters.residential && project.category !== filters.residential)
-      return false;
+    if (filters.residential && project.category !== filters.residential) return false;
     if (filters.city && project.city !== filters.city) return false;
     if (filters.type && project.type !== filters.type) return false;
     if (filters.status && project.status !== filters.status) return false;
@@ -29,99 +35,211 @@ const Projects = () => {
     return true;
   });
 
-  // 🏠 Divide projects by category
-  const residentialProjects = filteredProjects.filter(
-    (p) => p.category === "Residential"
-  );
-  const commercialProjects = filteredProjects.filter(
-    (p) => p.category === "Commercial"
-  );
+  const residentialProjects = filteredProjects.filter(p => p.category === "Residential");
+  const commercialProjects = filteredProjects.filter(p => p.category === "Commercial");
 
-  // 🏷️ Dynamic title based on selected status
   const getSectionTitle = () => {
-    if (filters.status.toLowerCase().includes("upcoming")) {
-      return "Upcoming Project Properties";
-    } else if (filters.status.toLowerCase().includes("new")) {
-      return "New Project Properties";
-    }
-    return "All Projects";
+    if (filters.status.toLowerCase().includes("upcoming")) return "Upcoming Project Properties";
+    if (filters.status.toLowerCase().includes("new")) return "New Project Properties";
+    return "Featured Properties";
   };
 
   return (
-    <div className="font-sans">
-      {/* 🏢 Hero Section */}
-      <section
-        className="relative h-[80vh] w-full bg-cover bg-center flex items-center justify-center"
-        style={{
-          backgroundImage:
-            "url('https://i.pinimg.com/736x/69/91/a0/6991a06d2c0dfea1f6efa46286d65a81.jpg')",
-        }}
-      >
-        <div className="absolute inset-0 bg-black/60"></div>
+    <div className="font-sans bg-gray-50 min-h-screen">
+      {/* Enhanced Hero Section */}
+      <section className="relative h-[70vh] w-full bg-cover bg-center flex items-center justify-center">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-fixed"
+          style={{
+            backgroundImage: "url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8b2ZmaWNlJTIwYnVpbGRpbmd8ZW58MHx8MHx8fDA%3D&w=1000&q=80')",
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-purple-900/80"></div>
+        </div>
 
-        <div className="relative text-center px-6 max-w-3xl mx-auto text-white">
-          {/* ✨ Sliding Pop-up Title Animation */}
+        <div className="relative text-center px-6 max-w-4xl mx-auto text-white">
           <motion.h1
             initial={{ opacity: 0, y: 60, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="text-5xl md:text-6xl font-light mb-6 leading-tight drop-shadow-lg"
+            className="text-5xl md:text-7xl font-bold mb-6 leading-tight"
           >
-            <span className="text-blue-400">Spaceswala</span> <br />
-            New Project Properties
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+              Spaceswala
+            </span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8, ease: "easeOut" }}
-            className="text-lg font-semibold text-blue-50 drop-shadow-md"
+            transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
+            className="text-2xl md:text-3xl font-light mb-6 text-blue-100"
           >
-            Explore premium residential and commercial properties. <br />
-            Discover your next dream home or business space with{" "}
-            <span className="text-blue-400">Spaceswala</span>.
+            Discover Your Dream Property
           </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.8, ease: "easeOut" }}
+            className="text-lg font-medium text-blue-50 max-w-2xl mx-auto leading-relaxed"
+          >
+            Explore premium residential and commercial properties across India's top cities. 
+            Find your perfect space with curated listings and expert guidance.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9, duration: 0.8, ease: "easeOut" }}
+            className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center"
+          >
+            <motion.button
+              className="bg-blue-600 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-blue-700 transition-colors flex items-center gap-3"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <FaHome />
+              Browse Properties
+            </motion.button>
+            
+            <motion.button
+              className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-blue-900 transition-colors flex items-center gap-3"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <FaBuilding />
+              Commercial Spaces
+            </motion.button>
+          </motion.div>
         </div>
+
+        {/* Floating Elements */}
+        <motion.div
+          className="absolute bottom-10 left-10 bg-white/20 backdrop-blur-sm p-4 rounded-2xl"
+          animate={{ y: [0, -10, 0] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        >
+          <FaHome className="text-white text-2xl" />
+        </motion.div>
+        
+        <motion.div
+          className="absolute top-10 right-10 bg-white/20 backdrop-blur-sm p-4 rounded-2xl"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 3, repeat: Infinity, delay: 1 }}
+        >
+          <FaBuilding className="text-white text-2xl" />
+        </motion.div>
       </section>
 
-      {/* 🏗️ Projects Section */}
-      <div className="max-w-7xl mx-auto py-12 px-4">
-        {/* ✅ Filter Bar */}
+      {/* Projects Section */}
+      <div className="max-w-7xl mx-auto py-16 px-4">
+        {/* Filter Bar */}
         <ProjectFilterBar filters={filters} setFilters={setFilters} />
 
-        {/* 🏡 Residential Projects */}
-        {residentialProjects.length > 0 && (
-          <>
-            <h2 className="text-3xl font-semibold mb-8 text-gray-800 text-center">
-              {getSectionTitle()} (Residential)
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-              {residentialProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
-          </>
-        )}
+        {/* Residential Projects */}
+        <AnimatePresence>
+          {residentialProjects.length > 0 && (
+            <motion.section
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="mb-16"
+            >
+              <div className="flex items-center gap-4 mb-8">
+                <div className="p-3 bg-blue-100 rounded-2xl">
+                  <FaHome className="text-blue-600 text-2xl" />
+                </div>
+                <div>
+                  <h2 className="text-3xl font-bold text-gray-800">
+                    {getSectionTitle()} (Residential)
+                  </h2>
+                  <p className="text-gray-600 mt-2">
+                    Discover your dream home from our curated residential properties
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {residentialProjects.map((project) => (
+                  <div 
+                    key={project.id} 
+                    onClick={() => handleProjectClick(project.id)} // ✅ Add click handler
+                    className="cursor-pointer" // ✅ Add cursor pointer
+                  >
+                    <ProjectCard project={project} />
+                  </div>
+                ))}
+              </div>
+            </motion.section>
+          )}
+        </AnimatePresence>
 
-        {/* 🏢 Commercial Projects */}
-        {commercialProjects.length > 0 && (
-          <>
-            <h2 className="text-3xl font-semibold mb-8 text-gray-800 text-center">
-              {getSectionTitle()} (Commercial)
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {commercialProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
-          </>
-        )}
+        {/* Commercial Projects */}
+        <AnimatePresence>
+          {commercialProjects.length > 0 && (
+            <motion.section
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+            >
+              <div className="flex items-center gap-4 mb-8">
+                <div className="p-3 bg-green-100 rounded-2xl">
+                  <FaBuilding className="text-green-600 text-2xl" />
+                </div>
+                <div>
+                  <h2 className="text-3xl font-bold text-gray-800">
+                    {getSectionTitle()} (Commercial)
+                  </h2>
+                  <p className="text-gray-600 mt-2">
+                    Premium commercial spaces for your business growth
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {commercialProjects.map((project) => (
+                  <div 
+                    key={project.id} 
+                    onClick={() => handleProjectClick(project.id)} // ✅ Add click handler
+                    className="cursor-pointer" // ✅ Add cursor pointer
+                  >
+                    <ProjectCard project={project} />
+                  </div>
+                ))}
+              </div>
+            </motion.section>
+          )}
+        </AnimatePresence>
 
-        {/* ❌ No Projects Found */}
+        {/* No Projects Found */}
         {residentialProjects.length === 0 && commercialProjects.length === 0 && (
-          <p className="text-center text-gray-500 mt-10">
-            No {filters.status || "projects"} found.
-          </p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-16"
+          >
+            <div className="bg-white rounded-2xl p-12 shadow-lg border border-gray-100">
+              <div className="text-6xl mb-4">🏢</div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">
+                No Properties Found
+              </h3>
+              <p className="text-gray-600 mb-6 max-w-md mx-auto">
+                We couldn't find any properties matching your current filters. 
+                Try adjusting your search criteria to see more options.
+              </p>
+              <button
+                onClick={() => setFilters({
+                  residential: "Residential",
+                  city: "",
+                  type: "",
+                  status: "",
+                  budget: "",
+                })}
+                className="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors"
+              >
+                Reset All Filters
+              </button>
+            </div>
+          </motion.div>
         )}
       </div>
     </div>
