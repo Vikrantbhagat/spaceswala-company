@@ -47,6 +47,17 @@ const menuData = [
       "Premium",
     ],
   },
+ {
+    title: "New Services",
+    subItems: [
+      "Housekeeping",
+       "InteriorDesign",
+     
+    ],
+    
+  
+  },
+  
 ];
 
 const MegaSidebar = ({ isOpen, onClose }) => {
@@ -147,6 +158,14 @@ const MegaSidebar = ({ isOpen, onClose }) => {
         break;
       case "Sell Properties":
         navigate("/sellproperties");
+        break;
+
+        // New services
+        case "Housekeeping":
+        navigate("/housekeeping");
+        break;
+      case "InteriorDesign":
+        navigate("/interiordesign");
         break;
       
       default:

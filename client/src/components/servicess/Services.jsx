@@ -533,6 +533,29 @@ export default function PropertySearch() {
       </p>
     </motion.div>
 
+    {/* 🟩 Two Compact Buttons Below Search Bar */}
+<div className="flex flex-wrap justify-center gap-3 mt-8">
+  <motion.button
+    whileHover={{ scale: 1.05 }}
+    whileTap={{ scale: 0.95 }}
+    onClick={() => navigate('/housekeeping')}
+    className="bg-white text-blue-700 font-medium px-4 py-2 rounded-full shadow-sm hover:bg-blue-50 transition-all text-sm sm:text-base w-[180px]"
+  >
+    🧹 Housekeeping
+  </motion.button>
+
+  <motion.button
+    whileHover={{ scale: 1.05 }}
+    whileTap={{ scale: 0.95 }}
+    onClick={() => navigate('/interiordesign')}
+    className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 text-white font-medium px-4 py-2 rounded-full shadow-sm hover:opacity-90 transition-all text-sm sm:text-base w-[180px]"
+  >
+    🪑 Interior Design
+  </motion.button>
+</div>
+
+    <br></br>
+
     {/* Tabs */}
     <div className="flex flex-wrap justify-center bg-white rounded-full p-1 shadow-2xl z-20 gap-2">
       {tabs.map((tab) => (
@@ -617,26 +640,7 @@ export default function PropertySearch() {
       </div>
     </motion.div>
 
-    {/* 🟩 Two Buttons Below Search Bar */}
-    <div className="flex flex-wrap justify-center gap-4 mt-10">
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => navigate('/housekeeping')}
-        className="bg-white text-blue-700 font-medium px-8 py-3 rounded-full shadow-lg hover:bg-blue-50 transition-all"
-      >
-        🧹 Housekeeping Services
-      </motion.button>
-
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => navigate('/interiordesign')}
-        className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 text-white font-medium px-8 py-3 rounded-full shadow-lg hover:opacity-90 transition-all"
-      >
-        🪑 Interior Designing Offers
-      </motion.button>
-    </div>
+    
   </div>
 </section>
 

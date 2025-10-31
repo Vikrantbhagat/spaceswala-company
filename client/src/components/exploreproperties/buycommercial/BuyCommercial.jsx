@@ -7,10 +7,10 @@ const BuyCommercial = () => {
     "https://img.freepik.com/free-vector/modern-office-building-flat-style_23-2147502524.jpg";
 
   return (
-    <div className="mt-16 font-sans">
+    <div className="font-sans text-gray-800 bg-white">
   {/* 🏢 Hero Section */}
   <section
-    className="relative h-[80vh] w-full bg-cover bg-center bg-no-repeat flex items-center justify-center"
+    className="relative h-[100vh] w-full bg-cover bg-center bg-no-repeat flex items-center justify-center"
     style={{
       backgroundImage:
         "url('https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg')",

@@ -31,7 +31,7 @@ const WhyChooseUsSection = () => {
             <Award className="h-4 w-4 text-blue-600" />
             <span className="text-blue-600 font-semibold text-sm">WHY CHOOSE US</span>
           </div>
-          <h2 className="text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="text-4xl md:text-5xl font-light text-gray-600 mb-6">
             The <span className="text-blue-600">Spaceswala</span> Difference
           </h2>
           <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-12">
