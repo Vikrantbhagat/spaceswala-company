@@ -104,7 +104,7 @@ const TestimonialSection = () => {
             <Quote className="h-4 w-4 text-blue-600" />
             <span className="text-blue-600 font-semibold text-sm">TESTIMONIALS</span>
           </div>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-light text-gray-800 mb-6">
             What Our <span className="text-blue-600">Customers</span> Say
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">

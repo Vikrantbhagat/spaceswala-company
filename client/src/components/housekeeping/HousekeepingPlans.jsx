@@ -95,7 +95,7 @@ const HousekeepingPricing = () => {
   return (
     <section className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6 text-center">
-        <h2 className="text-4xl md:text-5xl font-semibold text-gray-800 mb-6">
+        <h2 className="text-4xl md:text-5xl font-light text-gray-800 mb-6">
           🧹 Our Housekeeping Packages
         </h2>
         <p className="text-gray-600 mb-12 text-base md:text-lg">

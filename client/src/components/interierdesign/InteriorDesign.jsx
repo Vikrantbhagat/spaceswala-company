@@ -1,109 +1,122 @@
-import React from 'react';
-import { ArrowRight } from 'lucide-react';
-// Imports for other sections (assuming they exist)
-import TestimonialsSection from './TestimonialsSection';
-import ServicesSection from './ServicesSection';
-import GallerySection from './GallerySection';
-import DesignProcessSection from './DesignProcessSection';
-import WhyChooseUsSection from './WhyChooseUsSection';
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
-// Custom CSS for the fade-in effect
-const fadeInStyle = `
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .animate-fade-in {
-    animation: fadeIn 1.2s ease-out forwards;
-    opacity: 0; /* Start invisible */
-  }
-`;
+// Imports for other sections
+import TestimonialsSection from "./TestimonialsSection";
+import ServicesSection from "./ServicesSection";
+import GallerySection from "./GallerySection";
+import DesignProcessSection from "./DesignProcessSection";
+import WhyChooseUsSection from "./WhyChooseUsSection";
 
 const InteriorDesign = () => {
+  const navigate = useNavigate();
+
+  // 🎞 Slides for hero section
+  const slides = [
+    "https://i.pinimg.com/1200x/a6/44/34/a644347405e9e84ba8f19fb5145353b7.jpg",
+    "https://i.pinimg.com/1200x/44/90/a1/4490a1fbbc960ad9e64c3967c7545fed.jpg",
+    "https://i.pinimg.com/1200x/a6/44/34/a644347405e9e84ba8f19fb5145353b7.jpg",
+  ];
+
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  // Auto-slide every 6 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, [slides.length]);
+
   return (
     <div className="font-sans text-gray-800 bg-white">
-      {/* Inject custom styles for the animation */}
-      <style>{fadeInStyle}</style>
+      {/* 🏠 Hero Section */}
+      <section className="relative h-screen flex items-center justify-center text-center overflow-hidden">
+        {/* --- Slide Transition (with smooth background animation) --- */}
+        <AnimatePresence mode="wait">
+          {slides.map((slide, index) =>
+            activeSlide === index ? (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 1.05 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 1.05 }}
+                transition={{ duration: 1.2, ease: "easeInOut" }}
+                className="absolute inset-0 w-full h-full"
+              >
+                <motion.img
+                  src={slide}
+                  alt={`Slide ${index}`}
+                  className="w-full h-full object-cover"
+                  initial={{ scale: 1.05 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 6, ease: "easeOut" }}
+                />
+              </motion.div>
+            ) : null
+          )}
+        </AnimatePresence>
 
-      {/* A. Enhanced Hero/Banner Section */}
-      <div className="relative h-screen flex items-center justify-center text-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40 z-10"></div>
-        <img
-          src="https://i.pinimg.com/1200x/a6/44/34/a644347405e9e84ba8f19fb5145353b7.jpg"
-          alt="Modern interior design with ample light"
-          className="absolute inset-0 w-full h-full object-cover transform scale-105"
-        />
-        
-        {/* ADDED: animate-fade-in class to the content container */}
-        <div className="relative z-20 text-white max-w-4xl p-6 animate-fade-in"> 
-          
-          {/* UPDATED TITLE */}
-          <h1 className="text-5xl md:text-7xl font-light mb-6 leading-tight 
-                       transform hover:scale-[1.02] transition-transform duration-500"
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/40 z-10"></div>
+
+        {/* 🔙 Back to Services Button */}
+        <div className="absolute top-24 left-10 z-20">
+          <button
+            onClick={() => navigate("/services")}
+            className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
           >
-            Home Interior Design 
-            <span className="text-orange-400 block sm:inline-block mt-2 sm:mt-0 ml-0 sm:ml-4">
-              by Spacewala
-            </span>
-          </h1>
-
-          {/* Subtitle - Kept at font-normal */}
-          <p className="text-xl md:text-2xl mb-8 font-normal max-w-2xl mx-auto leading-relaxed">
-            Maximizing Every Square Foot with Smart, Value-Driven Interior Design Solutions
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-             {/* CTA buttons removed previously */}
-          </div>
+            <ArrowLeft className="w-4 h-4" />
+            Back
+          </button>
         </div>
-        
-        {/* Scroll indicator REMOVED FROM HERE */}
-      </div>
-      {/* End of A. Enhanced Hero/Banner Section */}
 
-      {/* --- */}
+        {/* ✨ Hero Content */}
+        <motion.div
+          className="relative z-20 text-white max-w-4xl p-6"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+        >
+          <motion.h1
+            className="text-5xl md:text-7xl font-light mb-6 leading-tight"
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.5 }}
+          >
+            Home Interior Design{" "}
+            <span className="text-blue-300 block sm:inline-block mt-2 sm:mt-0 ml-0 sm:ml-4">
+              by Spaceswala
+            </span>
+          </motion.h1>
 
-      {/* C. Why Choose Us Section */}
+          <motion.p
+            className="text-xl md:text-2xl mb-8 font-normal max-w-2xl mx-auto leading-relaxed text-blue-100"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.3 }}
+          >
+            Maximizing Every Square Foot with Smart, Value-Driven Interior
+            Design Solutions
+          </motion.p>
+        </motion.div>
+      </section>
+
+      {/* 🌟 Why Choose Us Section */}
       <WhyChooseUsSection />
 
-      
-      {/* F. Design Process Section */}
+      {/* 🧩 Design Process Section */}
       <DesignProcessSection />
 
-      {/* D. Services Section */}
+      {/* 🛠 Services Section */}
       <ServicesSection />
 
-      {/* E. Gallery Section */}
+      {/* 🖼 Gallery Section */}
       <GallerySection />
 
-
-      {/* G. Testimonials Section */}
+      {/* 💬 Testimonials Section */}
       <TestimonialsSection />
-
-      {/* H. Final Enhanced CTA */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-orange-500 to-orange-600 text-white text-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl md:text-5xl font-semibold mb-6">
-            Ready to Transform Your Space?
-          </h2>
-          <p className="text-xl md:text-2xl font-normal mb-8 text-orange-100 max-w-2xl mx-auto">
-            Let's create your perfect space together. Schedule your free consultation today!
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <button className="bg-white text-orange-600 hover:bg-gray-100 font-medium py-4 px-10 rounded-lg text-xl shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center">
-              Book Free Consultation
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </button>
-            <button className="border-2 border-white text-white hover:bg-white/10 font-medium py-4 px-8 rounded-lg text-xl backdrop-blur-sm transition-all duration-300">
-              Call Us: +91 (555) 123-4567
-            </button>
-          </div>
-          <p className="mt-6 text-orange-200 text-sm font-normal">
-            No commitment required • 30-minute consultation • Free design estimate
-          </p>
-        </div>
-      </section>
     </div>
   );
 };

@@ -1,152 +1,132 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
-// --- Animation Variants (💫 Image Only)
-const transitionSettings = { type: "spring", stiffness: 60, damping: 15 };
+// --- Transition Settings
+const transitionSettings = { duration: 1.2, ease: "easeInOut" };
 
-const imageAnimation = {
-  hidden: { opacity: 0, scale: 0.85, y: 50 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: transitionSettings,
-  },
-};
-
-const hoverScale = { scale: 1.03, transition: { duration: 0.3 } };
-
+// --- Gallery Data
 const designProjects = [
   {
     id: 1,
     title: "Compact Corner",
-    description:
-      "Smart storage solutions in a 1BHK apartment maximizing every inch of space.",
     image:
-      "https://i.pinimg.com/736x/bf/7f/94/bf7f94e8f6de31acdd89530f040b9e93.jpg",
-    tags: ["Small Space", "Minimalist"],
-    duration: "4 weeks",
-    area: "450 sq ft",
+      "https://i.pinimg.com/736x/15/66/e1/1566e16e46a1f4b39b9d677ce2b16563.jpg",
   },
   {
     id: 2,
     title: "Family Flow",
-    description:
-      "Open-plan living for a 3BHK with optimized family spaces and storage.",
     image:
       "https://i.pinimg.com/1200x/96/81/87/968187be31522522d93bd6dca9080dee.jpg",
-    tags: ["Modern", "Family"],
-    duration: "6 weeks",
-    area: "1200 sq ft",
   },
   {
     id: 3,
     title: "Productive Hub",
-    description:
-      "Ergonomic home office setup with perfect lighting and organization.",
     image:
       "https://i.pinimg.com/1200x/98/d7/29/98d729b99de0faf62a7adbef134823b8.jpg",
-    tags: ["Commercial", "Functional"],
-    duration: "3 weeks",
-    area: "200 sq ft",
+  },
+  {
+    id: 4,
+    title: "Scandinavian Retreat",
+    image:
+      "https://i.pinimg.com/736x/90/73/a4/9073a4df464e8f37ac169aeb3d5424d1.jpg",
+  },
+  {
+    id: 5,
+    title: "Luxury Living",
+    image:
+      "https://i.pinimg.com/1200x/36/37/03/363703f6df41cb22f61e2fec260aa72a.jpg",
+  },
+  {
+    id: 6,
+    title: "Eco Haven",
+    image:
+      "https://i.pinimg.com/1200x/5a/b2/5b/5ab25b7dea707fa35560702217d20595.jpg",
+  },
+  {
+    id: 7,
+    title: "Cafe Chic",
+    image:
+      "https://i.pinimg.com/1200x/55/da/24/55da24d3c8bfaee240610a86dac82199.jpg",
+  },
+  {
+    id: 8,
+    title: "Boho Bliss",
+    image:
+      "https://i.pinimg.com/1200x/8b/d4/1b/8bd41bdc615a406ed7b75bd63214e444.jpg",
+  },
+  {
+    id: 9,
+    title: "Corporate Calm",
+    image:
+      "https://i.pinimg.com/1200x/47/8c/f4/478cf4999828d871a749d365fd8a8614.jpg",
   },
 ];
 
 const GallerySection = () => {
-  const [activeTab, setActiveTab] = useState("all");
+  const [current, setCurrent] = useState(0);
+
+  // Auto-scroll effect every 3 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % designProjects.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
-    <section className="py-16 md:py-24 bg-gray-50 font-sans">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* ✨ Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-semibold text-gray-900 mb-4">
-            Featured <span className="text-orange-600 font-bold">Projects</span>
-          </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
-            Discover how we've transformed spaces with innovative design
-            solutions
-          </p>
+    <section
+      className="relative py-16 md:py-24 font-sans overflow-hidden"
+      style={{
+        background:
+          "linear-gradient(135deg, #f9fafb 0%, #e0e7ff 30%, #fef3c7 70%, #fde68a 100%)",
+      }}
+    >
+      <div className="max-w-6xl mx-auto text-center px-6">
+        <h2 className="text-4xl md:text-5xl font-light text-gray-800 mb-12 drop-shadow-sm">
+          Our <span className="text-blue-700 font-semibold">Gallery</span>
+        </h2>
 
-          {/* Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-2 mb-12">
-            {["all", "Small Space", "Modern", "Commercial"].map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
-                  activeTab === tab
-                    ? "bg-orange-500 text-white shadow-lg"
-                    : "bg-white text-gray-700 hover:bg-gray-100 shadow"
-                }`}
-              >
-                {tab === "all" ? "All Projects" : tab}
-              </button>
-            ))}
+        {/* --- Auto-Scroll Image Slider --- */}
+        <div className="relative w-full h-[500px] rounded-3xl overflow-hidden shadow-2xl">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={designProjects[current].id}
+              src={designProjects[current].image}
+              alt={designProjects[current].title}
+              initial={{ opacity: 0, scale: 1.05 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.05 }}
+              transition={transitionSettings}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </AnimatePresence>
+
+          {/* --- Overlay Title --- */}
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 via-transparent to-transparent p-6">
+            <h3 className="text-white text-2xl md:text-3xl font-semibold">
+              {designProjects[current].title}
+            </h3>
           </div>
         </div>
 
-        {/* ✨ Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {designProjects.map((project) => (
+        {/* --- Thumbnails Navigation --- */}
+        <div className="flex justify-center flex-wrap gap-4 mt-10">
+          {designProjects.map((project, index) => (
             <motion.div
               key={project.id}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={imageAnimation}
-              whileHover={hoverScale}
-              className="group bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-500"
+              onClick={() => setCurrent(index)}
+              whileHover={{ scale: 1.1 }}
+              className={`cursor-pointer rounded-xl overflow-hidden border-4 transition-all duration-300 ${
+                index === current
+                  ? "border-orange-500 shadow-lg"
+                  : "border-transparent"
+              }`}
             >
-              {/* 🖼️ Image Section (Animated) */}
-              <div className="relative overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-
-                {/* Gradient Overlay with Button */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                  <button className="bg-orange-500 text-white px-6 py-3 rounded-full font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center">
-                    View Details
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </button>
-                </div>
-
-                {/* Duration Label */}
-                <div className="absolute top-4 right-4">
-                  <div className="bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-semibold text-gray-800">
-                    {project.duration}
-                  </div>
-                </div>
-              </div>
-
-              {/* 📝 Card Body (No Animation) */}
-              <div className="p-6">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-semibold text-gray-900">
-                    {project.title}
-                  </h3>
-                  <span className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                    {project.area}
-                  </span>
-                </div>
-                <p className="text-gray-600 mb-4 leading-relaxed">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs font-medium bg-orange-100 text-orange-800 px-3 py-1 rounded-full"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-24 h-20 object-cover"
+              />
             </motion.div>
           ))}
         </div>

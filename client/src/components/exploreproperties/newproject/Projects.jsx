@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaHome, FaBuilding } from "react-icons/fa";
-import { useNavigate } from "react-router-dom"; // ✅ Add this import
+import { useNavigate } from "react-router-dom";
 import projectsData from "./ProjectData";
 import ProjectCard from "./ProjectCard";
 import ProjectFilterBar from "./ProjectFilterBar";
@@ -15,13 +15,13 @@ const Projects = () => {
     budget: "",
   });
 
-  const navigate = useNavigate(); // ✅ Initialize navigate
+  const navigate = useNavigate();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
-  // ✅ Handle project card click
+  // Handle project card click
   const handleProjectClick = (projectId) => {
     navigate(`/project/${projectId}`);
   };
@@ -45,9 +45,9 @@ const Projects = () => {
   };
 
   return (
-    <div className="font-sans bg-gray-50 min-h-screen">
-      {/* Enhanced Hero Section */}
-      <section className="relative h-[70vh] w-full bg-cover bg-center flex items-center justify-center">
+    <div className="font-sans text-gray-800 bg-white">
+      {/* Enhanced Hero Section (MODIFIED) */}
+      <section className="relative h-[100vh] w-full bg-cover bg-center flex items-center justify-center">
         <div 
           className="absolute inset-0 bg-cover bg-center bg-fixed"
           style={{
@@ -58,81 +58,84 @@ const Projects = () => {
         </div>
 
         <div className="relative text-center px-6 max-w-4xl mx-auto text-white">
+          {/* Change font-bold to font-semibold */}
           <motion.h1
             initial={{ opacity: 0, y: 60, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="text-5xl md:text-7xl font-bold mb-6 leading-tight"
+            className="text-5xl md:text-7xl font-semibold mb-6 leading-tight" 
           >
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+            <span className="text-5xl md:text-6xl font-light mb-6 leading-tight drop-shadow-lg">
               Spaceswala
             </span>
           </motion.h1>
 
+          {/* Change font-light to font-normal */}
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
-            className="text-2xl md:text-3xl font-light mb-6 text-blue-100"
+            className="text-2xl md:text-3xl font-normal mb-6 text-blue-100" 
           >
             Discover Your Dream Property
           </motion.p>
 
+          {/* Change font-medium to font-semibold */}
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8, ease: "easeOut" }}
-            className="text-lg font-medium text-blue-50 max-w-2xl mx-auto leading-relaxed"
+            className="text-lg font-semibold text-blue-50 max-w-2xl mx-auto leading-relaxed" 
           >
             Explore premium residential and commercial properties across India's top cities. 
             Find your perfect space with curated listings and expert guidance.
           </motion.p>
 
+          {/* Remove icons and keep font-semibold */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.8, ease: "easeOut" }}
             className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <motion.button
-              className="bg-blue-600 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-blue-700 transition-colors flex items-center gap-3"
+            {/* <motion.button
+              className="bg-blue-600 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-blue-700 transition-colors" // Removed flex items-center gap-3 and FaHome
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <FaHome />
               Browse Properties
             </motion.button>
-            
-            <motion.button
-              className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-blue-900 transition-colors flex items-center gap-3"
+             */}
+            {/* <motion.button
+              className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-blue-900 transition-colors" // Removed flex items-center gap-3 and FaBuilding
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <FaBuilding />
               Commercial Spaces
-            </motion.button>
+            </motion.button> */}
           </motion.div>
         </div>
 
-        {/* Floating Elements */}
-        <motion.div
+        {/* Floating Elements (Kept as they were outside the button modification scope) */}
+        {/* <motion.div
           className="absolute bottom-10 left-10 bg-white/20 backdrop-blur-sm p-4 rounded-2xl"
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 3, repeat: Infinity }}
         >
           <FaHome className="text-white text-2xl" />
-        </motion.div>
+        </motion.div> */}
         
-        <motion.div
+        {/* <motion.div
           className="absolute top-10 right-10 bg-white/20 backdrop-blur-sm p-4 rounded-2xl"
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 3, repeat: Infinity, delay: 1 }}
         >
           <FaBuilding className="text-white text-2xl" />
-        </motion.div>
+        </motion.div> */}
       </section>
+      {/* End of Hero Section (MODIFIED) */}
 
-      {/* Projects Section */}
+      {/* Projects Section (No Changes) */}
       <div className="max-w-7xl mx-auto py-16 px-4">
         {/* Filter Bar */}
         <ProjectFilterBar filters={filters} setFilters={setFilters} />
@@ -163,8 +166,8 @@ const Projects = () => {
                 {residentialProjects.map((project) => (
                   <div 
                     key={project.id} 
-                    onClick={() => handleProjectClick(project.id)} // ✅ Add click handler
-                    className="cursor-pointer" // ✅ Add cursor pointer
+                    onClick={() => handleProjectClick(project.id)}
+                    className="cursor-pointer"
                   >
                     <ProjectCard project={project} />
                   </div>
@@ -199,8 +202,8 @@ const Projects = () => {
                 {commercialProjects.map((project) => (
                   <div 
                     key={project.id} 
-                    onClick={() => handleProjectClick(project.id)} // ✅ Add click handler
-                    className="cursor-pointer" // ✅ Add cursor pointer
+                    onClick={() => handleProjectClick(project.id)}
+                    className="cursor-pointer"
                   >
                     <ProjectCard project={project} />
                   </div>
