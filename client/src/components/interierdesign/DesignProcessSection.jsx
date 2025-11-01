@@ -92,7 +92,10 @@ const TopDesignersSection = () => {
 
   return (
     // 🎨 Background changed to blue gradient
-    <section className="py-16 md:py-20 bg-gradient-to-r from-blue-700 via-blue-600 to-blue-400 font-sans text-white">
+<section className="py-16 md:py-20 bg-gradient-to-r from-teal-700 via-cyan-600 to-blue-500 font-sans text-white">
+
+
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">

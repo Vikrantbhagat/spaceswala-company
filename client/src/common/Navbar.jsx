@@ -19,10 +19,9 @@ import Sidebar from "./Sidebar";
 
 // --- SEARCHABLE PAGES AND TERMS ---
 const PAGES_AND_SEARCH_TERMS = [
-  // Core Pages
   { term: "Home", route: "/" },
   { term: "Properties for Sale", route: "/properties" },
-  { term: "Property Details", route: "/propertydetails" }, // Assuming this leads to a generic search or the main page
+  { term: "Property Details", route: "/propertydetails" },
   { term: "Buy Residential", route: "/buyresidential" },
   { term: "Services", route: "/services" },
   { term: "About Us", route: "/aboutus" },
@@ -30,16 +29,9 @@ const PAGES_AND_SEARCH_TERMS = [
   { term: "Pay Rent", route: "/payrent" },
   { term: "Blog Articles", route: "/blog" },
   { term: "Enquiry Form", route: "/enquiry" },
-  
-  
-  // Projects
   { term: "View Projects", route: "/projects" },
-  
-  // Authentication
   { term: "Login", route: "/login" },
   { term: "Register Account", route: "/register" },
-
-  // Dashboards & Packages
   { term: "Customer Dashboard", route: "/customerpanel" },
   { term: "Broker Panel", route: "/brokerpanel" },
   { term: "Developer Plans", route: "/developer" },
@@ -47,62 +39,43 @@ const PAGES_AND_SEARCH_TERMS = [
   { term: "Owner Plans", route: "/owner" },
   { term: "Premium Plans", route: "/premiumplans" },
   { term: "Pricing", route: "/pricing" },
-
-  // All About Us
   { term: "Company Overview", route: "/companyoverview" },
   { term: "Leadership Team", route: "/leadershipteam" },
   { term: "Sustainability", route: "/sustainability" },
   { term: "Corporate Governance", route: "/corporategovernance" },
 ];
 
-// Combine all unique search terms for display in suggestions
-const UNIQUE_SUGGESTION_TERMS = Array.from(new Set(PAGES_AND_SEARCH_TERMS.map(p => p.term)));
-// ------------------------------------------------------------------
+const UNIQUE_SUGGESTION_TERMS = Array.from(
+  new Set(PAGES_AND_SEARCH_TERMS.map((p) => p.term))
+);
 
-// ✅ Hamburger icon that adapts color dynamically (Unchanged)
-const HamburgerIcon = ({ size = 28, color = "white" }) => {
-  return (
-    <div
-      style={{
-        width: size * 0.7,
-        height: size * 0.55,
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "flex-end",
-        gap: "4px",
-      }}
-    >
+// ✅ Hamburger Icon
+const HamburgerIcon = ({ size = 28, color = "white" }) => (
+  <div
+    style={{
+      width: size * 0.7,
+      height: size * 0.55,
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      alignItems: "flex-end",
+      gap: "4px",
+    }}
+  >
+    {[1, 2, 3].map((_, i) => (
       <span
+        key={i}
         style={{
-          width: "100%",
+          width: i === 1 ? "50%" : "100%",
           height: "2px",
           backgroundColor: color,
           borderRadius: "2px",
           transition: "background-color 0.3s",
         }}
       />
-      <span
-        style={{
-          width: "50%",
-          height: "2px",
-          backgroundColor: color,
-          borderRadius: "2px",
-          transition: "background-color 0.3s",
-        }}
-      />
-      <span
-        style={{
-          width: "100%",
-          height: "2px",
-          backgroundColor: color,
-          borderRadius: "2px",
-          transition: "background-color 0.3s",
-        }}
-      />
-    </div>
-  );
-};
+    ))}
+  </div>
+);
 
 function Navbar() {
   const navigate = useNavigate();
@@ -110,139 +83,110 @@ function Navbar() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showShareMenu, setShowShareMenu] = useState(false);
-
-  // Search State & Ref
   const [showSearchPopup, setShowSearchPopup] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const searchPopupRef = useRef(null); // Ref for the search pop-up container
-  const inputRef = useRef(null); // Ref to focus the input
-
-  // State to track viewport width against the Tailwind 'lg' breakpoint (1024px)
+  const searchPopupRef = useRef(null);
+  const inputRef = useRef(null);
   const [isMobileView, setIsMobileView] = useState(window.innerWidth < 1024);
+  const [dropdownOpen, setDropdownOpen] = useState(false); // ✅ Added
 
   const SCROLL_THRESHOLD = 50;
-  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 
-  // Filter suggestions based on searchTerm
   const filteredSuggestions = useMemo(() => {
-    const normalizedTerm = searchTerm.toLowerCase().trim();
-
-    if (!normalizedTerm) {
-      // If empty, show a few key static suggestions
-      return UNIQUE_SUGGESTION_TERMS.slice(0, 8); 
-    }
-
-    // Filter the terms based on the search input
-    return UNIQUE_SUGGESTION_TERMS.filter(suggestion =>
-      suggestion.toLowerCase().includes(normalizedTerm)
+    const term = searchTerm.toLowerCase().trim();
+    if (!term) return UNIQUE_SUGGESTION_TERMS.slice(0, 8);
+    return UNIQUE_SUGGESTION_TERMS.filter((s) =>
+      s.toLowerCase().includes(term)
     ).slice(0, 8);
   }, [searchTerm]);
 
-  // Navigate function for clicking a suggestion
   const handleSuggestionClick = (suggestion) => {
-    const matchedPage = PAGES_AND_SEARCH_TERMS.find(p => p.term === suggestion);
-
-    if (matchedPage) {
-        // If the suggestion exactly matches a page title, navigate directly
-        navigate(matchedPage.route);
-    } else {
-        // Otherwise, perform a standard search for the term
-        navigate(`/search?q=${encodeURIComponent(suggestion)}`);
-    }
-
+    const page = PAGES_AND_SEARCH_TERMS.find((p) => p.term === suggestion);
+    if (page) navigate(page.route);
+    else navigate(`/search?q=${encodeURIComponent(suggestion)}`);
     setShowSearchPopup(false);
     setSearchTerm("");
   };
-  
-  // Handle form submission (pressing Enter)
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    const normalizedTerm = searchTerm.trim();
-    if (normalizedTerm) {
-        const matchedPage = PAGES_AND_SEARCH_TERMS.find(
-            p => p.term.toLowerCase() === normalizedTerm.toLowerCase()
-        );
-
-        if (matchedPage) {
-            navigate(matchedPage.route);
-        } else {
-            // Standard search for property/general terms
-            navigate(`/search?q=${encodeURIComponent(normalizedTerm)}`);
-        }
-        
-        setShowSearchPopup(false);
-        setSearchTerm("");
-    }
+    const term = searchTerm.trim();
+    if (!term) return;
+    const page = PAGES_AND_SEARCH_TERMS.find(
+      (p) => p.term.toLowerCase() === term.toLowerCase()
+    );
+    if (page) navigate(page.route);
+    else navigate(`/search?q=${encodeURIComponent(term)}`);
+    setShowSearchPopup(false);
+    setSearchTerm("");
   };
 
-
-  // --- Effect Hooks (Unchanged) ---
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > SCROLL_THRESHOLD);
     const handleResize = () => setIsMobileView(window.innerWidth < 1024);
-
-    handleScroll();
-    document.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll);
     window.addEventListener("resize", handleResize);
-
     return () => {
-      document.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
     };
   }, []);
 
-  // Effect for closing popups on outside click and focusing input (Unchanged)
   useEffect(() => {
-    function handleClickOutside(event) {
-      // Close search popup if clicked outside its area
+    const handleClickOutside = (e) => {
       if (
         showSearchPopup &&
         searchPopupRef.current &&
-        !searchPopupRef.current.contains(event.target)
+        !searchPopupRef.current.contains(e.target)
       ) {
         setShowSearchPopup(false);
       }
-    }
-
-    if (showSearchPopup && inputRef.current) {
-        // Auto-focus input when the search popup opens
-        setTimeout(() => inputRef.current.focus(), 100); 
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
     };
+    if (showSearchPopup && inputRef.current) {
+      setTimeout(() => inputRef.current.focus(), 100);
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [showSearchPopup]);
 
-
   const darkBackgroundPaths = [
-    "/", "/services", "/aboutus", "/properties", "/companyoverview", "/corporategovernance", "/pgcoliving", "/sellproperties", "/primium", "/projects",
-    "/leadershipteam", "/sustainability", "/register", "/premiumplans", "/broker", "/developer", "/rentproperties", "/luxuryproperties", "/affordable","/housekeeping","/interiordesign"
+    "/",
+    "/services",
+    "/aboutus",
+    "/properties",
+    "/companyoverview",
+    "/corporategovernance",
+    "/pgcoliving",
+    "/sellproperties",
+    "/primium",
+    "/projects",
+    "/leadershipteam",
+    "/sustainability",
+    "/register",
+    "/premiumplans",
+    "/broker",
+    "/developer",
+    "/rentproperties",
+    "/luxuryproperties",
+    "/affordable",
+    "/housekeeping",
+    "/interiordesign",
   ];
 
   const isOverDarkHero =
     !isScrolled && darkBackgroundPaths.includes(location.pathname);
 
-  // Use this dynamic color for non-active icons
-  const iconColor = isOverDarkHero ? "white" : "black"; 
+  const iconColor = isOverDarkHero ? "white" : "black";
 
   const getCurrentUrl = () => window.location.href;
-
   const handleCopyLink = () => {
     navigator.clipboard.writeText(getCurrentUrl());
     alert("✅ Link Copied!");
     setShowShareMenu(false);
   };
 
-  const handleSearchClick = () => {
-    setShowSearchPopup(!showSearchPopup);
-    setShowShareMenu(false); 
-  };
-
   const handleShareClick = async () => {
-    setShowSearchPopup(false); 
-
+    setShowSearchPopup(false);
     if (isMobileView && navigator.share) {
       try {
         await navigator.share({
@@ -250,81 +194,66 @@ function Navbar() {
           text: "Discover, buy, sell, or rent properties easily on SpaceswalaS.",
           url: getCurrentUrl(),
         });
-        setShowShareMenu(false);
-      } catch (error) {
-        console.log("Native share failed, falling back to custom menu:", error);
-        setShowShareMenu(!showShareMenu);
+      } catch (e) {
+        console.log("Share failed:", e);
       }
-    } else {
-      setShowShareMenu(!showShareMenu);
-    }
+    } else setShowShareMenu(!showShareMenu);
   };
 
   const shareOnSocialMedia = (platform) => {
     const url = encodeURIComponent(window.location.href);
     const title = encodeURIComponent("SpaceswalaS | Real Estate Platform");
-
     const shareUrls = {
       linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${title}`,
       whatsapp: `https://api.whatsapp.com/send?text=${title}%20${url}`,
     };
-
-    if (shareUrls[platform]) {
-      window.open(shareUrls[platform], "_blank", "width=600,height=400");
-    }
+    window.open(shareUrls[platform], "_blank", "width=600,height=400");
     setShowShareMenu(false);
   };
 
-  // Utility buttons (Search, Share, Menu)
   const UtilityButton = ({
     icon: Icon,
     onClick,
     label,
+    active = false,
     sizeClass = "w-10 h-10",
-    iconSize = 22,
-    active = false 
   }) => {
-    // 💡 FIX: Calculate the final icon color to ensure visibility against the 'active' background (which is light grey/white).
-    const finalIconColor = active ? 'black' : iconColor;
-
+    const finalIconColor = active ? "black" : iconColor;
     return (
       <button
-        className={`flex items-center justify-center ${sizeClass} rounded-full transition-all duration-300 group ${active ? 'bg-gray-100 dark:bg-gray-700' : 'hover:scale-110'}`}
         onClick={onClick}
         title={label}
+        className={`flex items-center justify-center ${sizeClass} rounded-full transition-all ${
+          active
+            ? "bg-gray-100 dark:bg-gray-700"
+            : "hover:scale-110 duration-300"
+        }`}
       >
-        <Icon
-          size={iconSize}
-          className={`transition-colors duration-300`}
-          // Use the calculated finalIconColor
-          color={finalIconColor} 
-        />
+        <Icon color={finalIconColor} size={22} />
       </button>
     );
   };
 
-  // Navbar menu items (Home, About, etc.)
   const MenuItem = ({ to, icon: Icon, label }) => {
-    const baseTextColor = isOverDarkHero ? "text-white" : "text-gray-900";
-    const hoverTextColor = isOverDarkHero
+    const baseColor = isOverDarkHero ? "text-white" : "text-gray-900";
+    const hoverColor = isOverDarkHero
       ? "hover:text-blue-300"
       : "hover:text-blue-600";
-    const iconColorClass = isOverDarkHero
+    const iconClass = isOverDarkHero
       ? "text-white group-hover:text-blue-300"
       : "text-gray-700 group-hover:text-blue-600";
-    const underlineColor = isOverDarkHero
+    const underline = isOverDarkHero
       ? "after:bg-blue-300"
       : "after:bg-blue-600";
-
     return (
       <button
         onClick={() => navigate(to)}
-        className={`relative flex items-center gap-2 px-3 py-1 font-medium text-base xl:text-lg transition-all duration-300 group font-inter ${baseTextColor} ${hoverTextColor}`}
+        className={`relative flex items-center gap-2 px-3 py-1 font-medium text-base xl:text-lg transition-all group ${baseColor} ${hoverColor}`}
       >
-        <Icon size={18} className={`transition-colors duration-300 ${iconColorClass}`} />
+        <Icon size={18} className={iconClass} />
         <span
-          className={`after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] ${underlineColor} after:transition-all after:duration-300 group-hover:after:w-full`}
+          className={`after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] ${underline} after:transition-all group-hover:after:w-full`}
         >
           {label}
         </span>
@@ -335,7 +264,7 @@ function Navbar() {
   return (
     <>
       <nav
-        className={`flex items-center justify-between px-6 sm:px-10 h-20 fixed top-0 w-full z-50 transition-all duration-500 ease-in-out font-inter ${
+        className={`flex items-center justify-between px-6 sm:px-10 h-20 fixed top-0 w-full z-50 transition-all ${
           isScrolled
             ? "bg-white/30 backdrop-blur-lg border-b border-gray-200 shadow-xl"
             : "bg-transparent"
@@ -343,159 +272,209 @@ function Navbar() {
       >
         {/* Logo */}
         <div
-          className="flex items-center space-x-2 transition-transform duration-300 hover:scale-[1.05] cursor-pointer"
+          className="flex items-center cursor-pointer hover:scale-[1.05] transition"
           onClick={() => navigate("/")}
         >
-          <img src={spaceswalalogo} alt="SpacesWala Logo" className="h-20 sm:h-25" /> 
+          <img src={spaceswalalogo} alt="SpacesWala" className="h-20" />
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center space-x-8 font-semibold font-inter">
+        <div className="hidden lg:flex items-center space-x-8 font-semibold relative">
           <MenuItem to="/" icon={Home} label="Home" />
           <MenuItem to="/properties" icon={Building2} label="Properties" />
           <MenuItem to="/services" icon={Globe2} label="Services" />
-          <MenuItem to="/aboutus" icon={UserCircle} label="About" />
-          
-          <button
-            onClick={() => navigate("/enquiry")}
-            className="ml-6 relative px-6 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-base overflow-hidden group shadow-lg transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 hover:bg-blue-700 font-inter"
-          >
-            <span className="relative z-10 font-inter">Enquire Now</span>
-            <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>
-          </button>
-        </div>
 
-        {/* Utility Buttons */}
-        <div className="flex items-center space-x-3 relative">
-          
-          {/* Share Button & Menu */}
-          <div className="relative flex items-center">
-            {/* The UtilityButton component now correctly handles the icon color when active */}
-            <UtilityButton 
-              icon={Share2} 
-              onClick={handleShareClick} 
-              label="Share Page" 
-              active={showShareMenu} 
-            />
+          {/* ✅ Stable Dropdown with Animation */}
+          <div
+            className="relative"
+            onMouseEnter={() => setDropdownOpen(true)}
+            onMouseLeave={() => setDropdownOpen(false)}
+          >
+            <button
+              onClick={(e) => {
+                const btn = e.currentTarget;
+                const ripple = document.createElement("span");
+                const rect = btn.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                ripple.style.position = "absolute";
+                ripple.style.borderRadius = "9999px";
+                ripple.style.pointerEvents = "none";
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                ripple.style.background = "rgba(255,255,255,0.4)";
+                ripple.style.transform = "scale(0)";
+                ripple.style.animation = "ripple 0.6s linear";
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+              }}
+              className="ml-4 relative px-6 py-2.5 rounded-xl font-semibold text-white 
+                         bg-gradient-to-r from-[#8b5cf6] via-[#a855f7] to-[#ec4899] 
+                         shadow-lg overflow-hidden transition-all hover:-translate-y-[2px]"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                New Services
+              </span>
+            </button>
 
             <AnimatePresence>
-              {showShareMenu && !isMobileView && (
+              {dropdownOpen && (
                 <motion.div
-                  initial={{ opacity: 0, x: 60, scale: 0.95 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: 60, scale: 0.95 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                  className="absolute right-12 top-1/2 -translate-y-1/2 bg-white border border-gray-200 rounded-xl px-3 py-2 flex space-x-3 shadow-2xl z-50"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="absolute left-0 top-full mt-3 flex flex-col 
+                             bg-white shadow-2xl border border-gray-200 
+                             rounded-xl w-52 py-2 z-50"
                 >
-                  {/* Social icons already have explicit text-colors, so they should be visible */}
-                  <Linkedin size={20} className="cursor-pointer hover:scale-110 transition-transform text-blue-700" onClick={() => shareOnSocialMedia("linkedin")} />
-                  <Facebook size={20} className="cursor-pointer hover:scale-110 transition-transform text-blue-600" onClick={() => shareOnSocialMedia("facebook")} />
-                  <FaWhatsapp size={20} className="cursor-pointer hover:scale-110 transition-transform text-green-500" onClick={() => shareOnSocialMedia("whatsapp")} />
-                  <Copy size={20} className="cursor-pointer hover:scale-110 transition-transform text-gray-500" onClick={handleCopyLink} />
+                  {[
+                    {
+                      label: "🧹 Housekeeping",
+                      path: "/housekeeping",
+                      gradient: "from-blue-500 to-cyan-400",
+                    },
+                    {
+                      label: "🏠 Interior Design",
+                      path: "/interiordesign",
+                      gradient: "from-purple-500 to-pink-500",
+                    },
+                  ].map((item) => (
+                    <button
+                      key={item.path}
+                      onClick={() => navigate(item.path)}
+                      className="relative px-5 py-2.5 text-gray-800 text-left font-medium transition group/item"
+                    >
+                      <span
+                        className={`absolute inset-0 bg-gradient-to-r ${item.gradient} opacity-0 group-hover/item:opacity-100 transition-opacity`}
+                      ></span>
+                      <span className="relative z-10 group-hover/item:text-white">
+                        {item.label}
+                      </span>
+                    </button>
+                  ))}
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* Search Button (Toggles the pop-up) */}
-          <UtilityButton 
-            icon={Search} 
-            onClick={handleSearchClick} 
-            label="Search" 
-            active={showSearchPopup} 
+          <MenuItem to="/aboutus" icon={UserCircle} label="About" />
+          <button
+            onClick={() => navigate("/enquiry")}
+            className="ml-6 px-6 py-2.5 bg-blue-600 text-white rounded-xl font-bold hover:-translate-y-1 hover:bg-blue-700 transition"
+          >
+            Enquire Now
+          </button>
+        </div>
+
+        {/* Utility Buttons */}
+        <div className="flex items-center space-x-3 relative">
+          <div className="relative flex items-center">
+            <UtilityButton
+              icon={Share2}
+              onClick={handleShareClick}
+              label="Share"
+              active={showShareMenu}
+            />
+            <AnimatePresence>
+              {showShareMenu && !isMobileView && (
+                <motion.div
+                  initial={{ opacity: 0, x: 60 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 60 }}
+                  className="absolute right-12 bg-white border rounded-xl px-3 py-2 flex space-x-3 shadow-2xl"
+                >
+                  <Linkedin
+                    size={20}
+                    className="cursor-pointer text-blue-700"
+                    onClick={() => shareOnSocialMedia("linkedin")}
+                  />
+                  <Facebook
+                    size={20}
+                    className="cursor-pointer text-blue-600"
+                    onClick={() => shareOnSocialMedia("facebook")}
+                  />
+                  <FaWhatsapp
+                    size={20}
+                    className="cursor-pointer text-green-500"
+                    onClick={() => shareOnSocialMedia("whatsapp")}
+                  />
+                  <Copy
+                    size={20}
+                    className="cursor-pointer text-gray-500"
+                    onClick={handleCopyLink}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <UtilityButton
+            icon={Search}
+            onClick={() => setShowSearchPopup(!showSearchPopup)}
+            label="Search"
+            active={showSearchPopup}
           />
 
-          {/* ✅ Compact Search Pop-up with Suggestions */}
+          {/* Search Popup */}
           <AnimatePresence>
             {showSearchPopup && (
               <motion.div
-                ref={searchPopupRef} // Attach ref here for click-outside logic
-                initial={{ opacity: 0, y: -20, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                transition={{ duration: 0.2 }}
-                // Styling for the compact dropdown container
-                className="absolute right-0 top-full mt-2 w-72 sm:w-80 md:w-96 p-4 bg-white rounded-xl shadow-2xl border border-gray-100 z-50 origin-top-right"
+                ref={searchPopupRef}
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="absolute right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border p-4 z-50"
               >
-                {/* Search Input Bar */}
-                <form onSubmit={handleSearchSubmit} className="relative mb-4">
-                  <div className="flex items-center border-b border-gray-200 focus-within:border-gray-400 transition-colors duration-200">
-                    <Search size={22} className="text-gray-500 mr-4 flex-shrink-0" />
+                <form onSubmit={handleSearchSubmit} className="relative mb-3">
+                  <div className="flex items-center border-b border-gray-200">
+                    <Search size={22} className="text-gray-500 mr-3" />
                     <input
                       ref={inputRef}
                       type="text"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      // Updated placeholder text
                       placeholder="Search Pages, Properties, Services..."
-                      className="flex-grow py-3 text-lg text-gray-800 focus:outline-none placeholder:text-gray-400"
+                      className="flex-grow py-2 text-gray-800 outline-none"
                     />
                     {searchTerm && (
                       <button
                         type="button"
                         onClick={() => setSearchTerm("")}
-                        className="p-1 text-gray-500 hover:text-gray-800 flex-shrink-0 ml-4 transition-colors"
-                        title="Clear Search"
+                        className="text-gray-500 hover:text-gray-800"
                       >
                         <X size={20} />
                       </button>
                     )}
                   </div>
                 </form>
-
-                {/* Suggestions/Results Area */}
-                <div className="pt-2 max-h-60 overflow-y-auto">
-                  <h3 className="text-sm font-semibold text-gray-500 mb-3 ml-2">
-                    Pages & Search Terms
-                  </h3>
-                  {filteredSuggestions.length > 0 ? (
-                    <ul className="space-y-1">
-                      {filteredSuggestions.map((suggestion) => (
-                        <li 
-                          key={suggestion}
-                          className="cursor-pointer px-4 py-2 text-base text-gray-700 font-medium rounded-lg hover:bg-gray-100 transition-colors duration-150"
-                          onClick={() => handleSuggestionClick(suggestion)}
-                        >
-                          {suggestion}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="p-4 text-sm text-gray-500 text-center">
-                      No matching pages or terms found.
-                    </p>
-                  )}
-                </div>
-
-                {/* Optional: Add a link to perform a full search */}
-                {searchTerm.trim() && (
-                    <button
-                        type="button"
-                        onClick={handleSearchSubmit}
-                        className="w-full text-sm font-semibold text-blue-600 mt-4 pt-2 border-t border-gray-100 hover:text-blue-700 transition-colors"
+                <div className="max-h-60 overflow-y-auto">
+                  {filteredSuggestions.map((s) => (
+                    <div
+                      key={s}
+                      onClick={() => handleSuggestionClick(s)}
+                      className="px-4 py-2 rounded-lg hover:bg-gray-100 cursor-pointer"
                     >
-                        Search for "{searchTerm}"
-                    </button>
-                )}
-
+                      {s}
+                    </div>
+                  ))}
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Sidebar Toggle (Mobile View) */}
+          {/* Sidebar Toggles */}
           <button
-            onClick={toggleSidebar}
+            onClick={() => setIsSidebarOpen(true)}
             className="lg:hidden flex items-center justify-center w-12 h-12"
-            title="Open Mobile Menu"
           >
             <HamburgerIcon size={28} color={iconColor} />
           </button>
-          
-          {/* Sidebar Toggle (Desktop View) using the custom HamburgerIcon */}
           <button
-            onClick={toggleSidebar}
+            onClick={() => setIsSidebarOpen(true)}
             className="hidden lg:flex items-center justify-center w-10 h-10"
-            title="Open Desktop Menu"
           >
             <HamburgerIcon size={24} color={iconColor} />
           </button>
@@ -505,15 +484,11 @@ function Navbar() {
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
       <style>{`
-        @keyframes border-spin {
-          0% { clip-path: inset(0 100% 0 0); }
-          25% { clip-path: inset(0 0 100% 0); }
-          50% { clip-path: inset(100% 0 0 0); }
-          75% { clip-path: inset(0 0 0 100%); }
-          100% { clip-path: inset(0 100% 0 0); }
-        }
-        .animate-border-spin {
-          animation: border-spin 3s linear infinite;
+        @keyframes ripple {
+          to {
+            transform: scale(4);
+            opacity: 0;
+          }
         }
       `}</style>
     </>
