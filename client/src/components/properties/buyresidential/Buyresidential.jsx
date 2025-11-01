@@ -1,8 +1,10 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { propertiesData } from "./PropertiesData";
-import { Check, MapPin } from "lucide-react";
+import { Check, MapPin, ArrowLeft } from "lucide-react";
 
 const BuyResidential = () => {
+  const navigate = useNavigate();
   const cities = Object.keys(propertiesData);
   const [selectedCity, setSelectedCity] = useState("Noida");
 
@@ -11,13 +13,22 @@ const BuyResidential = () => {
   return (
     <div className="min-h-screen bg-[#ecf0f5] text-black font-sans pt-16">
       {/* Header */}
-      <header className="flex flex-col items-center justify-center py-10 border-b border-gray-700">
-        <h1 className="text-3xl md:text-4xl font-semibold">
+      <header className="flex flex-col items-center justify-center py-10 border-b border-gray-700 relative">
+        <h1 className="text-3xl md:text-4xl font-semibold text-center">
           Buy{" "}
           <span className="text-blue-400">Spaceswala Properties</span> In{" "}
           <span className="text-blue-400">{selectedCity}</span>
         </h1>
         <div className="mt-4 w-4/5 border-t border-gray-600"></div>
+
+        {/* 🔙 Back to Services Button */}
+        <button
+          onClick={() => navigate("/services")}
+          className="absolute left-4 top-1/2 transform -translate-y-1/2 flex items-center gap-2 bg-white text-gray-800 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to Services
+        </button>
       </header>
 
       {/* City Buttons */}

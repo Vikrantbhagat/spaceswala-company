@@ -324,7 +324,7 @@ export default function RecommendedSellers() {
         viewport={{ once: true }}
         transition={{ duration: 0.6, type: 'spring', damping: 12 }}
       >
-        <h2 className="text-4xl font-extrabold text-white mb-2 tracking-tight text-center">
+        <h2 className="text-4xl font-semiabold text-white mb-2 tracking-tight text-center">
           Meet the Expert Tier 🌟
         </h2>
         <p className="text-lg text-teal-300 text-center font-medium">
