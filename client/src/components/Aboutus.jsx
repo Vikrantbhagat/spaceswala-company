@@ -10,6 +10,7 @@ import {
   Building2,
   Target,
 } from "lucide-react";
+import metadata from "../metaData"; // ✅ import your central metadata file
 
 const heroBg =
   "https://i.pinimg.com/1200x/7e/c2/89/7ec2892ef5f1e0d7c147d08404c8eccb.jpg";
@@ -23,6 +24,8 @@ const propertyImages = [
 ];
 
 const AboutUs = () => {
+  const meta = metadata.about; // ✅ get About page meta info
+
   const properties = [
     {
       img: propertyImages[0],
@@ -75,29 +78,17 @@ const AboutUs = () => {
     <main className="min-h-screen bg-gray-50 text-gray-900 font-sans tracking-wide leading-relaxed">
       {/* ✅ Dynamic Meta Tags for SEO + Thumbnail */}
       <Helmet>
-        <title>About Spaceswala | Building Trust Through Innovation</title>
-        <meta
-          name="description"
-          content="Discover the story behind Spaceswala — India's most trusted real estate platform built on transparency, technology, and trust since 2018."
-        />
-        <meta property="og:title" content="About Spaceswala | Building Trust Through Innovation" />
-        <meta
-          property="og:description"
-          content="Learn how Spaceswala revolutionizes real estate in India with AI, transparency, and 500+ successful property deals."
-        />
-        <meta
-          property="og:image"
-          content="https://spaceswala.com/images/about-thumbnail.png"
-        />
-        <meta property="og:url" content="https://spaceswala.com/aboutus" />
+        <title>{meta.title}</title>
+        <meta name="description" content={meta.description} />
+        <meta property="og:title" content={meta.title} />
+        <meta property="og:description" content={meta.description} />
+        <meta property="og:image" content={meta.image} />
+        <meta property="og:url" content={meta.url} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:image"
-          content="https://spaceswala.com/images/about-thumbnail.png"
-        />
+        <meta name="twitter:image" content={meta.image} />
       </Helmet>
 
-      {/* Hero Section */}
+      {/* ✅ Existing design starts here (unchanged) */}
       <section
         className="relative text-white py-32 md:py-48 overflow-hidden bg-cover bg-center"
         style={{ backgroundImage: `url(${heroBg})` }}
@@ -132,15 +123,13 @@ const AboutUs = () => {
             <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto font-light leading-relaxed tracking-wide">
               India's most trusted platform combining cutting-edge technology
               with deep market expertise to deliver unparalleled property
-              solutions .
+              solutions.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* (👇 The rest of your AboutUs page code remains unchanged) */}
-
-      {/* Team & Story */}
+           {/* Team & Story */}
       <section className="py-24 px-6 bg-white">
         <div className="container mx-auto max-w-7xl grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
@@ -417,6 +406,7 @@ const AboutUs = () => {
           </motion.div>
         </div>
       </section>
+
     </main>
   );
 };

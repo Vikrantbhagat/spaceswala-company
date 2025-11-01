@@ -23,9 +23,18 @@ import TestimonialSection from "./TestimonialSection";
 import WhyChooseUsSection from "./WhyChooseUsSection";
 
 // Animation Variants
-const fadeInUp = {
-  hidden: { opacity: 0, y: 60, scale: 0.9 },
-  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: "easeOut" } },
+// Slide-Up with Skew for a snappier entry effect
+const slideUpSkew = {
+  hidden: { opacity: 0, y: 100, skewY: 5 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    skewY: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.17, 0.67, 0.83, 0.67],
+    },
+  },
 };
 
 const containerStagger = {
@@ -109,7 +118,7 @@ const HouseKeeping = () => {
             ].map((item, index) => (
               <motion.div
                 key={index}
-                variants={fadeInUp}
+                variants={slideUpSkew}
                 className="flex items-center gap-3 justify-center"
               >
                 <div className="bg-white/20 p-2 rounded-lg">{item.icon}</div>
@@ -124,16 +133,12 @@ const HouseKeeping = () => {
       <section id="packages" className="py-20 px-6 max-w-7xl mx-auto">
         <motion.div
           className="text-center mb-16"
-          variants={fadeInUp}
+          variants={slideUpSkew}
           initial="hidden"
           whileInView="visible"
         >
-          <div className="inline-flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-full mb-4">
-            <Target className="h-4 w-4 text-blue-600" />
-            <span className="text-blue-600 font-light text-sm">OUR SERVICES</span>
-          </div>
           <h2 className="text-4xl font-light text-gray-900 mb-4">
-            Premium <span className="text-blue-600">Housekeeping</span> Packages
+            Our <span className="text-indigo-600">Housekeeping</span> Services
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
             Choose from our carefully curated cleaning packages designed to meet every need and budget.
@@ -149,7 +154,7 @@ const HouseKeeping = () => {
           {housekeepingData.map((service, i) => (
             <motion.div
               key={service.id}
-              variants={fadeInUp}
+              variants={slideUpSkew}
               whileHover={{
                 scale: 1.05,
                 rotateX: 4,
@@ -178,7 +183,8 @@ const HouseKeeping = () => {
                   initial={{ opacity: 0 }}
                   whileHover={{ opacity: 1 }}
                 />
-                <div className="absolute top-4 right-4 bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-1">
+                {/* 🖤 Black and White Popular Badge */}
+                <div className="absolute top-4 right-4 bg-black text-white px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-1 shadow-lg shadow-black/30">
                   <Star className="h-3 w-3 fill-current" />
                   Popular
                 </div>
@@ -187,7 +193,7 @@ const HouseKeeping = () => {
               {/* 🧾 Content */}
               <div className="p-6 space-y-3">
                 <div className="flex items-start justify-between">
-                  <h3 className="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-xl font-bold text-gray-900 group-hover:text-indigo-600 transition-colors">
                     {service.title}
                   </h3>
                   <Heart className="h-5 w-5 text-gray-400 group-hover:text-red-500 transition-colors" />
@@ -206,13 +212,13 @@ const HouseKeeping = () => {
 
                 <div className="flex items-center justify-between pt-2">
                   <div>
-                    <p className="text-2xl font-bold text-blue-600">₹{service.price}</p>
+                    <p className="text-2xl font-bold text-indigo-600">₹{service.price}</p>
                     <p className="text-gray-500 text-sm">per session</p>
                   </div>
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="bg-gradient-to-r from-blue-500 to-cyan-400 text-white px-6 py-2 rounded-full font-semibold text-sm flex items-center gap-2 shadow-md"
+                    className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-2 rounded-full font-semibold text-sm flex items-center gap-2 shadow-md"
                   >
                     Book Now
                   </motion.button>

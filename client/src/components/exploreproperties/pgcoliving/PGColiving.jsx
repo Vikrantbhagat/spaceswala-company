@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { MapPin, Star, Wifi, AirVent, WashingMachine, Home, Shield, Users, DollarSign, Search, ListPlus, Compass, MessageCircle } from "lucide-react";
+// 1. Import useNavigate and ArrowLeft
+import { useNavigate } from "react-router-dom"; 
+import { MapPin, Star, Wifi, AirVent, WashingMachine, Home, Shield, Users, DollarSign, Search, ListPlus, Compass, MessageCircle, ArrowLeft } from "lucide-react";
 
 // --- Data & Helpers ---
 
@@ -391,6 +393,7 @@ const FooterPromotionBanner = () => (
             <p className="text-gray-400">
                 Check out our essential resources or list your own property.
             </p>
+            
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -432,6 +435,9 @@ const FooterPromotionBanner = () => (
 // --- Main App Component ---
 
 const App = () => {
+  // 2. Initialize useNavigate
+  const navigate = useNavigate();
+    
   // State for search and filters
   const [searchText, setSearchText] = useState("");
   const [occupancyFilter, setOccupancyFilter] = useState("");
@@ -507,7 +513,7 @@ const App = () => {
     <div className="min-h-screen bg-gray-50 font-sans">
       
       {/* Header/Hero Section - Hero section size increased to pt-40 pb-40 */}
-     <motion.header
+      <motion.header
   className="relative text-white pt-40 pb-40 shadow-2xl overflow-hidden"
   initial={{ opacity: 0 }}
   animate={{ opacity: 1 }}
@@ -525,6 +531,20 @@ const App = () => {
     backgroundRepeat: 'no-repeat',
   }}
 >
+  {/* 3. Back Button Container */}
+  <div className="absolute top-8 left-4 md:left-8 z-30 space-y-2"> <br></br><br></br>
+    {/* space-y-2 added for spacing between buttons */}
+   
+    {/* Requested Button Added Here */}
+    <button
+      onClick={() => navigate("/services")}
+      className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
+    >
+      <ArrowLeft className="w-4 h-4" />
+      Back Services
+    </button>
+  </div>
+  
   {/* Animated Text Container */}
   <motion.div 
     className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10"

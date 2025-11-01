@@ -1,43 +1,57 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import commercialData from "./CommercialData";
 
 const BuyCommercial = () => {
+  const navigate = useNavigate();
+
   const defaultImageUrl =
     "https://img.freepik.com/free-vector/modern-office-building-flat-style_23-2147502524.jpg";
 
   return (
-    <div className="font-sans text-gray-800 bg-white">
-  {/* 🏢 Hero Section */}
-  <section
-    className="relative h-[100vh] w-full bg-cover bg-center bg-no-repeat flex items-center justify-center"
-    style={{
-      backgroundImage:
-        "url('https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg')",
-    }}
-  >
-    <div className="absolute inset-0 bg-black/60"></div>
+    <div className="font-sans text-gray-800 bg-white relative">
+      {/* 🔙 Back to Services Button */}
+      <div className="absolute top-24 left-4 z-20">
+        <button
+          onClick={() => navigate("/services")}
+          className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back Services
+        </button>
+      </div>
 
-    <div className="relative text-center px-6 max-w-3xl mx-auto text-white">
-      <h1 className="text-5xl md:text-6xl font-light mb-6 leading-tight drop-shadow-lg">
-        <span className="text-yellow-400">Spaceswala</span> Commercial <br />
-        Properties
-      </h1>
+      {/* 🏢 Hero Section */}
+      <section
+        className="relative h-[100vh] w-full bg-cover bg-center bg-no-repeat flex items-center justify-center"
+        style={{
+          backgroundImage:
+            "url('https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg')",
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60"></div>
 
-      <p className="text-lg font-semibold text-blue-50 drop-shadow-md">
-        Explore premium offices, shops, and showrooms in top business hubs. <br />
-        Discover your next business address with Spaceswala.
-      </p>
-    </div>
-  </section>
+        <div className="relative text-center px-6 max-w-3xl mx-auto text-white">
+          <h1 className="text-5xl md:text-6xl font-light mb-6 leading-tight drop-shadow-lg">
+            <span className="text-yellow-400">Spaceswala</span> Commercial
+            <br />
+            Properties
+          </h1>
 
-
+          <p className="text-lg font-semibold text-blue-50 drop-shadow-md">
+            Explore premium offices, shops, and showrooms in top business hubs.
+            <br />
+            Discover your next business address with Spaceswala.
+          </p>
+        </div>
+      </section>
 
       {/* ✅ Main Content */}
-      <div className="max-w-7xl mx-auto mt-16 px-4 md:px-6">
+      <div className="max-w-7xl mx-auto mt-16 px-4 md:px-6 pb-16">
         {/* Title Section */}
         <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-8">
-           Commercial Properties for Sale in Pimpri Chinchwad
+          Commercial Properties for Sale in Pimpri Chinchwad
         </h2>
 
         {/* Property Cards */}
