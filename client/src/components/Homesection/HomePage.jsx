@@ -1,0 +1,87 @@
+import React, { useRef } from "react";
+import Homesidebar from "./Homesidebar";
+
+// Import sections
+import HomeHero from "../Homesection/HomeHero";
+import HomeStats from "../Homesection/HomeStats";
+import HomeProperties from "../Homesection/HomeProperties";
+import HomeFeaturesInnovative from "../Homesection/HomeFeaturesInnovative";
+import HomeContact from "../Homesection/HomeContact";
+import HomeFeature from "../Homesection/HomeFeature";
+
+const HomePage = () => {
+  const HEADER_HEIGHT = 80;
+
+  // Section refs
+  const heroRef = useRef(null);
+  const statsRef = useRef(null);
+  const featuresRef = useRef(null);
+  const propertiesRef = useRef(null);
+  const innovativeRef = useRef(null);
+  const contactRef = useRef(null);
+
+  const sections = [
+    { id: "hero", name: "Home", ref: heroRef },
+    { id: "stats", name: "Stats", ref: statsRef },
+    { id: "features", name: "Features", ref: featuresRef },
+    { id: "properties", name: "Properties", ref: propertiesRef },
+    { id: "innovative", name: "Why Us", ref: innovativeRef },
+    { id: "contact", name: "Contact", ref: contactRef },
+  ];
+
+  const scrollToSection = (ref) => {
+    if (ref?.current) {
+      const topOffset = ref.current.offsetTop;
+      window.scrollTo({
+        top: topOffset - HEADER_HEIGHT,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  return (
+    <div className="flex">
+      {/* Sidebar */}
+      <Homesidebar sections={sections} scrollToSection={scrollToSection} />
+
+      {/* Main Content */}
+      <main className="flex-1 overflow-hidden">
+        {/* Hero Section */}
+        <section ref={heroRef} id="hero" className="min-h-screen scroll-mt-20">
+          <HomeHero />
+        </section>
+
+        {/* Stats Section */}
+        <section ref={statsRef} id="stats" className="scroll-mt-20">
+          <HomeStats />
+        </section>
+
+        {/* Features Section */}
+        <section ref={featuresRef} id="features" className="scroll-mt-20">
+          <HomeFeature />
+        </section>
+
+        {/* Properties Section */}
+        <section ref={propertiesRef} id="properties" className="scroll-mt-20">
+          <HomeProperties />
+        </section>
+
+        {/* Why Us / Innovative Section */}
+        <section ref={innovativeRef} id="innovative" className="scroll-mt-20">
+          <HomeFeaturesInnovative />
+        </section>
+
+        {/* Contact Section */}
+        <section
+          ref={contactRef}
+          id="contact"
+          className="min-h-[90vh] scroll-mt-20"
+        >
+          <HomeContact />
+        </section>
+      </main>
+    </div>
+  );
+};
+
+export default HomePage;
