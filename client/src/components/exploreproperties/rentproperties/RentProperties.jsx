@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import {
   MapPin,
   Bath,
@@ -13,6 +14,7 @@ import {
   Home,
   Building2,
   CalendarDays,
+  ArrowLeft,
 } from "lucide-react";
 
 // ------------------------------
@@ -102,50 +104,67 @@ const properties = [
 // HERO SECTION
 // ------------------------------
 
-const HeroSection = () => (
-  <section
-    className="relative h-[65vh] md:h-[70vh] flex items-center justify-center bg-cover bg-center"
-    style={{
-      backgroundImage:
-        "url('https://i.pinimg.com/1200x/36/a4/74/36a4743b0404a2bae459a021e2da4d78.jpg')",
-    }}
-  >
-    <div className="absolute inset-0 bg-blue-900/70"></div>
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8 }}
-      className="relative text-center text-white px-6 max-w-4xl w-full"
+const HeroSection = () => {
+  const navigate = useNavigate();
+
+  return (
+    <section
+      className="relative h-[65vh] md:h-[70vh] flex items-center justify-center bg-cover bg-center"
+      style={{
+        backgroundImage:
+          "url('https://i.pinimg.com/1200x/36/a4/74/36a4743b0404a2bae459a021e2da4d78.jpg')",
+      }}
     >
-      <h1 className="text-4xl md:text-6xl font-light mb-4 leading-tight tracking-tight">
-        Find Your Perfect Rental Home in Pune
-      </h1>
-      <p className="text-lg md:text-xl mb-10 text-blue-100 font-light">
-        Verified listings. Zero brokerage. Direct owner contact.
-      </p>
+      <div className="absolute inset-0 bg-blue-900/70"></div>
+
+      {/* 🔙 Back to Services Button (position fixed below logo area) */}
+      <div className="absolute top-28 left-5 z-20">
+       <button
+  onClick={() => navigate("/services")}
+  className="flex items-center gap-2 bg-black text-amber-400 px-4 py-2 rounded-full text-sm font-semibold hover:bg-amber-400 hover:text-black shadow-md transition-all duration-300"
+>
+  <ArrowLeft className="w-4 h-4" />
+  Back to Services
+</button>
+
+      </div>
 
       <motion.div
-        initial={{ y: 50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.4 }}
-        className="bg-white p-2 rounded-xl shadow-2xl flex max-w-2xl mx-auto"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8 }}
+        className="relative text-center text-white px-6 max-w-4xl w-full"
       >
-        <input
-          type="text"
-          placeholder="Search by Locality, Landmark, or Project"
-          className="flex-grow p-3 md:p-4 text-gray-700 rounded-l-lg focus:outline-none text-base md:text-lg font-light"
-        />
-        <button className="bg-amber-500 hover:bg-amber-600 text-blue-900 px-6 md:px-8 py-3 rounded-xl transition flex items-center gap-2 m-1 font-medium">
-          <Search size={20} />
-          <span className="hidden sm:inline">Search</span>
-        </button>
+        <h1 className="text-4xl md:text-6xl font-light mb-4 leading-tight tracking-tight">
+          Find Your Perfect Rental Home in Pune
+        </h1>
+        <p className="text-lg md:text-xl mb-10 text-blue-100 font-light">
+          Verified listings. Zero brokerage. Direct owner contact.
+        </p>
+
+        <motion.div
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          className="bg-white p-2 rounded-xl shadow-2xl flex max-w-2xl mx-auto"
+        >
+          <input
+            type="text"
+            placeholder="Search by Locality, Landmark, or Project"
+            className="flex-grow p-3 md:p-4 text-gray-700 rounded-l-lg focus:outline-none text-base md:text-lg font-light"
+          />
+          <button className="bg-amber-500 hover:bg-amber-600 text-blue-900 px-6 md:px-8 py-3 rounded-xl transition flex items-center gap-2 m-1 font-medium">
+            <Search size={20} />
+            <span className="hidden sm:inline">Search</span>
+          </button>
+        </motion.div>
       </motion.div>
-    </motion.div>
-  </section>
-);
+    </section>
+  );
+};
 
 // ------------------------------
-// FILTER SIDEBAR (Extended)
+// FILTER SIDEBAR
 // ------------------------------
 
 const FilterSidebar = ({ filters, setFilters }) => {
@@ -205,7 +224,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
         </div>
       </div>
 
-      {/* FURNISHING FILTER */}
+      {/* FURNISHING */}
       <div className="mb-6">
         <p className="text-gray-700 mb-3 font-medium">Furnishing Status</p>
         {["Fully Furnished", "Semi-Furnished", "Unfurnished"].map((f) => (
@@ -273,7 +292,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
 };
 
 // ------------------------------
-// PROPERTY CARD (Extended Details)
+// PROPERTY CARD
 // ------------------------------
 
 const PropertyCard = ({ p }) => (
