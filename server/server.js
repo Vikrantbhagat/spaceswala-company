@@ -4,7 +4,7 @@ const connectDB = require("./config/db");
 const cors = require("cors");
 const { protect } = require("./middleware/authMiddleware");
 
-// Import route files
+// Import routes
 const authRoutes = require("./routes/authRoutes");
 const propertyRoutes = require("./routes/properties");
 const leadRoutes = require("./routes/leads");
@@ -12,34 +12,41 @@ const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
 
-// Load env vars - MUST be before connectDB
+// Load env vars
 dotenv.config();
 
 const app = express();
-
-// Middleware
 app.use(express.json());
+
+// ✅ CORS setup
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: ["http://localhost:5173"], // your frontend URL
     credentials: true,
   })
 );
 
-// Connect to Database
+// ✅ Connect DB
 connectDB();
 
-// Public Auth routes
+// ✅ API Routes
 app.use("/api/auth", authRoutes);
-
-// Protected routes
 app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/properties", protect, propertyRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
-app.use("/api/customer", protect, customerRoutes); // Add this line
+app.use("/api/customer", protect, customerRoutes);
 
-// Health check route
+// ✅ Profile route
+app.get("/api/auth/profile", protect, (req, res) => {
+  res.json({
+    success: true,
+    message: "User profile loaded successfully",
+    user: req.user,
+  });
+});
+
+// ✅ Health Check
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",
@@ -48,11 +55,12 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Error handler middleware
+// ✅ Error handler
 app.use((err, req, res, next) => {
-  console.error(err.stack);
+  console.error("❌ Server Error:", err.stack);
   res.status(err.status || 500).json({
-    message: err.message || "Server Error",
+    success: false,
+    message: err.message || "Internal Server Error",
   });
 });
 

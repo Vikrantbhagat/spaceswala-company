@@ -19,6 +19,7 @@ const applicationSchema = new mongoose.Schema(
     },
     employmentInfo: {
       occupation: { type: String, required: true },
+      
       company: { type: String, required: true },
       monthlyIncome: { type: Number, required: true },
     },

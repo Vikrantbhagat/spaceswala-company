@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
 import spaceswalalogo from "../../assets/home/spaceswalalogo.png";
@@ -12,36 +12,34 @@ export default function Login() {
   const [googleError, setGoogleError] = useState("");
   const navigate = useNavigate();
 
-  // Clear Google error when component mounts or user retries
-  useEffect(() => {
-    setGoogleError("");
-  }, []);
-
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const redirectByRole = (role) => {
-    if (role === "broker") navigate("/brokerpanel");
-    else if (role === "customer") navigate("/customerdashboard");
-    else if (role === "admin") navigate("/admin");
-    else navigate("/");
-  };
-
-  // ✅ Manual login
+  // ✅ Manual login (role-based redirect)
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-
     try {
       const response = await loginUser(form);
+
       if (response?.data?.token && response.data.user) {
         const { token, user } = response.data;
         sessionStorage.setItem("token", token);
         sessionStorage.setItem("role", user.role);
         sessionStorage.setItem("user", JSON.stringify(user));
-        redirectByRole(user.role);
+
+        // ⚡ Redirect based on role
+        if (user.role === "broker") {
+          navigate("/brokerpanel");
+        } else if (user.role === "customer") {
+          navigate("/customerpanel");
+        } else if (user.role === "admin") {
+          navigate("/adminpanel");
+        } else {
+          navigate("/");
+        }
       } else {
-        alert("Login failed: Invalid server response");
+        alert("Login failed: Invalid response from server");
       }
     } catch (err) {
       alert(err.response?.data?.message || "Login failed. Try again.");
@@ -50,51 +48,52 @@ export default function Login() {
     }
   };
 
-  // ✅ Google login
+  // ✅ Google login (role-based redirect)
   const handleGoogleSuccess = async (credentialResponse) => {
     setGoogleLoading(true);
     setGoogleError("");
 
     try {
       const { credential } = credentialResponse;
-
       if (!credential) {
         setGoogleError("No credential received from Google");
         return;
       }
 
-      console.log("Sending Google token to backend...");
       const response = await loginWithGoogleToken(credential);
-
       if (response?.data?.token && response.data.user) {
         const { token, user } = response.data;
         sessionStorage.setItem("token", token);
         sessionStorage.setItem("role", user.role);
         sessionStorage.setItem("user", JSON.stringify(user));
-        console.log("Google login successful, redirecting to:", user.role);
-        redirectByRole(user.role);
+
+        // ⚡ Role-based redirect
+        if (user.role === "broker") {
+          navigate("/brokerpanel");
+        } else if (user.role === "customer") {
+          navigate("/customerpanel");
+        } else if (user.role === "admin") {
+          navigate("/adminpanel");
+        } else {
+          navigate("/");
+        }
       } else {
         setGoogleError("Google login failed: Invalid response from server");
       }
     } catch (err) {
       console.error("Google login error:", err);
-      const errorMessage =
-        err.response?.data?.message || "Google login failed. Try again.";
-      setGoogleError(errorMessage);
+      setGoogleError(
+        err.response?.data?.message || "Google login failed. Try again."
+      );
     } finally {
       setGoogleLoading(false);
     }
   };
 
   const handleGoogleError = () => {
-    const errorMsg =
-      "Google login failed. Please make sure:\n• You're using http://localhost:5173\n• This domain is authorized in Google Cloud Console\n• Your Google OAuth client ID is properly configured";
-    setGoogleError(errorMsg);
-    console.error("Google OAuth configuration error");
-  };
-
-  const retryGoogleLogin = () => {
-    setGoogleError("");
+    setGoogleError(
+      "Google login failed. Please check your OAuth client configuration in Google Cloud Console."
+    );
   };
 
   return (
@@ -141,6 +140,7 @@ export default function Login() {
               onChange={handleChange}
               required
               className="w-full border p-2.5 rounded-lg focus:ring-2 focus:ring-blue-500"
+              autoComplete="email"
               disabled={loading || googleLoading}
             />
             <input
@@ -151,6 +151,7 @@ export default function Login() {
               onChange={handleChange}
               required
               className="w-full border p-2.5 rounded-lg focus:ring-2 focus:ring-blue-500"
+              autoComplete="current-password"
               disabled={loading || googleLoading}
             />
             <button
@@ -162,7 +163,6 @@ export default function Login() {
             </button>
           </form>
 
-          {/* Registration Link */}
           <div className="text-center mt-4">
             <p className="text-gray-600 text-sm">
               Don't have an account?{" "}
@@ -181,7 +181,7 @@ export default function Login() {
             <hr className="flex-grow border-gray-200" />
           </div>
 
-          {/* Google Login Section */}
+          {/* Google Login */}
           <div className="space-y-3">
             <div className="w-full flex justify-center">
               <GoogleLogin
@@ -191,7 +191,6 @@ export default function Login() {
                 shape="rectangular"
                 theme="filled_blue"
                 size="large"
-                locale="en"
               />
             </div>
 
@@ -206,20 +205,6 @@ export default function Login() {
                 <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
                   <p className="text-xs text-red-800 text-center whitespace-pre-line">
                     {googleError}
-                  </p>
-                </div>
-                <button
-                  onClick={retryGoogleLogin}
-                  className="w-full text-xs text-blue-600 hover:text-blue-800 underline"
-                >
-                  Try Google Login Again
-                </button>
-
-                {/* Configuration Help */}
-                <div className="p-2 bg-yellow-50 border border-yellow-200 rounded-lg">
-                  <p className="text-xs text-yellow-800 text-center">
-                    <strong>Note:</strong> Make sure localhost:5173 is
-                    authorized in Google Cloud Console
                   </p>
                 </div>
               </div>
