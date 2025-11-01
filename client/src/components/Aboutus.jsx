@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Helmet } from "react-helmet-async";
 import {
   MapPin,
   Award,
@@ -72,6 +73,30 @@ const AboutUs = () => {
 
   return (
     <main className="min-h-screen bg-gray-50 text-gray-900 font-sans tracking-wide leading-relaxed">
+      {/* ✅ Dynamic Meta Tags for SEO + Thumbnail */}
+      <Helmet>
+        <title>About Spaceswala | Building Trust Through Innovation</title>
+        <meta
+          name="description"
+          content="Discover the story behind Spaceswala — India's most trusted real estate platform built on transparency, technology, and trust since 2018."
+        />
+        <meta property="og:title" content="About Spaceswala | Building Trust Through Innovation" />
+        <meta
+          property="og:description"
+          content="Learn how Spaceswala revolutionizes real estate in India with AI, transparency, and 500+ successful property deals."
+        />
+        <meta
+          property="og:image"
+          content="https://spaceswala.com/images/about-thumbnail.png"
+        />
+        <meta property="og:url" content="https://spaceswala.com/aboutus" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:image"
+          content="https://spaceswala.com/images/about-thumbnail.png"
+        />
+      </Helmet>
+
       {/* Hero Section */}
       <section
         className="relative text-white py-32 md:py-48 overflow-hidden bg-cover bg-center"
@@ -112,6 +137,8 @@ const AboutUs = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* (👇 The rest of your AboutUs page code remains unchanged) */}
 
       {/* Team & Story */}
       <section className="py-24 px-6 bg-white">
@@ -166,8 +193,7 @@ const AboutUs = () => {
           </motion.div>
         </div>
       </section>
-
-      {/* Mission, Vision & Values */}
+  {/* Mission, Vision & Values */}
       <section className="py-24 px-6 bg-indigo-50">
         <div className="container mx-auto max-w-7xl">
           <motion.div
