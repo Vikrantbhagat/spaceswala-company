@@ -12,6 +12,17 @@ const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
 
+// developer ;
+const teamRoutes = require("./routes/developer/teamRoutes");
+const projectRoutes = require("./routes/developer/projectRoutes");
+const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
+const developermeetingRoutes = require("./routes/developer/developermeetingRoutes");
+const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
+const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
+const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
+const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
+
+
 // Load env vars - MUST be before connectDB
 dotenv.config();
 
@@ -38,6 +49,17 @@ app.use("/api/properties", protect, propertyRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes); // Add this line
+
+
+// Developer panel routes
+app.use("/api/developer/team", teamRoutes);
+app.use("/api/developer/projects", projectRoutes);
+app.use("/api/developer/developerleads", developerLeadRoutes);
+app.use("/api/developer/developermeetings", developermeetingRoutes);
+app.use("/api/developer/developerproperties", developerPropertyRoutes);
+app.use("/api/developer/developerbookings", developerBookingRoutes);
+app.use("/api/developer/developerpayments", developerPaymentRoutes);
+app.use("/api/developer/developernotifications", developerNotificationRoutes);
 
 // Health check route
 app.get("/api/health", (req, res) => {
