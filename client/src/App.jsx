@@ -31,6 +31,7 @@ import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 
 
 
+
 // Packages
 import Developer from "./components/packages/developer/Developer";
 import BrokerPage from "./components/packages/broker/Broker";
@@ -59,7 +60,7 @@ import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
 import InteriorDesign from "./components/interierdesign/InteriorDesign";
 
-
+import PageLayout from "./components/pagelayout/PageLayout";
 
 // ✅ Protected Route Component.
 const ProtectedRoute = ({ role, children }) => {
@@ -157,6 +158,7 @@ function App() {
           {!shouldHideNavAndFooter && <Navbar />}
 
           {/* ✅ Application Routes */}
+          <PageLayout>
           <Routes>
             {/* Public Routes */}
             <Route path="/" element={<HomePage />} />
@@ -231,6 +233,7 @@ function App() {
             {/* 404 Page */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </PageLayout>
 
           {!shouldHideNavAndFooter && <Footer />}
         </div>
