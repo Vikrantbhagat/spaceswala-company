@@ -25,7 +25,7 @@ export default function PropertySearch() {
     Pune: ["Ravet", "Baner", "Wakad", "Wagholi", "Punawale"],
     Mumbai: ["Andheri", "Bandra", "Juhu", "Powai", "Borivali"],
     Bangalore: ["Whitefield", "Indiranagar", "Koramangala", "HSR Layout", "Jayanagar"],
-    Delhi: ["Dwarka", "Saket", "Rohini", "Vasant Kunj", "Karol Bagh"],
+    Delhi: ["Dwarka", "Saket", "Rohini", "Vasant Kunj", "Karol Bagh" "cxbshdudj"],
   };
 
   const localities = cityLocalities[selectedCity];
@@ -172,8 +172,8 @@ export default function PropertySearch() {
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`px-4 py-2 text-sm rounded-full font-medium tracking-wider transition-all duration-300 ${activeTab === tab
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'text-gray-700 hover:bg-blue-50'
+                  ? 'bg-blue-600 text-white shadow-md'
+                  : 'text-gray-700 hover:bg-blue-50'
                   }`}
               >
                 {tab}
