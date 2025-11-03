@@ -344,7 +344,7 @@ export default function DevelopersSlider() {
     <div className="px-4 sm:px-8 py-10 sm:py-16 w-full bg-gray-50/50 font-inter">
       {/* Header */}
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-light text-blue-800 tracking-wide leading-relaxed relative pb-2 inline-block">
+        <h2 className="text-3xl sm:text-4xl font-light text-blue-600 tracking-wide leading-relaxed relative pb-2 inline-block">
           Featured Developers
           <span className="block h-1 w-1/3 bg-teal-400 absolute bottom-0 left-0 rounded-full"></span>
         </h2>
