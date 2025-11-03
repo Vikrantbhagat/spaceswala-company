@@ -101,55 +101,13 @@ function App() {
     location.pathname.startsWith(path)
   );
 
-  // ✅ Base Meta Info (You can modify this)
-  const baseUrl = import.meta.env.VITE_BASE_URL || window.location.origin;
-  const defaultMeta = {
-    title: "SpaceswalaS | Real Estate Platform",
-    description:
-      "SpaceswalaS is your trusted real estate platform to buy, sell, rent, or lease properties with ease. Explore verified listings today!",
-    url: baseUrl,
-    image: `${baseUrl}/thumbnail.png`, // ✅ Must exist in /public/
-    favicon: `${baseUrl}/favicon.ico`, // ✅ Must exist in /public/
-  };
+ 
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
       <HelmetProvider>
         <div className="font-sans">
-          <Helmet>
-            <title>{defaultMeta.title}</title>
-            <meta name="description" content={defaultMeta.description} />
-            <meta name="keywords" content="real estate, buy, sell, rent, lease, properties, broker, developer, owner" />
-            <meta name="author" content="SpaceswalaS Team" />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <link rel="icon" type="image/png" href={defaultMeta.image} />
-            <title>{defaultMeta.title}</title>
-            <meta name="description" content={defaultMeta.description} />
-            <meta
-              name="keywords"
-              content="real estate, buy, sell, rent, lease, properties, broker, developer, owner, homes, apartments"
-            />
-            <meta name="author" content="SpaceswalaS Team" />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-            <link rel="icon" type="image/x-icon" href={defaultMeta.favicon} />
-            <link rel="apple-touch-icon" href={defaultMeta.image} />
-            <meta name="theme-color" content="#ffffff" />
-
-            <meta property="og:title" content={defaultMeta.title} />
-            <meta property="og:description" content={defaultMeta.description} />
-            <meta property="og:image" content={defaultMeta.image} />
-            <meta property="og:url" content={defaultMeta.url} />
-            <meta property="og:type" content="website" />
-            <meta property="og:site_name" content="SpaceswalaS" />
-            <meta property="og:locale" content="en_US" />
-
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content={defaultMeta.title} />
-            <meta name="twitter:description" content={defaultMeta.description} />
-            <meta name="twitter:image" content={defaultMeta.image} />
-            <meta name="twitter:site" content="@spaceswalas" />
-          </Helmet>
+          
 
           {/* ✅ ScrollToTop added here */}
           <ScrollToTop />

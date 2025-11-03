@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import {
   Star,
   Phone,
@@ -426,6 +427,19 @@ const PropertyDetails = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+      <Helmet>
+        <title>{property.title} | Spaceswala Properties</title>
+        <meta name="description" content={`${property.overview.description} Located in ${property.location}. ${property.price} - ${property.details.bhk} BHK, ${property.details.superArea}`} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={`${property.title} | Spaceswala`} />
+        <meta property="og:description" content={`${property.overview.description} Located in ${property.location}. ${property.price}`} />
+        <meta property="og:image" content={property.images[0]} />
+        <meta property="og:url" content={window.location.href} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${property.title} | Spaceswala`} />
+        <meta name="twitter:description" content={`${property.overview.description} Located in ${property.location}. ${property.price}`} />
+        <meta name="twitter:image" content={property.images[0]} />
+      </Helmet>
       {/* Enhanced Top Navigation Bar */}
       <nav className="bg-white shadow-lg border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -484,7 +498,24 @@ const PropertyDetails = () => {
             </span>
           </div>
           <div className="flex items-center space-x-3">
-            <button className="flex items-center gap-2 text-gray-600 hover:text-red-600 transition-colors font-medium bg-white px-4 py-2 rounded-lg border border-gray-200 hover:border-red-200 hover:bg-red-50">
+            <button 
+              onClick={() => {
+                const shareData = {
+                  title: `${property.title} | Spaceswala`,
+                  text: `Check out this amazing property: ${property.title} in ${property.location}`,
+                  url: window.location.href,
+                };
+                
+                if (navigator.share) {
+                  navigator.share(shareData);
+                } else {
+                  // Fallback - copy to clipboard
+                  navigator.clipboard.writeText(window.location.href);
+                  alert('Link copied to clipboard!');
+                }
+              }}
+              className="flex items-center gap-2 text-gray-600 hover:text-red-600 transition-colors font-medium bg-white px-4 py-2 rounded-lg border border-gray-200 hover:border-red-200 hover:bg-red-50"
+            >
               <Share2 className="w-4 h-4" />
               Share
             </button>

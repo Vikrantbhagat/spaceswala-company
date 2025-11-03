@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import Homesidebar from "./Homesidebar";
+import ComponentWrapper from "../ComponentWrapper";
 
 // Import sections
 import HomeHero from "../Homesection/HomeHero";
@@ -40,12 +41,13 @@ const HomePage = () => {
   };
 
   return (
-    <div className="flex">
-      {/* Sidebar */}
-      <Homesidebar sections={sections} scrollToSection={scrollToSection} />
+    <ComponentWrapper route="/">
+      <div className="flex">
+        {/* Sidebar */}
+        <Homesidebar sections={sections} scrollToSection={scrollToSection} />
 
-      {/* Main Content */}
-      <main className="flex-1 overflow-hidden">
+        {/* Main Content */}
+        <main className="flex-1 overflow-hidden">
         {/* Hero Section */}
         <section ref={heroRef} id="hero" className="min-h-screen scroll-mt-20">
           <HomeHero />
@@ -80,7 +82,8 @@ const HomePage = () => {
           <HomeContact />
         </section>
       </main>
-    </div>
+      </div>
+    </ComponentWrapper>
   );
 };
 
