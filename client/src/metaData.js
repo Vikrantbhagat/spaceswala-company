@@ -1,31 +1,40 @@
 // src/metaData.js
-
 const metadata = {
-  "/": {
+  home: {
     title: "Spaceswala | Real Estate Platform",
     description:
-      "Discover, buy, sell, or rent properties easily on Spaceswala — India’s trusted real estate platform.",
+      "Find your dream property on Spaceswala — India’s trusted real estate platform for buyers, sellers, and renters.",
     image: "https://spaceswala.com/og/home-thumbnail.png",
     url: "https://spaceswala.com/",
+    componentName: "Home"
   },
 
-  "/aboutus": {
+  aboutus: {
     title: "About Us | Spaceswala",
     description:
-      "Learn more about Spaceswala — India's trusted platform for smart real estate solutions and innovation in property management.",
-    image: "https://spaceswala.com/og/about-thumbnail.png", // ✅ use your actual image URL
+      "Learn more about Spaceswala — India’s trusted platform for smart real estate solutions.",
+    image: "https://spaceswala.com/og/about-thumbnail.png",
     url: "https://spaceswala.com/aboutus",
+    componentName: "About Us"
   },
 
-  "/contact": {
-    title: "Contact Us | Spaceswala",
+  properties: {
+    title: "Properties | Spaceswala",
     description:
-      "Get in touch with Spaceswala — India’s trusted real estate experts for buying, selling, or renting properties.",
+      "Discover luxury homes and modern spaces available for sale and rent on Spaceswala.",
+    image: "https://spaceswala.com/og/properties-thumbnail.png",
+    url: "https://spaceswala.com/properties",
+    componentName: "Properties"
+  },
+
+  contact: {
+    title: "Contact | Spaceswala",
+    description:
+      "Reach out to the Spaceswala team for property inquiries, partnerships, or customer support.",
     image: "https://spaceswala.com/og/contact-thumbnail.png",
     url: "https://spaceswala.com/contact",
-  },
-
-  // Add others like /properties, /developers, etc.
+    componentName: "Contact"
+  }
 };
 
 export default metadata;

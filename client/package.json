@@ -52,20 +52,23 @@
     "vite": "^6.0.1"
   },
   "reactSnap": {
-    "inlineCss": true,
-    "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox"],
-    "minifyHtml": true,
-    "source": "dist",
-    "destination": "dist",
-    "include": [
-      "/",
-      "/aboutus",
-      "/properties",
-      "/developers",
-      "/contact",
-      "/blogs",
-      "/privacy-policy",
-      "/terms"
-    ]
-  }
+  "inlineCss": true,
+  "minifyHtml": true,
+  "source": "dist",
+  "destination": "dist",
+  "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox"],
+  "fixWebpackChunksIssue": true,
+  "skipThirdPartyRequests": true,
+  "include": [
+    "/",
+    "/aboutus",
+    "/properties",
+    "/contact",
+    "/blogs",
+    "/developers",
+    "/privacy-policy",
+    "/terms"
+  ]
+}
+
 }
