@@ -33,7 +33,7 @@ const metadata = {
   "/services": {
     title: "Services | Spaceswala",
     description: "Comprehensive real estate services including buying, selling, renting, and property management.",
-    image: `${SITE_URL}/og/services-thumbnail.png`,
+    image: `${SITE_URL}/og/services-thumbnail.avif`,
     url: `${SITE_URL}/services`,
     componentName: "Services"
   },
