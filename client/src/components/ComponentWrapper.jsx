@@ -1,6 +1,6 @@
 import React from "react";
 import EnhancedSeo from "./EnhancedSeo";
-import metadata from "../MetaData";
+import metadata from "../metaData.js";
 
 const ComponentWrapper = ({ children, route }) => {
   const meta = metadata[route];

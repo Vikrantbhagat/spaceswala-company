@@ -12,7 +12,6 @@ export default function Login() {
   const [googleError, setGoogleError] = useState("");
   const navigate = useNavigate();
 
-  // Clear Google error when component mounts or user retries
   useEffect(() => {
     setGoogleError("");
   }, []);
@@ -24,6 +23,7 @@ export default function Login() {
     if (role === "broker") navigate("/brokerpanel");
     else if (role === "customer") navigate("/customerdashboard");
     else if (role === "admin") navigate("/admin");
+    else if (role === "developer") navigate("/developerpanel");
     else navigate("/");
   };
 
@@ -215,7 +215,6 @@ export default function Login() {
                   Try Google Login Again
                 </button>
 
-                {/* Configuration Help */}
                 <div className="p-2 bg-yellow-50 border border-yellow-200 rounded-lg">
                   <p className="text-xs text-yellow-800 text-center">
                     <strong>Note:</strong> Make sure localhost:5173 is
