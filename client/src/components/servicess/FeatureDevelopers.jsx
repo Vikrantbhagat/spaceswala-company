@@ -349,7 +349,7 @@ export default function DevelopersSlider() {
           <span className="block h-1 w-1/3 bg-teal-400 absolute bottom-0 left-0 rounded-full"></span>
         </h2>
         <p className="text-gray-600 text-lg mt-2 mb-10 tracking-wide leading-relaxed">
-          Trusted builders shaping the future of real estate.
+          Trusted builders shaping the future of real estate. jhdcvhdsvchvhgss
         </p>
 
         {/* Slider */}
