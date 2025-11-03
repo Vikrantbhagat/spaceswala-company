@@ -62,7 +62,7 @@ const AboutUs = () => {
     {
       icon: <Users className="w-8 h-8 text-white" />,
       title: "Customer Focus",
-      desc: "Our clients' satisfaction drives every decision we make.",
+      desc: "Our clients' satisfaction drives every  decision we make.",
       color: "bg-yellow-500",
     },
     {
