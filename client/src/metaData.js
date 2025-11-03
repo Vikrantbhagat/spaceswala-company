@@ -13,7 +13,7 @@ const metadata = {
     title: "About Us | Spaceswala",
     description:
       "Learn more about Spaceswala — India's trusted platform for smart real estate solutions and innovation in property management.",
-    image: "https://spaceswala.com/og/aboutus-thumbnail.png", // ✅ use your actual image URL
+    image: "https://spaceswala.com/og/about-thumbnail.png", // ✅ use your actual image URL
     url: "https://spaceswala.com/aboutus",
   },
 
