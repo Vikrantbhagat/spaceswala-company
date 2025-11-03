@@ -19,30 +19,21 @@ const staggerContainer = {
 };
 
 const WhyChooseUsSection = () => {
-  // Define the common Tailwind classes for the Indigo-Purple Gradient Text
-  const gradientTextClass = "text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600";
-
   return (
-    // Updated Background Gradient
-    <section className="bg-gradient-to-br from-indigo-50 to-purple-50 py-20">
+    <section className="bg-gradient-to-br from-blue-50 to-cyan-50 py-20">
       <div className="max-w-6xl mx-auto text-center px-6">
         <motion.div
           variants={fadeInUp}
           initial="hidden"
           whileInView="visible"
         >
-          {/* 🌟 WHY CHOOSE US TAG WITH GRADIENT TEXT */}
           <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full mb-4 shadow-sm">
-            <Award className="h-4 w-4 text-indigo-900" /> {/* Icon color adjusted */}
-            <span className={`font-semibold text-sm ${gradientTextClass}`}>
-              WHY CHOOSE US
-            </span>
+            <Award className="h-4 w-4 text-blue-600" />
+            <span className="text-blue-600 font-semibold text-sm">WHY CHOOSE US</span>
           </div>
-          
           <h2 className="text-4xl md:text-5xl font-light text-gray-600 mb-6">
-            The <span className={`font-light ${gradientTextClass}`}>Spaceswala</span> Difference
+            The <span className="text-blue-600">Spaceswala</span> Difference
           </h2>
-          
           <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-12">
             We go beyond cleaning to deliver an exceptional experience that keeps our customers coming back
           </p>

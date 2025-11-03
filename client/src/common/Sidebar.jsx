@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowRight, Instagram, Facebook, Twitter, Linkedin, Home } from "lucide-react";
+import { X, ArrowRight, Instagram, Facebook, Twitter, Linkedin } from "lucide-react";
 
-// --- Menu Data (Updated to enable direct click navigation) ---
 const menuData = [
   {
     title: "Signup",
@@ -12,18 +11,6 @@ const menuData = [
   {
     title: "Login",
     subItems: ["Owner Login", "Broker Login", "Developer Login"],
-  },
-
-  {
-    title: "Properties",
-    subItems: [], // Removed subItems to force direct navigation on click/tap
-    link: "/properties" // ✅ Direct navigation path
-  },
-
-  {
-    title: "Services",
-    subItems: [], // Removed subItems to force direct navigation on click/tap
-    link: "/services" // ✅ Direct navigation path
   },
   {
     title: "Explore Properties",
@@ -60,16 +47,22 @@ const menuData = [
       "Premium",
     ],
   },
-  {
+ {
     title: "New Services",
-    subItems: ["Housekeeping", "InteriorDesign"],
+    subItems: [
+      "Housekeeping",
+       "InteriorDesign",
+     
+    ],
+    
+  
   },
+  
 ];
 
 const MegaSidebar = ({ isOpen, onClose }) => {
   const [activeItem, setActiveItem] = useState(null);
   const navigate = useNavigate();
-
   const isMobile = window.innerWidth < 640;
 
   const getColumns = (items, numCols = 3) => {
@@ -85,20 +78,24 @@ const MegaSidebar = ({ isOpen, onClose }) => {
     onClose();
   };
 
+  // ✅ Updated handleRedirect with Scroll-to-Top
   const handleRedirect = (subItem) => {
     switch (subItem) {
+      // Signups
       case "Owner Signup":
       case "Broker Signup":
       case "Developer Signup":
         navigate("/register");
         break;
 
+      // Logins
       case "Owner Login":
       case "Broker Login":
       case "Developer Login":
         navigate("/login");
         break;
 
+      // Memberships
       case "Owner Membership":
         navigate("/owner");
         break;
@@ -114,6 +111,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
         navigate("/primium");
         break;
 
+      // About Us
       case "Company Overview":
         navigate("/companyoverview");
         break;
@@ -133,6 +131,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
         navigate("/contact");
         break;
 
+      // Explore Properties
       case "Buy Properties":
         navigate("/buyresidential");
         break;
@@ -161,18 +160,21 @@ const MegaSidebar = ({ isOpen, onClose }) => {
         navigate("/sellproperties");
         break;
 
-      case "Housekeeping":
+        // New services
+        case "Housekeeping":
         navigate("/housekeeping");
         break;
       case "InteriorDesign":
         navigate("/interiordesign");
         break;
-
+      
       default:
         break;
     }
 
+    // ✅ Always scroll to top after navigation
     window.scrollTo({ top: 0, behavior: "smooth" });
+
     onClose();
   };
 
@@ -224,35 +226,9 @@ const MegaSidebar = ({ isOpen, onClose }) => {
               </button>
             </div>
 
-            {/* Menu Items Container */}
+            {/* Menu Items */}
             <div className="flex-1 flex flex-col w-full overflow-auto px-4 sm:px-6 py-6">
-              
-              {/* ✅ Home (Only Mobile) - Visible only on main menu page */}
-                {isMobile && !activeItem && (
-                <div
-                  className="flex items-center justify-between px-5 py-4 mb-4 cursor-pointer rounded hover:bg-gray-100 transition-all border-b border-gray-200"
-                  onClick={() => {
-                    navigate("/");
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                    onClose();
-                  }}
-                >
-                    <div className="flex items-center gap-3">
-                        <Home size={20} className="text-blue-500" />
-                        <span className="text-gray-800 font-sans font-bold tracking-wide leading-relaxed text-base sm:text-lg">
-                            Home
-                        </span>
-                    </div>
-                  <ArrowRight
-                    size={18}
-                    className="text-blue-500 hover:text-blue-600 transition-colors"
-                  />
-                </div>
-              )}
-
-              {/* Menu Mapping */}
               {menuData.map((item) => {
-                // Hide other main items if a sub-menu is active in mobile
                 if (isMobile && activeItem && activeItem !== item.title)
                   return null;
 
@@ -263,19 +239,15 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                     onMouseEnter={() => !isMobile && setActiveItem(item.title)}
                     onMouseLeave={() => !isMobile && setActiveItem(null)}
                   >
-                    {/* Main Menu Item Title */}
+                    {/* Main Menu */}
                     {!activeItem || !isMobile ? (
                       <div
                         className="flex items-center justify-between px-5 py-4 cursor-pointer rounded hover:bg-gray-100 transition-all"
-                        onClick={() => {
-                          if (item.subItems.length > 0) { // Check if it has sub-items to open the panel
-                            setActiveItem(item.title);
-                          } else if (item.link) { // Otherwise, navigate if a link is present
-                            navigate(item.link);
-                            onClose(); // Close sidebar on direct navigation
-                            window.scrollTo({ top: 0, behavior: "smooth" });
-                          }
-                        }}
+                        onClick={() =>
+                          isMobile
+                            ? setActiveItem(item.title)
+                            : item.link && navigate(item.link)
+                        }
                       >
                         <span className="text-gray-800 font-sans font-bold tracking-wide leading-relaxed text-base sm:text-lg">
                           {item.title}
@@ -287,9 +259,9 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                       </div>
                     ) : null}
 
-                    {/* SubItems Mega Menu/Panel */}
+                    {/* SubItem Screen */}
                     <AnimatePresence>
-                      {activeItem === item.title && item.subItems.length > 0 && (
+                      {activeItem === item.title && (
                         <motion.div
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
@@ -344,36 +316,32 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                 );
               })}
 
-              {/* ✅ Enquire Now (Only Mobile) - Visible only on main menu page */}
-              {isMobile && !activeItem && (
-                <div className="mt-6 flex justify-center">
-                  <button
-                    onClick={() => {
-                      navigate("/enquiry");
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                      onClose();
-                    }}
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg shadow-md transition-all w-3/4"
-                  >
-                    Enquire Now
-                  </button>
-                </div>
-              )}
-
               {/* Social Links */}
               <div className="mt-8 border-t border-gray-300 pt-6">
                 <div className="flex items-center justify-center gap-6 text-gray-600">
-                  <a href="#">
-                    <Instagram size={20} className="text-pink-500 hover:text-pink-600" />
+                  <a href="#" className="transition-colors">
+                    <Instagram
+                      size={20}
+                      className="text-pink-500 hover:text-pink-600 transition-colors"
+                    />
                   </a>
-                  <a href="#">
-                    <Facebook size={20} className="text-blue-700 hover:text-blue-600" />
+                  <a href="#" className="transition-colors">
+                    <Facebook
+                      size={20}
+                      className="text-blue-700 hover:text-blue-600 transition-colors"
+                    />
                   </a>
-                  <a href="#">
-                    <Twitter size={20} className="text-sky-400 hover:text-sky-500" />
+                  <a href="#" className="transition-colors">
+                    <Twitter
+                      size={20}
+                      className="text-sky-400 hover:text-sky-500 transition-colors"
+                    />
                   </a>
-                  <a href="#">
-                    <Linkedin size={20} className="text-blue-600 hover:text-blue-700" />
+                  <a href="#" className="transition-colors">
+                    <Linkedin
+                      size={20}
+                      className="text-blue-600 hover:text-blue-700 transition-colors"
+                    />
                   </a>
                 </div>
               </div>

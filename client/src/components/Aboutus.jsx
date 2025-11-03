@@ -1,6 +1,5 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Helmet } from "react-helmet-async";
 import {
   MapPin,
   Award,
@@ -10,7 +9,6 @@ import {
   Building2,
   Target,
 } from "lucide-react";
-import metadata from "../metaData"; // ✅ import your central metadata file
 
 const heroBg =
   "https://i.pinimg.com/1200x/7e/c2/89/7ec2892ef5f1e0d7c147d08404c8eccb.jpg";
@@ -24,8 +22,6 @@ const propertyImages = [
 ];
 
 const AboutUs = () => {
-  const meta = metadata.about; // ✅ get About page meta info
-
   const properties = [
     {
       img: propertyImages[0],
@@ -76,19 +72,7 @@ const AboutUs = () => {
 
   return (
     <main className="min-h-screen bg-gray-50 text-gray-900 font-sans tracking-wide leading-relaxed">
-      {/* ✅ Dynamic Meta Tags for SEO + Thumbnail */}
-      <Helmet>
-        <title>{meta.title}</title>
-        <meta name="description" content={meta.description} />
-        <meta property="og:title" content={meta.title} />
-        <meta property="og:description" content={meta.description} />
-        <meta property="og:image" content={meta.image} />
-        <meta property="og:url" content={meta.url} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content={meta.image} />
-      </Helmet>
-
-      {/* ✅ Existing design starts here (unchanged) */}
+      {/* Hero Section */}
       <section
         className="relative text-white py-32 md:py-48 overflow-hidden bg-cover bg-center"
         style={{ backgroundImage: `url(${heroBg})` }}
@@ -123,13 +107,13 @@ const AboutUs = () => {
             <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto font-light leading-relaxed tracking-wide">
               India's most trusted platform combining cutting-edge technology
               with deep market expertise to deliver unparalleled property
-              solutions.
+              solutions .
             </p>
           </motion.div>
         </div>
       </section>
 
-           {/* Team & Story */}
+      {/* Team & Story */}
       <section className="py-24 px-6 bg-white">
         <div className="container mx-auto max-w-7xl grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
@@ -182,7 +166,8 @@ const AboutUs = () => {
           </motion.div>
         </div>
       </section>
-  {/* Mission, Vision & Values */}
+
+      {/* Mission, Vision & Values */}
       <section className="py-24 px-6 bg-indigo-50">
         <div className="container mx-auto max-w-7xl">
           <motion.div
@@ -406,7 +391,6 @@ const AboutUs = () => {
           </motion.div>
         </div>
       </section>
-
     </main>
   );
 };

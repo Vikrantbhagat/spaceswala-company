@@ -40,12 +40,10 @@ const TestimonialSection = () => {
       role: "Home Owner",
       location: "Mumbai",
       rating: 5,
-      content:
-        "Professional and punctual team. Loved the eco-friendly cleaning approach! My apartment has never been cleaner. They paid attention to every detail.",
+      content: "Professional and punctual team. Loved the eco-friendly cleaning approach! My apartment has never been cleaner. They paid attention to every detail.",
       avatar: "PS",
       color: "from-purple-500 to-pink-500",
-      image:
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1548&auto=format&fit=crop"
+      image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.1&auto=format&fit=crop&w=500&q=80"
     },
     {
       id: 2,
@@ -101,11 +99,8 @@ const TestimonialSection = () => {
     }
   ];
 
-  const gradientTextClass =
-    "text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600";
-
   return (
-    <section className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50">
+    <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           className="text-center mb-16"
@@ -114,15 +109,11 @@ const TestimonialSection = () => {
           whileInView="visible"
         >
           <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full mb-4 shadow-sm">
-            <Quote className="h-4 w-4 text-indigo-600" />
-            <span className={`font-semibold text-sm ${gradientTextClass}`}>
-              TESTIMONIALS
-            </span>
+            <Quote className="h-4 w-4 text-blue-600" />
+            <span className="text-blue-600 font-semibold text-sm">TESTIMONIALS</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-light text-gray-800 mb-6">
-            What Our{" "}
-            <span className={`font-light ${gradientTextClass}`}>Customers</span>{" "}
-            Say
+            What Our <span className="text-blue-600">Customers</span> Say
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             Don't just take our word for it. Here's what our satisfied customers
@@ -148,13 +139,8 @@ const TestimonialSection = () => {
                   >
                     {testimonialsData[currentTestimonial].avatar}
                   </div>
-                  <h3 className="text-xl font-bold">
-                    {testimonialsData[currentTestimonial].name}
-                  </h3>
-                  <p className="text-indigo-200">
-                    {testimonialsData[currentTestimonial].role} •{" "}
-                    {testimonialsData[currentTestimonial].location}
-                  </p>
+                  <h3 className="text-xl font-bold">{testimonialsData[currentTestimonial].name}</h3>
+                  <p className="text-blue-200">{testimonialsData[currentTestimonial].role} • {testimonialsData[currentTestimonial].location}</p>
                 </div>
               </div>
 
@@ -179,7 +165,7 @@ const TestimonialSection = () => {
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ duration: 0.5 }}
                   >
-                    <Quote className="h-8 w-8 text-indigo-200 mb-4" />
+                    <Quote className="h-8 w-8 text-blue-200 mb-4" />
                     <p className="text-gray-700 text-lg leading-relaxed mb-6">
                       "{testimonialsData[currentTestimonial].content}"
                     </p>
@@ -193,9 +179,9 @@ const TestimonialSection = () => {
                       key={index}
                       onClick={() => setCurrentTestimonial(index)}
                       className={`w-3 h-3 rounded-full transition-all ${
-                        index === currentTestimonial
-                          ? "bg-indigo-600 w-8"
-                          : "bg-gray-300 hover:bg-gray-400"
+                        index === currentTestimonial 
+                          ? 'bg-blue-600 w-8' 
+                          : 'bg-gray-300 hover:bg-gray-400'
                       }`}
                     />
                   ))}
@@ -207,15 +193,15 @@ const TestimonialSection = () => {
           {/* Navigation Arrows */}
           <button
             onClick={prevTestimonial}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-indigo-50 transition-colors z-10"
+            className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-10"
           >
-            <ChevronLeft className="h-6 w-6 text-indigo-600" />
+            <ChevronLeft className="h-6 w-6 text-blue-600" />
           </button>
           <button
             onClick={nextTestimonial}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-indigo-50 transition-colors z-10"
+            className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-10"
           >
-            <ChevronRight className="h-6 w-6 text-indigo-600" />
+            <ChevronRight className="h-6 w-6 text-blue-600" />
           </button>
         </div>
 
