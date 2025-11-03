@@ -1,12 +1,14 @@
 import React from "react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
+import ComponentWrapper from "./ComponentWrapper";
 
 const Contactus = () => {
   return (
-    <section
-      id="contact"
-      className="relative bg-gradient-to-br from-[#F5F7FA] to-[#E4E9F0] text-gray-900 py-20 px-6 lg:px-20 min-h-[90vh] overflow-hidden"
-    >
+    <ComponentWrapper route="/contact">
+      <section
+        id="contact"
+        className="relative bg-gradient-to-br from-[#F5F7FA] to-[#E4E9F0] text-gray-900 py-20 px-6 lg:px-20 min-h-[90vh] overflow-hidden"
+      >
       {/* Background shapes */}
       <div className="absolute -top-32 -left-32 w-96 h-96 bg-teal-200 opacity-20 rounded-full blur-3xl"></div>
       <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-200 opacity-20 rounded-full blur-3xl"></div>
@@ -67,6 +69,7 @@ const Contactus = () => {
         </div>
       </div>
     </section>
+    </ComponentWrapper>
   );
 };
 
