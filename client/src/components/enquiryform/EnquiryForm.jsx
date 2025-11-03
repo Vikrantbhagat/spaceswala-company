@@ -3,7 +3,8 @@ import React, { useState } from "react";
 import axios from "axios";
 import { GoogleLogin } from "@react-oauth/google";
 
-export default function EnquiryForm() {
+// Accept an 'onClose' prop to handle closing the form
+export default function EnquiryForm({ onClose }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -133,9 +134,35 @@ export default function EnquiryForm() {
       `}</style>
 
       <div className="bg-white rounded-xl shadow-2xl p-4 md:p-8 w-full max-w-xl relative z-10 transform opacity-0 animate-fade-in-up mt-20">
+        
+        {/* Close Button: Made subtle with text-gray-400 and hover:text-gray-900 */}
+        {onClose && (
+          <button
+            onClick={onClose}
+            // Key change: text-gray-400 makes it subtle/hidden, hover:text-gray-900 reveals it clearly
+            className="absolute top-4 right-4 p-1 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-900 transition duration-150 z-20"
+            aria-label="Close form"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={1.5}
+              stroke="currentColor"
+              className="w-6 h-6"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        )}
+        
         <div className="text-center mb-4">
           <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900">
-             Enquire Now 🏡
+            Enquire Now 🏡
           </h2>
           <p className="text-sm text-gray-500">
             Connect with us for properties and expert advice.
