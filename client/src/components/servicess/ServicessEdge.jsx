@@ -322,7 +322,7 @@ export default function HousingEdge() {
 
           <div className="mt-6">
             <motion.h2
-              className="text-4xl sm:text-5xl font-light text-gray-600 leading-tight font-inter" /* Added font-inter */
+              className="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight font-inter" /* Added font-inter */
               variants={headerTextVariants} // Text animates from left
             >
               Elevate Your Home Journey

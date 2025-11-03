@@ -284,98 +284,90 @@ function Navbar() {
           <MenuItem to="/properties" icon={Building2} label="Properties" />
           <MenuItem to="/services" icon={Globe2} label="Services" />
 
-       {/* ✅ Stable Dropdown with Animation */}
-<div
-  className="relative"
-  onMouseEnter={() => setDropdownOpen(true)}
-  onMouseLeave={() => setDropdownOpen(false)}
->
-  <button
-    onClick={(e) => {
-      // Ripple Effect Logic (remains unchanged)
-      const btn = e.currentTarget;
-      const ripple = document.createElement("span");
-      const rect = btn.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-      const x = e.clientX - rect.left - size / 2;
-      const y = e.clientY - rect.top - size / 2;
-      ripple.style.position = "absolute";
-      ripple.style.borderRadius = "9999px";
-      ripple.style.pointerEvents = "none";
-      ripple.style.width = ripple.style.height = `${size}px`;
-      ripple.style.left = `${x}px`;
-      ripple.style.top = `${y}px`;
-      ripple.style.background = "rgba(255,255,255,0.4)";
-      ripple.style.transform = "scale(0)";
-      ripple.style.animation = "ripple 0.6s linear";
-      btn.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 600);
-    }}
-    // 🎨 UPDATED CLASS NAME for POP HOVER ANIMATION
-    className="ml-4 relative px-6 py-2.5 rounded-xl font-semibold text-white 
-               bg-gradient-to-r from-[#8b5cf6] via-[#a855f7] to-[#ec4899] 
-               shadow-lg overflow-hidden 
-               **transition-all duration-300 ease-out 
-               hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl**"
-  >
-    <span className="relative z-10 flex items-center gap-2">
-      New Services
-    </span>
-  </button>
-
-  <AnimatePresence>
-    {dropdownOpen && (
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.3 }}
-        className="absolute left-0 top-full mt-3 flex flex-col 
-                  bg-white shadow-2xl border border-gray-200 
-                  rounded-xl w-52 py-2 z-50"
-      >
-        {[
-          {
-            label: "🧹 Housekeeping",
-            path: "/housekeeping",
-            gradient: "from-blue-500 to-cyan-400",
-          },
-          {
-            label: "🏠 Interior Design",
-            path: "/interiordesign",
-            gradient: "from-purple-500 to-pink-500",
-          },
-        ].map((item) => (
-          <button
-            key={item.path}
-            onClick={() => navigate(item.path)}
-            className="relative px-5 py-2.5 text-gray-800 text-left font-medium transition group/item"
+          {/* ✅ Stable Dropdown with Animation */}
+          <div
+            className="relative"
+            onMouseEnter={() => setDropdownOpen(true)}
+            onMouseLeave={() => setDropdownOpen(false)}
           >
-            <span
-              className={`absolute inset-0 bg-gradient-to-r ${item.gradient} opacity-0 group-hover/item:opacity-100 transition-opacity`}
-            ></span>
-            <span className="relative z-10 group-hover/item:text-white">
-              {item.label}
-            </span>
-          </button>
-        ))}
-      </motion.div>
-    )}
-  </AnimatePresence>
-</div>
+            <button
+              onClick={(e) => {
+                const btn = e.currentTarget;
+                const ripple = document.createElement("span");
+                const rect = btn.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                ripple.style.position = "absolute";
+                ripple.style.borderRadius = "9999px";
+                ripple.style.pointerEvents = "none";
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                ripple.style.background = "rgba(255,255,255,0.4)";
+                ripple.style.transform = "scale(0)";
+                ripple.style.animation = "ripple 0.6s linear";
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+              }}
+              className="ml-4 relative px-6 py-2.5 rounded-xl font-semibold text-white 
+                         bg-gradient-to-r from-[#8b5cf6] via-[#a855f7] to-[#ec4899] 
+                         shadow-lg overflow-hidden transition-all hover:-translate-y-[2px]"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                New Services
+              </span>
+            </button>
+
+            <AnimatePresence>
+              {dropdownOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="absolute left-0 top-full mt-3 flex flex-col 
+                             bg-white shadow-2xl border border-gray-200 
+                             rounded-xl w-52 py-2 z-50"
+                >
+                  {[
+                    {
+                      label: "🧹 Housekeeping",
+                      path: "/housekeeping",
+                      gradient: "from-blue-500 to-cyan-400",
+                    },
+                    {
+                      label: "🏠 Interior Design",
+                      path: "/interiordesign",
+                      gradient: "from-purple-500 to-pink-500",
+                    },
+                  ].map((item) => (
+                    <button
+                      key={item.path}
+                      onClick={() => navigate(item.path)}
+                      className="relative px-5 py-2.5 text-gray-800 text-left font-medium transition group/item"
+                    >
+                      <span
+                        className={`absolute inset-0 bg-gradient-to-r ${item.gradient} opacity-0 group-hover/item:opacity-100 transition-opacity`}
+                      ></span>
+                      <span className="relative z-10 group-hover/item:text-white">
+                        {item.label}
+                      </span>
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           <MenuItem to="/aboutus" icon={UserCircle} label="About" />
-          
-            <button
+          <button
             onClick={() => navigate("/enquiry")}
-            className="ml-6 relative px-6 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-base overflow-hidden group shadow-lg transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 hover:bg-blue-700 font-inter"
+            className="ml-6 px-6 py-2.5 bg-blue-600 text-white rounded-xl font-bold hover:-translate-y-1 hover:bg-blue-700 transition"
           >
-            <span className="relative z-10 font-inter">Enquire Now</span>
-            <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>
+            Enquire Now
           </button>
         </div>
-          {/* Utility Buttons */}
-        <div className="flex items-center space-x-3 relative"></div>
 
         {/* Utility Buttons */}
         <div className="flex items-center space-x-3 relative">
