@@ -115,7 +115,7 @@ const AboutUs = () => {
               The Spaceswala Story
             </motion.span>
             <h1 className="text-5xl md:text-5xl font-light mb-6 leading-tight tracking-wider drop-shadow-lg">
-              Building Trust in Spaceswalas real estate
+              Building Trust in Real Estate
               <span className="text-yellow-400 block mt-2 font-normal">
                 Through Innovation
               </span>
