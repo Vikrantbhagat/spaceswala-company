@@ -25,7 +25,7 @@ export default function PropertySearch() {
     Pune: ["Ravet", "Baner", "Wakad", "Wagholi", "Punawale"],
     Mumbai: ["Andheri", "Bandra", "Juhu", "Powai", "Borivali"],
     Bangalore: ["Whitefield", "Indiranagar", "Koramangala", "HSR Layout", "Jayanagar"],
-    Delhi: ["Dwarka", "Saket", "Rohini", "Vasant Kunj", "Karol Bagh" "cxbshdudj"],
+    Delhi: ["Dwarka", "Saket", "Rohini", "Vasant Kunj", "Karol Bagh"],
   };
 
   const localities = cityLocalities[selectedCity];
