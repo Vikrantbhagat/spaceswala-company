@@ -19,7 +19,7 @@ const designerData = [
     discount: "Upto 15% off",
     valueBadge: "VALUE FOR MONEY",
     image:
-      "https://i.pinimg.com/736x/55/f3/2e/55f32ec97eef7bc8950bfaf559884696.jpg",
+      "https://i.pinimg.com/1200x/ef/99/cd/ef99cdb78697823a66fda2177d2623ab.jpg",
     description:
       "Specialized in modern contemporary designs with space optimization",
     projects: 120,
@@ -46,16 +46,16 @@ const designerData = [
     name: "Homelane",
     rating: 4.5,
     experience: 10,
-    location: "Wakad, pune",
+    location: "JP Nagar, Bangalore",
     discount: "Upto 15% off",
     valueBadge: "ECONOMICAL",
     image:
-      "https://i.pinimg.com/736x/a3/0d/5c/a30d5c8bc6a683a7267897062f953f91.jpg",
+      "https://i.pinimg.com/736x/4d/0e/88/4d0e88c89b8f4e4508d40c6325ff08f3.jpg",
     description:
       "Premium luxury interior solutions with smart home integration",
     projects: 200,
     responseTime: "3 hours",
-    languages: ["English", "Hindi", "Marathi"],
+    languages: ["English", "Hindi", "Tamil"],
   },
   {
     id: 4,
@@ -70,66 +70,6 @@ const designerData = [
     description: "Minimalist and Scandinavian design specialists",
     projects: 95,
     responseTime: "4 hours",
-    languages: ["English", "Hindi"],
-  },
-  {
-    id: 5,
-    name: "Livspace",
-    rating: 4.6,
-    experience: 8,
-    location: "Whitefield, Bangalore",
-    discount: "Upto 10% off",
-    valueBadge: "PREMIUM",
-    image:
-      "https://i.pinimg.com/1200x/1d/9e/21/1d9e215a59b01864894fbbdd2f2690a1.jpg",
-    description: "End-to-end home interior design and execution services",
-    projects: 350,
-    responseTime: "2.5 hours",
-    languages: ["English", "Hindi", "Telugu"],
-  },
-  {
-    id: 6,
-    name: "Design Cafe",
-    rating: 4.9,
-    experience: 7,
-    location: "Koramangala, pune",
-    discount: "Upto 18% off",
-    valueBadge: "LUXURY",
-    image:
-      "https://i.pinimg.com/1200x/4d/67/71/4d6771f4848f601a0c972c14181a3b22.jpg",
-    description: "Customized designs with a focus on aesthetics and functionality",
-    projects: 180,
-    responseTime: "1.5 hours",
-    languages: ["English", "Kannada"],
-  },
-  {
-    id: 7,
-    name: "Bonito Designs",
-    rating: 4.4,
-    experience: 6,
-    location: "HSR Layout, pune",
-    discount: "Upto 12% off",
-    valueBadge: "MODERN",
-    image:
-      "https://i.pinimg.com/1200x/df/c0/4d/dfc04daab01ff5dd0730adbe6f5a6a3a.jpg",
-    description: "Trendy and contemporary designs for urban homes",
-    projects: 150,
-    responseTime: "3 hours",
-    languages: ["English", "Hindi", "Malayalam"],
-  },
-  {
-    id: 8,
-    name: "Spacejoy",
-    rating: 4.7,
-    experience: 4,
-    location: "Electronic City, pune",
-    discount: "Upto 22% off",
-    valueBadge: "DIGITAL-FIRST",
-    image:
-      "https://i.pinimg.com/1200x/4d/c2/01/4dc201361bcc2be043b1689b3c1baf99.jpg",
-    description: "Online interior design with 3D visualization",
-    projects: 100,
-    responseTime: "2 hours",
     languages: ["English", "Hindi"],
   },
 ];
@@ -153,6 +93,8 @@ const TopDesignersSection = () => {
   return (
     // 🎨 Background changed to blue gradient
 <section className="py-16 md:py-20 bg-gradient-to-r from-teal-700 via-cyan-600 to-blue-500 font-sans text-white">
+
+
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -245,15 +187,15 @@ const TopDesignersSection = () => {
 
             {/* Buttons */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <button className="flex items-center justify-center gap-2 py-4 bg-blue-600 hover:bg-white-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
+              <button className="flex items-center justify-center gap-2 py-4 bg-orange-600 hover:bg-white-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
                 <Phone className="h-5 w-5" />
                 Call Now
               </button>
-              <button className="flex items-center justify-center gap-2 py-4 bg-blue-600 from-blue-400 to-blue-600 hover:from-white-500 hover:to-blue-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
+              <button className="flex items-center justify-center gap-2 py-4 bg-orange-600 from-blue-400 to-blue-600 hover:from-white-500 hover:to-blue-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
                 <MessageCircle className="h-5 w-5" />
                 WhatsApp
               </button>
-              <button className="flex items-center justify-center gap-2 py-4 bg-blue-600 hover:bg-white-600 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
+              <button className="flex items-center justify-center gap-2 py-4 bg-orange-500 hover:bg-white-600 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
                 <Calendar className="h-5 w-5" />
                 Book Meeting
               </button>

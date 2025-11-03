@@ -17,7 +17,7 @@ const BrokerPanel = () => {
     const token = sessionStorage.getItem("token");
     if (!token) return navigate("/login");
 
-    API.get("/auth/profile", { headers: { Authorization: `Bearer ${token}` } })
+    API.get("/auth/v1/profile", { headers: { Authorization: `Bearer ${token}` } })
       .then((res) => setProfile(res.data))
       .catch(() => {
         sessionStorage.removeItem("token");
@@ -33,17 +33,9 @@ const BrokerPanel = () => {
 
   return (
     <div className="flex min-h-screen bg-gray-100">
-      <Sidebar
-        sidebarOpen={sidebarOpen}
-        setSidebarOpen={setSidebarOpen}
-        handleLogout={handleLogout}
-      />
+      <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} handleLogout={handleLogout} />
       <div className="flex flex-col flex-1 overflow-hidden md:ml-64">
-        <Topbar
-          profile={profile}
-          handleLogout={handleLogout}
-          setSidebarOpen={setSidebarOpen}
-        />
+        <Topbar profile={profile} handleLogout={handleLogout} setSidebarOpen={setSidebarOpen} />
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8">
           <Routes>
             <Route path="/" element={<Dashboard />} />

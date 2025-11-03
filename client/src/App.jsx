@@ -29,9 +29,6 @@ import CustomerDashboard from "./views/customerpanel/CustomerDashboard";
 import EnquiryForm from "./components/enquiryform/EnquiryForm";
 import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 
-
-
-
 // Packages
 import Developer from "./components/packages/developer/Developer";
 import BrokerPage from "./components/packages/broker/Broker";
@@ -59,6 +56,8 @@ import CommercialDetails from "./components/exploreproperties/buycommercial/Comm
 import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
 import InteriorDesign from "./components/interierdesign/InteriorDesign";
+
+
 
 
 
@@ -169,6 +168,7 @@ function App() {
             <Route path="/aboutus" element={<AboutUs />} />
             <Route path="/payrent" element={<PayRent />} />
             <Route path="/services" element={<Servicess />} />
+           
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:title" element={<BlogDetails />} />
             <Route path="/enquiry" element={<EnquiryForm />} />
@@ -189,12 +189,14 @@ function App() {
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
 
             {/* Protected Routes */}
-            <Route path="/brokerpanel/*" element={<ProtectedRoute role="broker"> <BrokerPanel />
-            
+            <Route
+              path="/brokerpanel/*"
+              element={
+                <ProtectedRoute role="broker">
+                  <BrokerPanel />
                 </ProtectedRoute>
               }
             />
-           
 
             <Route
               path="/customerdashboard"
@@ -204,10 +206,6 @@ function App() {
                 </ProtectedRoute>
               }
             />
-           
-              
-
-
 
             {/* exploreproperties */}
             <Route path="/featuredproperties" element={<FeaturedProperties />} />

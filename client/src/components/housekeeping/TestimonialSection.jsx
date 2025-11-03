@@ -35,15 +35,15 @@ const TestimonialSection = () => {
 
   const testimonialsData = [
     {
-      "id": 1,
-      "name": "Priya Sharma",
-      "role": "Home Owner",
-      "location": "Mumbai",
-      "rating": 5,
-      "content": "Professional and punctual team. Loved the eco-friendly cleaning approach! My apartment has never been cleaner. They paid attention to every detail.",
-      "avatar": "PS",
-      "color": "from-purple-500 to-pink-500",
-      "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1548&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      id: 1,
+      name: "Priya Sharma",
+      role: "Home Owner",
+      location: "Mumbai",
+      rating: 5,
+      content: "Professional and punctual team. Loved the eco-friendly cleaning approach! My apartment has never been cleaner. They paid attention to every detail.",
+      avatar: "PS",
+      color: "from-purple-500 to-pink-500",
+      image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.1&auto=format&fit=crop&w=500&q=80"
     },
     {
       id: 2,
@@ -91,12 +91,8 @@ const TestimonialSection = () => {
     }
   ];
 
-  // Define the common Tailwind classes for the Indigo-Purple Gradient Text
-  const gradientTextClass = "text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600";
-
   return (
-    // 1. UPDATED SECTION BACKGROUND
-    <section className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50">
+    <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           className="text-center mb-16"
@@ -104,13 +100,12 @@ const TestimonialSection = () => {
           initial="hidden"
           whileInView="visible"
         >
-          {/* 2. UPDATED TAG TEXT TO GRADIENT */}
           <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full mb-4 shadow-sm">
-            <Quote className="h-4 w-4 text-indigo-600" />
-            <span className={`font-semibold text-sm ${gradientTextClass}`}>TESTIMONIALS</span>
+            <Quote className="h-4 w-4 text-blue-600" />
+            <span className="text-blue-600 font-semibold text-sm">TESTIMONIALS</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-light text-gray-800 mb-6">
-            What Our <span className={`font-light ${gradientTextClass}`}>Customers</span> Say
+            What Our <span className="text-blue-600">Customers</span> Say
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             Don't just take our word for it. Here's what our satisfied customers have to say about our services.
@@ -134,7 +129,7 @@ const TestimonialSection = () => {
                     {testimonialsData[currentTestimonial].avatar}
                   </div>
                   <h3 className="text-xl font-bold">{testimonialsData[currentTestimonial].name}</h3>
-                  <p className="text-indigo-200">{testimonialsData[currentTestimonial].role} • {testimonialsData[currentTestimonial].location}</p>
+                  <p className="text-blue-200">{testimonialsData[currentTestimonial].role} • {testimonialsData[currentTestimonial].location}</p>
                 </div>
               </div>
 
@@ -154,15 +149,14 @@ const TestimonialSection = () => {
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ duration: 0.5 }}
                   >
-                    {/* QUOTE ICON COLOR ADJUSTED */}
-                    <Quote className="h-8 w-8 text-indigo-200 mb-4" /> 
+                    <Quote className="h-8 w-8 text-blue-200 mb-4" />
                     <p className="text-gray-700 text-lg leading-relaxed mb-6">
                       "{testimonialsData[currentTestimonial].content}"
                     </p>
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Navigation Dots (3. UPDATED DOT COLOR) */}
+                {/* Navigation Dots */}
                 <div className="flex items-center justify-center gap-2 mt-6">
                   {testimonialsData.map((_, index) => (
                     <button
@@ -170,7 +164,7 @@ const TestimonialSection = () => {
                       onClick={() => setCurrentTestimonial(index)}
                       className={`w-3 h-3 rounded-full transition-all ${
                         index === currentTestimonial 
-                          ? 'bg-indigo-600 w-8' // Updated active color to indigo-600
+                          ? 'bg-blue-600 w-8' 
                           : 'bg-gray-300 hover:bg-gray-400'
                       }`}
                     />
@@ -180,18 +174,18 @@ const TestimonialSection = () => {
             </div>
           </div>
 
-          {/* Navigation Arrows (3. UPDATED ARROW COLOR) */}
+          {/* Navigation Arrows */}
           <button
             onClick={prevTestimonial}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-indigo-50 transition-colors z-10"
+            className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-10"
           >
-            <ChevronLeft className="h-6 w-6 text-indigo-600" />
+            <ChevronLeft className="h-6 w-6 text-blue-600" />
           </button>
           <button
             onClick={nextTestimonial}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-indigo-50 transition-colors z-10"
+            className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-50 transition-colors z-10"
           >
-            <ChevronRight className="h-6 w-6 text-indigo-600" />
+            <ChevronRight className="h-6 w-6 text-blue-600" />
           </button>
         </div>
 

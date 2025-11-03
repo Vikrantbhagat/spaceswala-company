@@ -1,16 +1,15 @@
-import React, { useState, useCallback } from "react";
+
+import React, { useState, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { MapPin, Search, ChevronDown, Phone, Layers3 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "react-helmet-async"; // ✅ for meta tags
 
 import ServicessEdge from "./ServicessEdge";
 import FeatureDevelopers from "./FeatureDevelopers";
 import RecommendedSellers from "./Recommendedsellers";
 
-import Image1 from "../../assets/servicess/Image_1.avif";
-import Image2 from "../../assets/servicess/Image_2.avif";
-import Image3 from "../../assets/servicess/Image_3.avif";
+
 
 export default function PropertySearch() {
   const [activeTab, setActiveTab] = useState("BUY");
@@ -20,7 +19,7 @@ export default function PropertySearch() {
   const [selectedBuilder, setSelectedBuilder] = useState(null);
   const navigate = useNavigate();
 
-  const tabs = ["BUY", "RENT", "COMMERCIAL", "PG/CO-LIVING"];
+  const tabs = ["BUY", "RENT", "COMMERCIAL", "PG/CO-LIVING", "PLOTS"];
 
   const cityLocalities = {
     Pune: ["Ravet", "Baner", "Wakad", "Wagholi", "Punawale"],
@@ -31,36 +30,8 @@ export default function PropertySearch() {
 
   const localities = cityLocalities[selectedCity];
 
-  const recommendations = [
-    {
-      price: "₹1.12 Cr - 1.64 Cr",
-      name: "Sapphire Residences",
-      developer: "Property One Developers",
-      bhk: "2, 3 BHK Apartments",
-      location: "Kharadi, Pune",
-      image: Image1,
-      phone: "+91 9876543210",
-    },
-    {
-      price: "₹1.54 Cr - 3.14 Cr",
-      name: "The Grand Utopia",
-      developer: "Visionary Group",
-      bhk: "3, 3.5, 4, 4.5 BHK Apartments",
-      location: "Akurdi, Pune",
-      image: Image2,
-      phone: "+91 9123456780",
-    },
-    {
-      price: "₹2.23 Cr - 4.07 Cr",
-      name: "Skylight Towers",
-      developer: "Luxurious Builders",
-      bhk: "3, 4, 4.5 BHK Apartments",
-      location: "Viman Nagar, Pune",
-      image: Image3,
-      phone: "+91 9988776655",
-    },
-  ];
 
+  // ✅ Background image (also used as OG thumbnail)
   const backgroundMap = {
     BUY: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1600&q=80",
     RENT: "https://i.pinimg.com/1200x/03/49/33/0349339106685f7023fc1c28403e27d2.jpg",
@@ -68,6 +39,8 @@ export default function PropertySearch() {
     "PG/CO-LIVING": "https://i.pinimg.com/736x/f6/4f/41/f64f414d6e78cb4c8d836e2e9d43f0ca.jpg",
     PLOTS: "https://i.pinimg.com/1200x/cf/7b/19/cf7b19b373101899db16f6ed6b82afd5.jpg",
   };
+
+  const shareThumbnail = backgroundMap[activeTab];
 
   const handleSearch = useCallback(() => {
     if (searchQuery.trim())
@@ -87,41 +60,58 @@ export default function PropertySearch() {
     document.body.style.overflow = "unset";
   };
 
-  const handleTabClick = (tab) => {
-    setActiveTab(tab);
-    switch (tab) {
-      case "BUY":
-        navigate("/buyresidential");
-        break;
-      case "RENT":
-        navigate("/rentproperties");
-        break;
-      case "COMMERCIAL":
-        navigate("/commercial");
-        break;
-      case "PG/CO-LIVING":
-        navigate("/pgcoliving");
-        break;
-      default:
-        navigate("/");
-        break;
-    }
-  };
+
+  const [recommendations, setRecommendations] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/sell-property")
+      .then((res) => res.json())
+      .then((response) => {
+        if (response.success && response.data) {
+          setRecommendations(response.data);
+        }
+      })
+      .catch((err) => console.error(err));
+  }, []);
+
 
   return (
     <div className="font-sans font-light tracking-wide leading-relaxed text-gray-900 w-full overflow-x-hidden">
+      {/* ✅ SEO & OG META TAGS */}
       <Helmet>
         <title>{`${activeTab} Properties in ${selectedCity} | Spaceswala`}</title>
         <meta
           name="description"
           content={`Explore top ${activeTab.toLowerCase()} properties in ${selectedCity}. Verified listings with top developers on Spaceswala.`}
         />
+        <meta
+          name="keywords"
+          content={`${activeTab} properties, ${selectedCity} real estate, buy apartments, rent homes, plots, commercial spaces`}
+        />
+
+        {/* --- Open Graph (Facebook / WhatsApp / LinkedIn) --- */}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={`${activeTab} Properties in ${selectedCity} | Spaceswala`} />
+        <meta
+          property="og:description"
+          content={`Find ${activeTab.toLowerCase()} properties, verified developers, and exclusive offers in ${selectedCity}.`}
+        />
+        <meta property="og:image" content={shareThumbnail} />
+        <meta property="og:url" content={`https://usystem.solutions/${activeTab.toLowerCase()}`} />
+        <meta property="og:site_name" content="Spaceswala" />
+
+        {/* --- Twitter Card --- */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${activeTab} Properties in ${selectedCity} | Spaceswala`} />
+        <meta
+          name="twitter:description"
+          content={`Find ${activeTab.toLowerCase()} properties and verified listings in ${selectedCity} on Spaceswala.`}
+        />
+        <meta name="twitter:image" content={shareThumbnail} />
       </Helmet>
 
       {/* HERO SECTION */}
-      <section className="relative w-full min-h-[550px] sm:min-h-[650px] flex flex-col items-center justify-center overflow-hidden pt-20 sm:pt-0">
-        {/* 👆 Added pt-20 for mobile top padding, sm:pt-0 removes it on larger screens */}
-
+      <section className="relative w-full min-h-[650px] flex flex-col items-center justify-center overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -142,23 +132,23 @@ export default function PropertySearch() {
             className="text-center max-w-4xl"
             initial={{ y: -30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.2, type: "spring", stiffness: 100 }}
+            transition={{ delay: 0.2, type: 'spring', stiffness: 100 }}
           >
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold text-white mb-3 leading-snug">
-              Discover Your <span className="text-purple-300">Perfect Property</span>
+            <h1 className="text-5xl md:text-6xl font-semibold text-white mb-4 leading-snug">
+              Discover Your <span className="text-blue-300">Perfect Property</span>
             </h1>
-            <p className="text-sm sm:text-lg text-gray-200 mb-6">
+            <p className="text-lg text-gray-200 mb-8">
               64,000+ verified listings. Top developers. A seamless search experience.
             </p>
           </motion.div>
 
-          {/* Service Buttons */}
-          <div className="flex flex-wrap justify-center gap-3 mt-4 sm:mt-8">
+          {/* 🟩 Two Compact Buttons Below Search Bar */}
+          <div className="flex flex-wrap justify-center gap-3 mt-8">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => navigate("/housekeeping")}
-              className="bg-white text-indigo-700 font-medium px-4 py-2 rounded-full shadow-sm hover:bg-indigo-50 transition-all text-sm w-[150px] sm:w-[180px]"
+              onClick={() => navigate('/housekeeping')}
+              className="bg-white text-blue-700 font-medium px-4 py-2 rounded-full shadow-sm hover:bg-blue-50 transition-all text-sm sm:text-base w-[180px]"
             >
               🧹 Housekeeping
             </motion.button>
@@ -166,24 +156,25 @@ export default function PropertySearch() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => navigate("/interiordesign")}
-              className="bg-gradient-to-r from-indigo-500 via-indigo-600 to-purple-600 text-white font-medium px-4 py-2 rounded-full shadow-sm hover:opacity-90 transition-all text-sm w-[150px] sm:w-[180px]"
+              onClick={() => navigate('/interiordesign')}
+              className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 text-white font-medium px-4 py-2 rounded-full shadow-sm hover:opacity-90 transition-all text-sm sm:text-base w-[180px]"
             >
               🪑 Interior Design
             </motion.button>
           </div>
 
+          <br></br>
+
           {/* Tabs */}
-          <div className="flex flex-wrap justify-center bg-white rounded-full p-1 shadow-2xl mt-6 gap-2 w-fit max-w-full overflow-x-auto scrollbar-hide">
+          <div className="flex flex-wrap justify-center bg-white rounded-full p-1 shadow-2xl z-20 gap-2">
             {tabs.map((tab) => (
               <button
                 key={tab}
-                onClick={() => handleTabClick(tab)}
-                className={`px-3 sm:px-5 py-2 text-xs sm:text-sm rounded-full font-medium transition-all ${
-                  activeTab === tab
-                    ? "bg-indigo-600 text-white shadow-md"
-                    : "text-gray-700 hover:bg-indigo-50"
-                }`}
+                onClick={() => setActiveTab(tab)}
+                className={`px-4 py-2 text-sm rounded-full font-medium tracking-wider transition-all duration-300 ${activeTab === tab
+                  ? 'bg-blue-600 text-white shadow-md'
+                  : 'text-gray-700 hover:bg-blue-50'
+                  }`}
               >
                 {tab}
               </button>
@@ -195,17 +186,18 @@ export default function PropertySearch() {
             className="w-full max-w-5xl mt-4 bg-white rounded-2xl shadow-2xl p-4 flex flex-col z-20"
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4, type: 'spring', stiffness: 100 }}
           >
             <div className="flex flex-col sm:flex-row items-stretch gap-3">
-              <div className="relative flex items-center w-full sm:w-1/4 px-3 py-2 border border-gray-200 rounded-xl bg-white">
-                <MapPin className="w-5 h-5 text-indigo-600 mr-2" />
+              <div className="relative flex items-center w-full sm:w-1/4 min-w-[150px] px-3 py-2 border border-gray-200 rounded-xl bg-white hover:border-blue-400 transition-all">
+                <MapPin className="w-5 h-5 text-blue-600 mr-2" />
                 <select
                   value={selectedCity}
                   onChange={(e) => {
                     setSelectedCity(e.target.value);
-                    setSearchQuery("");
+                    setSearchQuery('');
                   }}
-                  className="w-full text-sm sm:text-base bg-transparent outline-none cursor-pointer"
+                  className="w-full text-base bg-transparent outline-none appearance-none cursor-pointer font-light tracking-wide"
                 >
                   {Object.keys(cityLocalities).map((city) => (
                     <option key={city} value={city}>
@@ -213,24 +205,24 @@ export default function PropertySearch() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="absolute right-3 w-4 h-4 text-gray-500 pointer-events-none" />
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
               </div>
 
-              <div className="relative flex-1 flex items-center px-3 py-2 border border-gray-200 rounded-xl bg-white">
+              <div className="relative flex-1 flex items-center px-3 py-2 border border-gray-200 rounded-xl bg-white focus-within:border-blue-400 transition-all">
                 <Search className="w-5 h-5 text-gray-500 mr-2" />
                 <input
                   type="text"
-                  placeholder={`Search in ${selectedCity}...`}
+                  placeholder={`Search in ${selectedCity} for locality, project, or builder...`}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                  className="w-full text-sm sm:text-base bg-transparent outline-none"
+                  onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                  className="w-full text-base bg-transparent outline-none placeholder-gray-500 font-light tracking-wide"
                 />
               </div>
 
               <button
                 onClick={handleSearch}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm sm:text-base rounded-xl px-5 py-2 sm:py-3 shadow-md"
+                className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-base rounded-xl px-6 py-3 transition-colors shadow-md hover:shadow-lg tracking-wider"
               >
                 Search
               </button>
@@ -238,76 +230,94 @@ export default function PropertySearch() {
 
             {/* Localities */}
             <div className="flex flex-wrap items-center mt-3 pt-3 border-t border-gray-100 gap-2 text-sm">
-              <Layers3 className="w-4 h-4 text-gray-500" />
-              <span className="text-gray-600 hidden sm:inline">Popular:</span>
-              {localities.map((loc) => (
+              <Layers3 className="w-4 h-4 text-gray-500 flex-shrink-0" />
+              <span className="text-gray-600 mr-1 hidden sm:inline">
+                Popular Localities:
+              </span>
+              {localities.slice(0, 5).map((loc) => (
                 <button
                   key={loc}
-                  onClick={() => navigate(`/search?city=${selectedCity}&query=${loc}`)}
-                  className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs sm:text-sm"
+                  onClick={() =>
+                    navigate(`/search?city=${selectedCity}&query=${loc}`)
+                  }
+                  className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors tracking-wide"
                 >
                   {loc}
                 </button>
               ))}
             </div>
           </motion.div>
+
+
         </div>
       </section>
 
+
+
       {/* RECOMMENDATIONS */}
-      <section className="w-full py-12 sm:py-16 bg-gray-50 px-4 sm:px-8 lg:px-16">
-        <div>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-indigo-800">
+      <section className="w-full py-16 bg-gray-50 px-6 md:px-10 lg:px-16">
+        <div className="w-full">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+            <h2 className="text-3xl font-semibold text-blue-800 tracking-wide">
               Exclusive New Projects
             </h2>
-            <button className="text-indigo-600 font-medium border border-indigo-600 px-4 py-1.5 rounded-full hover:bg-indigo-100 text-sm sm:text-base">
+            <button className="text-blue-600 font-medium border-2 border-blue-600 px-4 py-1.5 rounded-full hover:bg-blue-100 transition-colors tracking-wide">
               View All Projects &gt;
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {recommendations.map((item, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition transform hover:-translate-y-1"
-              >
-                <div className="relative h-44 sm:h-52 md:h-56">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full h-full object-cover"
-                  />
-                  <span className="absolute top-2 left-2 bg-indigo-600 text-white text-xs px-2 py-0.5 rounded">
-                    {item.bhk.split(" ")[0]}
-                  </span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {recommendations && recommendations.length > 0 ? (
+              recommendations.map((item, idx) => (
+                <div
+                  key={item._id || idx}
+                  className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-0.5"
+                >
+                  <div className="relative h-48">
+                    <img
+                      src={item.images && item.images.length > 0 ? item.images[0] : '/no-image.jpg'}
+                      alt={item.title}
+                      className="w-full h-full object-cover"
+                    />
+
+                  </div>
+                  <div className="p-4">
+                    <h3 className="text-lg font-semibold text-blue-800 tracking-wide truncate">
+                      {item.title}
+                    </h3>
+                    <p className="text-gray-600 text-sm flex items-center gap-1 mt-1 tracking-wide">
+                      <MapPin className="w-3.5 h-3.5 text-gray-500" />
+                      {item.location}
+                    </p>
+                    <p className="text-blue-700 font-medium text-lg mt-3 tracking-wider">
+                      ₹{(item.price / 10000000).toFixed(2)} Cr
+                    </p>
+                    <p className="text-gray-500 text-xs mt-1 tracking-wide">
+                      By {item.owner}
+                    </p>
+                    <button
+                      className="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-xl py-2.5 transition-colors tracking-wider"
+                      onClick={() => openModal({
+                        ...item,
+                        developer: item.owner,
+                        phone: item.phone,
+                        name: item.title
+                      })}
+                    >
+                      Enquire Now
+                    </button>
+                  </div>
                 </div>
-                <div className="p-4 sm:p-5">
-                  <h3 className="text-lg font-semibold text-indigo-800 truncate">
-                    {item.name}
-                  </h3>
-                  <p className="text-gray-600 text-sm flex items-center gap-1 mt-1">
-                    <MapPin className="w-3.5 h-3.5" />
-                    {item.location}
-                  </p>
-                  <p className="text-indigo-700 font-medium text-lg mt-3">
-                    {item.price.split("-")[0].trim()}
-                  </p>
-                  <p className="text-gray-500 text-xs mt-1">
-                    By {item.developer}
-                  </p>
-                  <button
-                    className="mt-4 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl py-2 transition"
-                    onClick={() => openModal(item)}
-                  >
-                    Enquire Now
-                  </button>
-                </div>
-              </div>
-            ))}
+              ))
+            ) : (
+              <p className="text-gray-500 text-center col-span-3">No properties found</p>
+            )}
           </div>
         </div>
       </section>
+
+
+
 
       {/* MODAL */}
       <AnimatePresence>
@@ -320,34 +330,34 @@ export default function PropertySearch() {
             onClick={closeModal}
           >
             <motion.div
-              className="bg-white rounded-2xl w-full max-w-sm sm:max-w-md p-6 relative"
-              initial={{ scale: 0.9 }}
+              className="bg-white rounded-2xl w-full max-w-md p-6 relative tracking-wide"
+              initial={{ scale: 0.8 }}
               animate={{ scale: 1 }}
-              exit={{ scale: 0.9 }}
+              exit={{ scale: 0.8 }}
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={closeModal}
-                className="absolute top-3 right-3 text-gray-500 text-2xl"
+                className="absolute top-3 right-3 text-gray-500 text-2xl font-light"
               >
                 &times;
               </button>
-              <h2 className="text-4xl font-light text-gray-900">
+              <h2 className="text-2xl font-semibold text-blue-700 mb-2 tracking-wide">
                 Connect with the Seller
               </h2>
-              <p className="text-gray-600 mb-6 text-sm sm:text-base">
+              <p className="text-gray-600 mb-6">
                 Get property details and a direct callback.
               </p>
 
-              <div className="flex items-center gap-3 mb-6 p-3 bg-indigo-50 rounded-xl border border-indigo-200">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-indigo-600 flex items-center justify-center rounded-full text-white text-lg sm:text-xl font-medium">
+              <div className="flex items-center gap-3 mb-6 p-3 bg-blue-50 rounded-xl border border-blue-200">
+                <div className="w-12 h-12 bg-blue-600 flex items-center justify-center rounded-full text-white text-xl font-medium tracking-wide">
                   {selectedBuilder.developer.charAt(0)}
                 </div>
                 <div>
-                  <p className="font-medium text-base sm:text-lg text-gray-800">
+                  <p className="font-medium text-lg text-gray-800 tracking-wide">
                     {selectedBuilder.developer}
                   </p>
-                  <p className="text-indigo-600 text-sm flex items-center gap-1">
+                  <p className="text-blue-600 text-sm flex items-center gap-1 tracking-wide">
                     <Phone className="w-3.5 h-3.5" />
                     {selectedBuilder.phone}
                   </p>
@@ -358,31 +368,31 @@ export default function PropertySearch() {
                 <input
                   type="text"
                   placeholder="Your Name"
-                  className="w-full border-b py-2 mb-4 text-sm sm:text-base focus:outline-none focus:border-indigo-500"
+                  className="w-full border-b py-2 mb-4 text-base focus:outline-none focus:border-blue-500 transition tracking-wide"
                 />
                 <input
                   type="tel"
                   placeholder="+91 Your Phone Number"
-                  className="w-full border-b py-2 mb-4 text-sm sm:text-base focus:outline-none focus:border-indigo-500"
+                  className="w-full border-b py-2 mb-4 text-base focus:outline-none focus:border-blue-500 transition tracking-wide"
                 />
                 <input
                   type="email"
                   placeholder="Your Email (Optional)"
-                  className="w-full border-b py-2 mb-5 text-sm sm:text-base focus:outline-none focus:border-indigo-500"
+                  className="w-full border-b py-2 mb-5 text-base focus:outline-none focus:border-blue-500 transition tracking-wide"
                 />
 
-                <label className="flex items-center gap-2 text-gray-700 mb-6 text-xs sm:text-sm">
+                <label className="flex items-center gap-2 text-gray-700 mb-6 text-sm tracking-wide">
                   <input
                     type="checkbox"
                     defaultChecked
-                    className="w-4 h-4 text-indigo-600 rounded border-gray-300"
+                    className="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500"
                   />
                   I agree to be contacted
                 </label>
 
                 <button
                   type="submit"
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 rounded-xl text-sm sm:text-base"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-xl transition-colors tracking-wider"
                 >
                   Get Contact Details
                 </button>
@@ -392,7 +402,6 @@ export default function PropertySearch() {
         )}
       </AnimatePresence>
 
-      {/* ADDITIONAL SECTIONS */}
       <ServicessEdge />
       <FeatureDevelopers />
       <RecommendedSellers />
