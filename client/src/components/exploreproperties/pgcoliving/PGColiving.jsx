@@ -432,21 +432,21 @@ const FooterPromotionBanner = () => (
 // --- Main App Component ---
 
 const App = () => {
-  // Function to reset all search/filter states
-  const resetFiltersAndSearch = () => {
-    setSearchText("");
-    setOccupancyFilter("");
-    setPriceMaxFilter(0);
-    setActiveSearchText("");
-    setActiveOccupancyFilter("");
-    setActivePriceMaxFilter(0);
-  };
-  
+  // Function to reset all search/filter states
+  const resetFiltersAndSearch = () => {
+    setSearchText("");
+    setOccupancyFilter("");
+    setPriceMaxFilter(0);
+    setActiveSearchText("");
+    setActiveOccupancyFilter("");
+    setActivePriceMaxFilter(0);
+  };
+  
   // Define a placeholder for navigation. In a real app, this would be from a router (e.g., useNavigate).
   const navigate = (path) => {
     console.log(`Navigating to: ${path}`);
-    // When simulating navigation back, reset the filters/search state
-    resetFiltersAndSearch();
+    // When simulating navigation back, reset the filters/search state
+    resetFiltersAndSearch();
     // Or, if using React Router: useNavigate()(path);
   };
 
@@ -536,8 +536,8 @@ const App = () => {
         rgba(0, 0, 0, 0.55),
         rgba(0, 0, 0, 0.35)
       ),
-      url('https://i.pinimg.com/1200x/00/96/db/0096db400b42fe3d525ee9b683173153.jpg')
-    `,
+      url('https://i.pinimg.com/736x/25/76/c2/2576c2bb822de040ccb97119da04eb81.jpg')
+    `, // UPDATED BACKGROUND IMAGE
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
@@ -611,7 +611,7 @@ const App = () => {
                 <motion.button
                     className="mt-6 bg-indigo-500 text-white font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-indigo-600 transition duration-300"
                     whileHover={{ scale: 1.05 }}
-                    onClick={resetFiltersAndSearch} // Calls the new, reusable reset function
+                    onClick={resetFiltersAndSearch} // Calls the new, reusable reset function
                 >
                     Clear Filters
                 </motion.button>
