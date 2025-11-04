@@ -20,7 +20,7 @@ export default function Register() {
     role: "customer",
     location: "",
     company: "",
-    organization: "", // Added for developer
+    organization: "",
   });
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -66,19 +66,9 @@ export default function Register() {
 
       const response = await registerUser(form);
 
-      if (response?.data?.token && response.data.user) {
-        const { token, user } = response.data;
-        sessionStorage.setItem("token", token);
-        sessionStorage.setItem("role", user.role);
-        sessionStorage.setItem("user", JSON.stringify(user));
-
-        alert("Registration successful!");
-
-        if (user.role === "broker") navigate("/brokerpanel");
-        else if (user.role === "customer") navigate("/customerdashboard");
-        else if (user.role === "developer") navigate("/developerpanel");
-        else if (user.role === "admin") navigate("/admin");
-        else navigate("/");
+      if (response?.data?.user) {
+        alert("Registration successful! Please log in to continue.");
+        navigate("/login"); // Redirect to login after registration
       } else {
         setError("Registration failed: Invalid server response");
       }
