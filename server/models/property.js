@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const propertySchema = new mongoose.Schema(
   {
@@ -71,9 +71,4 @@ const propertySchema = new mongoose.Schema(
   { timestamps: true } // adds createdAt and updatedAt
 );
 
-<<<<<<< HEAD:server/models/Property.js
-const Property = mongoose.model("Property", propertySchema);
-export default Property;
-=======
-module.exports = mongoose.model("property", propertySchema);
->>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee:server/models/property.js
+module.exports = mongoose.model("Property", propertySchema);
