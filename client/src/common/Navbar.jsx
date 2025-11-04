@@ -306,12 +306,30 @@ function Navbar() {
           </div>
 
           <MenuItem to="/aboutus" icon={UserCircle} label="About" />
-          <button
-            onClick={() => navigate("/enquiry")}
-            className="ml-6 px-6 py-2.5 bg-blue-600 text-white rounded-xl font-bold hover:-translate-y-1 hover:bg-blue-700 transition"
-          >
-            Enquire Now
-          </button>
+           
+    {/* Enquiry button */}
+         <button 
+  onClick={() => navigate("/enquiry")}
+  className="ml-6 relative px-6 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-base overflow-hidden group shadow-lg transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 hover:bg-blue-700 font-inter"
+>
+  <span className="relative z-10 font-inter">Enquire Now</span>
+  <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>
+
+  {/* Button border spin animation */}
+  <style>{`
+    @keyframes border-spin {
+      0% { clip-path: inset(0 100% 0 0); }
+      25% { clip-path: inset(0 0 100% 0); }
+      50% { clip-path: inset(100% 0 0 0); }
+      75% { clip-path: inset(0 0 0 100%); }
+      100% { clip-path: inset(0 100% 0 0); }
+    }
+    .animate-border-spin {
+      animation: border-spin 3s linear infinite;
+    }
+  `}</style>
+  </button>
+
         </div>
 
         {/* Right Utility Buttons */}
