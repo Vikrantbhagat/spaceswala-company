@@ -6,16 +6,12 @@ import {
   Globe2,
   UserCircle,
   Search,
-  Share2,
-  Linkedin,
-  Facebook,
-  Copy,
   X,
 } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import spaceswalalogo from "../assets/home/spaceswalalogo.png";
 import Sidebar from "./Sidebar";
+import ShareMenu from "./ShareMenu"; // ✅ Imported new ShareMenu component
 
 // --- SEARCHABLE PAGES AND TERMS ---
 const PAGES_AND_SEARCH_TERMS = [
@@ -80,18 +76,19 @@ const HamburgerIcon = ({ size = 28, color = "white" }) => (
 function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
+
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [showShareMenu, setShowShareMenu] = useState(false);
   const [showSearchPopup, setShowSearchPopup] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const searchPopupRef = useRef(null);
   const inputRef = useRef(null);
   const [isMobileView, setIsMobileView] = useState(window.innerWidth < 1024);
-  const [dropdownOpen, setDropdownOpen] = useState(false); // ✅ Added
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const SCROLL_THRESHOLD = 50;
 
+  // ✅ Filter suggestions
   const filteredSuggestions = useMemo(() => {
     const term = searchTerm.toLowerCase().trim();
     if (!term) return UNIQUE_SUGGESTION_TERMS.slice(0, 8);
@@ -178,40 +175,6 @@ function Navbar() {
 
   const iconColor = isOverDarkHero ? "white" : "black";
 
-  const getCurrentUrl = () => window.location.href;
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText(getCurrentUrl());
-    alert("✅ Link Copied!");
-    setShowShareMenu(false);
-  };
-
-  const handleShareClick = async () => {
-    setShowSearchPopup(false);
-    if (isMobileView && navigator.share) {
-      try {
-        await navigator.share({
-          title: "SpaceswalaS | Real Estate Platform",
-          text: "Discover, buy, sell, or rent properties easily on SpaceswalaS.",
-          url: getCurrentUrl(),
-        });
-      } catch (e) {
-        console.log("Share failed:", e);
-      }
-    } else setShowShareMenu(!showShareMenu);
-  };
-
-  const shareOnSocialMedia = (platform) => {
-    const url = encodeURIComponent(window.location.href);
-    const title = encodeURIComponent("SpaceswalaS | Real Estate Platform");
-    const shareUrls = {
-      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
-      facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${title}`,
-      whatsapp: `https://api.whatsapp.com/send?text=${title}%20${url}`,
-    };
-    window.open(shareUrls[platform], "_blank", "width=600,height=400");
-    setShowShareMenu(false);
-  };
-
   const UtilityButton = ({
     icon: Icon,
     onClick,
@@ -284,32 +247,14 @@ function Navbar() {
           <MenuItem to="/properties" icon={Building2} label="Properties" />
           <MenuItem to="/services" icon={Globe2} label="Services" />
 
-          {/* ✅ Stable Dropdown with Animation */}
+          {/* Dropdown */}
           <div
             className="relative"
             onMouseEnter={() => setDropdownOpen(true)}
             onMouseLeave={() => setDropdownOpen(false)}
           >
             <button
-              onClick={(e) => {
-                const btn = e.currentTarget;
-                const ripple = document.createElement("span");
-                const rect = btn.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
-                ripple.style.position = "absolute";
-                ripple.style.borderRadius = "9999px";
-                ripple.style.pointerEvents = "none";
-                ripple.style.width = ripple.style.height = `${size}px`;
-                ripple.style.left = `${x}px`;
-                ripple.style.top = `${y}px`;
-                ripple.style.background = "rgba(255,255,255,0.4)";
-                ripple.style.transform = "scale(0)";
-                ripple.style.animation = "ripple 0.6s linear";
-                btn.appendChild(ripple);
-                setTimeout(() => ripple.remove(), 600);
-              }}
+              onClick={() => {}}
               className="ml-4 relative px-6 py-2.5 rounded-xl font-semibold text-white 
                          bg-gradient-to-r from-[#8b5cf6] via-[#a855f7] to-[#ec4899] 
                          shadow-lg overflow-hidden transition-all hover:-translate-y-[2px]"
@@ -387,48 +332,12 @@ function Navbar() {
 
         </div>
 
-        {/* Utility Buttons */}
+        {/* Right Utility Buttons */}
         <div className="flex items-center space-x-3 relative">
-          <div className="relative flex items-center">
-            <UtilityButton
-              icon={Share2}
-              onClick={handleShareClick}
-              label="Share"
-              active={showShareMenu}
-            />
-            <AnimatePresence>
-              {showShareMenu && !isMobileView && (
-                <motion.div
-                  initial={{ opacity: 0, x: 60 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 60 }}
-                  className="absolute right-12 bg-white border rounded-xl px-3 py-2 flex space-x-3 shadow-2xl"
-                >
-                  <Linkedin
-                    size={20}
-                    className="cursor-pointer text-blue-700"
-                    onClick={() => shareOnSocialMedia("linkedin")}
-                  />
-                  <Facebook
-                    size={20}
-                    className="cursor-pointer text-blue-600"
-                    onClick={() => shareOnSocialMedia("facebook")}
-                  />
-                  <FaWhatsapp
-                    size={20}
-                    className="cursor-pointer text-green-500"
-                    onClick={() => shareOnSocialMedia("whatsapp")}
-                  />
-                  <Copy
-                    size={20}
-                    className="cursor-pointer text-gray-500"
-                    onClick={handleCopyLink}
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          {/* ✅ New Share Component */}
+          <ShareMenu iconColor={iconColor} isMobileView={isMobileView} />
 
+          {/* Search Button */}
           <UtilityButton
             icon={Search}
             onClick={() => setShowSearchPopup(!showSearchPopup)}
@@ -483,7 +392,7 @@ function Navbar() {
             )}
           </AnimatePresence>
 
-          {/* Sidebar Toggles */}
+          {/* Sidebar Buttons */}
           <button
             onClick={() => setIsSidebarOpen(true)}
             className="lg:hidden flex items-center justify-center w-12 h-12"

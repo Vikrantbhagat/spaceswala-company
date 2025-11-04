@@ -3,6 +3,9 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { HelmetProvider, Helmet } from "react-helmet-async";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
+// ✅ Import metadata config
+import ComponentWrapper from "./components/ComponentWrapper";
+
 // Common Components
 import Navbar from "./common/Navbar";
 import Footer from "./common/Footer";
@@ -12,7 +15,7 @@ import HomePage from "./components/Homesection/HomePage";
 import Contactus from "./components/Contactus";
 import Properties from "./components/properties/Properties";
 import PropertyDetails from "./components/properties/PropertyDetails";
-import Buyresidential from "./components/properties/buyresidential/Buyresidential";
+// import Buyresidential from "./components/properties/buyresidential/Buyresidential";
 import AboutUs from "./components/Aboutus";
 import PayRent from "./components/Payrent";
 import Servicess from "./components/servicess/Services";
@@ -23,6 +26,7 @@ import NotFound from "./components/NotFound";
 // Authentication
 import Login from "./components/Login/Login";
 import Register from "./components/Login/Register";
+
 
 // Dashboards & Forms
 import CustomerDashboard from "./views/customerpanel/CustomerDashboard";
@@ -57,7 +61,7 @@ import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
 import InteriorDesign from "./components/interierdesign/InteriorDesign";
 import Bookings from "./views/developerpanel/pages/Bookings";
-import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
+// import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
 import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
 import TermsAndConditions from "./components/company/terms-conditions/TermsConditions";
 import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
@@ -188,8 +192,11 @@ function App() {
             <Route path="/companyoverview" element={<CompanyOverview />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
+            
+            {/* // component wrapper for SEO */}
+            <Route path="/componentwrapper/:route" element={<ComponentWrapper/>} />
 
-            {/* Protected Routes */}
+
             <Route
               path="/brokerpanel/*"
               element={
