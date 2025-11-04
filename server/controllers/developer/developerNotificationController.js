@@ -1,4 +1,4 @@
-const DeveloperNotification = require("../../models/developerNotification");
+const DeveloperNotification = require("../../models/developernotification");
 
 // @desc Create a new notification
 exports.createNotification = async (req, res) => {

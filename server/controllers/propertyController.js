@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 import Property from "../models/Property.js";
+=======
+const asyncHandler = require("express-async-handler");
+const Property = require("../models/property");
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
 
 export const addProperty = async (req, res) => {
   try {

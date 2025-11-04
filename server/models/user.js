@@ -32,7 +32,7 @@ const userSchema = new mongoose.Schema(
 
     role: {
       type: String,
-      enum: ["customer", "broker", "admin"],
+      enum: ["customer", "broker", "admin" ,"developer"],
       default: "customer",
     },
 
@@ -100,4 +100,5 @@ userSchema.pre("save", async function (next) {
   }
 });
 
-module.exports = mongoose.model("User", userSchema);
+module.exports = mongoose.models.User || mongoose.model("User", userSchema);
+

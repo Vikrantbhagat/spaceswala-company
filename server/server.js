@@ -4,6 +4,7 @@
 // import dotenv from "dotenv";
 // import cors from "cors";
 
+<<<<<<< HEAD
 // // ✅ Import middleware and routes
 // import { protect } from "./middleware/authMiddleware.js";
 // import authRoutes from "./routes/authRoutes.js";
@@ -12,6 +13,17 @@
 // import meetingRoutes from "./routes/meetings.js";
 // import brokerRoutes from "./routes/brokerRoutes.js";
 // import customerRoutes from "./routes/customer/customerRoutes.js";
+=======
+// Import route files
+const authRoutes = require("./routes/authRoutes");
+const propertyRoutes = require("./routes/properties");
+const leadRoutes = require("./routes/leads");
+const meetingRoutes = require("./routes/meetings");
+const brokerRoutes = require("./routes/brokerRoutes");
+const customerRoutes = require("./routes/customer/customerRoutes");
+const sellPropertyRoutes =require ("./routes/sellPropertyRoutes.js");
+const paymentRoutes = require("./routes/paymentRoutes");
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
 
 // // ✅ Developer routes
 // import teamRoutes from "./routes/developer/teamRoutes.js";
@@ -124,7 +136,20 @@ mongoose
 
 app.use("/api/properties", propertyRoutes);
 
+<<<<<<< HEAD
 app.listen(5000, () => console.log("🚀 Server running on port 5000"));
+=======
+// Public Auth routes
+app.use("/api/auth", authRoutes);
+app.use("/api/sell-property", sellPropertyRoutes);
+app.use("/api/payment", paymentRoutes);
+// Protected routes
+app.use("/api/broker", protect, brokerRoutes);
+app.use("/api/properties", protect, propertyRoutes);
+app.use("/api/leads", protect, leadRoutes);
+app.use("/api/meetings", protect, meetingRoutes);
+app.use("/api/customer", protect, customerRoutes); // Add this line
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
 
 const developerBookingRoutes = require("./routes/developerBookingRoutes");
 app.use("/api/developer/bookings", developerBookingRoutes);
