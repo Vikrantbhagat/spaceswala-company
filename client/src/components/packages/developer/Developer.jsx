@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import ComponentWrapper from "../../ComponentWrapper";
 
 // --- Image imports ---
 import sitetakeImg from "../../../assets/images/sitetech.jpg";
@@ -64,7 +65,8 @@ export default function Developer() {
   };
 
   return (
-    <div className="bg-white text-gray-900 font-sans tracking-wide leading-relaxed">
+    <ComponentWrapper route="/developer">
+      <div className="bg-white text-gray-900 font-sans tracking-wide leading-relaxed">
       {/* Hero Section */}
       <section
         className="relative h-[65vh] bg-cover bg-center flex items-center justify-center"
@@ -109,6 +111,7 @@ export default function Developer() {
         {activeTab === "content" && <Contentproduct />}
         {activeTab === "developer" && <DeveloperPlans />}
       </section>
-    </div>
+      </div>
+    </ComponentWrapper>
   );
 }

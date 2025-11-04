@@ -1,4 +1,4 @@
-const DeveloperProperty = require("../../models/developerProperty");
+const DeveloperProperty = require("../../models/developerproperty");
 
 // ➤ Create new developer property
 exports.createDeveloperProperty = async (req, res) => {

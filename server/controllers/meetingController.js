@@ -1,5 +1,5 @@
 const asyncHandler = require('express-async-handler');
-const Meeting = require('../models/Meeting');
+const Meeting = require('../models/meeting');
 
 const scheduleMeeting = asyncHandler(async (req, res) => {
   const data = { ...req.body, broker: req.user._id };
