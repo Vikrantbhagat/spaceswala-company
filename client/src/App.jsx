@@ -4,7 +4,7 @@ import { HelmetProvider, Helmet } from "react-helmet-async";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
 // ✅ Import metadata config
-import metadata from "./metadata";
+import metadata from "./metaData.js";
 
 // Common Components
 import Navbar from "./common/Navbar";
@@ -26,6 +26,7 @@ import NotFound from "./components/NotFound";
 // Authentication
 import Login from "./components/Login/Login";
 import Register from "./components/Login/Register";
+import EnquiryForm from "./components/enquiryform/EnquiryForm";
 
 // Dashboards
 import CustomerDashboard from "./views/customerpanel/CustomerDashboard";
@@ -148,6 +149,8 @@ function App() {
             <Route path="/companyoverview" element={<CompanyOverview />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
+            <Route path="/enquiry" element={<EnquiryForm />} />
+
             <Route
               path="/brokerpanel/*"
               element={
