@@ -1,4 +1,3 @@
-// client/src/views/developerpanel/pages/Bookings.jsx
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -7,8 +6,7 @@ const Bookings = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Example: Replace with actual logged-in developer ID from context or auth
-  const developerId = "6727a7b3d1e8b45a3f51c8c0";
+  const developerId = "6727a7b3d1e8b45a3f51c8c0"; // Example developer ID
 
   useEffect(() => {
     const fetchBookings = async () => {
@@ -16,6 +14,7 @@ const Bookings = () => {
         const res = await axios.get(
           `http://localhost:5000/api/developer/bookings/developer/${developerId}`
         );
+        console.log("Fetched bookings:", res.data);
         setBookings(res.data);
       } catch (err) {
         console.error("Error fetching bookings:", err);
@@ -63,7 +62,7 @@ const Bookings = () => {
                       <p className="text-gray-400 text-sm">{b.customerEmail}</p>
                     </td>
                     <td className="py-3 px-4">
-                      {b.propertyId?.title || "N/A"}
+                      {b.propertyId?.name || "N/A"}
                     </td>
                     <td className="py-3 px-4">${b.amount}</td>
                     <td

@@ -23,6 +23,7 @@ const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
 const developerMeetingRoutes = require("./routes/developer/developerMeetingRoutes");
 const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
 const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
+
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
