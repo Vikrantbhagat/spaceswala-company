@@ -1,12 +1,17 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
+import axios from "axios";
 import { motion } from "framer-motion";
+<<<<<<< HEAD
+import { useNavigate } from "react-router-dom";
+=======
 // NOTE: I am assuming you are using react-router-dom v6 for the 'navigate' function.
 import { useNavigate } from "react-router-dom"; 
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
 import {
   MapPin,
   Bath,
   Bed,
-  Square,
+  LandPlot,
   Phone,
   DollarSign,
   ChevronDown,
@@ -19,6 +24,9 @@ import {
 } from "lucide-react";
 
 // ------------------------------
+<<<<<<< HEAD
+// HERO SECTION
+=======
 // PROPERTY DATA
 // ------------------------------
 
@@ -103,12 +111,18 @@ const properties = [
 
 // ------------------------------
 // HERO SECTION (Modified with React Router navigate)
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
 // ------------------------------
+const HeroSection = ({ searchQuery, setSearchQuery, handleSearch }) => {
+  const navigate = useNavigate();
 
+<<<<<<< HEAD
+=======
 const HeroSection = () => {
   // Hook required for the new button functionality
   const navigate = useNavigate(); 
   
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
   return (
     <section
       className="relative h-[65vh] md:h-[70vh] flex items-center justify-center bg-cover bg-center"
@@ -118,6 +132,19 @@ const HeroSection = () => {
       }}
     >
       <div className="absolute inset-0 bg-blue-900/70"></div>
+<<<<<<< HEAD
+
+      <div className="absolute top-28 left-5 z-20">
+        <button
+          onClick={() => navigate("/services")}
+          className="flex items-center gap-2 bg-black text-amber-400 px-4 py-2 rounded-full text-sm font-semibold hover:bg-amber-400 hover:text-black shadow-md transition-all duration-300"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to Services
+        </button>
+      </div>
+
+=======
       
       {/* 🔙 Back to Services Button - NEW IMPLEMENTATION */}
       <div className="absolute top-24 left-10 z-20">
@@ -131,6 +158,7 @@ const HeroSection = () => {
       </div>
 
       {/* Main Content (remains centered) */}
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -144,7 +172,16 @@ const HeroSection = () => {
           Verified listings. Zero brokerage. Direct owner contact.
         </p>
 
+<<<<<<< HEAD
+        {/* ✅ SEARCH BAR (now functional) */}
+        <motion.form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSearch();
+          }}
+=======
         <motion.div
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.4 }}
@@ -153,6 +190,20 @@ const HeroSection = () => {
           <input
             type="text"
             placeholder="Search by Locality, Landmark, or Project"
+<<<<<<< HEAD
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="flex-grow p-3 md:p-4 text-gray-700 rounded-l-lg focus:outline-none text-base md:text-lg font-light"
+          />
+          <button
+            type="submit"
+            className="bg-amber-500 hover:bg-amber-600 text-blue-900 px-6 md:px-8 py-3 rounded-xl transition flex items-center gap-2 m-1 font-medium"
+          >
+            <Search size={20} />
+            <span className="hidden sm:inline">Search</span>
+          </button>
+        </motion.form>
+=======
             className="flex-grow p-3 md:p-4 text-gray-700 rounded-l-lg focus:outline-none text-base md:text-lg font-light"
           />
           <button className="bg-amber-500 hover:bg-amber-600 text-blue-900 px-6 md:px-8 py-3 rounded-xl transition flex items-center gap-2 m-1 font-medium">
@@ -160,15 +211,15 @@ const HeroSection = () => {
             <span className="hidden sm:inline">Search</span>
           </button>
         </motion.div>
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
       </motion.div>
     </section>
   );
 };
 
 // ------------------------------
-// FILTER SIDEBAR (Extended)
+// FILTER SIDEBAR
 // ------------------------------
-
 const FilterSidebar = ({ filters, setFilters }) => {
   const handleChange = (key, value) => {
     setFilters((prev) => ({
@@ -206,7 +257,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
         </button>
       </div>
 
-      {/* BHK FILTER */}
+      {/* BHK */}
       <div className="mb-6">
         <p className="text-gray-700 mb-3 font-medium">Property Type (BHK)</p>
         <div className="flex flex-wrap gap-2">
@@ -226,7 +277,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
         </div>
       </div>
 
-      {/* FURNISHING FILTER */}
+      {/* Furnishing */}
       <div className="mb-6">
         <p className="text-gray-700 mb-3 font-medium">Furnishing Status</p>
         {["Fully Furnished", "Semi-Furnished", "Unfurnished"].map((f) => (
@@ -242,7 +293,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
         ))}
       </div>
 
-      {/* PROPERTY TYPE */}
+      {/* Property Type */}
       <div className="mb-6">
         <p className="text-gray-700 mb-3 font-medium">Property Type</p>
         {["Apartment", "Flat", "Villa", "Studio"].map((t) => (
@@ -258,7 +309,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
         ))}
       </div>
 
-      {/* PARKING */}
+      {/* Parking */}
       <div className="mb-6">
         <p className="text-gray-700 mb-3 font-medium">Parking Availability</p>
         {["Yes", "No"].map((p) => (
@@ -274,7 +325,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
         ))}
       </div>
 
-      {/* FACING */}
+      {/* Facing */}
       <div>
         <p className="text-gray-700 mb-3 font-medium">Facing Direction</p>
         {["East", "West", "North", "South"].map((d) => (
@@ -294,9 +345,33 @@ const FilterSidebar = ({ filters, setFilters }) => {
 };
 
 // ------------------------------
-// PROPERTY CARD (Extended Details)
+// PROPERTY CARD
 // ------------------------------
+const PropertyCard = ({ p }) => {
+  const getImageUrl = (image) => {
+    if (!image) return "https://via.placeholder.com/400x300?text=No+Image";
+    if (image.startsWith("http")) return image;
+    return `http://localhost:5000/${image}`;
+  };
 
+<<<<<<< HEAD
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      className="flex flex-col md:flex-row bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-all"
+    >
+      <div className="relative w-full md:w-80 flex-shrink-0">
+        <img
+          src={getImageUrl(p.image)}
+          alt={p.title}
+          className="w-full h-56 md:h-full object-cover"
+        />
+        <span className="absolute bottom-0 left-0 bg-blue-700/80 text-white text-xs px-3 py-1 rounded-tr-xl font-medium">
+          {p.postedBy}
+=======
 const PropertyCard = ({ p }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
@@ -353,23 +428,61 @@ const PropertyCard = ({ p }) => (
         </span>
         <span className="flex items-center gap-2">
           <Home size={16} className="text-blue-600" /> Facing: {p.facing}
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
         </span>
       </div>
 
-      <div className="flex justify-between items-center mt-2">
-        <p className="text-blue-700 text-lg font-semibold">₹{p.price}/month</p>
-        <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
-          <Phone size={16} /> Contact
-        </button>
+      <div className="p-5 flex flex-col justify-between w-full">
+        <div>
+          <h3 className="text-lg text-blue-900 mb-1 font-medium">{p.title}</h3>
+          <p className="flex items-center gap-1 text-gray-500 text-sm mb-3">
+            <MapPin size={14} className="text-blue-500" /> {p.location}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm text-gray-700 border-y border-gray-100 py-3 mb-3">
+          <span className="flex items-center gap-2">
+            <Bed size={16} className="text-blue-600" /> {p.bedrooms} Beds
+          </span>
+          <span className="flex items-center gap-2">
+            <Bath size={16} className="text-blue-600" /> {p.bathrooms} Baths
+          </span>
+          <span className="flex items-center gap-2">
+            <LandPlot size={16} className="text-blue-600" /> {p.area}
+          </span>
+          <span className="flex items-center gap-2">
+            <Home size={16} className="text-blue-600" /> {p.propertyType}
+          </span>
+          <span className="flex items-center gap-2">
+            <Building2 size={16} className="text-blue-600" /> {p.furnishing}
+          </span>
+          <span className="flex items-center gap-2">
+            <CalendarDays size={16} className="text-blue-600" />{" "}
+            {p.availableFrom}
+          </span>
+          <span className="flex items-center gap-2">
+            <DollarSign size={16} className="text-blue-600" /> Deposit: ₹
+            {p.deposit}
+          </span>
+          <span className="flex items-center gap-2">
+            <Home size={16} className="text-blue-600" /> Facing: {p.facing}
+          </span>
+        </div>
+
+        <div className="flex justify-between items-center mt-2">
+          <p className="text-blue-700 text-lg font-semibold">₹{p.price}/month</p>
+          <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+            <Phone size={16} /> Contact
+          </button>
+        </div>
       </div>
-    </div>
-  </motion.div>
-);
+    </motion.div>
+  );
+};
 
 // ------------------------------
 // MAIN PAGE
 // ------------------------------
-
 const RentalPropertiesPage = () => {
   const [filters, setFilters] = useState({
     bhk: "",
@@ -378,7 +491,40 @@ const RentalPropertiesPage = () => {
     parking: "",
     facing: "",
   });
+  const [properties, setProperties] = useState([]);
+  const [searchQuery, setSearchQuery] = useState(""); // ✅ added
+  const [filteredProperties, setFilteredProperties] = useState([]);
 
+<<<<<<< HEAD
+  useEffect(() => {
+    const fetchProperties = async () => {
+      try {
+        const res = await axios.get("http://localhost:5000/api/properties");
+        setProperties(res.data);
+        setFilteredProperties(res.data);
+      } catch (err) {
+        console.error("Error fetching properties:", err);
+      }
+    };
+    fetchProperties();
+  }, []);
+
+  const handleSearch = () => {
+    const query = searchQuery.toLowerCase();
+    const filtered = properties.filter(
+      (p) =>
+        p.title.toLowerCase().includes(query) ||
+        p.location.toLowerCase().includes(query) ||
+        p.propertyType.toLowerCase().includes(query)
+    );
+    setFilteredProperties(filtered);
+  };
+
+  // Combine search + filters
+  const finalFiltered = useMemo(() => {
+    return filteredProperties.filter((p) => {
+      const matchesBhk = !filters.bhk || p.bedrooms === parseInt(filters.bhk);
+=======
   // State to manage mobile filter visibility
   const [showFilters, setShowFilters] = useState(false);
 
@@ -387,12 +533,12 @@ const RentalPropertiesPage = () => {
       // NOTE: BHK filter uses string '1', '2', etc., but property data stores number 1, 2, etc. 
       // Need to parse filters.bhk to int for comparison if it is set.
       const matchesBhk = !filters.bhk || p.bedrooms === parseInt(filters.bhk, 10);
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
       const matchesFurnishing =
         !filters.furnishing || p.furnishing === filters.furnishing;
       const matchesType =
         !filters.propertyType || p.propertyType === filters.propertyType;
-      const matchesParking =
-        !filters.parking || p.parking === filters.parking;
+      const matchesParking = !filters.parking || p.parking === filters.parking;
       const matchesFacing = !filters.facing || p.facing === filters.facing;
 
       return (
@@ -403,11 +549,15 @@ const RentalPropertiesPage = () => {
         matchesFacing
       );
     });
-  }, [filters]);
+  }, [filters, filteredProperties]);
 
   return (
     <div className="font-sans bg-gray-50 min-h-screen text-gray-800">
-      <HeroSection />
+      <HeroSection
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        handleSearch={handleSearch}
+      />
 
       <main className="max-w-7xl mx-auto py-10 px-4 md:px-6 lg:px-8">
 
@@ -426,7 +576,7 @@ const RentalPropertiesPage = () => {
         <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 bg-white p-4 rounded-xl shadow-sm">
           <div>
             <h2 className="text-lg text-blue-900 font-medium">
-              Showing {filteredProperties.length} Results
+              Showing {finalFiltered.length} Results
             </h2>
             <p className="text-sm text-gray-500">
               Rental homes available in Pune
@@ -447,8 +597,8 @@ const RentalPropertiesPage = () => {
           </div>
 
           <div className="lg:w-3/4 space-y-6">
-            {filteredProperties.length > 0 ? (
-              filteredProperties.map((p) => <PropertyCard key={p.id} p={p} />)
+            {finalFiltered.length > 0 ? (
+              finalFiltered.map((p) => <PropertyCard key={p._id} p={p} />)
             ) : (
               <p className="text-gray-600 text-center py-10">
                 No properties found matching your filters.

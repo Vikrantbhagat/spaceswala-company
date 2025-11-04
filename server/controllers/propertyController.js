@@ -1,47 +1,26 @@
+<<<<<<< HEAD
+import Property from "../models/Property.js";
+=======
 const asyncHandler = require("express-async-handler");
 const Property = require("../models/property");
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
 
-const createProperty = asyncHandler(async (req, res) => {
-  const data = { ...req.body, createdBy: req.user._id };
-  const property = await Property.create(data);
-  res.status(201).json(property);
-});
-
-const getProperties = asyncHandler(async (req, res) => {
-  const { status } = req.query;
-  const query = status ? { status } : {};
-  const properties = await Property.find(query).populate(
-    "createdBy",
-    "name email"
-  );
-  res.json(properties);
-});
-
-const getPropertyById = asyncHandler(async (req, res) => {
-  const property = await Property.findById(req.params.id);
-  if (!property) {
-    res.status(404);
-    throw new Error("Property not found");
+export const addProperty = async (req, res) => {
+  try {
+    const newProperty = new Property(req.body);
+    await newProperty.save();
+    res.status(201).json(newProperty);
+  } catch (err) {
+    console.error("Error adding property:", err);
+    res.status(500).json({ message: err.message });
   }
-  res.json(property);
-});
+};
 
-const updateProperty = asyncHandler(async (req, res) => {
-  const property = await Property.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
-  });
-  res.json(property);
-});
-
-const deleteProperty = asyncHandler(async (req, res) => {
-  await Property.findByIdAndDelete(req.params.id);
-  res.json({ message: "Property deleted" });
-});
-
-module.exports = {
-  createProperty,
-  getProperties,
-  getPropertyById,
-  updateProperty,
-  deleteProperty,
+export const getProperties = async (req, res) => {
+  try {
+    const properties = await Property.find();
+    res.status(200).json(properties);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };

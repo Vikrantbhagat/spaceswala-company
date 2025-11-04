@@ -1,10 +1,38 @@
+<<<<<<< HEAD
+// client/src/components/properties/Properties.jsx
+import React, { useState, useRef } from "react";
+=======
 import React, { useState, useEffect, useMemo } from "react";
 import PropTypes from "prop-types";
 import { Helmet } from "react-helmet-async";
 import { MapPin, Bed, Bath, Ruler, ArrowRight, Users } from "lucide-react";
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
 import { motion } from "framer-motion";
+import { MapPin, Search, ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+<<<<<<< HEAD
+const Properties = () => {
+  const [showExplore, setShowExplore] = useState(false);
+  const [search, setSearch] = useState("");
+  const scrollRef = useRef(null);
+  const navigate = useNavigate();
+
+  const filteredProperties = propertiesData.filter(
+    (p) =>
+      p.title.toLowerCase().includes(search.toLowerCase()) ||
+      p.location.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const scroll = (direction) => {
+    if (scrollRef.current) {
+      const { scrollLeft, clientWidth } = scrollRef.current;
+      const scrollAmount =
+        direction === "left" ? scrollLeft - clientWidth : scrollLeft + clientWidth;
+      scrollRef.current.scrollTo({ left: scrollAmount, behavior: "smooth" });
+    }
+  };
+=======
 // --- Small reusable detail icon ---
 const DetailItem = ({ Icon, value }) => (
   <div className="flex items-center text-gray-600 text-xs font-light space-x-1">
@@ -143,112 +171,134 @@ const Properties = () => {
   }, []);
 
   const filteredProperties = useMemo(() => properties, [properties]);
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
 
   return (
-    <>
-      {/* ✅ Dynamic SEO + OG tags for this page */}
-      <Helmet>
-        <title>Explore Properties | SpaceswalaS</title>
-        <meta
-          name="description"
-          content="Browse verified properties across top cities. Buy, sell, or rent with SpaceswalaS — India’s trusted real estate platform."
-        />
+    <div className="w-full flex flex-col items-center">
+      {!showExplore ? (
+        <section className="w-full min-h-[90vh] flex flex-col items-center justify-center text-center bg-[url('https://images.unsplash.com/photo-1505691723518-36a5ac3be353')] bg-cover bg-center text-white relative">
+          <div className="absolute inset-0 bg-black/50"></div>
+          <div className="relative z-10">
+            <h1 className="text-5xl font-bold mb-4">Find Your Dream Home</h1>
+            <p className="text-lg mb-8">
+              Discover luxury homes and modern spaces in top locations.
+            </p>
 
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="SpaceswalaS" />
-        <meta
-          property="og:title"
-          content="Explore Properties | SpaceswalaS"
-        />
-        <meta
-          property="og:description"
-          content="Find premium properties for sale and rent in Pune, Mumbai, and more — only on SpaceswalaS."
-        />
-        <meta property="og:url" content="https://usystem.solutions/properties" />
-        <meta
-          property="og:image"
-          content="https://usystem.solutions/images/properties-thumbnail.png"
-        />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+            {/* ✅ Navigation Buttons */}
+            <div className="flex justify-center gap-4">
+              <button
+                className="px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-medium rounded-full shadow-lg transition-all"
+                onClick={() => navigate("/buyresidential")} 
+              >
+                Buy
+              </button>
 
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Explore Properties | SpaceswalaS"
-        />
-        <meta
-          name="twitter:description"
-          content="Discover verified homes, flats, and plots for sale or rent on SpaceswalaS."
-        />
-        <meta
-          name="twitter:image"
-          content="https://usystem.solutions/images/properties-thumbnail.png"
-        />
-        <link rel="canonical" href="https://usystem.solutions/properties" />
-      </Helmet>
+              <button
+                className="px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-medium rounded-full shadow-lg transition-all"
+                onClick={() => navigate("/rentproperties")} // ✅ Correct path
+              >
+                Rent
+              </button>
 
-      {/* --- Page Content --- */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="font-sans"
-      >
-        {/* Hero Section */}
-        <section className="relative w-full min-h-[400px] flex flex-col items-center justify-center overflow-hidden bg-indigo-900">
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-60"
-            style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80')",
-            }}
-          />
+              <button
+                className="px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-medium rounded-full shadow-lg transition-all"
+                onClick={() => navigate("/sellproperties")} 
+              >
+                Sell
+              </button>
+            </div>
 
-          <div className="z-10 text-center text-white px-6">
-            <motion.h1
-              className="text-5xl sm:text-6xl font-extralight mb-3 flex justify-center flex-wrap gap-2"
-              initial="hidden"
-              animate="visible"
-              variants={{
-                hidden: {},
-                visible: {
-                  transition: { staggerChildren: 0.1, delayChildren: 0.2 },
-                },
-              }}
+            <motion.div
+              className="mt-12 cursor-pointer inline-block"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setShowExplore(true)}
             >
-              {["Find", "Your", "Dream", "Property"].map((word, index) => (
-                <motion.span
-                  key={index}
-                  className={
-                    word === "Dream" ? "text-blue-300 font-normal" : ""
-                  }
-                  variants={{
-                    hidden: { opacity: 0, y: 20 },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      transition: { type: "spring", stiffness: 120 },
-                    },
-                  }}
-                  whileHover={{ scale: 1.1, color: "#93c5fd" }}
-                >
-                  {word}
-                </motion.span>
-              ))}
-            </motion.h1>
-
-            <motion.p
-              className="text-gray-200 text-base font-light mb-8"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-            >
-              Explore top properties across cities and property types.
-            </motion.p>
+              <img
+                src="https://images.unsplash.com/photo-1570129477492-45c003edd2be"
+                alt="Explore"
+                className="rounded-2xl shadow-xl w-[320px] h-[200px] object-cover border-4 border-white"
+              />
+              <p className="text-xl mt-3 font-semibold">Explore Properties</p>
+            </motion.div>
           </div>
         </section>
+      ) : (
+        <>
+          <div className="w-full max-w-7xl mx-auto text-center mt-16 relative px-10">
+            <button
+              onClick={() => setShowExplore(false)}
+              className="absolute left-4 top-2 flex items-center gap-2 text-teal-600 hover:text-teal-700 font-medium transition-all"
+            >
+              <ArrowLeft className="w-5 h-5" /> Back
+            </button>
 
+<<<<<<< HEAD
+            <div className="pt-8"></div>
+
+            <h2 className="text-3xl font-bold mb-10 text-gray-800">
+              Explore Our Exclusive Properties
+            </h2>
+
+            {/* Search Bar */}
+            <div className="flex justify-center items-center mb-10 mt-4">
+              <div className="flex items-center bg-gray-100 rounded-full shadow-md px-4 py-2 w-full max-w-md">
+                <Search className="text-gray-500 w-5 h-5 mr-2" />
+                <input
+                  type="text"
+                  placeholder="Search properties or locations..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="bg-transparent w-full outline-none text-gray-700"
+                />
+              </div>
+            </div>
+
+            <button
+              onClick={() => scroll("left")}
+              className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white shadow-md rounded-full p-2 hover:bg-gray-100 z-10"
+            >
+              <ChevronLeft className="w-6 h-6 text-gray-700" />
+            </button>
+            <button
+              onClick={() => scroll("right")}
+              className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white shadow-md rounded-full p-2 hover:bg-gray-100 z-10"
+            >
+              <ChevronRight className="w-6 h-6 text-gray-700" />
+            </button>
+
+            <div
+              ref={scrollRef}
+              className="flex overflow-x-auto gap-6 pb-8 pt-4 scroll-smooth scrollbar-hide"
+            >
+              {filteredProperties.map((property) => (
+                <motion.div
+                  key={property.id}
+                  onClick={() => navigate(`/property/${property.id}`)}
+                  className="min-w-[300px] bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer"
+                  whileHover={{ scale: 1.03 }}
+                >
+                  <img
+                    src={property.images?.[0]}
+                    alt={property.title}
+                    className="w-full h-56 object-cover rounded-t-2xl"
+                  />
+                  <div className="p-4 text-left">
+                    <h3 className="text-lg font-semibold text-gray-800">
+                      {property.title}
+                    </h3>
+                    <div className="flex items-center text-gray-600 text-sm mt-1">
+                      <MapPin size={16} className="mr-1 text-teal-500" />
+                      {property.location}
+                    </div>
+                    <p className="text-teal-600 font-semibold mt-2">
+                      ₹{property.price}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+=======
         {/* Properties Section */}
         <div className="p-6 md:p-10 bg-gray-50 min-h-screen">
           <div className="max-w-7xl mx-auto">
@@ -295,10 +345,11 @@ const Properties = () => {
                 </p>
               </motion.div>
             )}
+>>>>>>> 2caa1dc009953c6abbe4a38a0c0b173f1ea3fcee
           </div>
-        </div>
-      </motion.div>
-    </>
+        </>
+      )}
+    </div>
   );
 };
 

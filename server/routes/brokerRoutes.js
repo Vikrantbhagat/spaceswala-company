@@ -1,8 +1,10 @@
-const express = require("express");
+import express from "express";
 const router = express.Router();
-const { protect } = require("../middleware/authMiddleware");
-const { getDashboard } = require("../controllers/brokerController");
 
-router.get("/dashboard", protect, getDashboard);
+// 👉 Define all your broker routes here
+router.get("/", (req, res) => {
+  res.send("Broker routes working!");
+});
 
-module.exports = router;
+// 👇 This line is VERY important
+export default router;
