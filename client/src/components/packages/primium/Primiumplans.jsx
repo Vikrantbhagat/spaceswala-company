@@ -111,7 +111,15 @@ export default function PremiumPlans() {
               await axiosConfig.post('/payment/verify-payment', {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature
+                razorpay_signature: response.razorpay_signature,
+                userId: 'user123',
+                userName: 'John Doe',
+                userEmail: 'user@example.com',
+                userPhone: '9876543210',
+                userType: 'premium',
+                planName: plan.name,
+                planType: 'premium_plan',
+                amount: plan.price[days]
               });
               alert('Payment successful! Your premium plan is now active.');
             } catch (error) {

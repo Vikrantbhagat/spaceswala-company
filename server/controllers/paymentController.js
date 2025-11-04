@@ -1,4 +1,5 @@
 const { createOrder, verifyPayment } = require('../config/payment');
+const PaymentTransaction = require('../models/PaymentTransaction');
 
 const createPaymentOrder = async (req, res) => {
   try {
@@ -33,15 +34,45 @@ const createPaymentOrder = async (req, res) => {
 
 const verifyPaymentSignature = async (req, res) => {
   try {
-    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+    const { 
+      razorpay_order_id, 
+      razorpay_payment_id, 
+      razorpay_signature,
+      userId,
+      userName,
+      userEmail,
+      userPhone,
+      userType,
+      planName,
+      planType,
+      amount
+    } = req.body;
     
     const isValid = verifyPayment(razorpay_order_id, razorpay_payment_id, razorpay_signature);
     
     if (isValid) {
-      // Here you can save payment details to database
+      // Save payment details to database
+      const transaction = new PaymentTransaction({
+        userId: userId || 'guest',
+        userName: userName || 'Guest User',
+        userEmail: userEmail || 'guest@example.com',
+        userPhone: userPhone || '0000000000',
+        userType,
+        planName,
+        planType,
+        amount,
+        razorpayOrderId: razorpay_order_id,
+        razorpayPaymentId: razorpay_payment_id,
+        razorpaySignature: razorpay_signature,
+        paymentStatus: 'completed'
+      });
+
+      await transaction.save();
+
       res.status(200).json({
         success: true,
-        message: 'Payment verified successfully'
+        message: 'Payment verified and saved successfully',
+        transactionId: transaction._id
       });
     } else {
       res.status(400).json({
@@ -57,7 +88,47 @@ const verifyPaymentSignature = async (req, res) => {
   }
 };
 
+const getAllTransactions = async (req, res) => {
+  try {
+    const transactions = await PaymentTransaction.find()
+      .sort({ createdAt: -1 })
+      .limit(100);
+    
+    res.status(200).json({
+      success: true,
+      data: transactions,
+      count: transactions.length
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+const getTransactionsByUser = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const transactions = await PaymentTransaction.find({ userId })
+      .sort({ createdAt: -1 });
+    
+    res.status(200).json({
+      success: true,
+      data: transactions,
+      count: transactions.length
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
 module.exports = {
   createPaymentOrder,
-  verifyPaymentSignature
+  verifyPaymentSignature,
+  getAllTransactions,
+  getTransactionsByUser
 };
