@@ -56,6 +56,8 @@ import CommercialDetails from "./components/exploreproperties/buycommercial/Comm
 import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
 import InteriorDesign from "./components/interierdesign/InteriorDesign";
+import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
+import TermsAndConditions from "./components/company/terms-conditions/TermsConditions";
 
 
 
@@ -225,6 +227,14 @@ function App() {
             <Route path="/housekeeping" element={<HouseKeeping />} />
             <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
              <Route path="/interiordesign" element={<InteriorDesign />} />
+
+              {/* Privacy policy */}
+
+                <Route path="/privacypolicy" element={<PrivacyPolicy />} />
+
+                {/* Term & Conditions */}
+                  <Route path="/termsconditions" element={<TermsAndConditions />} />
+                
 
 
             {/* 404 Page */}
