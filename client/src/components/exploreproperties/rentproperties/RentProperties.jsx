@@ -1,5 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
+// NOTE: I am assuming you are using react-router-dom v6 for the 'navigate' function.
+import { useNavigate } from "react-router-dom"; 
 import {
   MapPin,
   Bath,
@@ -13,6 +15,7 @@ import {
   Home,
   Building2,
   CalendarDays,
+  ArrowLeft,
 } from "lucide-react";
 
 // ------------------------------
@@ -99,50 +102,68 @@ const properties = [
 ];
 
 // ------------------------------
-// HERO SECTION
+// HERO SECTION (Modified with React Router navigate)
 // ------------------------------
 
-const HeroSection = () => (
-  <section
-    className="relative h-[65vh] md:h-[70vh] flex items-center justify-center bg-cover bg-center"
-    style={{
-      backgroundImage:
-        "url('https://i.pinimg.com/1200x/36/a4/74/36a4743b0404a2bae459a021e2da4d78.jpg')",
-    }}
-  >
-    <div className="absolute inset-0 bg-blue-900/70"></div>
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8 }}
-      className="relative text-center text-white px-6 max-w-4xl w-full"
+const HeroSection = () => {
+  // Hook required for the new button functionality
+  const navigate = useNavigate(); 
+  
+  return (
+    <section
+      className="relative h-[65vh] md:h-[70vh] flex items-center justify-center bg-cover bg-center"
+      style={{
+        backgroundImage:
+          "url('https://i.pinimg.com/1200x/36/a4/74/36a4743b0404a2bae459a021e2da4d78.jpg')",
+      }}
     >
-      <h1 className="text-4xl md:text-6xl font-light mb-4 leading-tight tracking-tight">
-        Find Your Perfect Rental Home in Pune
-      </h1>
-      <p className="text-lg md:text-xl mb-10 text-blue-100 font-light">
-        Verified listings. Zero brokerage. Direct owner contact.
-      </p>
-
-      <motion.div
-        initial={{ y: 50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.4 }}
-        className="bg-white p-2 rounded-xl shadow-2xl flex max-w-2xl mx-auto"
-      >
-        <input
-          type="text"
-          placeholder="Search by Locality, Landmark, or Project"
-          className="flex-grow p-3 md:p-4 text-gray-700 rounded-l-lg focus:outline-none text-base md:text-lg font-light"
-        />
-        <button className="bg-amber-500 hover:bg-amber-600 text-blue-900 px-6 md:px-8 py-3 rounded-xl transition flex items-center gap-2 m-1 font-medium">
-          <Search size={20} />
-          <span className="hidden sm:inline">Search</span>
+      <div className="absolute inset-0 bg-blue-900/70"></div>
+      
+      {/* 🔙 Back to Services Button - NEW IMPLEMENTATION */}
+      <div className="absolute top-24 left-10 z-20">
+        <button
+          onClick={() => navigate("/services")}
+          className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back
         </button>
+      </div>
+
+      {/* Main Content (remains centered) */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8 }}
+        className="relative text-center text-white px-6 max-w-4xl w-full"
+      >
+        <h1 className="text-4xl md:text-6xl font-light mb-4 leading-tight tracking-tight">
+          Find Your Perfect Rental Home in Pune
+        </h1>
+        <p className="text-lg md:text-xl mb-10 text-blue-100 font-light">
+          Verified listings. Zero brokerage. Direct owner contact.
+        </p>
+
+        <motion.div
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          className="bg-white p-2 rounded-xl shadow-2xl flex max-w-2xl mx-auto"
+        >
+          <input
+            type="text"
+            placeholder="Search by Locality, Landmark, or Project"
+            className="flex-grow p-3 md:p-4 text-gray-700 rounded-l-lg focus:outline-none text-base md:text-lg font-light"
+          />
+          <button className="bg-amber-500 hover:bg-amber-600 text-blue-900 px-6 md:px-8 py-3 rounded-xl transition flex items-center gap-2 m-1 font-medium">
+            <Search size={20} />
+            <span className="hidden sm:inline">Search</span>
+          </button>
+        </motion.div>
       </motion.div>
-    </motion.div>
-  </section>
-);
+    </section>
+  );
+};
 
 // ------------------------------
 // FILTER SIDEBAR (Extended)
@@ -214,7 +235,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
               type="checkbox"
               checked={filters.furnishing === f}
               onChange={() => handleChange("furnishing", f)}
-              className="w-4 h-4 text-blue-600"
+              className="w-4 h-4 text-blue-600 accent-blue-600 rounded"
             />
             <label className="ml-3 text-gray-800 text-sm">{f}</label>
           </div>
@@ -230,7 +251,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
               type="checkbox"
               checked={filters.propertyType === t}
               onChange={() => handleChange("propertyType", t)}
-              className="w-4 h-4 text-blue-600"
+              className="w-4 h-4 text-blue-600 accent-blue-600 rounded"
             />
             <label className="ml-3 text-gray-800 text-sm">{t}</label>
           </div>
@@ -246,7 +267,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
               type="checkbox"
               checked={filters.parking === p}
               onChange={() => handleChange("parking", p)}
-              className="w-4 h-4 text-blue-600"
+              className="w-4 h-4 text-blue-600 accent-blue-600 rounded"
             />
             <label className="ml-3 text-gray-800 text-sm">{p}</label>
           </div>
@@ -262,7 +283,7 @@ const FilterSidebar = ({ filters, setFilters }) => {
               type="checkbox"
               checked={filters.facing === d}
               onChange={() => handleChange("facing", d)}
-              className="w-4 h-4 text-blue-600"
+              className="w-4 h-4 text-blue-600 accent-blue-600 rounded"
             />
             <label className="ml-3 text-gray-800 text-sm">{d}</label>
           </div>
@@ -289,6 +310,10 @@ const PropertyCard = ({ p }) => (
         src={p.image}
         alt={p.title}
         className="w-full h-56 md:h-full object-cover"
+        onError={(e) => {
+            e.target.onerror = null; // prevents infinite loop
+            e.target.src = `https://placehold.co/1200x800/2563eb/ffffff?text=Image+Unavailable`;
+        }}
       />
       <span className="absolute bottom-0 left-0 bg-blue-700/80 text-white text-xs px-3 py-1 rounded-tr-xl font-medium">
         {p.postedBy}
@@ -320,7 +345,7 @@ const PropertyCard = ({ p }) => (
           <Building2 size={16} className="text-blue-600" /> {p.furnishing}
         </span>
         <span className="flex items-center gap-2">
-          <CalendarDays size={16} className="text-blue-600" /> {p.availableFrom}
+          <CalendarDays size={16} className="text-blue-600" /> Available: {p.availableFrom}
         </span>
         <span className="flex items-center gap-2">
           <DollarSign size={16} className="text-blue-600" /> Deposit: ₹
@@ -354,9 +379,14 @@ const RentalPropertiesPage = () => {
     facing: "",
   });
 
+  // State to manage mobile filter visibility
+  const [showFilters, setShowFilters] = useState(false);
+
   const filteredProperties = useMemo(() => {
     return properties.filter((p) => {
-      const matchesBhk = !filters.bhk || p.bedrooms === parseInt(filters.bhk);
+      // NOTE: BHK filter uses string '1', '2', etc., but property data stores number 1, 2, etc. 
+      // Need to parse filters.bhk to int for comparison if it is set.
+      const matchesBhk = !filters.bhk || p.bedrooms === parseInt(filters.bhk, 10);
       const matchesFurnishing =
         !filters.furnishing || p.furnishing === filters.furnishing;
       const matchesType =
@@ -380,6 +410,19 @@ const RentalPropertiesPage = () => {
       <HeroSection />
 
       <main className="max-w-7xl mx-auto py-10 px-4 md:px-6 lg:px-8">
+
+        {/* Mobile Filter Toggle Button */}
+        <div className="lg:hidden mb-4">
+          <button
+            onClick={() => setShowFilters(!showFilters)}
+            className="w-full flex justify-center items-center gap-2 p-3 bg-white text-blue-700 rounded-xl shadow-md border border-gray-200 hover:bg-gray-100 transition"
+          >
+            <SlidersHorizontal size={18} />
+            {showFilters ? "Hide Filters" : "Show Filters"}
+            <ChevronDown size={18} className={`transition-transform ${showFilters ? 'rotate-180' : 'rotate-0'}`} />
+          </button>
+        </div>
+
         <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 bg-white p-4 rounded-xl shadow-sm">
           <div>
             <h2 className="text-lg text-blue-900 font-medium">
@@ -398,9 +441,11 @@ const RentalPropertiesPage = () => {
         </header>
 
         <div className="flex flex-col lg:flex-row gap-8">
-          <div className="lg:w-1/4">
+          {/* Conditional display: Always show on lg, or show on mobile if showFilters is true */}
+          <div className={`lg:w-1/4 ${showFilters ? 'block' : 'hidden lg:block'}`}>
             <FilterSidebar filters={filters} setFilters={setFilters} />
           </div>
+
           <div className="lg:w-3/4 space-y-6">
             {filteredProperties.length > 0 ? (
               filteredProperties.map((p) => <PropertyCard key={p.id} p={p} />)
