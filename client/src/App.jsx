@@ -30,6 +30,7 @@ import EnquiryForm from "./components/enquiryform/EnquiryForm";
 import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 
 
+import DeveloperDashboard from "./views/developerpanel/DeveloperDashboard";
 
 
 // Packages
@@ -59,6 +60,7 @@ import CommercialDetails from "./components/exploreproperties/buycommercial/Comm
 import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
 import InteriorDesign from "./components/interierdesign/InteriorDesign";
+import Bookings from "./views/developerpanel/pages/Bookings";
 
 
 
@@ -97,8 +99,12 @@ function App() {
   const location = useLocation();
 
   // Hide Navbar & Footer on specific dashboard paths
-  const NO_NAV_FOOTER_PATHS = ["/brokerpanel", "/customerdashboard", "/adminpanel"];
-  const shouldHideNavAndFooter = NO_NAV_FOOTER_PATHS.some((path) =>
+const NO_NAV_FOOTER_PATHS = [
+  "/brokerpanel",
+  "/customerdashboard",
+  "/adminpanel",
+  "/developer"
+];  const shouldHideNavAndFooter = NO_NAV_FOOTER_PATHS.some((path) =>
     location.pathname.startsWith(path)
   );
 
@@ -207,6 +213,11 @@ function App() {
            
               
 
+            <Route path="/developer/*" element={<DeveloperDashboard />} />
+                    {/* <Route path="/developer/bookings" element={<Bookings />} /> */}
+        <Route path="/developer/bookings" element={<Bookings />} />
+
+
 
 
             {/* exploreproperties */}
@@ -221,6 +232,10 @@ function App() {
             <Route path="/commercial/:id" element={<CommercialDetails />} />
             <Route path="/projects" element={<Projects />} />
              <Route path="/projects/:id" element={<ProjectDetails />} />
+
+
+
+
 
 
             {/* services for housekeeping / interir design */}

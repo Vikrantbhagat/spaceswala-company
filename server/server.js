@@ -125,3 +125,6 @@ mongoose
 app.use("/api/properties", propertyRoutes);
 
 app.listen(5000, () => console.log("🚀 Server running on port 5000"));
+
+const developerBookingRoutes = require("./routes/developerBookingRoutes");
+app.use("/api/developer/bookings", developerBookingRoutes);
