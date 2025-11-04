@@ -1,4 +1,4 @@
-import express from "express";
+const express = require("express");
 const router = express.Router();
 
 // 👉 Define all your broker routes here
@@ -7,4 +7,4 @@ router.get("/", (req, res) => {
 });
 
 // 👇 This line is VERY important
-export default router;
+module.exports = router;

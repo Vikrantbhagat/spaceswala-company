@@ -18,6 +18,7 @@ const enquiryRoutes = require("./routes/enquiryRoutes");
 // Load env vars
 dotenv.config();
 
+// Initialize Express
 const app = express();
 
 // ✅ Allow multiple frontend origins (fixes 5173/5174 mismatch)
@@ -31,6 +32,12 @@ const allowedOrigins = [
 
 // Middleware
 app.use(express.json());
+app.use(
+  cors({
+    origin: ["http://localhost:5173"], // your frontend URL
+    credentials: true,
+  })
+);
 
 app.use(
   cors({
@@ -47,16 +54,13 @@ app.use(
   })
 );
 
-// Connect to Database
-connectDB();
+// Serve static files
+app.use("/uploads", express.static("uploads"));
 
-// Public Auth routes
+// Main API routes
 app.use("/api/auth", authRoutes);
-app.use("/api/sell-property", sellPropertyRoutes);
-
-// Protected routes
+app.use("/api/properties", propertyRoutes);
 app.use("/api/broker", protect, brokerRoutes);
-app.use("/api/properties", protect, propertyRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
@@ -71,13 +75,15 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Error handler middleware
+// Global error handler
 app.use((err, req, res, next) => {
-  console.error("🔥 Error:", err.message);
+  console.error("❌ Server Error:", err.stack);
   res.status(err.status || 500).json({
-    message: err.message || "Server Error",
+    success: false,
+    message: err.message || "Internal Server Error",
   });
 });
 
+// Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));

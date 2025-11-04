@@ -432,4 +432,3 @@ const RentalPropertiesPage = () => {
 };
 
 export default RentalPropertiesPage;
- 

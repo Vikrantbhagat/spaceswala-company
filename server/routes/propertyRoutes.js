@@ -1,17 +1,5 @@
-// import express from "express";
-// import { addProperty, getProperties } from "../controllers/propertyController.js";
-
-// const router = express.Router();
-
-// router.post("/", addProperty);   // ➕ Add property
-// router.get("/", getProperties);  // 📋 Get all properties
-
-// export default router;
-
-
-
-import express from "express";
-import Property from "../models/Property.js"; // MongoDB model
+const express = require("express");
+const Property = require("../models/Property");
 const router = express.Router();
 
 // ✅ GET all properties
@@ -35,4 +23,4 @@ router.post("/", async (req, res) => {
   }
 });
 
-export default router;
+module.exports = router;
