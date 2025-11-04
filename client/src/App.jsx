@@ -4,7 +4,7 @@ import { HelmetProvider, Helmet } from "react-helmet-async";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
 // ✅ Import metadata config
-import metadata from "./metaData.js";
+import ComponentWrapper from "./components/ComponentWrapper";
 
 // Common Components
 import Navbar from "./common/Navbar";
@@ -26,7 +26,7 @@ import NotFound from "./components/NotFound";
 // Authentication
 import Login from "./components/Login/Login";
 import Register from "./components/Login/Register";
-import EnquiryForm from "./components/enquiryform/EnquiryForm";
+
 
 // Dashboards & Forms
 import CustomerDashboard from "./views/customerpanel/CustomerDashboard";
@@ -67,6 +67,8 @@ import InteriorDesign from "./components/interierdesign/InteriorDesign";
 import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
 import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
 import TermsAndConditions from "./components/company/terms-conditions/TermsConditions";
+
+
 
 
 
@@ -200,7 +202,10 @@ const NO_NAV_FOOTER_PATHS = [
             <Route path="/companyoverview" element={<CompanyOverview />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
-            <Route path="/enquiry" element={<EnquiryForm />} />
+            
+            {/* // component wrapper for SEO */}
+            <Route path="/componentwrapper/:route" element={<ComponentWrapper/>} />
+
 
             <Route
               path="/brokerpanel/*"
