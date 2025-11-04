@@ -1,5 +1,5 @@
-const User = require("../../models/User");
-const Property = require("../../models/Property");
+const user = require("../../models/user");
+const Property = require("../../models/property");
 const Enquiry = require("../../models/enquiry");
 const Viewing = require("../../models/viewing");
 const Application = require("../../models/application");
@@ -12,7 +12,7 @@ const getCustomerDashboard = async (req, res) => {
   try {
     const customerId = req.user._id;
 
-    const customer = await User.findById(customerId)
+    const customer = await user.findById(customerId)
       .select("-password")
       .populate("savedProperties");
 
@@ -73,7 +73,7 @@ const saveProperty = async (req, res) => {
       });
     }
 
-    const customer = await User.findById(customerId);
+    const customer = await user.findById(customerId);
     if (customer.savedProperties.includes(propertyId)) {
       return res.status(400).json({
         success: false,
@@ -107,7 +107,7 @@ const removeSavedProperty = async (req, res) => {
     const customerId = req.user._id;
     const { propertyId } = req.params;
 
-    const customer = await User.findById(customerId);
+    const customer = await user.findById(customerId);
     customer.savedProperties = customer.savedProperties.filter(
       (id) => id.toString() !== propertyId
     );
@@ -136,7 +136,7 @@ const getSavedProperties = async (req, res) => {
   try {
     const customerId = req.user._id;
 
-    const customer = await User.findById(customerId).populate({
+    const customer = await user.findById(customerId).populate({
       path: "savedProperties",
       populate: {
         path: "createdBy",
@@ -165,7 +165,7 @@ const contactBroker = async (req, res) => {
     const customerId = req.user._id;
     const { propertyId, message, phone, name } = req.body;
 
-    const customer = await User.findById(customerId);
+    const customer = await user.findById(customerId);
     const property = await Property.findById(propertyId).populate("createdBy");
 
     if (!property) {
@@ -407,7 +407,7 @@ const submitInquiry = async (req, res) => {
     const customerId = req.user._id;
     const { propertyType, transactionType, city, budget, message } = req.body;
 
-    const customer = await User.findById(customerId);
+    const customer = await user.findById(customerId);
 
     const enquiry = await Enquiry.create({
       name: customer.name,
@@ -421,7 +421,7 @@ const submitInquiry = async (req, res) => {
     });
 
     // Create notification for admin (first admin user)
-    const admin = await User.findOne({ role: "admin" });
+    const admin = await user.findOne({ role: "admin" });
     if (admin) {
       await Notification.create({
         recipient: admin._id,
@@ -457,7 +457,7 @@ const updateProfile = async (req, res) => {
     const customerId = req.user._id;
     const { name, phoneNumber, location, profilePic } = req.body;
 
-    const customer = await User.findByIdAndUpdate(
+    const customer = await user.findByIdAndUpdate(
       customerId,
       { name, phoneNumber, location, profilePic },
       { new: true, runValidators: true }

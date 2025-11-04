@@ -1,4 +1,4 @@
-const User = require("../models/User");
+const User = require("../models/user");
 const { OAuth2Client } = require("google-auth-library");
 const generateToken = require("../utils/generateToken");
 
