@@ -58,6 +58,7 @@ import CommercialDetails from "./components/exploreproperties/buycommercial/Comm
 import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
 import InteriorDesign from "./components/interierdesign/InteriorDesign";
+import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
 import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
 import TermsAndConditions from "./components/company/terms-conditions/TermsConditions";
 
@@ -147,6 +148,10 @@ function App() {
             <Route path="/housekeeping" element={<HouseKeeping />} />
             <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
+            <Route path="/buyresidential/:id" element={<ViewDetailsBuyResidential />} />
+            <Route path="/pricing" element={<Pricing />} />
+
+            {/* All About Us */}
             <Route path="/companyoverview" element={<CompanyOverview />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
@@ -176,21 +181,21 @@ function App() {
             <Route path="/commercial" element={<BuyCommercial />} />
             <Route path="/commercial/:id" element={<CommercialDetails />} />
             <Route path="/projects" element={<Projects />} />
-             <Route path="/projects/:id" element={<ProjectDetails />} />
+            <Route path="/projects/:id" element={<ProjectDetails />} />
 
 
             {/* services for housekeeping / interir design */}
             <Route path="/housekeeping" element={<HouseKeeping />} />
             <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
-             <Route path="/interiordesign" element={<InteriorDesign />} />
+            <Route path="/interiordesign" element={<InteriorDesign />} />
 
-              {/* Privacy policy */}
+            {/* Privacy policy */}
 
-                <Route path="/privacypolicy" element={<PrivacyPolicy />} />
+            <Route path="/privacypolicy" element={<PrivacyPolicy />} />
 
-                {/* Term & Conditions */}
-                  <Route path="/termsconditions" element={<TermsAndConditions />} />
-                
+            {/* Term & Conditions */}
+            <Route path="/termsconditions" element={<TermsAndConditions />} />
+
 
 
             {/* 404 Page */}

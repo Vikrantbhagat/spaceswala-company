@@ -1,9 +1,9 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
+import PropTypes from "prop-types";
 import { Helmet } from "react-helmet-async";
 import { MapPin, Bed, Bath, Ruler, ArrowRight, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import propertiesData from "./PropertiesData";
 
 // --- Small reusable detail icon ---
 const DetailItem = ({ Icon, value }) => (
@@ -29,6 +29,10 @@ const PropertyCard = ({ property }) => {
   const defaultImageUrl =
     "https://placehold.co/600x400/1e40af/ffffff?text=Property+Image";
   const imageUrl = property.images?.[0] || defaultImageUrl;
+  
+  // Extract BHK from type field
+  const bhkMatch = property.type?.match(/(\d+)\s*BHK/i);
+  const bhkValue = bhkMatch ? bhkMatch[1] : null;
 
   return (
     <motion.div
@@ -36,7 +40,7 @@ const PropertyCard = ({ property }) => {
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       className="group bg-white rounded-xl border border-gray-100 shadow-lg overflow-hidden hover:shadow-xl hover:shadow-indigo-100 transition-all cursor-pointer"
-      onClick={() => navigate(`/property/${property.id}`)}
+      onClick={() => navigate(`/buyresidential/${property._id}`)}
     >
       <div className="relative w-full h-52 sm:h-56 overflow-hidden">
         <img
@@ -48,10 +52,10 @@ const PropertyCard = ({ property }) => {
           }}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        {property.tags?.length > 0 && (
+        {property.propertystatus && (
           <div className="absolute top-3 left-3">
             <span className="bg-indigo-600 text-white text-xs font-medium px-3 py-1 rounded-full shadow-md">
-              {property.tags[0]}
+              {property.propertystatus}
             </span>
           </div>
         )}
@@ -67,23 +71,21 @@ const PropertyCard = ({ property }) => {
         </p>
 
         <div className="grid grid-cols-3 gap-y-2 border-t border-gray-100 pt-3 mt-2">
-          {property.details?.bhk && (
-            <DetailItem Icon={Bed} value={`${property.details.bhk} BHK`} />
+          {bhkValue && (
+            <DetailItem Icon={Bed} value={`${bhkValue} BHK`} />
           )}
-          {property.details?.baths && (
-            <DetailItem Icon={Bath} value={`${property.details.baths} Bath`} />
+          {property.area && (
+            <DetailItem Icon={Ruler} value={`${property.area} Sq Ft`} />
           )}
-          {property.details?.sharedStatus ? (
-            <DetailItem Icon={Users} value={property.details.sharedStatus} />
-          ) : property.details?.size ? (
-            <DetailItem Icon={Ruler} value={property.details.size} />
-          ) : null}
+          {property.type && (
+            <DetailItem Icon={Users} value={property.type} />
+          )}
         </div>
 
         <motion.button
           onClick={(e) => {
             e.stopPropagation();
-            navigate(`/property/${property.id}`);
+            navigate(`/buyresidential/${property._id}`);
           }}
           whileHover={{ y: -1 }}
           whileTap={{ scale: 0.97 }}
@@ -94,6 +96,18 @@ const PropertyCard = ({ property }) => {
       </div>
     </motion.div>
   );
+};
+
+PropertyCard.propTypes = {
+  property: PropTypes.shape({
+    _id: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    location: PropTypes.string.isRequired,
+    images: PropTypes.arrayOf(PropTypes.string),
+    propertystatus: PropTypes.string,
+    type: PropTypes.string,
+    area: PropTypes.string,
+  }).isRequired,
 };
 
 // --- Container Variants ---
@@ -107,11 +121,28 @@ const containerVariants = {
 
 // --- Main Properties Component ---
 const Properties = () => {
-  const [selectedCity] = useState("Pune");
-  const [selectedType] = useState("All");
-  const [searchTriggered] = useState(false);
+  const [properties, setProperties] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const filteredProperties = useMemo(() => propertiesData, []);
+  useEffect(() => {
+    const fetchProperties = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/sell-property");
+        const data = await response.json();
+        if (data.success && data.data) {
+          setProperties(data.data);
+        }
+      } catch (error) {
+        console.error("Error fetching properties:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProperties();
+  }, []);
+
+  const filteredProperties = useMemo(() => properties, [properties]);
 
   return (
     <>
@@ -227,12 +258,17 @@ const Properties = () => {
                   Explore Properties
                 </h2>
                 <p className="text-gray-600 mt-1 text-sm font-light">
-                  {filteredProperties.length} properties found
+                  {loading ? "Loading..." : `${filteredProperties.length} properties found`}
                 </p>
               </div>
             </div>
 
-            {filteredProperties.length > 0 ? (
+            {loading ? (
+              <div className="text-center py-20">
+                <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+                <p className="mt-4 text-gray-600">Loading properties...</p>
+              </div>
+            ) : filteredProperties.length > 0 ? (
               <motion.div
                 variants={containerVariants}
                 initial="hidden"
