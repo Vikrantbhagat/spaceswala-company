@@ -12,6 +12,7 @@ const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
 const sellPropertyRoutes =require ("./routes/sellPropertyRoutes.js");
+const paymentRoutes = require("./routes/paymentRoutes");
 
 // Load env vars - MUST be before connectDB
 dotenv.config();
@@ -34,6 +35,7 @@ connectDB();
 // Public Auth routes
 app.use("/api/auth", authRoutes);
 app.use("/api/sell-property", sellPropertyRoutes);
+app.use("/api/payment", paymentRoutes);
 // Protected routes
 app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/properties", protect, propertyRoutes);
