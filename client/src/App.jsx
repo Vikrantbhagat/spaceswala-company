@@ -3,6 +3,9 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { HelmetProvider, Helmet } from "react-helmet-async";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
+// ✅ Import metadata config
+import metadata from "./metadata";
+
 // Common Components
 import Navbar from "./common/Navbar";
 import Footer from "./common/Footer";
@@ -24,9 +27,8 @@ import NotFound from "./components/NotFound";
 import Login from "./components/Login/Login";
 import Register from "./components/Login/Register";
 
-// Dashboards & Forms
+// Dashboards
 import CustomerDashboard from "./views/customerpanel/CustomerDashboard";
-import EnquiryForm from "./components/enquiryform/EnquiryForm";
 import BrokerPanel from "./views/brokerpanel/BrokerPanel";
 
 // Packages
@@ -36,18 +38,18 @@ import OwnerPage from "./components/packages/owner/Owner";
 import PremiumPlans from "./components/packages/primium/Primiumplans";
 import Pricing from "./components/packages/pricingplans/Pricing";
 import HouseKeeping from "./components/housekeeping/HouseKeeping";
+import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
 
-// All About Us
+// About Us subpages
 import CompanyOverview from "./components/allaboutus/CompanyOverview";
 import Sustainability from "./components/allaboutus/Sustainability";
 import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 
-// exploreproperties
+// Explore Properties
 import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
 import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
 import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
 import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
-import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
 import RentProperties from "./components/exploreproperties/rentproperties/RentProperties";
 import AffordableHousing from "./components/exploreproperties/affordablehousing/AffordableHousing";
 import AffordableDetail from "./components/exploreproperties/affordablehousing/HousingDetails";
@@ -57,17 +59,12 @@ import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
 import InteriorDesign from "./components/interierdesign/InteriorDesign";
 
-
-
-
-
-// ✅ Protected Route Component.
+// ✅ Protected Route Component
 const ProtectedRoute = ({ role, children }) => {
   const token = sessionStorage.getItem("token");
   const userRole = sessionStorage.getItem("role");
 
   if (!token) return <Navigate to="/login" replace />;
-
   if (role && userRole !== role) {
     if (userRole === "broker") return <Navigate to="/brokerpanel" replace />;
     if (userRole === "customer") return <Navigate to="/customerdashboard" replace />;
@@ -78,87 +75,57 @@ const ProtectedRoute = ({ role, children }) => {
   return children;
 };
 
-// ✅ ScrollToTop Component
+// ✅ ScrollToTop
 const ScrollToTop = () => {
   const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }, [pathname]);
-
+  useEffect(() => window.scrollTo({ top: 0, behavior: "smooth" }), [pathname]);
   return null;
 };
 
 function App() {
   const location = useLocation();
 
-  // Hide Navbar & Footer on specific dashboard paths
   const NO_NAV_FOOTER_PATHS = ["/brokerpanel", "/customerdashboard", "/adminpanel"];
   const shouldHideNavAndFooter = NO_NAV_FOOTER_PATHS.some((path) =>
     location.pathname.startsWith(path)
   );
 
-  // ✅ Base Meta Info (You can modify this)
-  const baseUrl = import.meta.env.VITE_BASE_URL || window.location.origin;
-  const defaultMeta = {
-    title: "SpaceswalaS | Real Estate Platform",
-    description:
-      "SpaceswalaS is your trusted real estate platform to buy, sell, rent, or lease properties with ease. Explore verified listings today!",
-    url: baseUrl,
-    image: `${baseUrl}/thumbnail.png`, // ✅ Must exist in /public/
-    favicon: `${baseUrl}/favicon.ico`, // ✅ Must exist in /public/
-  };
+  // ✅ Map route to metadata key
+  const path = location.pathname.replace("/", "") || "home";
+  const seo = metadata[path] || metadata["home"];
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
       <HelmetProvider>
         <div className="font-sans">
+          {/* ✅ SEO Meta Tags */}
           <Helmet>
-            <title>{defaultMeta.title}</title>
-            <meta name="description" content={defaultMeta.description} />
-            <meta name="keywords" content="real estate, buy, sell, rent, lease, properties, broker, developer, owner" />
-            <meta name="author" content="SpaceswalaS Team" />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <link rel="icon" type="image/png" href={defaultMeta.image} />
-            <title>{defaultMeta.title}</title>
-            <meta name="description" content={defaultMeta.description} />
-            <meta
-              name="keywords"
-              content="real estate, buy, sell, rent, lease, properties, broker, developer, owner, homes, apartments"
-            />
-            <meta name="author" content="SpaceswalaS Team" />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            {/* Basic SEO */}
+            <title>{seo.title}</title>
+            <meta name="description" content={seo.description} />
 
-            <link rel="icon" type="image/x-icon" href={defaultMeta.favicon} />
-            <link rel="apple-touch-icon" href={defaultMeta.image} />
-            <meta name="theme-color" content="#ffffff" />
-
-            <meta property="og:title" content={defaultMeta.title} />
-            <meta property="og:description" content={defaultMeta.description} />
-            <meta property="og:image" content={defaultMeta.image} />
-            <meta property="og:url" content={defaultMeta.url} />
+            {/* ✅ Open Graph / Facebook / LinkedIn */}
+            <meta property="og:title" content={seo.title} />
+            <meta property="og:description" content={seo.description} />
+            <meta property="og:image" content={seo.image} />
+            <meta property="og:url" content={seo.url} />
             <meta property="og:type" content="website" />
-            <meta property="og:site_name" content="SpaceswalaS" />
-            <meta property="og:locale" content="en_US" />
+            <meta property="og:site_name" content="Spaceswala" />
 
+            {/* ✅ Twitter Cards */}
             <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content={defaultMeta.title} />
-            <meta name="twitter:description" content={defaultMeta.description} />
-            <meta name="twitter:image" content={defaultMeta.image} />
-            <meta name="twitter:site" content="@spaceswalas" />
+            <meta name="twitter:title" content={seo.title} />
+            <meta name="twitter:description" content={seo.description} />
+            <meta name="twitter:image" content={seo.image} />
+
+            {/* ✅ Fallback meta tags */}
+            <link rel="canonical" href={seo.url} />
           </Helmet>
 
-          {/* ✅ ScrollToTop added here */}
           <ScrollToTop />
-
           {!shouldHideNavAndFooter && <Navbar />}
 
-          {/* ✅ Application Routes */}
           <Routes>
-            {/* Public Routes */}
             <Route path="/" element={<HomePage />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
@@ -168,27 +135,19 @@ function App() {
             <Route path="/aboutus" element={<AboutUs />} />
             <Route path="/payrent" element={<PayRent />} />
             <Route path="/services" element={<Servicess />} />
-           
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:title" element={<BlogDetails />} />
-            <Route path="/enquiry" element={<EnquiryForm />} />
-
-            {/* Packages */}
             <Route path="/developer" element={<Developer />} />
             <Route path="/broker" element={<BrokerPage />} />
             <Route path="/owner" element={<OwnerPage />} />
             <Route path="/primium" element={<PremiumPlans />} />
+            <Route path="/pricing" element={<Pricing />} />
             <Route path="/housekeeping" element={<HouseKeeping />} />
             <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
             <Route path="/buyresidential" element={<Buyresidential />} />
-            <Route path="/pricing" element={<Pricing />} />
-
-            {/* All About Us */}
             <Route path="/companyoverview" element={<CompanyOverview />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
-
-            {/* Protected Routes */}
             <Route
               path="/brokerpanel/*"
               element={
@@ -197,7 +156,6 @@ function App() {
                 </ProtectedRoute>
               }
             />
-
             <Route
               path="/customerdashboard"
               element={
@@ -206,8 +164,6 @@ function App() {
                 </ProtectedRoute>
               }
             />
-
-            {/* exploreproperties */}
             <Route path="/featuredproperties" element={<FeaturedProperties />} />
             <Route path="/luxuryproperties" element={<LuxuryProperties />} />
             <Route path="/pgcoliving" element={<PGColiving />} />
@@ -218,16 +174,8 @@ function App() {
             <Route path="/commercial" element={<BuyCommercial />} />
             <Route path="/commercial/:id" element={<CommercialDetails />} />
             <Route path="/projects" element={<Projects />} />
-             <Route path="/projects/:id" element={<ProjectDetails />} />
-
-
-            {/* services for housekeeping / interir design */}
-            <Route path="/housekeeping" element={<HouseKeeping />} />
-            <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
-             <Route path="/interiordesign" element={<InteriorDesign />} />
-
-
-            {/* 404 Page */}
+            <Route path="/projects/:id" element={<ProjectDetails />} />
+            <Route path="/interiordesign" element={<InteriorDesign />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
 
