@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
+import { useNavigate } from "react-router-dom"; // Added useNavigate hook
 import { motion } from "framer-motion";
-import { MapPin, Star, Wifi, AirVent, WashingMachine, Home, Shield, Users, DollarSign, Search, ListPlus, Compass, MessageCircle } from "lucide-react";
+import { MapPin, Star, Wifi, AirVent, WashingMachine, Home, Shield, Users, DollarSign, Search, ListPlus, Compass, MessageCircle, ArrowLeft } from "lucide-react"; 
 
 // --- Data & Helpers ---
 
@@ -66,7 +67,7 @@ const pgList = [
   },
   {
     id: 4,
-    name: "Elite Men’s PG",
+    name: "Elite Men's PG",
     location: "Hinjewadi, Pune",
     startingPrice: "₹7,500",
     priceValue: 7500,
@@ -432,6 +433,19 @@ const FooterPromotionBanner = () => (
 // --- Main App Component ---
 
 const App = () => {
+  // ✅ FIXED: Use React Router's useNavigate hook for proper navigation
+  const navigate = useNavigate();
+
+  // Function to reset all search/filter states
+  const resetFiltersAndSearch = () => {
+    setSearchText("");
+    setOccupancyFilter("");
+    setPriceMaxFilter(0);
+    setActiveSearchText("");
+    setActiveOccupancyFilter("");
+    setActivePriceMaxFilter(0);
+  };
+  
   // State for search and filters
   const [searchText, setSearchText] = useState("");
   const [occupancyFilter, setOccupancyFilter] = useState("");
@@ -518,16 +532,34 @@ const App = () => {
         rgba(0, 0, 0, 0.55),
         rgba(0, 0, 0, 0.35)
       ),
-      url('https://i.pinimg.com/1200x/00/96/db/0096db400b42fe3d525ee9b683173153.jpg')
-    `,
+      url('https://i.pinimg.com/736x/25/76/c2/2576c2bb822de040ccb97119da04eb81.jpg')
+    `, // UPDATED BACKGROUND IMAGE
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
   }}
 >
+      
+      {/* Overlay to darken image */}
+      <div className="absolute inset-0 bg-blue-900/70"></div>
+      
+      {/* ✅ FIXED Back Button with proper navigation */}
+      <div className="absolute top-24 left-10 z-20">
+        <motion.button
+          onClick={() => navigate("/services")} // ✅ Now actually navigates to services page
+          className="flex items-center gap-2 bg-white/90 text-gray-800 px-4 py-2 rounded-full text-sm font-semibold hover:bg-white transition-all duration-300 shadow-lg hover:shadow-xl"
+          whileHover={{ scale: 1.05, x: -2 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back 
+        </motion.button>
+      </div>
+
+
   {/* Animated Text Container */}
   <motion.div 
-    className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
+    className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20"
     variants={heroContainerVariants}
     initial="hidden"
     animate="visible"
@@ -577,14 +609,7 @@ const App = () => {
                 <motion.button
                     className="mt-6 bg-indigo-500 text-white font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-indigo-600 transition duration-300"
                     whileHover={{ scale: 1.05 }}
-                    onClick={() => {
-                        setSearchText("");
-                        setOccupancyFilter("");
-                        setPriceMaxFilter(0);
-                        setActiveSearchText("");
-                        setActiveOccupancyFilter("");
-                        setActivePriceMaxFilter(0);
-                    }}
+                    onClick={resetFiltersAndSearch} // Calls the new, reusable reset function
                 >
                     Clear Filters
                 </motion.button>

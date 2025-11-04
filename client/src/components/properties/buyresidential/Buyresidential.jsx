@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Check, MapPin } from "lucide-react";
@@ -8,6 +9,17 @@ const BuyResidential = () => {
   const [selectedCity, setSelectedCity] = useState("All");
   const [apiProperties, setApiProperties] = useState([]);
   const [loading, setLoading] = useState(true);
+=======
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { propertiesData } from "./PropertiesData";
+import { Check, MapPin, ArrowLeft } from "lucide-react";
+
+const BuyResidential = () => {
+  const navigate = useNavigate();
+  const cities = Object.keys(propertiesData);
+  const [selectedCity, setSelectedCity] = useState("Noida");
+>>>>>>> 137f2d2cabf571f4415a3e7518d1983ff436b52a
 
   // Fetch properties from API
   useEffect(() => {
@@ -57,8 +69,22 @@ const BuyResidential = () => {
   return (
     <div className="min-h-screen bg-[#ecf0f5] text-black font-sans pt-16">
       {/* Header */}
+<<<<<<< HEAD
       <header className="flex flex-col items-center justify-center py-6 lg:py-10 border-b border-gray-700 px-4">
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-center">
+=======
+      <header className="relative flex flex-col items-center justify-center py-10 border-b border-gray-700">
+        {/* 🔙 Back Button (After Logo / Top-Left) */}
+        <button
+          onClick={() => navigate(-1)}
+          className="absolute left-6 top-6 flex items-center gap-2 px-5 py-2 bg-blue-600 text-white rounded-md font-medium shadow-md hover:bg-blue-700 hover:scale-105 transition-all duration-300"
+        >
+          <ArrowLeft size={18} />
+          Back
+        </button>
+
+        <h1 className="text-3xl md:text-4xl font-semibold text-center mt-6">
+>>>>>>> 137f2d2cabf571f4415a3e7518d1983ff436b52a
           Buy{" "}
           <span className="text-blue-400">Spaceswala Properties</span> In{" "}
           <span className="text-blue-400">{selectedCity}</span>

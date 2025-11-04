@@ -1,5 +1,5 @@
 const asyncHandler = require("express-async-handler");
-const Property = require("../models/Property");
+const Property = require("../models/property");
 
 const createProperty = asyncHandler(async (req, res) => {
   const data = { ...req.body, createdBy: req.user._id };

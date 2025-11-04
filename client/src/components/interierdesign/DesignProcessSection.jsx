@@ -10,6 +10,57 @@ import {
 } from "lucide-react";
 
 const designerData = [
+
+
+  {
+    id: 1,
+    name: "Modern Minimalist",
+    rating: 4.7,
+    experience: 5,
+    location: "JP Nagar, pune",
+    discount: "Upto 15% off",
+    valueBadge: "VALUE FOR MONEY",
+    image:
+      "https://i.pinimg.com/1200x/89/d9/b9/89d9b938281abeddc1449f97b331f17b.jpg",
+    description:
+      "Specialized in modern contemporary designs with space optimization",
+    projects: 120,
+    responseTime: "2 hours",
+    languages: ["English", "Hindi", "Kannada"],
+  },
+  {
+    id: 1,
+    name: "Contemporary Luxury",
+    rating: 4.7,
+    experience: 5,
+    location: "Wakad, pune",
+    discount: "Upto 25% off",
+    valueBadge: "VALUE FOR MONEY",
+    image:
+      "https://i.pinimg.com/1200x/87/a0/5b/87a05b03cf0aa5a7a258994d05158b6c.jpg",
+    description:
+      "Specialized in modern contemporary designs with space optimization",
+    projects: 120,
+    responseTime: "2 hours",
+    languages: ["English", "Hindi", "Kannada"],
+  },
+  {
+    id: 1,
+    name: "Scandinavian",
+    rating: 4.7,
+    experience: 5,
+    location: "PCMS, pune",
+    discount: "Upto 10% off",
+    valueBadge: "VALUE FOR MONEY",
+    image:
+      "https://i.pinimg.com/1200x/67/7b/f2/677bf2ea551a4f27fd645744c1d709da.jpg",
+    description:
+      "Specialized in modern contemporary designs with space optimization",
+    projects: 120,
+    responseTime: "2 hours",
+    languages: ["English", "Hindi", "Kannada"],
+  },
+  
   {
     id: 1,
     name: "Decotales",
@@ -26,6 +77,7 @@ const designerData = [
     responseTime: "2 hours",
     languages: ["English", "Hindi", "Kannada"],
   },
+  
   {
     id: 2,
     name: "Indo Interiors",
@@ -187,15 +239,15 @@ const TopDesignersSection = () => {
 
             {/* Buttons */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <button className="flex items-center justify-center gap-2 py-4 bg-orange-600 hover:bg-white-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
+              <button className="flex items-center justify-center gap-2 py-4 bg-blue-600 hover:bg-white-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
                 <Phone className="h-5 w-5" />
                 Call Now
               </button>
-              <button className="flex items-center justify-center gap-2 py-4 bg-orange-600 from-blue-400 to-blue-600 hover:from-white-500 hover:to-blue-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
+              <button className="flex items-center justify-center gap-2 py-4 bg-blue-600 from-blue-400 to-blue-600 hover:from-white-500 hover:to-blue-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
                 <MessageCircle className="h-5 w-5" />
                 WhatsApp
               </button>
-              <button className="flex items-center justify-center gap-2 py-4 bg-orange-500 hover:bg-white-600 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
+              <button className="flex items-center justify-center gap-2 py-4 bg-blue-600 hover:bg-white-600 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl">
                 <Calendar className="h-5 w-5" />
                 Book Meeting
               </button>

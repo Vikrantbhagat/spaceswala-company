@@ -1,7 +1,7 @@
-const Property = require("../models/Property");
-const Lead = require("../models/Lead");
-const Meeting = require("../models/Meeting");
-const User = require("../models/User");
+const Property = require("../models/property");
+const Lead = require("../models/lead");
+const Meeting = require("../models/meeting");
+const User = require("../models/user");
 
 exports.getDashboard = async (req, res) => {
   try {

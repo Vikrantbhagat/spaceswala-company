@@ -4,6 +4,7 @@ import {
   IoHomeOutline,
   IoBriefcaseOutline,
   IoLockClosedOutline,
+  IoConstructOutline,
 } from "react-icons/io5";
 import { registerUser, loginWithGoogleToken } from "../../Api/authService.js";
 import spaceswalalogo from "../../assets/home/spaceswalalogo.png";
@@ -19,6 +20,7 @@ export default function Register() {
     role: "customer",
     location: "",
     company: "",
+    organization: "",
   });
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -38,7 +40,6 @@ export default function Register() {
     setError("");
 
     try {
-      // Validation
       if (!form.name || !form.email || !form.password) {
         setError("Please fill all required fields");
         setLoading(false);
@@ -52,28 +53,22 @@ export default function Register() {
       }
 
       if (form.role === "broker" && !form.company) {
-        setError(
-          "Please enter your Company / Agency Name for broker registration"
-        );
+        setError("Please enter your Company / Agency Name for broker registration");
+        setLoading(false);
+        return;
+      }
+
+      if (form.role === "developer" && !form.organization) {
+        setError("Please enter your Organization / Developer Name");
         setLoading(false);
         return;
       }
 
       const response = await registerUser(form);
 
-      if (response?.data?.token && response.data.user) {
-        const { token, user } = response.data;
-        sessionStorage.setItem("token", token);
-        sessionStorage.setItem("role", user.role);
-        sessionStorage.setItem("user", JSON.stringify(user));
-
-        alert("Registration successful!");
-
-        // Redirect based on role
-        if (user.role === "broker") navigate("/brokerpanel");
-        else if (user.role === "customer") navigate("/customerdashboard");
-        else if (user.role === "admin") navigate("/admin");
-        else navigate("/");
+      if (response?.data?.user) {
+        alert("Registration successful! Please log in to continue.");
+        navigate("/login"); // Redirect to login after registration
       } else {
         setError("Registration failed: Invalid server response");
       }
@@ -110,9 +105,9 @@ export default function Register() {
 
         alert("Google Sign-In Successful!");
 
-        // Redirect based on role
         if (user.role === "broker") navigate("/brokerpanel");
         else if (user.role === "customer") navigate("/customerdashboard");
+        else if (user.role === "developer") navigate("/developerpanel");
         else if (user.role === "admin") navigate("/admin");
         else navigate("/");
       } else {
@@ -128,9 +123,7 @@ export default function Register() {
 
   const handleGoogleError = () => {
     console.log("Google Login Failed");
-    setError(
-      "Google Login failed. Please try again or use email registration."
-    );
+    setError("Google Login failed. Please try again or use email registration.");
   };
 
   const inputClass =
@@ -169,19 +162,17 @@ export default function Register() {
           </p>
         </div>
 
-        {/* Error Message */}
         {error && (
           <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
             <p className="text-red-800 text-sm text-center">{error}</p>
           </div>
         )}
 
-        {/* Role Selection */}
         <div className="mb-3">
           <label className="block text-sm font-semibold text-gray-700 mb-1">
             I am registering as:
           </label>
-          <div className="flex gap-2 md:gap-3">
+          <div className="flex gap-2 md:gap-3 flex-wrap">
             <button
               type="button"
               onClick={() => handleRoleChange("customer")}
@@ -202,6 +193,15 @@ export default function Register() {
             </button>
             <button
               type="button"
+              onClick={() => handleRoleChange("developer")}
+              className={roleButtonClass("developer")}
+              disabled={loading || googleLoading}
+            >
+              <IoConstructOutline className="text-lg" />
+              <span className="hidden sm:inline text-xs">Developer</span>
+            </button>
+            <button
+              type="button"
               onClick={() => handleRoleChange("admin")}
               className={roleButtonClass("admin")}
               disabled={loading || googleLoading}
@@ -212,7 +212,6 @@ export default function Register() {
           </div>
         </div>
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-2">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             <input
@@ -276,6 +275,18 @@ export default function Register() {
             />
           )}
 
+          {form.role === "developer" && (
+            <input
+              name="organization"
+              placeholder="Organization / Developer Name *"
+              className={inputClass}
+              onChange={handleChange}
+              value={form.organization}
+              required
+              disabled={loading || googleLoading}
+            />
+          )}
+
           <button
             type="submit"
             disabled={loading || googleLoading}
@@ -285,14 +296,12 @@ export default function Register() {
           </button>
         </form>
 
-        {/* Divider */}
         <div className="flex items-center my-2">
           <hr className="flex-grow border-gray-200" />
           <span className="px-2 text-gray-400 text-xs font-medium">OR</span>
           <hr className="flex-grow border-gray-200" />
         </div>
 
-        {/* Google Login */}
         <div className="flex justify-center mb-2">
           <GoogleLogin
             onSuccess={handleGoogleSuccess}

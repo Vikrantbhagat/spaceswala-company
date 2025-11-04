@@ -5,14 +5,14 @@ const testimonials = [
   { 
     quote: "Spacewala didn't just design our home; they optimized every inch. The storage solutions are genius! We gained 30% more usable space.", 
     name: "Anjali M.",
-    role: "Home Owner",
+    role: "Corporate Client",
     rating: 5,
-    image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?auto=format&fit=crop&w=100&q=80"
+    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80"
   },
   { 
     quote: "Seamless process and a beautiful result. We saw the 3D model, and the final look was even better! Highly recommend their services.", 
     name: "Rohan S.",
-    role: "Office Manager",
+    role: "Architect Partner",
     rating: 5,
     image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80"
   },
