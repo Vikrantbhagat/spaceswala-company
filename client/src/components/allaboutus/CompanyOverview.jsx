@@ -61,7 +61,7 @@ const ModernGeometricOverview = () => {
     },
     {
       title: "Dedicated Experts",
-      desc: "Our hhhnhexperienced agents guide you through buying, selling, or renting properties with personalized care.",
+      desc: "Our experienced agents guide you through buying, selling, or renting properties with personalized care.",
     },
     {
       title: "Global Portfolio",
