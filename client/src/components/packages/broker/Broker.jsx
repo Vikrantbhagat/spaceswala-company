@@ -1,6 +1,8 @@
 import React, { useState, useRef } from "react";
 import { ChevronLeft, ChevronRight, Check } from "lucide-react";
 import BrokerInfo from "./Brokerinfo";
+import paymentService from "../../../Api/paymentService.js";
+import axiosConfig from "../../../Api/axiosConfig.js";
 
 const brokerPackages = [
   {
@@ -89,47 +91,89 @@ const brokerPackages = [
   },
 ];
 
-const PackageCard = ({ pkg }) => (
-  <div
-    className={`bg-white rounded-xl shadow-lg p-6 border-t-8 ${pkg.borderColor} flex flex-col h-full transition duration-300 hover:shadow-2xl hover:scale-[1.01] font-inter`}
-  >
-    <div className="flex-grow">
-      <span
-        className={`text-[11px] text-white px-3 py-1 rounded-full tracking-wider uppercase ${pkg.tag.bgColor}`}
-      >
-        {pkg.tag.label}
-      </span>
+const PackageCard = ({ pkg }) => {
+  const handlePayment = async () => {
+    try {
+      const amount = 1000; // Default amount, you can make this dynamic
+      
+      const orderResponse = await axiosConfig.post('/payment/create-order', {
+        amount,
+        packageName: pkg.title,
+        customerInfo: {}
+      });
 
-      <h3 className="text-xl font-normal text-gray-900 mt-3 leading-snug tracking-wide">
-        {pkg.title}
-      </h3>
-      <p className="text-sm text-gray-500 mb-5 leading-relaxed font-light tracking-wide">
-        {pkg.subTitle}
-      </p>
+      if (orderResponse.data.success) {
+        await paymentService.initiatePayment({
+          amount,
+          orderId: orderResponse.data.order.id,
+          description: `Payment for ${pkg.title} package`,
+          onSuccess: async (response) => {
+            try {
+              await axiosConfig.post('/payment/verify-payment', {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature
+              });
+              alert('Payment successful!');
+            } catch (error) {
+              alert('Payment verification failed!');
+            }
+          },
+          onCancel: () => {
+            alert('Payment cancelled!');
+          }
+        });
+      }
+    } catch (error) {
+      alert('Payment initiation failed!');
+    }
+  };
 
-      <div className="space-y-3 text-[14px] leading-relaxed text-gray-700 tracking-wide">
-        {pkg.features.map((feature, i) => (
-          <div key={i} className="flex items-start space-x-2">
-            <Check className="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" />
-            <span>{feature}</span>
-          </div>
-        ))}
+  return (
+    <div
+      className={`bg-white rounded-xl shadow-lg p-6 border-t-8 ${pkg.borderColor} flex flex-col h-full transition duration-300 hover:shadow-2xl hover:scale-[1.01] font-inter`}
+    >
+      <div className="flex-grow">
+        <span
+          className={`text-[11px] text-white px-3 py-1 rounded-full tracking-wider uppercase ${pkg.tag.bgColor}`}
+        >
+          {pkg.tag.label}
+        </span>
+
+        <h3 className="text-xl font-normal text-gray-900 mt-3 leading-snug tracking-wide">
+          {pkg.title}
+        </h3>
+        <p className="text-sm text-gray-500 mb-5 leading-relaxed font-light tracking-wide">
+          {pkg.subTitle}
+        </p>
+
+        <div className="space-y-3 text-[14px] leading-relaxed text-gray-700 tracking-wide">
+          {pkg.features.map((feature, i) => (
+            <div key={i} className="flex items-start space-x-2">
+              <Check className="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" />
+              <span>{feature}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6 pt-6 border-t border-gray-100 space-y-3">
+        <button 
+          onClick={handlePayment}
+          className="w-full font-normal py-3 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition duration-150 shadow-md tracking-wide"
+        >
+          Pay Now ₹1000
+        </button>
+        <button className="w-full text-indigo-600 text-sm font-normal hover:text-indigo-800 transition duration-150 py-1 tracking-wide">
+          View Product Details
+        </button>
+        <button className="w-full text-gray-600 font-normal py-1 text-sm border-t pt-3 tracking-wide">
+          Call Customer Support
+        </button>
       </div>
     </div>
-
-    <div className="mt-6 pt-6 border-t border-gray-100 space-y-3">
-      <button className="w-full font-normal py-3 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition duration-150 shadow-md tracking-wide">
-        Request Pricing
-      </button>
-      <button className="w-full text-indigo-600 text-sm font-normal hover:text-indigo-800 transition duration-150 py-1 tracking-wide">
-        View Product Details
-      </button>
-      <button className="w-full text-gray-600 font-normal py-1 text-sm border-t pt-3 tracking-wide">
-        Call Customer Support
-      </button>
-    </div>
-  </div>
-);
+  );
+};
 
 const PackageCarousel = ({ packages, tabName }) => {
   const scrollRef = useRef(null);
@@ -244,7 +288,7 @@ export default function BrokerPage() {
         {activeTab === "developer" && <BrokerInfo />}
       </div>
 
-      <style jsx global>{`
+      <style>{`
         .hide-scrollbar::-webkit-scrollbar {
           display: none;
         }
