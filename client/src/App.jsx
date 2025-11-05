@@ -58,6 +58,7 @@ import CommercialDetails from "./components/exploreproperties/buycommercial/Comm
 import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
 import InteriorDesign from "./components/interierdesign/InteriorDesign";
+import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
 
 
 // ✅ Protected Route Component
@@ -184,8 +185,9 @@ function App() {
              <Route path="/interiordesign" element={<InteriorDesign />} />
 
             
-
-
+             {/* privacy policy */}
+          
+            <Route path="/privacypolicy" element={<PrivacyPolicy/>}/>
             {/* 404 Page */}
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -1,218 +1,161 @@
-// src/pages/PrivacyPolicy.jsx
-import React from "react";
+import React from 'react';
+import { motion } from 'framer-motion';
 
 const PrivacyPolicy = () => {
+
+  // Removed PolicySection component as the new layout is flat
+
   return (
-    <div className="bg-gray-50 min-h-screen text-gray-800">
-      {/* 🔹 Hero Section */}
-      <section
-        className="relative bg-cover bg-center h-[65vh] flex flex-col items-center justify-center text-white"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=2000&q=80')",
+    <div className="min-h-screen bg-white"> 
+      
+      {/* --- Hero Banner Section --- */}
+      <section 
+        className="py-48 flex items-center justify-center relative" 
+        style={{ 
+          backgroundColor: '#2e6b72', 
+          backgroundSize: 'cover', 
+          backgroundPosition: 'center',
+          backgroundImage: 'url("path/to/your/image_916d9e.png")',
+          backgroundBlendMode: 'multiply'
         }}
       >
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black bg-opacity-70"></div>
-
-        {/* Content */}
-        <div className="relative z-10 text-center px-6">
-          <h1 className="text-5xl md:text-6xl font-extrabold mb-4 tracking-wide text-white drop-shadow-lg">
-            SpacesWala Privacy Policy
-          </h1>
-          <p className="text-lg md:text-xl max-w-3xl mx-auto text-gray-200 leading-relaxed">
-            Your privacy matters to us. Learn how SpacesWala collects, uses, and protects
-            your data to ensure safe and transparent real estate experiences.
-          </p>
-        </div>
+        <motion.h1
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-7xl font-light text-white z-10" 
+        >
+          Privacy Policy
+        </motion.h1>
+        <div className="absolute inset-0 bg-black opacity-30"></div>
       </section>
 
-      {/* 🔹 Main Content */}
-      <main className="max-w-5xl mx-auto px-6 py-14 leading-relaxed">
-        {/* 1️⃣ Definitions of Terms */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">Definitions of Terms</h2>
-          <p>
-            In this Privacy Policy, “you” or “user” refers to any individual who
-            interacts with our website or services. “We”, “us”, “our” or
-            “SpacesWala” refers to SpacesWala Real Estate Pvt. Ltd. “Services”
-            include property listings, inquiries, transactions, and all
-            associated online and offline support features provided by
-            SpacesWala.
-          </p>
-        </section>
+      {/* --- Policy Content Section (Updated to match the U Tech style) --- */}
+      <section className="container mx-auto px-6 py-16 max-w-5xl">
+        
+        {/* Top-Level Summary Paragraph */}
+        <p className="text-lg text-gray-700 mb-12 text-center">
+          We take your privacy seriously. **Spaceswala** remains committed to respecting your privacy while you use our website. The policy below is applicable to our site visitor information collection practices.
+        </p>
 
-        {/* 2️⃣ Information We Collect */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">Information We Collect</h2>
-          <p>
-            We collect information directly from you and indirectly through your
-            interaction with our website and services. The types of data include:
-          </p>
-          <ul className="list-disc pl-6 mt-3 space-y-2">
-            <li>Personal details like your name, contact number, and email.</li>
-            <li>Property preferences, transaction history, and inquiries.</li>
-            <li>
-              Location information, device data, and browsing behavior (e.g.,
-              IP address, session duration, referring pages).
-            </li>
-            <li>
-              Uploaded documents such as ID proofs or address verification (if
-              required for transactions).
-            </li>
-          </ul>
-        </section>
+        {/* Last Updated Date */}
+        <p className="text-md text-gray-500 mb-10 text-center">
+          Last updated: November 4, 2024
+        </p>
+        
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true, amount: 0.1 }}
+          className="space-y-12 text-gray-600"
+        >
 
-        {/* 3️⃣ Normal Information Usage About You */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">
-            Normal Information Usage About You
-          </h2>
-          <p>
-            The data we collect helps us provide better property recommendations,
-            maintain communication, process bookings, and improve your browsing
-            experience. We may use anonymized data to analyze trends,
-            performance, and marketing efficiency but will never disclose
-            personally identifiable details without consent.
-          </p>
-        </section>
-
-        {/* 4️⃣ Our Information Sharing Policy */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">Our Information Sharing Policy</h2>
-          <p>
-            We do not sell, rent, or trade your personal data. Information may
-            only be shared with trusted service partners, payment processors,
-            property developers, or legal authorities — strictly for legitimate
-            business or compliance reasons. All third parties are bound by
-            confidentiality agreements to ensure your data’s safety.
-          </p>
-        </section>
-
-        {/* 5️⃣ Your Privacy Rights */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">Your Privacy Rights</h2>
-          <p>You have full control over your personal data. You may:</p>
-          <ul className="list-disc pl-6 mt-3 space-y-2">
-            <li>Request access to or correction of your personal information.</li>
-            <li>Withdraw consent for marketing communications.</li>
-            <li>Request deletion of your stored data, where legally possible.</li>
-            <li>Object to processing or restrict certain data uses.</li>
-          </ul>
-          <p className="mt-2">
-            To exercise these rights, please contact our support team at{" "}
-            <a href="mailto:privacy@spaceswala.com" className="text-blue-700">
-              privacy@spaceswala.com
-            </a>
-            .
-          </p>
-        </section>
-
-        {/* 6️⃣ Authenticity Responsibility */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">Authenticity Responsibility</h2>
-          <p>
-            You are responsible for ensuring that the information you provide to
-            SpacesWala is accurate, truthful, and up to date. Misrepresentation
-            of identity or property details may result in suspension or legal
-            action in accordance with applicable laws.
-          </p>
-        </section>
-
-        {/* 7️⃣ Cookies, AI Ethics and Other Technologies */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">Cookies, AI Ethics and Other Technologies</h2>
-          <p>
-            We use cookies and analytics technologies to personalize your
-            experience and optimize our platform. Additionally, SpacesWala may
-            deploy AI tools to recommend properties based on your browsing
-            behavior — always adhering to transparency, fairness, and ethical
-            AI practices. You can disable cookies anytime through browser
-            settings, but some website functions may not operate properly.
-          </p>
-        </section>
-
-        {/* 8️⃣ Data Storage and Retention Policy */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">Data Storage and Retention Policy</h2>
-          <p>
-            Your personal information is securely stored on servers located in
-            India and/or other compliant data centers. We retain your
-            information for as long as it is necessary to provide services,
-            resolve disputes, or comply with legal obligations. Upon expiry, the
-            data is deleted or anonymized using industry-approved methods.
-          </p>
-        </section>
-
-        {/* 9️⃣ Protection of Minor’s Information */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">Protection of Minor’s Information</h2>
-          <p>
-            SpacesWala does not knowingly collect or store personal data from
-            minors under 18 years of age. If such data is inadvertently obtained,
-            it will be deleted immediately upon identification or upon parental
-            request.
-          </p>
-        </section>
-
-        {/* 🔟 Links to Outside / Third Party Websites */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">Links to Outside / Third Party Websites</h2>
-          <p>
-            Our website may contain links to third-party sites. SpacesWala is
-            not responsible for the privacy practices, content, or security of
-            these external platforms. We encourage users to read the privacy
-            policies of any linked websites before sharing information.
-          </p>
-        </section>
-
-        {/* 11️⃣ Our Continued Commitment to Your Security */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">
-            Our Continued Commitment to Your Security
-          </h2>
-          <p>
-            We continually monitor, audit, and enhance our data protection
-            systems to prevent unauthorized access or misuse of personal data.
-            Our security measures include encryption, access control, and
-            continuous compliance with data protection regulations.
-          </p>
-        </section>
-
-        {/* 12️⃣ Addressing of Grievances */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">Addressing of Grievances</h2>
-          <div className="mt-3 bg-gray-100 p-5 rounded-xl border border-gray-200">
+          {/* 1. Definitions of Terms */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold border-b-2 pb-1" style={{ color: '#2e6b72', borderColor: '#2e6b72' }}>
+              Definitions of Terms
+            </h2>
             <p>
-              Any complaint or grievance relating to the processing of
-              information should be sent in writing to U Tech.
-            </p>
-            <p className="mt-3">
-              📧 Email:{" "}
-              <a
-                href="mailto:enquiry@usystem.software"
-                className="text-blue-700 hover:underline"
-              >
-                enquiry@usystem.software
-              </a>
-              <br />
-              📍 Office no.02,15, Zeroboyz Chowk, Nehru Nagar, Pune,
-              Pimpri-Chinchwad, Maharashtra - 411018
+              Any information relating to a natural person is termed **"Personally Identifiable Information" (or "PII")**. Either indirectly or directly, this information, used in combination with other information available or likely available to a corporate body, is capable and can possibly identify such a person.
             </p>
           </div>
-        </section>
 
-        {/* 13️⃣ Policy Changes */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-3">Policy Changes</h2>
-          <p>
-            SpacesWala reserves the right to modify or update this Privacy
-            Policy at any time. Updates will be reflected on this page with a
-            revised “Last Updated” date. Significant changes will be
-            communicated to users through email or website notifications.
-          </p>
-        </section>
-      </main>
+          {/* 2. Information We Collect */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold border-b-2 pb-1" style={{ color: '#2e6b72', borderColor: '#2e6b72' }}>
+              Information We Collect 📝
+            </h2>
+            <p>
+              Unless you choose to fill out and submit your information on our website through our specifically provided forms, interactive live chat features, or other means, Spaceswala does not collect Personally Identifiable Information about you. In order to provide our visitors with a better experience and usability, we do automatically collect certain information. When you visit our website, we collect the operating system you use, your IP address, and the browser you are using in order to provide a better, more personal experience.
+            </p>
+            <ul className="list-disc list-inside ml-4 space-y-2">
+              <li className="text-gray-700">
+                We collect operating system, IP address, and browser details for usability improvements.
+              </li>
+              <li className="text-gray-700">
+                Information is processed to establish communications with clients/customers or respond to inquiries.
+              </li>
+            </ul>
+          </div>
+          
+          {/* 3. Normal Information Usage About You */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold border-b-2 pb-1" style={{ color: '#2e6b72', borderColor: '#2e6b72' }}>
+              Normal Information Usage About You 🛠️
+            </h2>
+            <p>
+              To improve our website, we use certain information to analyze our site usage. Any Personally Identifiable Information you provide is used to respond to your inquiry or process an application form you completed on our website. We may also use it to respond to legal process or as required by law in response to a subpoena, law enforcement agency, court order, to take action against any potential threat to the physical safety of a person or any illegal activity.
+            </p>
+            <p>Your information is used to:</p>
+            <ul className="list-disc list-inside ml-4 space-y-2">
+              <li className="text-gray-700">Provide and maintain our services, including scheduling consultations and managing design projects.</li>
+              <li className="text-gray-700">Communicate with you regarding project updates, invoices, and service announcements.</li>
+              <li className="text-gray-700">Improve our website, services, and marketing efforts based on usage data.</li>
+              <li className="text-gray-700">Fulfill legal and regulatory requirements.</li>
+            </ul>
+          </div>
+
+          {/* 4. Our Information Sharing Policy */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold border-b-2 pb-1" style={{ color: '#2e6b72', borderColor: '#2e6b72' }}>
+              Our Information Sharing Policy 🤝
+            </h2>
+            <p>
+              We may share your Personally Identifiable Information within Spaceswala, authorized third-party agents in any part of the world, or our business partners for purposes of data enrichment, storage, processing, or to provide services to a transaction that was requested, after ensuring that such entities are they, themselves bound contractually by data privacy obligations.
+            </p>
+            <p>We do not sell your personal data. We may share your information with:</p>
+            <ul className="list-disc list-inside ml-4 space-y-2">
+              <li className="text-gray-700">
+                **Service Providers:** Third parties who assist us in operating our website, conducting our business (e.g., project management software, payment processors), or serving our users, provided they agree to keep this information confidential.
+              </li>
+              <li className="text-gray-700">
+                **Legal Requirements:** When required by law or in response to valid requests by public authorities (e.g., a court order).
+              </li>
+              <li className="text-gray-700">
+                **Business Transfers:** In connection with any merger, sale of company assets, or acquisition.
+              </li>
+            </ul>
+          </div>
+
+          {/* 5. Security of Data */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold border-b-2 pb-1" style={{ color: '#2e6b72', borderColor: '#2e6b72' }}>
+              Security of Data 🔒
+            </h2>
+            <p>
+              The security of your data is important to us. We implement a variety of security measures to maintain the safety of your personal information when you place an order or enter, submit, or access your personal information. However, no method of transmission over the Internet is 100% secure.
+            </p>
+          </div>
+
+          {/* 6. Your Data Protection Rights */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold border-b-2 pb-1" style={{ color: '#2e6b72', borderColor: '#2e6b72' }}>
+              Your Data Protection Rights 👤
+            </h2>
+            <p>Depending on your location, you may have the right to:</p>
+            <ul className="list-disc list-inside ml-4 space-y-2">
+              <li className="text-gray-700">Access, update, or delete the information we have on you.</li>
+              <li className="text-gray-700">Object to the processing of your data.</li>
+              <li className="text-gray-700">Withdraw consent at any time where we rely on consent to process your personal information.</li>
+            </ul>
+            <p className="mt-4">
+                To exercise these rights, please contact us at the details provided below.
+            </p>
+          </div>
+
+          {/* 7. Contact Us */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold border-b-2 pb-1" style={{ color: '#2e6b72', borderColor: '#2e6b72' }}>
+              Contact Us
+            </h2>
+            <p>If you have any questions about this Privacy Policy, please contact us:</p>
+            <p>**Email:** privacy@spaceswala.com</p>
+            <p>**Address:** [Your Company Address Here]</p>
+          </div>
+
+        </motion.div>
+      </section>
     </div>
   );
 };
