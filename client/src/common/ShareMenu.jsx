@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Share2, Linkedin, Facebook, Copy } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { useLocation } from "react-router-dom";
-import metadata from "../metaData.js";
+import metadata from "../metadata.jsx";
 
 const ShareMenu = ({ iconColor = "black", isMobileView = false }) => {
   const [showShareMenu, setShowShareMenu] = useState(false);
