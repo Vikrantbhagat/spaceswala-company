@@ -75,7 +75,7 @@ const BookingFAQ = () => {
       {/* Right Side - Image */}
       <div className="flex-1">
         <img
-          src="https://i.pinimg.com/1200x/c7/84/4a/c7844a9e1ba04f381e9c8eae17156c82.jpg"
+          src="https://i.pinimg.com/1200x/e9/4d/a7/e94da7eb4094ab071da00a9b35930dee.jpg"
           alt="Booking Help"
           className="rounded-2xl shadow-lg w-full object-cover"
         />
