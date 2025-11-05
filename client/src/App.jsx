@@ -206,7 +206,7 @@ function App() {
                 </ProtectedRoute>
               }
             />
-
+          {/* developerpanel routes */}
             <Route path="/developer/*" element={<DeveloperDashboard />} />
             <Route path="/developer/bookings" element={<Bookings />} />
 

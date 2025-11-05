@@ -6,16 +6,12 @@ const Bookings = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const developerId = "6727a7b3d1e8b45a3f51c8c0"; // Example developer ID
-
   useEffect(() => {
     const fetchBookings = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:5000/api/developer/bookings/developer/${developerId}`
-        );
+        const res = await axios.get("http://localhost:5000/api/developer/developerbookings");
         console.log("Fetched bookings:", res.data);
-        setBookings(res.data);
+        setBookings(res.data.data || []); // Access 'data' field from response
       } catch (err) {
         console.error("Error fetching bookings:", err);
         setError("Failed to load bookings");
@@ -28,6 +24,7 @@ const Bookings = () => {
 
   if (loading)
     return <div className="text-center text-gray-400 mt-10">Loading bookings...</div>;
+
   if (error)
     return <div className="text-center text-red-600 mt-10">{error}</div>;
 
@@ -53,18 +50,13 @@ const Bookings = () => {
               </thead>
               <tbody>
                 {bookings.map((b) => (
-                  <tr
-                    key={b._id}
-                    className="border-b border-gray-700 hover:bg-gray-700/50 transition-all"
-                  >
+                  <tr key={b._id} className="border-b border-gray-700 hover:bg-gray-700/50 transition-all">
                     <td className="py-3 px-4">
                       <p className="font-semibold">{b.customerName}</p>
                       <p className="text-gray-400 text-sm">{b.customerEmail}</p>
                     </td>
-                    <td className="py-3 px-4">
-                      {b.propertyId?.name || "N/A"}
-                    </td>
-                    <td className="py-3 px-4">${b.amount}</td>
+                    <td className="py-3 px-4">{b.propertyId?.name || b.propertyId || "N/A"}</td>
+                    <td className="py-3 px-4">₹{b.amount}</td>
                     <td
                       className={`py-3 px-4 font-semibold ${
                         b.paymentStatus === "Completed"
