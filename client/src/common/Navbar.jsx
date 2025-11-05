@@ -255,7 +255,7 @@ function Navbar() {
           >
             <button
               onClick={() => {}}
-              className="ml-4 relative px-6 py-2.5 rounded-xl font-semibold text-white 
+              className="ml-4 relative px-4 py-2.5 rounded-xl font-semibold text-white 
                          bg-gradient-to-r from-[#8b5cf6] via-[#a855f7] to-[#ec4899] 
                          shadow-lg overflow-hidden transition-all hover:-translate-y-[2px]"
             >
@@ -310,7 +310,7 @@ function Navbar() {
     {/* Enquiry button */}
          <button 
   onClick={() => navigate("/enquiry")}
-  className="ml-6 relative px-6 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-base overflow-hidden group shadow-lg transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 hover:bg-blue-700 font-inter"
+  className="ml-6 relative px-4 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-base overflow-hidden group shadow-lg transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 hover:bg-blue-700 font-inter"
 >
   <span className="relative z-10 font-inter">Enquire Now</span>
   <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>

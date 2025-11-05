@@ -64,6 +64,10 @@ import InteriorDesign from "./components/interierdesign/InteriorDesign";
 import Bookings from "./views/developerpanel/pages/Bookings";
 // import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
 import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
+import TermsConditions from "./components/company/terms-conditions/TermsConditions";
+import BuyResidential from "./components/properties/buyresidential/Buyresidential";
+
+
 
 
 // ✅ Protected Route Component
@@ -233,6 +237,7 @@ function App() {
             <Route path="/commercial/:id" element={<CommercialDetails />} />
             <Route path="/projects" element={<Projects />} />
              <Route path="/projects/:id" element={<ProjectDetails />} />
+             <Route path="/buyresidential" element={<BuyResidential />} />
 
 
             {/* services for housekeeping / interir design */}
@@ -244,6 +249,7 @@ function App() {
              {/* privacy policy */}
           
             <Route path="/privacypolicy" element={<PrivacyPolicy/>}/>
+             <Route path="/termsconditions" element={<TermsConditions/>}/>
             {/* 404 Page */}
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -26,7 +26,6 @@ const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
 const developerMeetingRoutes = require("./routes/developer/developermeetingRoutes");
 const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
 const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
-
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
@@ -36,7 +35,14 @@ const developerNotificationRoutes = require("./routes/developer/developerNotific
 
 
 // Load environment variables
+// ✅ Admin routes
+const adminRoutes = require("./routes/admin/adminRoutes");
+
+// Load env vars
 dotenv.config();
+
+// ✅ Connect to MongoDB
+connectDB();
 
 // Initialize Express
 const app = express();
@@ -55,6 +61,30 @@ mongoose
   .connect("mongodb://127.0.0.1:27017/spaceswala", {
     useNewUrlParser: true,
     useUnifiedTopology: true,
+// Allowed origins
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://127.0.0.1:5173",
+  "http://127.0.0.1:5174",
+  "https://www.spaceswala.com",
+  "https://spaceswala.com",
+];
+
+// Middleware
+app.use(express.json());
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        console.warn("❌ CORS blocked for origin:", origin);
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
   })
   .then(() => console.log("✅ MongoDB connected"))
   .catch((err) => console.error("❌ MongoDB connection error:", err));
@@ -62,8 +92,9 @@ mongoose
 // Serve static files
 app.use("/uploads", express.static("uploads"));
 
-// Main API routes
+// Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/sell-property", sellPropertyRoutes);
 app.use("/api/properties", propertyRoutes);
 app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/leads", protect, leadRoutes);
@@ -95,6 +126,9 @@ app.get("/api/auth/profile", protect, (req, res) => {
     user: req.user,
   });
 });
+
+// ✅ Admin routes
+app.use("/api/admin", protect, adminRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {

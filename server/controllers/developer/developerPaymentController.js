@@ -1,4 +1,4 @@
-const DeveloperPayment = require("../../models/developerpaymentModel");
+const DeveloperPayment = require("../../models/developerPaymentModel");
 
 // @desc Create a new payment
 exports.createPayment = async (req, res) => {
