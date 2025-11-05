@@ -9,12 +9,16 @@ const NGROK_HOST = process.env.VITE_BASE_URL
 export default defineConfig({
   plugins: [tailwindcss()],
   server: {
-    host: true, // listen on all addresses
-    port: 5173, // your dev server port
+    host: true,
+    port: 5173,
     allowedHosts: [
       "localhost",
-      ".ngrok-free.dev", // Allow all ngrok free domains
-      "unmilitarized-unvivaciously-kaylynn.ngrok-free.dev", // Your specific domain
+      ".ngrok-free.dev",
+      "unmilitarized-unvivaciously-kaylynn.ngrok-free.dev",
+      NGROK_HOST,
     ].filter(Boolean),
+  },
+  build: {
+    outDir: "dist",
   },
 });
