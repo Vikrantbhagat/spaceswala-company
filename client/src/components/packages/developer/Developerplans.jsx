@@ -138,7 +138,15 @@ const PricingCard = ({ plan }) => {
               await axiosConfig.post('/payment/verify-payment', {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature
+                razorpay_signature: response.razorpay_signature,
+                userId: 'user123',
+                userName: 'John Doe',
+                userEmail: 'user@example.com',
+                userPhone: '9876543210',
+                userType: 'developer',
+                planName: plan.title,
+                planType: 'developer_plan',
+                amount: amount
               });
               alert('Payment successful! Your plan is now active.');
             } catch (error) {

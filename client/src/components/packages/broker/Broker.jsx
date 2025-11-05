@@ -8,6 +8,7 @@ const brokerPackages = [
   {
     title: "Expert Pro",
     subTitle: "Tier-I Verification & Account Management",
+    price: 2999,
     features: [
       "Access to on-ground property verification in Tier-I cities",
       "Unlimited self-verification of properties",
@@ -20,6 +21,7 @@ const brokerPackages = [
   {
     title: "Premier Value",
     subTitle: "Branding, Micro-Site, and Reusable Slots",
+    price: 4999,
     features: [
       "Dedicated Agent Micro-Site",
       'Highlight your brand with "Housing Prime Agent" tag',
@@ -33,6 +35,7 @@ const brokerPackages = [
   {
     title: "Audience Maximiser",
     subTitle: "Geo-Targeted Promotions & Partner Listings",
+    price: 3999,
     features: [
       "Increase reach to potential buyers and tenants",
       "Showcase listings on partner platforms for higher engagement",
@@ -45,6 +48,7 @@ const brokerPackages = [
   {
     title: "Featured Agent",
     subTitle: "Platform-Backed Endorsement & Visibility",
+    price: 1999,
     features: [
       "Get a dedicated ‘Featured Agent’ badge on all listings",
       "Appear in the top section of the ‘Find an Agent’ page",
@@ -57,6 +61,7 @@ const brokerPackages = [
   {
     title: "Spaceswala Select Starter",
     subTitle: "Essential Tools for New Brokers",
+    price: 999,
     features: [
       "Showcase your properties to attract more buyers and tenants",
       "Reusable slots - allowing you to post multiple listings",
@@ -69,6 +74,7 @@ const brokerPackages = [
   {
     title: "Spaceswala Shorts",
     subTitle: "Interactive Property Tour Videos",
+    price: 2499,
     features: [
       "Interactive Property tour videos with AI-guided narration",
       "Custom scripts highlight key property features",
@@ -81,6 +87,7 @@ const brokerPackages = [
   {
     title: "DigiLite",
     subTitle: "360-Degree Property Panorama",
+    price: 1499,
     features: [
       "360 Degree panorama of the property (Content product)",
       "Platform integration with ad products driving user engagement",
@@ -94,7 +101,7 @@ const brokerPackages = [
 const PackageCard = ({ pkg }) => {
   const handlePayment = async () => {
     try {
-      const amount = 1000; // Default amount, you can make this dynamic
+      const amount = pkg.price;
       
       const orderResponse = await axiosConfig.post('/payment/create-order', {
         amount,
@@ -112,7 +119,15 @@ const PackageCard = ({ pkg }) => {
               await axiosConfig.post('/payment/verify-payment', {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature
+                razorpay_signature: response.razorpay_signature,
+                userId: 'user123',
+                userName: 'John Doe',
+                userEmail: 'user@example.com',
+                userPhone: '9876543210',
+                userType: 'broker',
+                planName: pkg.title,
+                planType: 'broker_plan',
+                amount: pkg.price
               });
               alert('Payment successful!');
             } catch (error) {
@@ -162,7 +177,7 @@ const PackageCard = ({ pkg }) => {
           onClick={handlePayment}
           className="w-full font-normal py-3 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition duration-150 shadow-md tracking-wide"
         >
-          Pay Now ₹1000
+          Pay Now ₹{pkg.price}
         </button>
         <button className="w-full text-indigo-600 text-sm font-normal hover:text-indigo-800 transition duration-150 py-1 tracking-wide">
           View Product Details
