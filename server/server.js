@@ -14,6 +14,16 @@ const customerRoutes = require("./routes/customer/customerRoutes");
 const sellPropertyRoutes = require("./routes/sellPropertyRoutes.js");
 const enquiryRoutes = require("./routes/enquiryRoutes");
 
+// Developer routes
+const teamRoutes = require("./routes/developer/teamRoutes");
+const projectRoutes = require("./routes/developer/projectRoutes");
+const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
+const developerMeetingRoutes = require("./routes/developer/developermeetingRoutes");
+const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
+const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
+
+const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
+const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
 // Load env vars
 dotenv.config();
