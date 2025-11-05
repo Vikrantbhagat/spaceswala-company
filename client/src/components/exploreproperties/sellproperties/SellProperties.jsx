@@ -106,8 +106,7 @@ const SellProperty = () => {
             setDetecting(false)
             return;
         }
-
-        setLoading(true)
+        
         setDetecting(true)
         setLocationSuccess(false)
         setDetectAgain(false)
