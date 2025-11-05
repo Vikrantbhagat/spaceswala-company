@@ -221,6 +221,10 @@ function App() {
             <Route path="/developer/*" element={<DeveloperDashboard />} />
             <Route path="/developer/bookings" element={<Bookings />} />
 
+
+            
+            
+
             {/* Explore Properties */}
             <Route path="/featuredproperties" element={<FeaturedProperties />} />
             <Route path="/luxuryproperties" element={<LuxuryProperties />} />

@@ -11,7 +11,7 @@ const {
 // CRUD Routes
 router.post("/", createBooking);
 router.get("/", getAllBookings);
-router.get("/:id", getBookingById);
+router.get("/:id", getBookingById); 
 router.put("/:id", updateBooking);
 router.delete("/:id", deleteBooking);
 

@@ -1,20 +1,25 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const dotenv = require("dotenv");
-const connectDB = require("./config/db");
 const cors = require("cors");
+
+
+// Middleware
 const { protect } = require("./middleware/authMiddleware");
 
-// Import route files
+// Routes
 const authRoutes = require("./routes/authRoutes");
 const propertyRoutes = require("./routes/properties");
 const leadRoutes = require("./routes/leads");
 const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
-const sellPropertyRoutes = require("./routes/sellPropertyRoutes.js");
-const enquiryRoutes = require("./routes/enquiryRoutes");
+const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
 
 // Developer routes
+const developerRoutes = require("./routes/developer/developerRoutes");
+
 const teamRoutes = require("./routes/developer/teamRoutes");
 const projectRoutes = require("./routes/developer/projectRoutes");
 const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
@@ -24,6 +29,12 @@ const developerBookingRoutes = require("./routes/developer/developerBookingRoute
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
+
+
+
+
+
+// Load environment variables
 // ✅ Admin routes
 const adminRoutes = require("./routes/admin/adminRoutes");
 
@@ -36,6 +47,20 @@ connectDB();
 // Initialize Express
 const app = express();
 
+// Middleware setup
+app.use(express.json());
+app.use(
+  cors({
+    origin: ["http://localhost:5173"], // your frontend URL
+    credentials: true,
+  })
+);
+
+// MongoDB connection
+mongoose
+  .connect("mongodb://127.0.0.1:27017/spaceswala", {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
 // Allowed origins
 const allowedOrigins = [
   "http://localhost:5173",
@@ -61,7 +86,8 @@ app.use(
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   })
-);
+  .then(() => console.log("✅ MongoDB connected"))
+  .catch((err) => console.error("❌ MongoDB connection error:", err));
 
 // Serve static files
 app.use("/uploads", express.static("uploads"));
@@ -74,7 +100,32 @@ app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
-app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/sellproperty", protect, sellPropertyRoutes);
+app.use("/api/payments", protect, paymentRoutes);
+
+// Developer panel routes
+app.use("/api/developer/team", teamRoutes);
+app.use("/api/developer/projects", projectRoutes);
+app.use("/api/developer/developerleads", developerLeadRoutes);
+app.use("/api/developer/developermeetings", developerMeetingRoutes);
+app.use("/api/developer/developerproperties", developerPropertyRoutes);
+
+
+app.use("/api/developer/developerbookings", developerBookingRoutes);
+app.use("/api/developer/developerpayments", developerPaymentRoutes);
+
+app.use("/api/developer/developernotifications", developerNotificationRoutes);
+
+app.use("/api/developer/developers", developerRoutes);
+
+// Profile (protected)
+app.get("/api/auth/profile", protect, (req, res) => {
+  res.json({
+    success: true,
+    message: "User profile loaded successfully",
+    user: req.user,
+  });
+});
 
 // ✅ Admin routes
 app.use("/api/admin", protect, adminRoutes);
