@@ -13,10 +13,15 @@ const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
 const sellPropertyRoutes = require("./routes/sellPropertyRoutes.js");
 const enquiryRoutes = require("./routes/enquiryRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
+const newProjectRoutes = require("./routes/newProjectRoutes");
 
 
 // Load env vars
 dotenv.config();
+
+// Connect to database
+connectDB();
 
 // Initialize Express
 const app = express();
@@ -65,6 +70,9 @@ app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
 app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/payment", paymentRoutes);
+app.use("/api/newprojects", newProjectRoutes);
+app.use("/api/sell-property", sellPropertyRoutes);
 
 // Health check route
 app.get("/api/health", (req, res) => {
