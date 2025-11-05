@@ -143,9 +143,7 @@ function App() {
             <Route path="/broker" element={<BrokerPage />} />
             <Route path="/owner" element={<OwnerPage />} />
             <Route path="/primium" element={<PremiumPlans />} />
-            <Route path="/pricing" element={<Pricing />} />
-            {/* <Route path="/housekeeping" element={<HouseKeeping />} />
-            <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} /> */}
+            <Route path="/pricing" element={<Pricing />} />   
             <Route path="/buyresidential" element={<Buyresidential />} />
             <Route path="/companyoverview" element={<CompanyOverview />} />
             <Route path="/sustainability" element={<Sustainability />} />
