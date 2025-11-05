@@ -10,7 +10,7 @@ import {
     IndianRupee,
     CheckCircle,
     Loader,
-    LandPlot,
+    Maximize,
     Loader2,
     Check
 } from "lucide-react";
@@ -239,7 +239,7 @@ const SellProperty = () => {
                             </button>
 
                             {locationSuccess && (
-                                <span className="absolute right-28 text-green-600 text-sm">✓</span>
+                                <span className="absolute right-30 text-green-600 text-sm"><Check /></span>
                             )}
                         </div>
 
@@ -325,7 +325,7 @@ const SellProperty = () => {
                         </div>
 
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">
-                            <LandPlot className="text-sky-600 mr-2" />
+                            <Maximize className="text-sky-600 mr-2" />
                             <input
                             type="text"
                             name="area"
