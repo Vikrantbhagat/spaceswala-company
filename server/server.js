@@ -1,20 +1,18 @@
 const express = require("express");
-const mongoose = require("mongoose");
 const dotenv = require("dotenv");
+const connectDB = require("./config/db");
 const cors = require("cors");
-
-// Middleware
 const { protect } = require("./middleware/authMiddleware");
 
-// Routes
+// Import route files
 const authRoutes = require("./routes/authRoutes");
 const propertyRoutes = require("./routes/properties");
 const leadRoutes = require("./routes/leads");
 const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
-const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
-const paymentRoutes = require("./routes/paymentRoutes");
+const sellPropertyRoutes = require("./routes/sellPropertyRoutes.js");
+const enquiryRoutes = require("./routes/enquiryRoutes");
 
 // Developer routes
 const teamRoutes = require("./routes/developer/teamRoutes");
@@ -27,13 +25,22 @@ const developerBookingRoutes = require("./routes/developer/developerBookingRoute
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
-// Load environment variables
+// Load env vars
 dotenv.config();
 
 // Initialize Express
 const app = express();
 
-// Middleware setup
+// ✅ Allow multiple frontend origins (fixes 5173/5174 mismatch)
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://127.0.0.1:5173",
+  "http://127.0.0.1:5174",
+  "https://spaceswala.com" // Optional: add your production domain here
+];
+
+// Middleware
 app.use(express.json());
 app.use(
   cors({
@@ -42,14 +49,20 @@ app.use(
   })
 );
 
-// MongoDB connection
-mongoose
-  .connect("mongodb://127.0.0.1:27017/spaceswala", {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        console.warn("❌ CORS blocked for origin:", origin);
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
   })
-  .then(() => console.log("✅ MongoDB connected"))
-  .catch((err) => console.error("❌ MongoDB connection error:", err));
+);
 
 // Serve static files
 app.use("/uploads", express.static("uploads"));
@@ -61,29 +74,9 @@ app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
-app.use("/api/sellproperty", protect, sellPropertyRoutes);
-app.use("/api/payments", protect, paymentRoutes);
+app.use("/api/enquiries", enquiryRoutes);
 
-// Developer panel routes
-app.use("/api/developer/team", teamRoutes);
-app.use("/api/developer/projects", projectRoutes);
-app.use("/api/developer/developerleads", developerLeadRoutes);
-app.use("/api/developer/developermeetings", developerMeetingRoutes);
-app.use("/api/developer/developerproperties", developerPropertyRoutes);
-app.use("/api/developer/developerbookings", developerBookingRoutes);
-app.use("/api/developer/developerpayments", developerPaymentRoutes);
-app.use("/api/developer/developernotifications", developerNotificationRoutes);
-
-// Profile (protected)
-app.get("/api/auth/profile", protect, (req, res) => {
-  res.json({
-    success: true,
-    message: "User profile loaded successfully",
-    user: req.user,
-  });
-});
-
-// Health check
+// Health check route
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",

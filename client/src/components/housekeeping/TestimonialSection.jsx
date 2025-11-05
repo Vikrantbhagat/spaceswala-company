@@ -37,7 +37,7 @@ const TestimonialSection = () => {
   {
     id: 1,
     name: "Arjun Mehta",
-    role: "Home Owner",
+    role: "Resident",
     location: "Mumbai",
     rating: 5,
     content:
