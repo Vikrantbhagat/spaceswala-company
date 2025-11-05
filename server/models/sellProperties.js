@@ -14,6 +14,9 @@ const sellPropertySchema = new mongoose.Schema(
         amenities: { type: String, required: true  },
         type: { type: String, required: true  },
         area: { type: String, required: true  },
+        latitude: { type: String},
+        longitude: { type: String},
+        maplink: {type: String},
         createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
     },
     { timestamps: true }

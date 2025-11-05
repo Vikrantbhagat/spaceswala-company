@@ -10,9 +10,7 @@ import {
     IndianRupee,
     CheckCircle,
     Loader,
-    Maximize,
-    Loader2,
-    Check
+    Maximize
 } from "lucide-react";
 import axios from "axios";
 import { useNavigate } from 'react-router-dom'
@@ -32,7 +30,9 @@ const SellProperty = () => {
     propertystatus: "available",
     type:"",
     area: "",
-    image: null
+    image: null,
+    latitude:"",
+    longitude:""
     });
 
     const [images, setImages] = useState([])
@@ -77,7 +77,9 @@ const SellProperty = () => {
                     description: "",
                     propertystatus: "available",
                     type:"",
-                    area:""
+                    area:"",
+                    latitude:"",
+                    longitude:""
                 });
                 setImages([]);
                 navigate('/sellproperties')
@@ -96,11 +98,10 @@ const SellProperty = () => {
     }
 
     const [loading, setLoading] = useState(false)
-
     const [detecting, setDetecting] = useState(false)
     const [locationSuccess, setLocationSuccess] = useState(false)
-    const [detectAgain, setDetectAgain] = useState(false)
-    const detectCity = async() => {
+    
+    const detectLocation = async() => {
         if (!navigator.geolocation) {
             alert("Geolocation is not supported by your browser");
             setDetecting(false)
@@ -108,8 +109,6 @@ const SellProperty = () => {
         }
         
         setDetecting(true)
-        setLocationSuccess(false)
-        setDetectAgain(false)
 
         navigator.geolocation.getCurrentPosition(
         async (position) => {
@@ -119,26 +118,21 @@ const SellProperty = () => {
                 `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
                 );
                 const data = await response.json();
-                const cityName =
-                data.address.city ||
-                data.address.town ||
-                data.address.village ||
-                data.address.county ||
-                "Unknown";
+                const cityName = data.display_name || "Unknown";
 
                 // ✅ Update location field automatically
                 setFormData((prev) => ({
                     ...prev,
                     location: cityName,
+                    latitude: latitude,
+                    longitude: longitude
                 }));
 
                 setLocationSuccess(true)
-                setDetectAgain(true)
-                setTimeout(() => setLocationSuccess(false), 2000)
             }
             catch (error) {
                 console.error(error);
-                alert("Failed to fetch city name");
+                alert("Failed to fetch address");
             }
             finally {
                 setDetecting(false)
@@ -192,7 +186,7 @@ const SellProperty = () => {
                 className="bg-white/40 backdrop-blur-md rounded-3xl shadow-2xl border border-white/30 p-8 md:p-10 w-full max-w-2xl"
                 >
                     {/* FONT WEIGHT: Kept as font-semibold */}
-                    <h2 className="text-3xl font-semibold text-sky-700 text-center mb-8">
+                    <h2 className="text-3xl font-semibold text-black text-center mb-8">
                     Property Information
                     </h2>
 
@@ -212,35 +206,16 @@ const SellProperty = () => {
                         </div>
 
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100 relative">
-                            <MapPin className="text-sky-600 mr-2" />
+                            <MapPin className="text-sky-600 mr-2 flex-shrink-0 hover:cursor-pointer" onClick={detectLocation}/>
                             <input
                             type="text"
                             name="location"
                             placeholder="Address"
-                            value={formData.location}
+                            value={locationSuccess ? formData.location : detecting ? "Locating..." : formData.location}
                             onChange={handleChange}
-                            className="w-full bg-transparent outline-none placeholder-gray-500 font-normal"
+                            className="flex-1 bg-transparent outline-none placeholder-gray-500 font-normal pr-36 truncate"
                             required
                             />
-                            <button
-                            type="button"
-                            onClick={detectCity}
-                            disabled={detecting}
-                            className="absolute right-5 text-sky-600 text-sm hover:underline"
-                            >
-                                {detecting ? (
-                                    <>
-                                        <span className="flex items-center gap-1">
-                                            <Loader2 className="animate-spin w-4 h-4 mr-1" />
-                                            Locating...
-                                        </span>
-                                    </>
-                                ) : detectAgain ? "Detect again" : "Detect"}                                
-                            </button>
-
-                            {locationSuccess && (
-                                <span className="absolute right-30 text-green-600 text-sm"><Check /></span>
-                            )}
                         </div>
 
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">

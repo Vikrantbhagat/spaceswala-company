@@ -7,12 +7,16 @@ const bufferToDataUri = (fileBuffer) => {
 };
 
 export const createProperty = async (req, res) => {
-    const { title, location, price, owner, email, phone, amenities, image, description, type, propertystatus, area } = req.body
+    const { title, location, price, owner, email, phone, amenities, image, description, type, propertystatus, area, latitude, longitude } = req.body
     if (!title || !location || !price || !owner ||  !email || !phone || !amenities || !image || !description || !type || !propertystatus || !area) {
-        return res.json({success: false, message: `Please enter the details, title: ${title}, location: ${location} price: ${price}, owner: ${owner}, email: ${email}, phone: ${phone}, amenities: ${amenities}, image: ${image}, description: ${description}, type: ${type}, propertystatus: ${propertystatus}`})
+        return res.json({success: false, message: "Please enter the details"})
     }
     try {
         const uploadedImages = []
+        let maplink = ""
+        if(latitude && longitude) {
+            maplink = `https://www.google.com/maps/@${latitude},${longitude}`
+        }
 
         if (req.files && req.files.length > 0) {            
             for (const file of req.files) {
@@ -24,7 +28,7 @@ export const createProperty = async (req, res) => {
             }
         }
 
-        const property = new sellProperty({title, amenities, price, location, owner, email, phone, images: uploadedImages, description, type, propertystatus, area})
+        const property = new sellProperty({title, amenities, price, location, owner, email, phone, images: uploadedImages, description, type, propertystatus, area, latitude, longitude, maplink})
         await property.save()
 
         return res.json({success: true, message: "Property added successfully"})
