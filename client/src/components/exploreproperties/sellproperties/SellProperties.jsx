@@ -11,7 +11,8 @@ import {
     CheckCircle,
     Loader,
     LandPlot,
-    Loader2
+    Loader2,
+    Check
 } from "lucide-react";
 import axios from "axios";
 import { useNavigate } from 'react-router-dom'
@@ -50,19 +51,20 @@ const SellProperty = () => {
     const handleSubmit = async (e) => {
         e.preventDefault()
         axios.defaults.withCredentials = true;
-        const datatosubmit = new FormData()
-        
+
+        const datatosubmit = new FormData()        
         Object.entries(formData).forEach(([key, value]) => {
             datatosubmit.append(key, value)
         })
         images.forEach((img) => datatosubmit.append("images", img))
+
         setLoading(true)
 
         try {
             const {data} = await axios.post("http://localhost:5000/api/property/createproperty", datatosubmit, {
                 headers: { "Content-Type": "multipart/form-data"},
             })
-            if (data.success) {                
+            if (data.success) {
                 alert("Property uploaded successfully")
                 setFormData({
                     title: "",
@@ -73,11 +75,12 @@ const SellProperty = () => {
                     phone: "",
                     amenities: "",
                     description: "",
-                    propertystatus: "",
+                    propertystatus: "available",
                     type:"",
                     area:""
                 });
                 setImages([]);
+                navigate('/sellproperties')
             }
             else {
                 alert("Upload failed")
@@ -89,19 +92,25 @@ const SellProperty = () => {
         }
         finally {
             setLoading(false)
-            navigate('/sellproperties')
         }
     }
 
     const [loading, setLoading] = useState(false)
 
-    const [detecting, setDeceting] = useState(false)
-    const [detectedCity, setDetectedCity] = useState("");
+    const [detecting, setDetecting] = useState(false)
+    const [locationSuccess, setLocationSuccess] = useState(false)
+    const [detectAgain, setDetectAgain] = useState(false)
     const detectCity = async() => {
         if (!navigator.geolocation) {
             alert("Geolocation is not supported by your browser");
+            setDetecting(false)
             return;
         }
+
+        setLoading(true)
+        setDetecting(true)
+        setLocationSuccess(false)
+        setDetectAgain(false)
 
         navigator.geolocation.getCurrentPosition(
         async (position) => {
@@ -124,16 +133,22 @@ const SellProperty = () => {
                     location: cityName,
                 }));
 
-                setDetectedCity()
+                setLocationSuccess(true)
+                setDetectAgain(true)
+                setTimeout(() => setLocationSuccess(false), 2000)
             }
             catch (error) {
                 console.error(error);
                 alert("Failed to fetch city name");
             }
+            finally {
+                setDetecting(false)
+            }
         },
             (error) => {
             console.error(error);
             alert("Unable to access location. Please allow GPS permission.");
+            setDetecting(false)
             },
             { enableHighAccuracy: true }
         );
@@ -212,17 +227,21 @@ const SellProperty = () => {
                             type="button"
                             onClick={detectCity}
                             disabled={detecting}
-                            className="absolute right-3 text-sky-600 text-sm hover:underline"
+                            className="absolute right-5 text-sky-600 text-sm hover:underline"
                             >
                                 {detecting ? (
                                     <>
-                                        <Loader2 className="animate-spin w-4 h-4 mr-1" />
-                                        Locating...
+                                        <span className="flex items-center gap-1">
+                                            <Loader2 className="animate-spin w-4 h-4 mr-1" />
+                                            Locating...
+                                        </span>
                                     </>
-                                ) : (
-                                    "Detect"
-                                )}
+                                ) : detectAgain ? "Detect again" : "Detect"}                                
                             </button>
+
+                            {locationSuccess && (
+                                <span className="absolute right-28 text-green-600 text-sm">✓</span>
+                            )}
                         </div>
 
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">
