@@ -14,31 +14,26 @@ const customerRoutes = require("./routes/customer/customerRoutes");
 const sellPropertyRoutes = require("./routes/sellPropertyRoutes.js");
 const enquiryRoutes = require("./routes/enquiryRoutes");
 
-
 // Load env vars
 dotenv.config();
+
+// ✅ Connect to MongoDB
+connectDB();
 
 // Initialize Express
 const app = express();
 
-// ✅ Allow multiple frontend origins (fixes 5173/5174 mismatch)
+// Allowed origins
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
   "http://127.0.0.1:5173",
   "http://127.0.0.1:5174",
-  "https://spaceswala.com" // Optional: add your production domain here
+  "https://spaceswala.com",
 ];
 
 // Middleware
 app.use(express.json());
-app.use(
-  cors({
-    origin: ["http://localhost:5173"], // your frontend URL
-    credentials: true,
-  })
-);
-
 app.use(
   cors({
     origin: function (origin, callback) {
@@ -57,8 +52,9 @@ app.use(
 // Serve static files
 app.use("/uploads", express.static("uploads"));
 
-// Main API routes
+// Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/sell-property", sellPropertyRoutes);
 app.use("/api/properties", propertyRoutes);
 app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/leads", protect, leadRoutes);
@@ -66,7 +62,7 @@ app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
 app.use("/api/enquiries", enquiryRoutes);
 
-// Health check route
+// Health check
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",

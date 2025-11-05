@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useMemo } from "react";
 import PropTypes from "prop-types";
-import { Helmet } from "react-helmet-async";
 import { MapPin, Bed, Ruler, ArrowRight, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import ComponentWrapper from "../ComponentWrapper"; // ✅ import wrapper
 
 // --- Small reusable detail icon ---
 const DetailItem = ({ Icon, value }) => (
@@ -80,9 +80,7 @@ const PropertyCard = ({ property }) => {
           {property?.area && (
             <DetailItem Icon={Ruler} value={`${property.area} Sq Ft`} />
           )}
-          {property?.type && (
-            <DetailItem Icon={Users} value={property.type} />
-          )}
+          {property?.type && <DetailItem Icon={Users} value={property.type} />}
         </div>
 
         <motion.button
@@ -148,49 +146,8 @@ const Properties = () => {
   const filteredProperties = useMemo(() => properties, [properties]);
 
   return (
-    <>
-      {/* ✅ SEO + Meta tags */}
-      <Helmet>
-        <title>Explore Properties | SpaceswalaS</title>
-        <meta
-          name="description"
-          content="Browse verified properties across top cities. Buy, sell, or rent with SpaceswalaS — India’s trusted real estate platform."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="SpaceswalaS" />
-        <meta
-          property="og:title"
-          content="Explore Properties | SpaceswalaS"
-        />
-        <meta
-          property="og:description"
-          content="Find premium properties for sale and rent in Pune, Mumbai, and more — only on SpaceswalaS."
-        />
-        <meta property="og:url" content="https://usystem.solutions/properties" />
-        <meta
-          property="og:image"
-          content="https://usystem.solutions/images/properties-thumbnail.png"
-        />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Explore Properties | SpaceswalaS"
-        />
-        <meta
-          name="twitter:description"
-          content="Discover verified homes, flats, and plots for sale or rent on SpaceswalaS."
-        />
-        <meta
-          name="twitter:image"
-          content="https://usystem.solutions/images/properties-thumbnail.png"
-        />
-        <link rel="canonical" href="https://usystem.solutions/properties" />
-      </Helmet>
-
-      {/* --- Page Content --- */}
+    // ✅ Wrap entire content inside ComponentWrapper for dynamic SEO
+    <ComponentWrapper route="properties">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -205,7 +162,6 @@ const Properties = () => {
                 "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80')",
             }}
           />
-
           <div className="z-10 text-center text-white px-6">
             <motion.h1
               className="text-5xl sm:text-6xl font-extralight mb-3 flex justify-center flex-wrap gap-2"
@@ -299,7 +255,7 @@ const Properties = () => {
           </div>
         </div>
       </motion.div>
-    </>
+    </ComponentWrapper>
   );
 };
 
