@@ -63,8 +63,7 @@ import InteriorDesign from "./components/interierdesign/InteriorDesign";
 import Bookings from "./views/developerpanel/pages/Bookings";
 // import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
 import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
-import TermsAndConditions from "./components/company/terms-conditions/TermsConditions";
-import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
+
 
 // ✅ Protected Route Component
 const ProtectedRoute = ({ role, children }) => {
@@ -228,15 +227,18 @@ function App() {
             <Route path="/commercial" element={<BuyCommercial />} />
             <Route path="/commercial/:id" element={<CommercialDetails />} />
             <Route path="/projects" element={<Projects />} />
-            <Route path="/projects/:id" element={<ProjectDetails />} />
+             <Route path="/projects/:id" element={<ProjectDetails />} />
 
-            {/* Interior Design */}
-            <Route path="/interiordesign" element={<InteriorDesign />} />
 
-            {/* Privacy & Terms */}
-            <Route path="/privacypolicy" element={<PrivacyPolicy />} />
-            <Route path="/termsconditions" element={<TermsAndConditions />} />
+            {/* services for housekeeping / interir design */}
+            <Route path="/housekeeping" element={<HouseKeeping />} />
+            <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
+             <Route path="/interiordesign" element={<InteriorDesign />} />
 
+            
+             {/* privacy policy */}
+          
+            <Route path="/privacypolicy" element={<PrivacyPolicy/>}/>
             {/* 404 Page */}
             <Route path="*" element={<NotFound />} />
           </Routes>
