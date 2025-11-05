@@ -2,7 +2,7 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
 import EnhancedSeo from "./EnhancedSeo";
-import metadata from "../metadata.jsx";
+import metadata from "../metadata";
 
 
 const ComponentWrapper = ({ children }) => {
