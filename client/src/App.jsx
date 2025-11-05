@@ -41,6 +41,7 @@ import OwnerPage from "./components/packages/owner/Owner";
 import PremiumPlans from "./components/packages/primium/Primiumplans";
 import Pricing from "./components/packages/pricingplans/Pricing";
 import HouseKeeping from "./components/housekeeping/HouseKeeping";
+import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
 
 // All About Us
 import CompanyOverview from "./components/allaboutus/CompanyOverview";
