@@ -34,70 +34,61 @@ const TestimonialSection = () => {
   };
 
   const testimonialsData = [
-    {
-      id: 1,
-      name: "Priya Sharma",
-      role: "Home Owner",
-      location: "Mumbai",
-      rating: 5,
-      content: "Professional and punctual team. Loved the eco-friendly cleaning approach! My apartment has never been cleaner. They paid attention to every detail.",
-      avatar: "PS",
-      color: "from-purple-500 to-pink-500",
-      image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.1&auto=format&fit=crop&w=500&q=80"
-    },
-    {
-      id: 2,
-      name: "Ravi Patel",
-      role: "Office Manager",
-      location: "Delhi",
-      rating: 5,
-      content:
-        "They handled everything perfectly, from deep cleaning to sanitization. Excellent work! Our office space looks brand new. Highly recommended!",
-      avatar: "RP",
-      color: "from-blue-500 to-cyan-400",
-      image:
-        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      id: 3,
-      name: "Ananya Gupta",
-      role: "Working Professional",
-      location: "Bangalore",
-      rating: 5,
-      content:
-        "The team was incredibly thorough and professional. They accommodated my special requests and focused on specific areas I needed extra attention.",
-      avatar: "AG",
-      color: "from-green-500 to-emerald-400",
-      image:
-        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      id: 4,
-      name: "Sameer Joshi",
-      role: "Restaurant Owner",
-      location: "Pune",
-      rating: 5,
-      content:
-        "Outstanding commercial cleaning service! They understand the hygiene standards required for food businesses. Reliable and efficient.",
-      avatar: "SJ",
-      color: "from-orange-500 to-yellow-400",
-      image:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      id: 5,
-      name: "Neha Kapoor",
-      role: "Mother of Two",
-      location: "Hyderabad",
-      rating: 5,
-      content:
-        "As a mother, I was concerned about chemical cleaning products. Spaceswala's eco-friendly approach gave me peace of mind. The kids can play safely!",
-      avatar: "NK",
-      color: "from-red-500 to-pink-400",
-      image:
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
-    }
-  ];
+  {
+    id: 1,
+    name: "Arjun Mehta",
+    role: "Resident",
+    location: "Mumbai",
+    rating: 5,
+    content:
+      "Professional and punctual team. Loved the eco-friendly cleaning approach! My apartment has never been cleaner. They paid attention to every detail.",
+    avatar: "PS",
+    color: "from-purple-500 to-pink-500",
+    image:
+      "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    id: 2,
+    name: "Rohit Verma",
+    role: "Corporate Client",
+    location: "Pune",
+    rating: 4,
+    content:
+      "The team transformed our office space in record time. The cleanliness and organization exceeded our expectations. Great service overall!",
+    avatar: "RV",
+    color: "from-blue-500 to-cyan-500",
+    image:
+      "https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=500&q=80",
+  },
+  {
+    id: 3,
+    name: "Sneha Patel",
+    role: "Interior Designer",
+    location: "Ahmedabad",
+    rating: 5,
+    content:
+      "As a designer, I appreciate their attention to detail. They handled our client’s home with utmost care — spotless results every time!",
+    avatar: "SP",
+    color: "from-green-400 to-teal-500",
+    image:
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80",
+  },
+ {
+  id: 4,
+  name: "Aarohi Mehta",
+  role: "Restaurant Owner",
+  location: "Delhi",
+  rating: 5,
+  content:
+    "Our restaurant kitchen and dining area have never looked better. The team is reliable, efficient, and always maintains high standards of hygiene.",
+  avatar: "AM",
+  color: "from-orange-500 to-red-500",
+  image:
+    "https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=500&q=80",
+},
+
+];
+
 
   return (
     <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">

@@ -1,9 +1,9 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const { protect } = require('../middleware/authMiddleware');
-const { createProperty, getProperties, getPropertyById, updateProperty, deleteProperty } = require('../controllers/propertyController');
+const { addProperty, getProperties } = require("../controllers/propertyController");
 
-router.route('/').get(protect, getProperties).post(protect, createProperty);
-router.route('/:id').get(protect, getPropertyById).put(protect, updateProperty).delete(protect, deleteProperty);
+// Routes
+router.post("/add", addProperty);
+router.get("/", getProperties);
 
 module.exports = router;

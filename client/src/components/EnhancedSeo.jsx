@@ -9,7 +9,7 @@ const EnhancedSeo = ({
   url,
   componentName,
   type = "website",
-  siteName = "Spaceswala"
+  siteName = "Spaceswala",
 }) => {
   const fullUrl = url || window.location.href;
   const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
@@ -34,8 +34,6 @@ const EnhancedSeo = ({
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
       <meta property="og:image:secure_url" content={image} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
       <meta property="og:url" content={fullUrl} />
       <meta property="og:locale" content="en_IN" />
 
@@ -45,10 +43,7 @@ const EnhancedSeo = ({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
-      <meta
-        name="twitter:image:alt"
-        content={`${componentName} - ${title}`}
-      />
+      <meta name="twitter:image:alt" content={`${componentName} - ${title}`} />
 
       {/* Robots & Author */}
       <meta name="author" content={siteName} />
@@ -67,8 +62,8 @@ const EnhancedSeo = ({
           publisher: {
             "@type": "Organization",
             name: siteName,
-            url: "https://spaceswala.com"
-          }
+            url: "https://spaceswala.com",
+          },
         })}
       </script>
     </Helmet>

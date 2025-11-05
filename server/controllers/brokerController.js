@@ -1,7 +1,7 @@
 const Property = require("../models/property");
 const Lead = require("../models/lead");
 const Meeting = require("../models/meeting");
-const User = require("../models/user");
+const User = require
 
 exports.getDashboard = async (req, res) => {
   try {
@@ -51,6 +51,7 @@ exports.getDashboard = async (req, res) => {
     });
   } catch (err) {
     console.error(err);
+    
     res.status(500).json({ message: "Server error" });
   }
 };

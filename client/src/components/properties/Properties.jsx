@@ -1,9 +1,9 @@
-import React, { useState, useMemo } from "react";
-import { Helmet } from "react-helmet-async";
-import { MapPin, Bed, Bath, Ruler, ArrowRight, Users } from "lucide-react";
+import React, { useState, useEffect, useMemo } from "react";
+import PropTypes from "prop-types";
+import { MapPin, Bed, Ruler, ArrowRight, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import propertiesData from "./PropertiesData";
+import ComponentWrapper from "../ComponentWrapper"; // ✅ import wrapper
 
 // --- Small reusable detail icon ---
 const DetailItem = ({ Icon, value }) => (
@@ -12,6 +12,11 @@ const DetailItem = ({ Icon, value }) => (
     <span className="truncate">{value}</span>
   </div>
 );
+
+DetailItem.propTypes = {
+  Icon: PropTypes.elementType.isRequired,
+  value: PropTypes.string.isRequired,
+};
 
 // --- Animation variants ---
 const cardVariants = {
@@ -28,7 +33,11 @@ const PropertyCard = ({ property }) => {
   const navigate = useNavigate();
   const defaultImageUrl =
     "https://placehold.co/600x400/1e40af/ffffff?text=Property+Image";
-  const imageUrl = property.images?.[0] || defaultImageUrl;
+  const imageUrl = property?.images?.[0] || defaultImageUrl;
+
+  // Extract BHK from type field
+  const bhkMatch = property?.type?.match(/(\d+)\s*BHK/i);
+  const bhkValue = bhkMatch ? bhkMatch[1] : null;
 
   return (
     <motion.div
@@ -36,22 +45,22 @@ const PropertyCard = ({ property }) => {
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       className="group bg-white rounded-xl border border-gray-100 shadow-lg overflow-hidden hover:shadow-xl hover:shadow-indigo-100 transition-all cursor-pointer"
-      onClick={() => navigate(`/property/${property.id}`)}
+      onClick={() => navigate(`/buyresidential/${property._id}`)}
     >
       <div className="relative w-full h-52 sm:h-56 overflow-hidden">
         <img
           src={imageUrl}
-          alt={property.title}
+          alt={property?.title || "Property Image"}
           onError={(e) => {
             e.target.onerror = null;
             e.target.src = defaultImageUrl;
           }}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        {property.tags?.length > 0 && (
+        {property?.propertystatus && (
           <div className="absolute top-3 left-3">
             <span className="bg-indigo-600 text-white text-xs font-medium px-3 py-1 rounded-full shadow-md">
-              {property.tags[0]}
+              {property.propertystatus}
             </span>
           </div>
         )}
@@ -59,31 +68,25 @@ const PropertyCard = ({ property }) => {
 
       <div className="p-5 font-sans">
         <h2 className="text-base font-light text-gray-900 line-clamp-1 mb-1">
-          {property.title}
+          {property?.title}
         </h2>
         <p className="text-gray-500 flex items-center gap-1 text-sm font-light mb-3">
           <MapPin className="w-4 h-4 text-indigo-500 flex-shrink-0" />
-          <span className="truncate">{property.location}</span>
+          <span className="truncate">{property?.location}</span>
         </p>
 
         <div className="grid grid-cols-3 gap-y-2 border-t border-gray-100 pt-3 mt-2">
-          {property.details?.bhk && (
-            <DetailItem Icon={Bed} value={`${property.details.bhk} BHK`} />
+          {bhkValue && <DetailItem Icon={Bed} value={`${bhkValue} BHK`} />}
+          {property?.area && (
+            <DetailItem Icon={Ruler} value={`${property.area} Sq Ft`} />
           )}
-          {property.details?.baths && (
-            <DetailItem Icon={Bath} value={`${property.details.baths} Bath`} />
-          )}
-          {property.details?.sharedStatus ? (
-            <DetailItem Icon={Users} value={property.details.sharedStatus} />
-          ) : property.details?.size ? (
-            <DetailItem Icon={Ruler} value={property.details.size} />
-          ) : null}
+          {property?.type && <DetailItem Icon={Users} value={property.type} />}
         </div>
 
         <motion.button
           onClick={(e) => {
             e.stopPropagation();
-            navigate(`/property/${property.id}`);
+            navigate(`/buyresidential/${property._id}`);
           }}
           whileHover={{ y: -1 }}
           whileTap={{ scale: 0.97 }}
@@ -94,6 +97,18 @@ const PropertyCard = ({ property }) => {
       </div>
     </motion.div>
   );
+};
+
+PropertyCard.propTypes = {
+  property: PropTypes.shape({
+    _id: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    location: PropTypes.string.isRequired,
+    images: PropTypes.arrayOf(PropTypes.string),
+    propertystatus: PropTypes.string,
+    type: PropTypes.string,
+    area: PropTypes.string,
+  }).isRequired,
 };
 
 // --- Container Variants ---
@@ -107,58 +122,32 @@ const containerVariants = {
 
 // --- Main Properties Component ---
 const Properties = () => {
-  const [selectedCity] = useState("Pune");
-  const [selectedType] = useState("All");
-  const [searchTriggered] = useState(false);
+  const [properties, setProperties] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const filteredProperties = useMemo(() => propertiesData, []);
+  useEffect(() => {
+    const fetchProperties = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/sell-property");
+        const data = await response.json();
+        if (data.success && data.data) {
+          setProperties(data.data);
+        }
+      } catch (error) {
+        console.error("Error fetching properties:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProperties();
+  }, []);
+
+  const filteredProperties = useMemo(() => properties, [properties]);
 
   return (
-    <>
-      {/* ✅ Dynamic SEO + OG tags for this page */}
-      <Helmet>
-        <title>Explore Properties | SpaceswalaS</title>
-        <meta
-          name="description"
-          content="Browse verified properties across top cities. Buy, sell, or rent with SpaceswalaS — India’s trusted real estate platform."
-        />
-
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="SpaceswalaS" />
-        <meta
-          property="og:title"
-          content="Explore Properties | SpaceswalaS"
-        />
-        <meta
-          property="og:description"
-          content="Find premium properties for sale and rent in Pune, Mumbai, and more — only on SpaceswalaS."
-        />
-        <meta property="og:url" content="https://usystem.solutions/properties" />
-        <meta
-          property="og:image"
-          content="https://usystem.solutions/images/properties-thumbnail.png"
-        />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Explore Properties | SpaceswalaS"
-        />
-        <meta
-          name="twitter:description"
-          content="Discover verified homes, flats, and plots for sale or rent on SpaceswalaS."
-        />
-        <meta
-          name="twitter:image"
-          content="https://usystem.solutions/images/properties-thumbnail.png"
-        />
-        <link rel="canonical" href="https://usystem.solutions/properties" />
-      </Helmet>
-
-      {/* --- Page Content --- */}
+    // ✅ Wrap entire content inside ComponentWrapper for dynamic SEO
+    <ComponentWrapper route="properties">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -173,7 +162,6 @@ const Properties = () => {
                 "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80')",
             }}
           />
-
           <div className="z-10 text-center text-white px-6">
             <motion.h1
               className="text-5xl sm:text-6xl font-extralight mb-3 flex justify-center flex-wrap gap-2"
@@ -189,9 +177,7 @@ const Properties = () => {
               {["Find", "Your", "Dream", "Property"].map((word, index) => (
                 <motion.span
                   key={index}
-                  className={
-                    word === "Dream" ? "text-blue-300 font-normal" : ""
-                  }
+                  className={word === "Dream" ? "text-blue-300 font-normal" : ""}
                   variants={{
                     hidden: { opacity: 0, y: 20 },
                     visible: {
@@ -227,12 +213,19 @@ const Properties = () => {
                   Explore Properties
                 </h2>
                 <p className="text-gray-600 mt-1 text-sm font-light">
-                  {filteredProperties.length} properties found
+                  {loading
+                    ? "Loading..."
+                    : `${filteredProperties.length} properties found`}
                 </p>
               </div>
             </div>
 
-            {filteredProperties.length > 0 ? (
+            {loading ? (
+              <div className="text-center py-20">
+                <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+                <p className="mt-4 text-gray-600">Loading properties...</p>
+              </div>
+            ) : filteredProperties.length > 0 ? (
               <motion.div
                 variants={containerVariants}
                 initial="hidden"
@@ -241,7 +234,7 @@ const Properties = () => {
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"
               >
                 {filteredProperties.map((property) => (
-                  <PropertyCard key={property.id} property={property} />
+                  <PropertyCard key={property._id} property={property} />
                 ))}
               </motion.div>
             ) : (
@@ -262,7 +255,7 @@ const Properties = () => {
           </div>
         </div>
       </motion.div>
-    </>
+    </ComponentWrapper>
   );
 };
 
