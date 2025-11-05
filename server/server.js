@@ -21,9 +21,11 @@ const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
 const developerMeetingRoutes = require("./routes/developer/developermeetingRoutes");
 const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
 const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
-
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
+
+// ✅ Admin routes
+const adminRoutes = require("./routes/admin/adminRoutes");
 
 // Load env vars
 dotenv.config();
@@ -73,6 +75,9 @@ app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
 app.use("/api/enquiries", enquiryRoutes);
+
+// ✅ Admin routes
+app.use("/api/admin", protect, adminRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {
