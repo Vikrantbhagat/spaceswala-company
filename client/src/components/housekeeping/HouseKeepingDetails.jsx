@@ -69,7 +69,7 @@ const HouseKeepingDetails = () => {
           whileHover={{ x: -5 }}
           whileTap={{ scale: 0.95 }}
         >
-          <ArrowLeft className="mr-2" size={20} /> Back to Services
+          <ArrowLeft className="mr-2" size={20} /> Back
         </motion.button>
       </div>
 
