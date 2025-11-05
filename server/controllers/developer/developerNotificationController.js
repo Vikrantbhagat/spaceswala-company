@@ -1,4 +1,4 @@
-const DeveloperNotification = require("../../models/developernotification");
+const DeveloperNotification = require("../../models/developerNotification");
 
 // @desc Create a new notification
 exports.createNotification = async (req, res) => {
@@ -10,18 +10,17 @@ exports.createNotification = async (req, res) => {
   }
 };
 
-// @desc Get all notifications
+// Get all notifications
 exports.getNotifications = async (req, res) => {
   try {
     const notifications = await DeveloperNotification.find()
-      .populate("developerId")
+      .populate("developerId", "name email") // populate only name & email
       .sort({ createdAt: -1 });
     res.status(200).json({ success: true, data: notifications });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
 };
-
 // @desc Get notification by ID
 exports.getNotificationById = async (req, res) => {
   try {
