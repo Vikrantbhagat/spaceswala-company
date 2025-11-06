@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
     Home,
@@ -37,23 +37,6 @@ const SellProperty = () => {
     const [images, setImages] = useState([])
 
     const [submitted, setSubmitted] = useState(false);
-
-useEffect(() => {
-  // Step 1: After 2 seconds, set submitted = true
-  const showTimer = setTimeout(() => {
-    setSubmitted(true);
-
-    // Step 2: After another 2 seconds, set submitted = false
-    const hideTimer = setTimeout(() => {
-      setSubmitted(false);
-    }, 2000);
-
-    return () => clearTimeout(hideTimer);
-  }, 2000);
-
-  // Cleanup on unmount
-  return () => clearTimeout(showTimer);
-}, []);
 
     const handleChange = (e) => {
         setFormData({...formData, [e.target.name]: e.target.value})
