@@ -6,55 +6,104 @@ const Property = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // ✅ Fallback image (in case property has no image)
+  const fallbackImage =
+    "https://via.placeholder.com/400x250.png?text=No+Image+Available";
+
   useEffect(() => {
-    API.get("/properties")
-      .then((res) => {
-        setProperties(res.data);
-        setLoading(false);
-      })
-      .catch((err) => {
+    const fetchProperties = async () => {
+      try {
+        const res = await API.get("/properties");
+        setProperties(res.data || []);
+      } catch (err) {
         console.error("Failed to fetch properties:", err);
         setError("Failed to load properties");
+      } finally {
         setLoading(false);
-      });
+      }
+    };
+    fetchProperties();
   }, []);
 
-  if (loading) return <p className="text-gray-500">Loading properties...</p>;
-  if (error) return <p className="text-red-500">{error}</p>;
+  if (loading)
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
+        <p className="text-gray-600 text-lg">Loading properties...</p>
+      </div>
+    );
+
+  if (error)
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
+        <p className="text-red-600 text-lg">{error}</p>
+      </div>
+    );
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-2xl font-semibold text-gray-700">Properties</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {properties.map((prop) => (
-          <div
-            key={prop._id}
-            className="bg-white p-4 rounded-lg shadow-md border border-gray-200 hover:shadow-xl transition relative"
-          >
-            {/* Status Badge */}
-            <span
-              className={`absolute top-3 right-3 px-2 py-1 rounded text-sm font-semibold ${
-                prop.status === "available" ? "bg-green-100 text-green-700" : "bg-gray-200 text-gray-700"
-              }`}
-            >
-              {prop.status.toUpperCase()}
-            </span>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 p-8">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <h1 className="text-4xl font-extrabold mb-10 text-center text-blue-700">
+          Available Properties
+        </h1>
 
-            {/* Image */}
-            {prop.images && prop.images.length > 0 && (
-              <img
-                src={prop.images[0]}
-                alt={prop.title}
-                className="w-full h-40 object-cover rounded-md mb-3"
-              />
-            )}
-
-            <h3 className="text-lg font-semibold text-gray-800">{prop.title}</h3>
-            <p className="text-gray-600 mb-1">{prop.description}</p>
-            <p className="text-gray-500 text-sm mb-2">{prop.location}</p>
-            <p className="text-blue-600 font-bold text-lg">₹ {prop.price.toLocaleString()}</p>
+        {properties.length === 0 ? (
+          <div className="text-center text-gray-500 text-lg font-medium">
+            No properties found.
           </div>
-        ))}
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {properties.map((prop) => (
+              <div
+                key={prop._id}
+                className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden hover:shadow-2xl transition-all duration-300"
+              >
+                {/* Image */}
+                <img
+                  src={
+                    prop.images && prop.images.length > 0
+                      ? prop.images[0].startsWith("http")
+                        ? prop.images[0]
+                        : `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/${prop.images[0]}`
+                      : fallbackImage
+                  }
+                  alt={prop.title}
+                  className="w-full h-56 object-cover"
+                />
+
+                {/* Property Content */}
+                <div className="p-5">
+                  {/* Status Badge */}
+                  <span
+                    className={`inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold ${
+                      prop.status === "available"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-gray-200 text-gray-700"
+                    }`}
+                  >
+                    {prop.status?.toUpperCase() || "N/A"}
+                  </span>
+
+                  <h3 className="text-xl font-bold text-gray-800 mb-2 line-clamp-1">
+                    {prop.title}
+                  </h3>
+                  <p className="text-gray-600 text-sm mb-2 line-clamp-2">
+                    {prop.description || "No description available."}
+                  </p>
+                  <p className="text-gray-500 text-sm mb-3">{prop.location}</p>
+                  <p className="text-blue-700 font-extrabold text-lg">
+                    ₹ {prop.price?.toLocaleString() || "N/A"}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Footer */}
+        <div className="text-center text-gray-400 text-sm mt-10">
+          © {new Date().getFullYear()} Spaceswala Developer Panel
+        </div>
       </div>
     </div>
   );

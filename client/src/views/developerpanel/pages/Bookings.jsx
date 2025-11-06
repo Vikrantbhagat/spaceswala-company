@@ -1,4 +1,3 @@
-// client/src/views/developerpanel/pages/Bookings.jsx
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -7,16 +6,12 @@ const Bookings = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Example: Replace with actual logged-in developer ID from context or auth
-  const developerId = "6727a7b3d1e8b45a3f51c8c0";
-
   useEffect(() => {
     const fetchBookings = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:5000/api/developer/bookings/developer/${developerId}`
-        );
-        setBookings(res.data);
+        const res = await axios.get("http://localhost:5000/api/developer/developerbookings");
+        console.log("Fetched bookings:", res.data);
+        setBookings(res.data.data || []);
       } catch (err) {
         console.error("Error fetching bookings:", err);
         setError("Failed to load bookings");
@@ -28,67 +23,83 @@ const Bookings = () => {
   }, []);
 
   if (loading)
-    return <div className="text-center text-gray-400 mt-10">Loading bookings...</div>;
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
+        <p className="text-gray-600 text-lg">Loading bookings...</p>
+      </div>
+    );
+
   if (error)
-    return <div className="text-center text-red-600 mt-10">{error}</div>;
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
+        <p className="text-red-600 text-lg">{error}</p>
+      </div>
+    );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white p-8">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold mb-8 text-blue-400">Developer Bookings</h1>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 p-8">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <h1 className="text-4xl font-extrabold mb-10 text-center text-blue-700">
+          Developer Bookings
+        </h1>
 
         {bookings.length === 0 ? (
-          <div className="text-gray-400 text-center">No bookings found.</div>
+          <div className="text-gray-500 text-center text-lg font-medium">
+            No bookings found.
+          </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full bg-gray-800 rounded-2xl overflow-hidden shadow-lg">
-              <thead>
-                <tr className="bg-gray-700 text-left text-gray-300 uppercase text-sm">
-                  <th className="py-3 px-4">Customer</th>
-                  <th className="py-3 px-4">Property</th>
-                  <th className="py-3 px-4">Amount</th>
-                  <th className="py-3 px-4">Payment</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4">Date</th>
+          <div className="overflow-x-auto bg-white rounded-2xl shadow-2xl border border-gray-200">
+            <table className="min-w-full divide-y divide-gray-200">
+              <thead className="bg-blue-600 text-white uppercase text-sm">
+                <tr>
+                  <th className="py-4 px-6 text-left font-semibold">Customer</th>
+                  <th className="py-4 px-6 text-left font-semibold">Property</th>
+                  <th className="py-4 px-6 text-left font-semibold">Amount</th>
+                  <th className="py-4 px-6 text-left font-semibold">Payment</th>
+                  <th className="py-4 px-6 text-left font-semibold">Status</th>
+                  <th className="py-4 px-6 text-left font-semibold">Date</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-gray-100">
                 {bookings.map((b) => (
                   <tr
                     key={b._id}
-                    className="border-b border-gray-700 hover:bg-gray-700/50 transition-all"
+                    className="hover:bg-blue-50 transition-all duration-300 ease-in-out"
                   >
-                    <td className="py-3 px-4">
-                      <p className="font-semibold">{b.customerName}</p>
-                      <p className="text-gray-400 text-sm">{b.customerEmail}</p>
+                    <td className="py-4 px-6">
+                      <p className="font-semibold text-gray-800">{b.customerName}</p>
+                      <p className="text-gray-500 text-sm">{b.customerEmail}</p>
                     </td>
-                    <td className="py-3 px-4">
-                      {b.propertyId?.title || "N/A"}
+                    <td className="py-4 px-6 text-gray-700 font-medium">
+                      {b.propertyId?.name || b.propertyId || "N/A"}
                     </td>
-                    <td className="py-3 px-4">${b.amount}</td>
+                    <td className="py-4 px-6 text-gray-800 font-semibold">
+                      ₹{b.amount}
+                    </td>
                     <td
-                      className={`py-3 px-4 font-semibold ${
+                      className={`py-4 px-6 font-semibold ${
                         b.paymentStatus === "Completed"
-                          ? "text-green-400"
+                          ? "text-green-600"
                           : b.paymentStatus === "Failed"
-                          ? "text-red-400"
-                          : "text-yellow-400"
+                          ? "text-red-600"
+                          : "text-yellow-600"
                       }`}
                     >
                       {b.paymentStatus}
                     </td>
                     <td
-                      className={`py-3 px-4 ${
+                      className={`py-4 px-6 font-semibold ${
                         b.bookingStatus === "Confirmed"
-                          ? "text-green-400"
+                          ? "text-green-600"
                           : b.bookingStatus === "Cancelled"
-                          ? "text-red-400"
-                          : "text-yellow-400"
+                          ? "text-red-600"
+                          : "text-yellow-600"
                       }`}
                     >
                       {b.bookingStatus}
                     </td>
-                    <td className="py-3 px-4 text-gray-400 text-sm">
+                    <td className="py-4 px-6 text-gray-500 text-sm">
                       {new Date(b.bookingDate).toLocaleDateString()}
                     </td>
                   </tr>
@@ -97,6 +108,11 @@ const Bookings = () => {
             </table>
           </div>
         )}
+
+        {/* Subtle Footer */}
+        <div className="text-center text-gray-400 text-sm mt-10">
+          © {new Date().getFullYear()} Spaceswala Developer Panel
+        </div>
       </div>
     </div>
   );

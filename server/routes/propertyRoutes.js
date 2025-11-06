@@ -1,5 +1,5 @@
 const express = require("express");
-const Property = require("../models/Property");
+const property = require("../models/property");
 const router = express.Router();
 
 // ✅ GET all properties

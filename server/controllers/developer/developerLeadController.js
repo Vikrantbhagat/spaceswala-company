@@ -1,4 +1,4 @@
-const DeveloperLead = require("../../models/developerlead");
+const DeveloperLead = require("../../models/developerLead");
 
 // ➤ Create new lead
 exports.createLead = async (req, res) => {

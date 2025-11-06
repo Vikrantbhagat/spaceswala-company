@@ -74,6 +74,7 @@ const AboutUs = () => {
 
   return (
     <ComponentWrapper route="/aboutus">
+      
       <main className="min-h-screen bg-gray-50 text-gray-900 font-sans tracking-wide leading-relaxed">
         {/* Hero Section */}
         <section

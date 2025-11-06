@@ -5,29 +5,66 @@ import TableView from "../components/TableView";
 const Payments = () => {
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  useEffect(() => { fetchPayments(); }, []);
+  useEffect(() => {
+    fetchPayments();
+  }, []);
 
   const fetchPayments = async () => {
     try {
-      const res = await API.get("/payments");
+      const res = await API.get("/developer/developerPayments");
       setPayments(res.data.data || res.data || []);
-    } catch (err) { console.error("Payments fetch:", err); } finally { setLoading(false); }
+    } catch (err) {
+      console.error("Payments fetch:", err);
+      setError("Failed to load payments");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const columns = [
     { header: "Txn ID", accessor: "transactionId" },
-    { header: "Booking", accessor: (r) => r.bookingId?._id || r.bookingId || "—" },
+    { header: "Booking", accessor: (r) => r.bookingId?._id || "—" },
     { header: "Amount", accessor: (r) => `₹ ${r.amount}` },
     { header: "Method", accessor: "paymentMethod" },
     { header: "Date", accessor: (r) => new Date(r.paymentDate).toLocaleDateString() },
-    { header: "Status", accessor: "status" },
+    {
+      header: "Status",
+      accessor: (r) => {
+        const statusColors = {
+          Pending: "bg-yellow-100 text-yellow-800",
+          Completed: "bg-green-100 text-green-800",
+          Failed: "bg-red-100 text-red-800",
+        };
+        return (
+          <span
+            className={`px-3 py-1 rounded-full text-sm font-semibold ${
+              statusColors[r.status] || "bg-gray-100 text-gray-800"
+            }`}
+          >
+            {r.status}
+          </span>
+        );
+      },
+    },
   ];
 
   return (
-    <div>
-      <h3 className="text-xl font-semibold mb-4">Payments</h3>
-      {loading ? <div className="text-gray-500">Loading...</div> : <TableView columns={columns} data={payments} />}
+    <div className="min-h-screen bg-gray-50 p-6">
+      <h2 className="text-3xl font-bold mb-6 text-gray-800">Developer Payments</h2>
+
+      <div className="bg-white shadow-md rounded-xl p-6 overflow-x-auto">
+        {loading ? (
+          <div className="text-gray-500 text-center py-10">Loading payments...</div>
+        ) : error ? (
+          <div className="text-red-500 text-center py-10">{error}</div>
+        ) : payments.length === 0 ? (
+          <div className="text-gray-500 text-center py-10">No payments found.</div>
+        ) : (
+          <TableView columns={columns} data={payments} />
+        )}
+      </div>
     </div>
   );
 };
