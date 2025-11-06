@@ -14,25 +14,10 @@ const leadRoutes = require("./routes/leads");
 const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
-const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
+const sellPropertyRoutes = require("./routes/sellPropertyRoutes.js");
+const enquiryRoutes = require("./routes/enquiryRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
-
-// Developer routes
-const developerRoutes = require("./routes/developer/developerRoutes");
-
-const teamRoutes = require("./routes/developer/teamRoutes");
-const projectRoutes = require("./routes/developer/projectRoutes");
-const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
-const developerMeetingRoutes = require("./routes/developer/developermeetingRoutes");
-const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
-const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
-const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
-const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
-
-
-
-
-
+const newProjectRoutes = require("./routes/newProjectRoutes");
 
 // Load environment variables
 // ✅ Admin routes
@@ -100,7 +85,11 @@ app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
-app.use("/api/sellproperty", protect, sellPropertyRoutes);
+app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/payment", paymentRoutes);
+app.use("/api/newprojects", newProjectRoutes);
+app.use("/api/sell-property", sellPropertyRoutes);
+// app.use("/api/sellproperty", protect, sellPropertyRoutes);
 app.use("/api/payments", protect, paymentRoutes);
 
 // Developer panel routes
