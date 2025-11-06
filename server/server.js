@@ -66,7 +66,7 @@ app.use(
 
 // MongoDB connection
 mongoose
-  .connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/spaceswala", {
+  .connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/spaceswala", {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   })
