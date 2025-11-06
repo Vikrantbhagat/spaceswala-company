@@ -73,7 +73,7 @@ mongoose
   .then(() => console.log("✅ MongoDB connected"))
   .catch((err) => console.error("❌ MongoDB connection error:", err));
 
-// Serve static files
+// Serve static files (e.g., uploads)
 app.use("/uploads", express.static("uploads"));
 
 // API Routes
@@ -94,7 +94,7 @@ app.use("/api/payments", protect, paymentRoutes);
 app.use("/api/developer/team", teamRoutes);
 app.use("/api/developer/projects", projectRoutes);
 app.use("/api/developer/developerleads", developerLeadRoutes);
-app.use("/api/developer/developermeetings", developerMeetingRoutes);
+app.use("/api/developer/developermeetings", developermeetingRoutes);
 app.use("/api/developer/developerproperties", developerPropertyRoutes);
 app.use("/api/developer/developerbookings", developerBookingRoutes);
 app.use("/api/developer/developerpayments", developerPaymentRoutes);

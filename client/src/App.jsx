@@ -221,7 +221,7 @@ function App() {
               }
             />
           {/* developerpanel routes */}
-            <Route path="/developer/*" element={<DeveloperDashboard />} />
+            <Route path="/developerpanel/*" element={<DeveloperDashboard />} />
             <Route path="/developer/bookings" element={<Bookings />} />
 
 
