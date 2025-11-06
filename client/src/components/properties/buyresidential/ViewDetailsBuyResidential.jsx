@@ -124,6 +124,83 @@ const ViewDetailsBuyResidential = () => {
   useEffect(() => {
     const fetchPropertyDetails = async () => {
       try {
+        // Try newProject API first
+        const newProjectResponse = await fetch("http://localhost:5000/api/newprojects");
+        const newProjectData = await newProjectResponse.json();
+        
+        if (newProjectData.success && newProjectData.data) {
+          const foundProject = newProjectData.data.find(item => item._id === id);
+          if (foundProject) {
+            // Transform newProject API data to match UI structure
+            const transformedProperty = {
+              id: foundProject._id,
+              title: foundProject.title,
+              location: foundProject.location,
+              price: `₹${(foundProject.startprice / 10000000).toFixed(2)} - ₹${(foundProject.endprice / 10000000).toFixed(2)} Cr`,
+              images: foundProject.images || ["/no-image.jpg"],
+              tags: [foundProject.propertystatus || "Available", foundProject.type || "Residential"],
+              purpose: "Sale",
+              overview: {
+                description: foundProject.description || `Beautiful property located in ${foundProject.location}. This property offers modern amenities and excellent connectivity.`,
+                longDescription: foundProject.description ? `${foundProject.description} This property features contemporary design with premium finishes and is situated in a prime location with easy access to major landmarks.` : "This property features contemporary design with premium finishes and is situated in a prime location with easy access to major landmarks.",
+                keyPoints: foundProject.amenities 
+                  ? foundProject.amenities.split(',').map(item => item.trim()).slice(0, 4)
+                  : ["Prime Location", "Modern Amenities", "Ready to Move", "Good Connectivity"]
+              },
+              details: {
+                type: foundProject.type || "Residential Property",
+                bhk: (() => {
+                  const title = foundProject.title || "";
+                  const type = foundProject.type || "";
+                  const bhkMatch = (title + " " + type).match(/(\d+)\s*BHK/i);
+                  return bhkMatch ? bhkMatch[1] : "N/A";
+                })(),
+                baths: "N/A",
+                superArea: foundProject.area || "N/A",
+                floor: "Multiple",
+                furnishing: foundProject.propertystatus || "N/A"
+              },
+              agent: {
+                name: foundProject.owner,
+                phone: foundProject.phone,
+                email: foundProject.email,
+                specialTag: "Property Owner",
+                rating: 4.5,
+                reviews: 25
+              },
+              amenitiesList: foundProject.amenities 
+                ? foundProject.amenities.split(',').map(item => item.trim())
+                : []
+            };
+            setProperty(transformedProperty);
+
+            // Set similar properties (other projects from API)
+            const otherProjects = newProjectData.data
+              .filter(item => item._id !== id)
+              .slice(0, 4)
+              .map(item => ({
+                id: item._id,
+                title: item.title,
+                location: item.location,
+                price: `₹${(item.startprice / 10000000).toFixed(2)} - ₹${(item.endprice / 10000000).toFixed(2)} Cr`,
+                images: item.images || ["/no-image.jpg"],
+                details: {
+                  bhk: (() => {
+                    const title = item.title || "";
+                    const type = item.type || "";
+                    const bhkMatch = (title + " " + type).match(/(\d+)\s*BHK/i);
+                    return bhkMatch ? `${bhkMatch[1]} bed` : "N/A";
+                  })(),
+                  baths: "N/A"
+                }
+              }));
+            setSimilarProperties(otherProjects);
+            setLoading(false);
+            return;
+          }
+        }
+
+        // Fallback to sell-property API if not found in newProject
         const response = await fetch("http://localhost:5000/api/sell-property");
         const data = await response.json();
         if (data.success && data.data) {
@@ -773,7 +850,10 @@ const ViewDetailsBuyResidential = () => {
                   <h3 className="text-2xl font-bold text-gray-900">
                     Similar Properties
                   </h3>
-                  <button className="text-red-600 font-semibold hover:text-red-700 transition-colors flex items-center gap-2">
+                  <button 
+                    onClick={() => navigate("/projects")}
+                    className="text-red-600 font-semibold hover:text-red-700 transition-colors flex items-center gap-2"
+                  >
                     View All <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
