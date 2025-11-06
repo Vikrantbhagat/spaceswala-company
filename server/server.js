@@ -21,20 +21,20 @@ const enquiryRoutes = require("./routes/enquiryRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const newProjectRoutes = require("./routes/newProjectRoutes");
 const adminRoutes = require("./routes/admin/adminRoutes");
+const commercialPropertyRoutes = require("./routes/commercialPropertyRoutes");
 
 // Developer panel routes
 const developerRoutes = require("./routes/developer/developerRoutes");
 const teamRoutes = require("./routes/developer/teamRoutes");
 const projectRoutes = require("./routes/developer/projectRoutes");
 const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
-const developermeetingRoutes = require("./routes/developer/developermeetingRoutes");
+const developerMeetingRoutes = require("./routes/developer/developerMeetingRoutes");
 const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
 const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
-
-// Initialize Express app
+// Initialize Express
 const app = express();
 
 // Allowed origins for CORS
@@ -87,6 +87,7 @@ app.use("/api/customer", protect, customerRoutes);
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/newprojects", newProjectRoutes);
+app.use("/api/commercial-properties", commercialPropertyRoutes);
 app.use("/api/payments", protect, paymentRoutes);
 
 // Developer panel routes
@@ -99,7 +100,6 @@ app.use("/api/developer/developerbookings", developerBookingRoutes);
 app.use("/api/developer/developerpayments", developerPaymentRoutes);
 app.use("/api/developer/developernotifications", developerNotificationRoutes);
 app.use("/api/developer/developers", developerRoutes);
-
 
 // Protected user profile route
 app.get("/api/auth/profile", protect, (req, res) => {
