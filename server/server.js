@@ -3,11 +3,13 @@ const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const cors = require("cors");
 
+// Load environment variables
+dotenv.config();
 
 // Middleware
 const { protect } = require("./middleware/authMiddleware");
 
-// Routes
+// Route imports
 const authRoutes = require("./routes/authRoutes");
 const propertyRoutes = require("./routes/properties");
 const leadRoutes = require("./routes/leads");
@@ -26,19 +28,16 @@ const developerRoutes = require("./routes/developer/developerRoutes");
 const teamRoutes = require("./routes/developer/teamRoutes");
 const projectRoutes = require("./routes/developer/projectRoutes");
 const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
-const developermeetingRoutes = require("./routes/developer/developermeetingRoutes");
+const developerMeetingRoutes = require("./routes/developer/developerMeetingRoutes");
 const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
 const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
-// Load environment variables
-dotenv.config();
-
-//  Initialize Express
+// Initialize Express
 const app = express();
 
-//  Allowed origins
+// Allowed origins for CORS
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
@@ -48,7 +47,7 @@ const allowedOrigins = [
   "https://spaceswala.com",
 ];
 
-//  Middleware setup
+// Middleware setup
 app.use(express.json());
 app.use(
   cors({
@@ -67,23 +66,23 @@ app.use(
 
 // MongoDB connection
 mongoose
-  .connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/spaceswala", {
+  .connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/spaceswala", {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   })
-  .then(() => console.log(" MongoDB connected"))
+  .then(() => console.log("✅ MongoDB connected"))
   .catch((err) => console.error("❌ MongoDB connection error:", err));
 
-// Serve static files (e.g., uploads)
+// Serve static files
 app.use("/uploads", express.static("uploads"));
 
-// Routes
+// API Routes
 app.use("/api/auth", authRoutes);
-app.use("/api/sell-property", sellPropertyRoutes);
 app.use("/api/properties", propertyRoutes);
-app.use("/api/broker", protect, brokerRoutes);
+app.use("/api/sell-property", sellPropertyRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
+app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/customer", protect, customerRoutes);
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/payment", paymentRoutes);
@@ -95,14 +94,14 @@ app.use("/api/payments", protect, paymentRoutes);
 app.use("/api/developer/team", teamRoutes);
 app.use("/api/developer/projects", projectRoutes);
 app.use("/api/developer/developerleads", developerLeadRoutes);
-app.use("/api/developer/developermeetings", developermeetingRoutes);
+app.use("/api/developer/developermeetings", developerMeetingRoutes);
 app.use("/api/developer/developerproperties", developerPropertyRoutes);
 app.use("/api/developer/developerbookings", developerBookingRoutes);
 app.use("/api/developer/developerpayments", developerPaymentRoutes);
 app.use("/api/developer/developernotifications", developerNotificationRoutes);
 app.use("/api/developer/developers", developerRoutes);
 
-//  protected user Profile rpute
+// Protected user profile route
 app.get("/api/auth/profile", protect, (req, res) => {
   res.json({
     success: true,
@@ -111,10 +110,10 @@ app.get("/api/auth/profile", protect, (req, res) => {
   });
 });
 
-//  Admin routes
+// Admin routes (protected)
 app.use("/api/admin", protect, adminRoutes);
 
-//  Health check
+// Health check route
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",
@@ -123,7 +122,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-//  Global error handler
+// Global error handler
 app.use((err, req, res, next) => {
   console.error("❌ Server Error:", err.stack);
   res.status(err.status || 500).json({
@@ -132,6 +131,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-//  Start server
+// Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
