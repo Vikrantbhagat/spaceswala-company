@@ -115,7 +115,7 @@ const CommercialDetails = () => {
               <p className="text-gray-700 mt-2">
                 Office Space For Sale in{" "}
                 <span className="font-semibold">{property.complex}</span>,{" "}
-                <span className="text-blue-700 font-medium hover:underline cursor-pointer">
+                <span className="font-medium hover:underline cursor-pointer">
                   {property.location}
                 </span>
               </p>
@@ -162,7 +162,7 @@ const CommercialDetails = () => {
           {/* ===== PROPERTY HIGHLIGHTS ===== */}
           <div className="bg-gray-50 p-4 rounded-xl mt-5 flex flex-wrap gap-10 text-sm">
             <div>
-              <p className="font-semibold text-gray-800">Unfurnished</p>
+              <p className="font-semibold text-gray-800">{property.furnishing}</p>
             </div>
             <div>
               <p className="text-gray-600">Commercial Complex</p>
