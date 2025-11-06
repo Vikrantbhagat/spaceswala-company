@@ -130,7 +130,7 @@ const Luxury = () => {
                         layout
                         initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: index * 0.1 }}
+                        transition={{ duration: 0.8, delay: index * 0.1, ease: "easeInOut" }}
                         viewport={{ once: true }}
                         className="group bg-gradient-to-b from-[#1e293b]/90 to-[#0f172a]/90 backdrop-blur-lg rounded-2xl overflow-hidden shadow-xl border border-yellow-500/20 hover:shadow-[0_0_30px_rgba(234,179,8,0.4)] hover:border-yellow-400/40 transition-all duration-500"
                         >
@@ -138,7 +138,7 @@ const Luxury = () => {
                                 <img
                                 src={project.images}
                                 alt={project.name}
-                                className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700"
+                                className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)]"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
                             </div>
