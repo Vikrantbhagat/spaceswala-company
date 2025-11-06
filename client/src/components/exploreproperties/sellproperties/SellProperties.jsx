@@ -15,6 +15,8 @@ import {
 import axios from "axios";
 import { useNavigate } from 'react-router-dom'
 
+const backendUrl = import.meta.env.VITE_API_URL
+
 const SellProperty = () => {
     const navigate = useNavigate()
     const [formData, setFormData] = useState({
@@ -60,7 +62,7 @@ const SellProperty = () => {
         setLoading(true)
 
         try {
-            const {data} = await axios.post("http://localhost:5000/api/property/createproperty", datatosubmit, {
+            const {data} = await axios.post(backendUrl + "/sellproperty/createproperty", datatosubmit, {
                 headers: { "Content-Type": "multipart/form-data"},
             })
             if (data.success) {
