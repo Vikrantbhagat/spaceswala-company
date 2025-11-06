@@ -11,7 +11,7 @@ const TermsAndConditions = () => {
       className="text-2xl font-semibold mb-6 tracking-wide"
       style={{
         color: tealColor,
-        fontFamily: "'Inter', 'Poppins', 'Nunito Sans', sans-serif",
+        fontFamily: "Times New Roman, Times, serif",
         letterSpacing: "0.5px",
       }}
     >
@@ -59,7 +59,9 @@ const TermsAndConditions = () => {
           backgroundColor: tealColor,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          backgroundImage: 'url("path/to/your/image_916d9e.png")',
+          // *** ONLY CHANGE MADE HERE ***
+         backgroundImage: 'url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80")',
+          // *** END OF CHANGE ***
           backgroundBlendMode: "multiply",
         }}
       >
@@ -79,7 +81,7 @@ const TermsAndConditions = () => {
       <section className="container mx-auto px-4 py-16 max-w-5xl">
         <h2
           className="text-3xl font-semibold text-gray-900 mb-6 text-center"
-          style={{ fontFamily: "Times New Roman, Times, serif" }}
+          style={{ fontFamily: "Roboto, sans-serif" }}
         >
           Spaceswala Terms & Conditions
         </h2>

@@ -22,6 +22,11 @@ const ContactSection = () => {
       {/* --- Header & CTA Section (Single background color like the image) --- */}
       <div className="py-10 text-center" style={{ backgroundColor: mainBackground }}>
         <h2 className="text-3xl font-bold mb-4 tracking-wide uppercase">CONTACT US</h2>
+         <h2
+          className="text-2xl md:text-3xl font-semibold text-gray-900 mb-6 text-center"
+          style={{ fontFamily: "Roboto, sans-serif" }}
+        >
+        </h2>
         <p className="text-lg text-gray-100 px-4 max-w-2xl mx-auto mb-8">
           Drop us a line or give us a ring. We love to hear from you and are happy to answer any questions.
         </p>
