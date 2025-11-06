@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
     Home,
@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import axios from "axios";
 import { useNavigate } from 'react-router-dom'
-
 
 const SellProperty = () => {
     const navigate = useNavigate()
@@ -38,6 +37,23 @@ const SellProperty = () => {
     const [images, setImages] = useState([])
 
     const [submitted, setSubmitted] = useState(false);
+
+useEffect(() => {
+  // Step 1: After 2 seconds, set submitted = true
+  const showTimer = setTimeout(() => {
+    setSubmitted(true);
+
+    // Step 2: After another 2 seconds, set submitted = false
+    const hideTimer = setTimeout(() => {
+      setSubmitted(false);
+    }, 2000);
+
+    return () => clearTimeout(hideTimer);
+  }, 2000);
+
+  // Cleanup on unmount
+  return () => clearTimeout(showTimer);
+}, []);
 
     const handleChange = (e) => {
         setFormData({...formData, [e.target.name]: e.target.value})
@@ -65,7 +81,6 @@ const SellProperty = () => {
                 headers: { "Content-Type": "multipart/form-data"},
             })
             if (data.success) {
-                alert("Property uploaded successfully")
                 setFormData({
                     title: "",
                     location: "",
@@ -94,6 +109,8 @@ const SellProperty = () => {
         }
         finally {
             setLoading(false)
+            setSubmitted(true)
+            setTimeout(() => setSubmitted(false), 2000)
         }
     }
 
