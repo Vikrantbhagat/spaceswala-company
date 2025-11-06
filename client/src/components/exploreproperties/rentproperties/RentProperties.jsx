@@ -34,15 +34,17 @@ const HeroSection = ({ searchQuery, setSearchQuery, handleSearch }) => {
     >
       <div className="absolute inset-0 bg-blue-900/70"></div>
 
-      <div className="absolute top-28 left-5 z-20">
-        <button
-          onClick={() => navigate("/services")}
-          className="flex items-center gap-2 bg-black text-amber-400 px-4 py-2 rounded-full text-sm font-semibold hover:bg-amber-400 hover:text-black shadow-md transition-all duration-300"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Services
-        </button>
-      </div>
+                {/* 🔙 Back to Services Button */}
+                <div className="absolute top-24 left-10 z-20">
+                  <button
+                    onClick={() => navigate("/services")}
+                    className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                   
+                  </button>
+                </div>
+
 
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}

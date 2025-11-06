@@ -76,69 +76,77 @@ const InvestorRelations = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-slate-100 py-10 px-6 md:px-12">
       {/* HERO SECTION - SQUARE BOX REMOVED */}
-      <motion.section
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="max-w-7xl mx-auto mb-12"
-      >
-        <div className="md:flex md:items-center md:justify-between gap-8">
-          <div className="md:flex-1">
-            <div className="flex items-center gap-3 mb-4">
-              <Building className="text-teal-300" size={30} />
-              <h1 className="text-3xl md:text-4xl font-semibold leading-tight">
-                SpaceWala Real Estate Partners
-              </h1>
-            </div>
-            <h2 className="text-xl md:text-2xl text-teal-400 font-semibold mb-4">
-              Premium Real Estate Investment & Development
-            </h2>
-            <p className="mt-4 text-slate-300 max-w-2xl text-lg">
-              Leading the transformation of India's urban landscape through strategic 
-              investments in high-growth commercial, residential, and mixed-use properties. 
-              Delivering superior risk-adjusted returns since 2015.
-            </p>
+      {/* HERO SECTION - WITH SPACING BELOW NAVBAR */}
+<motion.section
+  initial={{ opacity: 0, y: 8 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.5 }}
+  className="relative pt-28 md:pt-32 pb-16 mb-12 bg-[url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center rounded-2xl overflow-hidden"
+>
+  {/* Overlay */}
+  <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-sm"></div>
 
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="/assets/SpaceWala_RE_Investor_Deck.pdf"
-                download
-                className="inline-flex items-center gap-3 bg-teal-500 hover:bg-teal-600 text-slate-900 font-semibold px-6 py-3 rounded-lg shadow-lg transition-all duration-200"
-              >
-                <Download size={20} /> Download Investor Deck
-              </a>
-
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-3 border border-teal-400 text-teal-400 px-6 py-3 rounded-lg hover:bg-teal-400 hover:text-slate-900 transition-all duration-200"
-              >
-                <Mail size={20} /> Contact Investor Relations
-              </a>
-            </div>
-          </div>
-<div className="mt-8 md:mt-0 md:w-96">
-  <div className="bg-gradient-to-tr from-slate-800 to-slate-700 rounded-xl p-2.5 border border-slate-600">
-    <h3 className="text-lg font-semibold text-teal-400 mb-3">
-      Portfolio Performance
-    </h3>
-    <div className="grid grid-cols-2 gap-3">
-      {performanceMetrics.map((metric) => (
-        <div
-          key={metric.id}
-          className="bg-[rgba(255,255,255,0.05)] p-2.5 rounded-lg border border-slate-600"
-        >
-          <div className="text-2xl font-bold text-white">{metric.value}</div>
-          <div className="text-sm font-medium text-teal-400 mt-1">{metric.title}</div>
-          <div className="text-xs text-slate-400 mt-1">{metric.description}</div>
+  {/* Content */}
+  <div className="relative max-w-7xl mx-auto px-6 md:px-12">
+    <div className="md:flex md:items-center md:justify-between gap-8">
+      <div className="md:flex-1">
+        <div className="flex items-center gap-3 mb-4">
+          <Building className="text-teal-300" size={30} />
+          <h1 className="text-3xl md:text-4xl font-semibold leading-tight">
+            SpaceWala Real Estate 
+          </h1>
         </div>
-      ))}
+        <h2 className="text-xl md:text-2xl text-teal-400 font-semibold mb-4">
+          Premium Real Estate Investment & Development
+        </h2>
+        <p className="mt-4 text-slate-300 max-w-2xl text-lg">
+          Leading the transformation of India's urban landscape through strategic
+          investments in high-growth commercial, residential, and mixed-use properties.
+        
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-4">
+          {/* <a
+            href="/assets/SpaceWala_RE_Investor_Deck.pdf"
+            download
+            className="inline-flex items-center gap-3 bg-teal-500 hover:bg-teal-600 text-slate-900 font-semibold px-6 py-3 rounded-lg shadow-lg transition-all duration-200"
+          >
+            <Download size={20} /> Download Investor Deck
+          </a> */}
+
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-3 border border-teal-400 text-teal-400 px-6 py-3 rounded-lg hover:bg-teal-400 hover:text-slate-900 transition-all duration-200"
+          >
+            <Mail size={20} /> Contact Investor Relations
+          </a>
+        </div>
+      </div>
+
+      {/* Performance Box (same as before) */}
+      <div className="mt-10 md:mt-0 md:w-96">
+        <div className="bg-gradient-to-tr from-slate-800 to-slate-700 rounded-xl p-2.5 border border-slate-600">
+          <h3 className="text-lg font-semibold text-teal-400 mb-3">
+            Portfolio Performance
+          </h3>
+          <div className="grid grid-cols-2 gap-3">
+            {performanceMetrics.map((metric) => (
+              <div
+                key={metric.id}
+                className="bg-[rgba(255,255,255,0.05)] p-2.5 rounded-lg border border-slate-600"
+              >
+                <div className="text-2xl font-bold text-white">{metric.value}</div>
+                <div className="text-sm font-medium text-teal-400 mt-1">{metric.title}</div>
+                <div className="text-xs text-slate-400 mt-1">{metric.description}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+</motion.section>
 
-
-        </div>
-      </motion.section>
 
       {/* MAIN CONTENT */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -196,52 +204,58 @@ const InvestorRelations = () => {
           </motion.div>
 
           {/* FINANCIAL PERFORMANCE */}
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="bg-[rgba(255,255,255,0.02)] rounded-2xl p-8 border border-slate-700"
-          >
-            <h2 className="text-2xl font-bold text-teal-400 mb-6">Financial Performance</h2>
-            
-            <div className="grid md:grid-cols-2 gap-8">
-              <div>
-                <h3 className="text-lg font-semibold mb-4">AUM Growth (USD Millions)</h3>
-                <div className="h-64">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={aumData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                      <XAxis dataKey="year" stroke="#94a3b8" />
-                      <YAxis stroke="#94a3b8" tickFormatter={formatCurrency} />
-                      <Tooltip formatter={formatTooltip} />
-                      <Line
-                        type="monotone"
-                        dataKey="aum"
-                        stroke="#06b6d4"
-                        strokeWidth={3}
-                        dot={{ fill: '#06b6d4', strokeWidth: 2 }}
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
+        {/* FINANCIAL PERFORMANCE */}
+<motion.div
+  initial={{ opacity: 0, y: 6 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ delay: 0.1 }}
+  className="bg-[rgba(255,255,255,0.02)] rounded-2xl p-8 border border-slate-700"
+>
+  <h2 className="text-2xl font-bold text-teal-400 mb-6">Financial Performance</h2>
 
-              <div>
-                <h3 className="text-lg font-semibold mb-4">Portfolio Composition</h3>
-                <div className="h-64">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={portfolioData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                      <XAxis dataKey="type" stroke="#94a3b8" />
-                      <YAxis stroke="#94a3b8" />
-                      <Tooltip formatter={(value) => [`${value}%`, 'Allocation']} />
-                      <Bar dataKey="value" fill="#8884d8" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+  <div className="grid md:grid-cols-2 gap-8">
+    <div>
+      <h3 className="text-lg font-semibold mb-4">AUM Growth (INR Crores)</h3>
+      <div className="h-64">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={aumData}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+            <XAxis dataKey="year" stroke="#94a3b8" />
+            <YAxis
+              stroke="#94a3b8"
+              tickFormatter={(tick) => `₹${tick / 100}Cr`}
+            />
+            <Tooltip
+              formatter={(value) => [`₹${value}M`, "AUM"]}
+            />
+            <Line
+              type="monotone"
+              dataKey="aum"
+              stroke="#06b6d4"
+              strokeWidth={3}
+              dot={{ fill: "#06b6d4", strokeWidth: 2 }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+
+    <div>
+      <h3 className="text-lg font-semibold mb-4">Portfolio Composition</h3>
+      <div className="h-64">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={portfolioData}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+            <XAxis dataKey="type" stroke="#94a3b8" />
+            <YAxis stroke="#94a3b8" />
+            <Tooltip formatter={(value) => [`${value}%`, "Allocation"]} />
+            <Bar dataKey="value" fill="#8884d8" />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  </div>
+</motion.div>
 
           {/* MILESTONES */}
           <motion.div
@@ -462,20 +476,20 @@ const InvestorRelations = () => {
             <div className="mt-6 pt-6 border-t border-slate-700 space-y-3">
               <div className="flex items-center gap-3 text-slate-300">
                 <Mail size={16} className="text-teal-400" />
-                <span>investors@spacewalare.com</span>
+                <span>spaceswala@gmail.com</span>
               </div>
               <div className="flex items-center gap-3 text-slate-300">
                 <Phone size={16} className="text-teal-400" />
-                <span>+91 22 6789 4321</span>
+                <span>+9270033002, 7709222331</span>
               </div>
               <div className="flex items-center gap-3 text-slate-300">
                 <Home size={16} className="text-teal-400" />
-                <span>SpaceWala RE HQ, Bandra Kurla Complex, Mumbai</span>
+                <span>Sai Plaza, Telco Road, Pimpri, Pune, Maharashtra 411018</span>
               </div>
-              <div className="flex items-center gap-3 text-slate-300">
+              {/* <div className="flex items-center gap-3 text-slate-300">
                 <Globe size={16} className="text-teal-400" />
                 <span>www.spacewalarealestate.com</span>
-              </div>
+              </div> */}
             </div>
           </motion.div>
         </aside>
