@@ -59,12 +59,6 @@ const allowedOrigins = [
 // ✅ Middleware setup
 app.use(express.json());
 app.use(
-<<<<<<< HEAD
-    cors({
-        origin: ["http://localhost:5173"], // your frontend URL
-        credentials: true,
-    })
-=======
   cors({
     origin: function (origin, callback) {
       if (!origin || allowedOrigins.includes(origin)) {
@@ -77,7 +71,6 @@ app.use(
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   })
->>>>>>> 138cccd01bcfe2e3964ec68a35540a2b3dcc361e
 );
 
 // ✅ Static file serving (uploads)
@@ -98,7 +91,7 @@ const developerRoutes = require("./routes/developer/developerRoutes");
 const teamRoutes = require("./routes/developer/teamRoutes");
 const projectRoutes = require("./routes/developer/projectRoutes");
 const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
-const developerMeetingRoutes = require("./routes/developer/developermeetingRoutes");
+const developerMeetingRoutes = require("./routes/developer/developerMeetingRoutes");
 const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
 const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
