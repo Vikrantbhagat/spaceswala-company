@@ -11,7 +11,7 @@ const leadRoutes = require("./routes/leads");
 const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
-const sellPropertyRoutes = require("./routes/sellProperties");
+const sellPropertiesRoutes = require("./routes/sellProperties");
 const luxuryPropertyRoutes = require("./routes/luxuryProperties");
 
 // developer ;
@@ -33,10 +33,10 @@ app.use(express.json());
 
 // ✅ CORS setup
 app.use(
-  cors({
-    origin: ["http://localhost:5173"], // your frontend URL
-    credentials: true,
-  })
+    cors({
+        origin: ["http://localhost:5173"], // your frontend URL
+        credentials: true,
+    })
 );
 
 // ✅ Connect DB
@@ -49,7 +49,7 @@ app.use("/api/properties", protect, propertyRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
-app.use("/api/sellproperty", sellPropertyRoutes);
+app.use("/api/sellproperty", sellPropertiesRoutes);
 app.use("/api/luxuryproperty", luxuryPropertyRoutes);
 
 
@@ -67,30 +67,30 @@ app.use("/api/developer/developernotifications", developerNotificationRoutes);
 
 // ✅ Profile route
 app.get("/api/auth/profile", protect, (req, res) => {
-  res.json({
-    success: true,
-    message: "User profile loaded successfully",
-    user: req.user,
-  });
+    res.json({
+        success: true,
+        message: "User profile loaded successfully",
+        user: req.user,
+    });
 });
 
 // ✅ Health Check
 
 app.get("/api/health", (req, res) => {
-  res.json({
-    status: "OK",
-    message: "Server is running",
-    timestamp: new Date().toISOString(),
-  });
+    res.json({
+        status: "OK",
+        message: "Server is running",
+        timestamp: new Date().toISOString(),
+    });
 });
 
 // ✅ Error handler
 app.use((err, req, res, next) => {
-  console.error("❌ Server Error:", err.stack);
-  res.status(err.status || 500).json({
-    success: false,
-    message: err.message || "Internal Server Error",
-  });
+    console.error("❌ Server Error:", err.stack);
+        res.status(err.status || 500).json({
+        success: false,
+        message: err.message || "Internal Server Error",
+    });
 });
 
 const PORT = process.env.PORT || 5000;
