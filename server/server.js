@@ -11,7 +11,6 @@ dotenv.config();
 // ✅ Connect MongoDB
 connectDB();
 
-// Initialize Express
 const app = express();
 
 /* =======================
@@ -86,7 +85,7 @@ const adminRoutes = require("./routes/admin/adminRoutes");
 
 // Public Routes
 app.use("/api/auth", authRoutes);
-app.use("/api/sell-property", sellPropertyRoutes);
+// app.use("/api/sell-property", sellPropertyRoutes);
 app.use("/api/properties", propertyRoutes);
 
 // Protected Routes
@@ -95,6 +94,15 @@ app.use("/api/properties", protect, propertyRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
+app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/payment", paymentRoutes);
+app.use("/api/newprojects", newProjectRoutes);
+
+// Developer routes
+// app.use("/api/developer/team", teamRoutes);
+// app.use("/api/developer/projects", projectRoutes);
+// app.use("/api/developer/developerleads", developerLeadRoutes);
+// app.use("/api/developer/developermeetings", developerMeetingRoutes);
 app.use("/api/sellproperty", protect, sellPropertyRoutes);
 app.use("/api/payments", protect, paymentRoutes);
 app.use("/api/sellproperty", sellPropertiesRoutes);
@@ -123,6 +131,25 @@ app.get("/api/auth/profile", protect, (req, res) => {
   });
 });
 
+// ✅ Health check route
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "OK",
+    message: "Server is running",
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// ✅ Global error handler
+app.use((err, req, res, next) => {
+  console.error("❌ Server Error:", err.stack);
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || "Internal Server Error",
+  });
+});
+
+// ✅ Start Server
 /* =======================
    ✅ Root Test Route
 ======================= */
