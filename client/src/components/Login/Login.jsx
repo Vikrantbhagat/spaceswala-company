@@ -22,7 +22,7 @@ export default function Login() {
   const redirectByRole = (role) => {
     if (role === "broker") navigate("/brokerpanel");
     else if (role === "customer") navigate("/customerdashboard");
-    else if (role === "admin") navigate("/admin");
+    else if (role === "admin") navigate("/admin/dashboard");
     else if (role === "developer") navigate("/developerpanel");
     else navigate("/");
   };
