@@ -1,4 +1,3 @@
-
 const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
@@ -72,14 +71,13 @@ const developerBookingRoutes = require("./routes/developer/developerBookingRoute
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
-// Admin Routes
+// ✅ Admin routes
 const adminRoutes = require("./routes/admin/adminRoutes");
 
-/* =======================
-   ✅ Use Routes
-======================= */
+app.use(express.json({ limit: "50mb" }));
+app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
-// Public Routes
+// ✅ Register Routes
 app.use("/api/auth", authRoutes);
 // app.use("/api/sell-property", sellPropertyRoutes);
 app.use("/api/properties", propertyRoutes);
