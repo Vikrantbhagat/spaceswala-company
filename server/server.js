@@ -3,13 +3,11 @@ const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const cors = require("cors");
 
-// Load environment variables
-dotenv.config();
 
 // Middleware
 const { protect } = require("./middleware/authMiddleware");
 
-// Route imports
+// Routes
 const authRoutes = require("./routes/authRoutes");
 const propertyRoutes = require("./routes/properties");
 const leadRoutes = require("./routes/leads");
@@ -36,10 +34,13 @@ const developerBookingRoutes = require("./routes/developer/developerBookingRoute
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
-// Initialize Express
+// Load environment variables
+dotenv.config();
+
+//  Initialize Express app
 const app = express();
 
-// Allowed origins for CORS
+//  Allowed origins
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
@@ -49,7 +50,7 @@ const allowedOrigins = [
   "https://spaceswala.com",
 ];
 
-// Middleware setup
+//  Middleware setup
 app.use(express.json());
 app.use(
   cors({
@@ -72,19 +73,19 @@ mongoose
     useNewUrlParser: true,
     useUnifiedTopology: true,
   })
-  .then(() => console.log("✅ MongoDB connected"))
+  .then(() => console.log(" MongoDB connected"))
   .catch((err) => console.error("❌ MongoDB connection error:", err));
 
 // Serve static files (e.g., uploads)
 app.use("/uploads", express.static("uploads"));
 
-// API Routes
+// Routes
 app.use("/api/auth", authRoutes);
-app.use("/api/properties", propertyRoutes);
 app.use("/api/sell-property", sellPropertyRoutes);
+app.use("/api/properties", propertyRoutes);
+app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
-app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/customer", protect, customerRoutes);
 app.use("/api/sellproperty", sellPropertiesRoutes);
 app.use("/api/luxuryproperty", luxuryPropertyRoutes);
@@ -106,7 +107,7 @@ app.use("/api/developer/developerpayments", developerPaymentRoutes);
 app.use("/api/developer/developernotifications", developerNotificationRoutes);
 app.use("/api/developer/developers", developerRoutes);
 
-// Protected user profile route
+//  protected user Profile route
 app.get("/api/auth/profile", protect, (req, res) => {
   res.json({
     success: true,
@@ -115,10 +116,10 @@ app.get("/api/auth/profile", protect, (req, res) => {
   });
 });
 
-// Admin routes (protected)
+//  Admin routes
 app.use("/api/admin", protect, adminRoutes);
 
-// Health check route
+//  Health check
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",
@@ -127,7 +128,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Global error handler
+//  Global error handler
 app.use((err, req, res, next) => {
   console.error("❌ Server Error:", err.stack);
   res.status(err.status || 500).json({
@@ -136,6 +137,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start server
+//  Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
