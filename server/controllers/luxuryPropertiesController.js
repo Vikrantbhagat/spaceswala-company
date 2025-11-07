@@ -26,3 +26,18 @@ export const createLuxuryProperty = async (req, res) => {
         return res.json({success: false, message: error.message})
     }
 }
+
+export const getLuxuryPropertyDetails = async (req, res) => {
+    try {
+        const { id } = req.params
+        const luxuryPropertyDetails = await luxuryProperty.findById(id)
+        if (!luxuryPropertyDetails) {
+            res.json({success: false, message: "Could not find the property"})
+        }
+        return res.json(luxuryPropertyDetails)
+    }
+    catch (error) {
+        console.log(error.message)
+        return (res.json({success: false, message: error.message}))
+    }
+}

@@ -2,8 +2,10 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import axios from "axios"
 import { Crown, MapPin, ArrowRight, Gem, Sparkles, IndianRupee } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const Luxury = () => {
+    const navigate = useNavigate();
     const backendUrl = import.meta.env.VITE_API_URL
     let [ properties, setProperties ] = useState([])
     const [showAll, setShowAll] = useState(false);
@@ -155,6 +157,15 @@ const Luxury = () => {
                                     {(project.price / 10000000).toFixed(2)} Cr* onwards
                                 </div>
                             </div>
+                            <motion.button
+                            onClick={() => navigate(`/luxuryproperties/${project._id}`)}
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            transition={{ duration: 0.3 }}
+                            className="mt-8 flex items-center gap-3 px-8 py-3 mb-10 mx-auto rounded-full bg-gradient-to-r from-blue-500 via-blue-400 to-blue-600 text-white text-base font-semibold shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:from-blue-400 hover:to-blue-500 transition-all duration-300 cursor-pointer"
+                            >
+                                View Details <ArrowRight className="w-5 h-5"/>
+                            </motion.button>
                         </motion.div>
                     ))}
                 </motion.div>

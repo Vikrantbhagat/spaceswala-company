@@ -102,7 +102,7 @@ app.use("/api/newprojects", newProjectRoutes);
 // app.use("/api/developer/projects", projectRoutes);
 // app.use("/api/developer/developerleads", developerLeadRoutes);
 // app.use("/api/developer/developermeetings", developerMeetingRoutes);
-app.use("/api/sellproperty", protect, sellPropertyRoutes);
+// app.use("/api/sellproperty", protect, sellPropertyRoutes);
 app.use("/api/payments", protect, paymentRoutes);
 app.use("/api/sellproperty", sellPropertiesRoutes);
 app.use("/api/luxuryproperty", luxuryPropertyRoutes);
