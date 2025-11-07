@@ -39,17 +39,17 @@ const Bookings = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 p-8">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <h1 className="text-4xl font-extrabold mb-10 text-center text-blue-700">
+        {/* ✅ Updated Header */}
+        <h3 className="text-2xl font-bold text-gray-800 mb-3 md:mb-0 text-center">
           Developer Bookings
-        </h1>
+        </h3>
 
         {bookings.length === 0 ? (
-          <div className="text-gray-500 text-center text-lg font-medium">
+          <div className="text-gray-500 text-center text-lg font-medium mt-6">
             No bookings found.
           </div>
         ) : (
-          <div className="overflow-x-auto bg-white rounded-2xl shadow-2xl border border-gray-200">
+          <div className="overflow-x-auto bg-white rounded-2xl shadow-2xl border border-gray-200 mt-6">
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-blue-600 text-white uppercase text-sm">
                 <tr>
