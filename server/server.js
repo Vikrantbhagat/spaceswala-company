@@ -6,30 +6,6 @@ const cors = require("cors");
 // Middleware
 const { protect } = require("./middleware/authMiddleware");
 
-// Routes
-const authRoutes = require("./routes/authRoutes");
-const propertyRoutes = require("./routes/properties");
-const leadRoutes = require("./routes/leads");
-const meetingRoutes = require("./routes/meetings");
-const brokerRoutes = require("./routes/brokerRoutes");
-const customerRoutes = require("./routes/customer/customerRoutes");
-const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
-const enquiryRoutes = require("./routes/enquiryRoutes");
-const paymentRoutes = require("./routes/paymentRoutes");
-const newProjectRoutes = require("./routes/newProjectRoutes");
-const adminRoutes = require("./routes/admin/adminRoutes");
-
-// Developer routes
-const teamRoutes = require("./routes/developer/teamRoutes");
-const projectRoutes = require("./routes/developer/projectRoutes");
-const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
-const developerMeetingRoutes = require("./routes/developer/developerMeetingRoutes");
-const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
-const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
-const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
-const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
-const developerRoutes = require("./routes/developer/developerRoutes");
-
 // Load environment variables
 dotenv.config();
 
@@ -82,15 +58,25 @@ const leadRoutes = require("./routes/leads");
 const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
+
+// ✅ ONLY correct file (this exists)
 const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
+
 const paymentRoutes = require("./routes/paymentRoutes");
+
+// ✅ FIXED (removed wrong absolute path)
+const enquiryRoutes = require("./routes/enquiryRoutes");
+
+// ✅ These must exist in routes folder
+const luxuryProperties = require("./routes/luxuryProperties");
+const newProjectRoutes = require("./routes/newProjectRoutes");
 
 // Developer routes
 const developerRoutes = require("./routes/developer/developerRoutes");
 const teamRoutes = require("./routes/developer/teamRoutes");
 const projectRoutes = require("./routes/developer/projectRoutes");
 const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
-const developerMeetingRoutes = require("./routes/developer/developerMeetingRoutes");
+const developermeetingRoutes = require("./routes/developer/developermeetingRoutes");
 const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
 const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
@@ -104,15 +90,14 @@ app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
 // ✅ Register Routes
 app.use("/api/auth", authRoutes);
-app.use("/api/sell-property", sellPropertyRoutes);
+app.use("/api/sell-property", sellPropertyRoutes); // ✅ Correct route
 app.use("/api/properties", propertyRoutes);
 app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
-app.use("/api/sellproperty", sellPropertiesRoutes);
-app.use("/api/luxuryproperty", luxuryPropertyRoutes);
 
+app.use("/api/luxuryproperties", luxuryProperties);
 app.use("/api/enquiries", enquiryRoutes);
 // app.use("/api/payment", paymentRoutes);
 app.use("/api/newprojects", newProjectRoutes);
