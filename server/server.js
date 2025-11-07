@@ -61,7 +61,6 @@ const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const newProjectRoutes = require("./routes/newProjectRoutes");
-const adminRoutes = require("./routes/admin/adminRoutes");
 const sellPropertiesRoutes = require("./routes/sellProperties");
 const luxuryPropertyRoutes = require("./routes/luxuryProperties");
 
