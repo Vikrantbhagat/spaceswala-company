@@ -56,15 +56,17 @@ const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 
 // Developer routes
+// ✅ Developer routes
 const developerRoutes = require("./routes/developer/developerRoutes");
 const teamRoutes = require("./routes/developer/teamRoutes");
 const projectRoutes = require("./routes/developer/projectRoutes");
 const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
-const developerMeetingRoutes = require("./routes/developer/developerMeetingRoutes");
+const developerMeetingRoutes = require("./routes/developer/developermeetingRoutes");
 const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
 const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
+
 
 
 // ✅ Admin routes
@@ -82,23 +84,23 @@ app.use("/api/sellproperty", protect, sellPropertyRoutes);
 app.use("/api/payments", protect, paymentRoutes);
 
 // ✅ Developer Panel Routes
-app.use("/api/developer/team", teamRoutes);
-app.use("/api/developer/projects", projectRoutes);
-app.use("/api/developer/developerleads", developerLeadRoutes);
-app.use("/api/developer/developermeetings", developerMeetingRoutes);
-app.use("/api/developer/developerproperties", developerPropertyRoutes);
-app.use("/api/developer/developerbookings", developerBookingRoutes);
-app.use("/api/developer/developerpayments", developerPaymentRoutes);
-app.use("/api/developer/developernotifications", developerNotificationRoutes);
-app.use("/api/developer/developers", developerRoutes);
+app.use("/api/developerpanel/team", teamRoutes);
+app.use("/api/developerpanel/projects", projectRoutes);
+app.use("/api/developerpanel/developerleads", developerLeadRoutes);
+app.use("/api/developerpanel/developermeetings", developerMeetingRoutes);
+app.use("/api/developerpanel/developerproperties", developerPropertyRoutes);
+app.use("/api/developerpanel/developerbookings", developerBookingRoutes);
+app.use("/api/developerpanel/developerpayments", developerPaymentRoutes);
+app.use("/api/developerpanel/developernotifications", developerNotificationRoutes);
+app.use("/api/developerpanel/developers", developerRoutes);
 
 // ✅ Protected Profile Route
 app.get("/api/auth/profile", protect, (req, res) => {
-    res.json({
-        success: true,
-        message: "User profile loaded successfully",
-        user: req.user,
-    });
+  res.json({
+    success: true,
+    message: "User profile loaded successfully",
+    user: req.user,
+  });
 });
 
 // ✅ Admin Routes (Protected)
@@ -106,20 +108,20 @@ app.use("/api/admin", protect, adminRoutes);
 
 // ✅ Health Check
 app.get("/api/health", (req, res) => {
-    res.json({
-        status: "OK",
-        message: "Server is running",
-        timestamp: new Date().toISOString(),
-    });
+  res.json({
+    status: "OK",
+    message: "Server is running",
+    timestamp: new Date().toISOString(),
+  });
 });
 
 // ✅ Global Error Handler
 app.use((err, req, res, next) => {
-    console.error("❌ Server Error:", err.stack);
-        res.status(err.status || 500).json({
-        success: false,
-        message: err.message || "Internal Server Error",
-    });
+  console.error("❌ Server Error:", err.stack);
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || "Internal Server Error",
+  });
 });
 
 // ✅ Start Server

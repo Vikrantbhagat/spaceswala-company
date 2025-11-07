@@ -12,7 +12,7 @@ const Properties = () => {
 
   const fetchProperties = async () => {
     try {
-      const res = await API.get("/developer/developerproperties");
+      const res = await API.get("http://localhost:5000/api/developerpanel/developerproperties");
       setProperties(res.data.data || []);
     } catch (err) {
       console.error("Error fetching properties:", err);

@@ -1,28 +1,21 @@
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 import {
-  Home,
   MapPin,
   DollarSign,
   TrendingUp,
-  Calendar,
   Key,
-  Trash2,
-  Edit2,
-  Eye,
-  Zap,
-  Tag,
-  Clock,
-  BarChart3,
-  Filter,
-  ChevronDown,
   Building,
   Heart,
   Search,
   Plus,
+  Eye,
   MoreHorizontal,
 } from "lucide-react";
 
-// Custom Components with Professional Styling
+// ==========================
+// Helper Components
+// ==========================
 const Card = ({ children, className = "" }) => (
   <div
     className={`bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow ${className}`}
@@ -49,21 +42,13 @@ const CardContent = ({ children, className = "" }) => (
   <div className={`p-6 pt-0 ${className}`}>{children}</div>
 );
 
-const Button = ({
-  children,
-  className = "",
-  variant = "default",
-  size = "default",
-  onClick,
-  ...props
-}) => {
+const Button = ({ children, className = "", variant = "default", size = "default", onClick, ...props }) => {
   const baseClasses =
     "inline-flex items-center justify-center rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2";
 
   const variants = {
     default: "bg-blue-600 text-white hover:bg-blue-700 shadow-sm",
-    secondary:
-      "bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-300",
+    secondary: "bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-300",
     outline: "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50",
     ghost: "bg-transparent text-gray-600 hover:bg-gray-100",
   };
@@ -103,30 +88,16 @@ const Badge = ({ children, className = "", variant = "default" }) => {
   );
 };
 
-// Metric Card Component
-const MetricCard = ({
-  title,
-  value,
-  description,
-  icon: Icon,
-  trend,
-  className = "",
-}) => (
+const MetricCard = ({ title, value, description, icon: Icon, trend, className = "" }) => (
   <Card className={className}>
     <CardContent className="p-6">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm font-medium text-gray-600">{title}</p>
           <p className="text-2xl font-bold text-gray-900 mt-1">{value}</p>
-          {description && (
-            <p className="text-xs text-gray-500 mt-1">{description}</p>
-          )}
+          {description && <p className="text-xs text-gray-500 mt-1">{description}</p>}
           {trend && (
-            <div
-              className={`flex items-center mt-2 text-xs ${
-                trend.value > 0 ? "text-green-600" : "text-red-600"
-              }`}
-            >
+            <div className={`flex items-center mt-2 text-xs ${trend.value > 0 ? "text-green-600" : "text-red-600"}`}>
               {trend.value > 0 ? (
                 <TrendingUp className="h-3 w-3 mr-1" />
               ) : (
@@ -144,94 +115,9 @@ const MetricCard = ({
   </Card>
 );
 
-// Mock Data
-const mockProperties = [
-  {
-    id: 1,
-    title: "Luxury Sky Villa",
-    location: "Mumbai, Maharashtra",
-    price: 55000000,
-    type: "Apartment",
-    status: "Owned",
-    date: "2020-03-15",
-    currentValue: 62000000,
-    yoyGain: 0.127,
-    rentalIncome: 180000,
-    priceDisplay: "₹5.5 Cr",
-    currentValueDisplay: "₹6.2 Cr",
-    yoyGainDisplay: "+12.7%",
-    rentalIncomeDisplay: "₹1.8 Lac/Mo",
-    image:
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=300&fit=crop",
-    beds: 3,
-    baths: 3,
-    area: "2800 sq ft",
-  },
-  {
-    id: 2,
-    title: "Modern Row House",
-    location: "Bangalore, Karnataka",
-    price: 21000000,
-    type: "Row House",
-    status: "Viewing Scheduled",
-    date: "2023-11-20",
-    currentValue: null,
-    yoyGain: null,
-    rentalIncome: null,
-    priceDisplay: "₹2.1 Cr",
-    currentValueDisplay: "N/A",
-    yoyGainDisplay: "N/A",
-    rentalIncomeDisplay: "N/A",
-    image:
-      "https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=300&fit=crop",
-    beds: 4,
-    baths: 3,
-    area: "3200 sq ft",
-  },
-  {
-    id: 3,
-    title: "Premium Residential Plot",
-    location: "Gurgaon, Haryana",
-    price: 8500000,
-    type: "Plot",
-    status: "Saved",
-    date: "2024-01-05",
-    currentValue: null,
-    yoyGain: null,
-    rentalIncome: null,
-    priceDisplay: "₹85 Lac",
-    currentValueDisplay: "N/A",
-    yoyGainDisplay: "N/A",
-    rentalIncomeDisplay: "N/A",
-    image:
-      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&h=300&fit=crop",
-    beds: null,
-    baths: null,
-    area: "2400 sq yd",
-  },
-  {
-    id: 4,
-    title: "Commercial Space",
-    location: "Delhi, NCR",
-    price: 32000000,
-    type: "Commercial",
-    status: "Owned",
-    date: "2021-08-12",
-    currentValue: 38000000,
-    yoyGain: 0.187,
-    rentalIncome: 250000,
-    priceDisplay: "₹3.2 Cr",
-    currentValueDisplay: "₹3.8 Cr",
-    yoyGainDisplay: "+18.7%",
-    rentalIncomeDisplay: "₹2.5 Lac/Mo",
-    image:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=400&h=300&fit=crop",
-    beds: null,
-    baths: null,
-    area: "5000 sq ft",
-  },
-];
-
+// ==========================
+// Utility Functions
+// ==========================
 const formatCurrency = (amount) => {
   if (!amount && amount !== 0) return "N/A";
   if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(1)} Cr`;
@@ -239,9 +125,11 @@ const formatCurrency = (amount) => {
   return `₹${amount.toLocaleString("en-IN")}`;
 };
 
-// Property Card Component
+// ==========================
+// Property Card
+// ==========================
 const PropertyCard = ({ property, onViewDetails }) => {
-  const isOwned = property.status === "Owned";
+  const isOwned = property.postedBy === "Owner";
 
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-all duration-300">
@@ -252,16 +140,8 @@ const PropertyCard = ({ property, onViewDetails }) => {
           className="w-full h-48 object-cover"
         />
         <div className="absolute top-3 left-3">
-          <Badge
-            variant={
-              property.status === "Owned"
-                ? "success"
-                : property.status === "Viewing Scheduled"
-                ? "warning"
-                : "default"
-            }
-          >
-            {property.status}
+          <Badge variant={isOwned ? "success" : "default"}>
+            {isOwned ? "Owned" : "Available"}
           </Badge>
         </div>
         <div className="absolute top-3 right-3">
@@ -274,76 +154,42 @@ const PropertyCard = ({ property, onViewDetails }) => {
       <CardContent className="p-4">
         <div className="flex justify-between items-start mb-3">
           <div className="flex-1">
-            <h3 className="font-semibold text-gray-900 text-lg mb-1">
-              {property.title}
-            </h3>
+            <h3 className="font-semibold text-gray-900 text-lg mb-1">{property.title}</h3>
             <p className="text-gray-600 text-sm flex items-center">
               <MapPin className="h-3 w-3 mr-1" />
               {property.location}
             </p>
           </div>
-          <Badge variant="secondary" className="ml-2">
-            {property.type}
-          </Badge>
+          <Badge variant="secondary" className="ml-2">{property.propertyType}</Badge>
         </div>
 
         <div className="grid grid-cols-3 gap-2 mb-4 text-center">
-          {property.beds && (
+          {property.bedrooms && (
             <div className="text-sm text-gray-600">
-              <div className="font-semibold text-gray-900">{property.beds}</div>
+              <div className="font-semibold text-gray-900">{property.bedrooms}</div>
               <div className="text-xs">Beds</div>
             </div>
           )}
-          {property.baths && (
+          {property.bathrooms && (
             <div className="text-sm text-gray-600">
-              <div className="font-semibold text-gray-900">
-                {property.baths}
-              </div>
+              <div className="font-semibold text-gray-900">{property.bathrooms}</div>
               <div className="text-xs">Baths</div>
             </div>
           )}
-          <div className="text-sm text-gray-600">
-            <div className="font-semibold text-gray-900">{property.area}</div>
-            <div className="text-xs">Area</div>
-          </div>
-        </div>
-
-        <div className="flex justify-between items-center mb-4">
-          <div className="text-lg font-bold text-gray-900">
-            {property.priceDisplay}
-          </div>
-          {isOwned && (
-            <div className="text-right">
-              <div className="text-sm font-semibold text-green-600">
-                {property.yoyGainDisplay}
-              </div>
-              <div className="text-xs text-gray-500">YOY Gain</div>
+          {property.area && (
+            <div className="text-sm text-gray-600">
+              <div className="font-semibold text-gray-900">{property.area}</div>
+              <div className="text-xs">Area</div>
             </div>
           )}
         </div>
 
-        {!isOwned && (
-          <div className="mb-4 p-3 bg-gray-50 rounded-md text-sm text-gray-600">
-            {property.status === "Viewing Scheduled" ? (
-              <div className="flex items-center">
-                <Clock className="h-4 w-4 mr-2 text-yellow-600" />
-                Viewing scheduled for {property.date}
-              </div>
-            ) : (
-              <div className="flex items-center">
-                <Zap className="h-4 w-4 mr-2 text-blue-600" />
-                Saved to watchlist
-              </div>
-            )}
-          </div>
-        )}
+        <div className="flex justify-between items-center mb-4">
+          <div className="text-lg font-bold text-gray-900">{formatCurrency(Number(property.price))}</div>
+        </div>
 
         <div className="flex gap-2">
-          <Button
-            className="flex-1"
-            size="sm"
-            onClick={() => onViewDetails(property)}
-          >
+          <Button className="flex-1" size="sm" onClick={() => onViewDetails(property)}>
             <Eye className="h-4 w-4 mr-2" />
             View Details
           </Button>
@@ -356,50 +202,30 @@ const PropertyCard = ({ property, onViewDetails }) => {
   );
 };
 
-// Main Properties Component
+// ==========================
+// Main Component
+// ==========================
 export default function Properties() {
-  const [properties, setProperties] = useState(mockProperties);
+  const [properties, setProperties] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState("All");
   const [sortBy, setSortBy] = useState("date");
-  const [searchTerm, setSearchTerm] = useState("");
   const [selectedProperty, setSelectedProperty] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  // Calculate portfolio metrics
-  const ownedProperties = properties.filter((p) => p.status === "Owned");
-  const totalCurrentValue = ownedProperties.reduce(
-    (sum, p) => sum + (p.currentValue || 0),
-    0
-  );
-  const totalInitialValue = ownedProperties.reduce(
-    (sum, p) => sum + (p.price || 0),
-    0
-  );
-  const totalGain = totalCurrentValue - totalInitialValue;
-  const averageYoyGain =
-    ownedProperties.length > 0
-      ? ownedProperties.reduce((sum, p) => sum + (p.yoyGain || 0), 0) /
-        ownedProperties.length
-      : 0;
-
-  // Filter and sort properties
-  const filteredProperties = properties
-    .filter((property) => {
-      const matchesStatus =
-        filterStatus === "All" || property.status === filterStatus;
-      const matchesSearch =
-        property.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        property.location.toLowerCase().includes(searchTerm.toLowerCase());
-      return matchesStatus && matchesSearch;
-    })
-    .sort((a, b) => {
-      if (sortBy === "price") return b.price - a.price;
-      if (sortBy === "date") return new Date(b.date) - new Date(a.date);
-      if (sortBy === "value" && a.currentValue && b.currentValue) {
-        return b.currentValue - a.currentValue;
-      }
-      return 0;
-    });
+  useEffect(() => {
+    axios
+      .get("http://localhost:5000/api/properties")
+      .then((res) => {
+        setProperties(res.data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error("Error fetching properties:", err);
+        setLoading(false);
+      });
+  }, []);
 
   const handleViewDetails = (property) => {
     setSelectedProperty(property);
@@ -411,92 +237,86 @@ export default function Properties() {
     setSelectedProperty(null);
   };
 
+  // Filter, search, sort logic
+  const filteredProperties = properties
+    .filter((property) => {
+      const matchesStatus =
+        filterStatus === "All" ||
+        (filterStatus === "Owned" && property.postedBy === "Owner") ||
+        (filterStatus === "Available" && property.postedBy !== "Owner");
+      const matchesSearch =
+        property.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        property.location.toLowerCase().includes(searchTerm.toLowerCase());
+      return matchesStatus && matchesSearch;
+    })
+    .sort((a, b) => {
+      if (sortBy === "price") return b.price - a.price;
+      if (sortBy === "date") return new Date(b.createdAt) - new Date(a.createdAt);
+      return 0;
+    });
+
+  // Portfolio Metrics
+  const ownedProperties = properties.filter((p) => p.postedBy === "Owner");
+  const totalCurrentValue = ownedProperties.reduce((sum, p) => sum + Number(p.price || 0), 0);
+  const totalGain = 0;
+  const averageYoyGain = 0;
+
+  if (loading) return <div className="p-6">Loading properties...</div>;
+
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900">Property Portfolio</h1>
-        <p className="text-gray-600 mt-1">
-          Manage and track your real estate investments
-        </p>
+        <p className="text-gray-600 mt-1">Manage and track your real estate investments</p>
       </div>
 
       {/* Portfolio Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <MetricCard
-          title="Portfolio Value"
-          value={formatCurrency(totalCurrentValue)}
-          description="Current market value"
-          icon={DollarSign}
-        />
-        <MetricCard
-          title="Total Properties"
-          value={properties.length.toString()}
-          description="Across all categories"
-          icon={Building}
-        />
-        <MetricCard
-          title="Net Gain"
-          value={formatCurrency(totalGain)}
-          description="Since acquisition"
-          icon={TrendingUp}
-          trend={{
-            value: (averageYoyGain * 100).toFixed(1),
-            period: "avg YOY",
-          }}
-        />
-        <MetricCard
-          title="Owned Properties"
-          value={ownedProperties.length.toString()}
-          description="In your portfolio"
-          icon={Key}
-        />
+        <MetricCard title="Portfolio Value" value={formatCurrency(totalCurrentValue)} description="Current market value" icon={DollarSign} />
+        <MetricCard title="Total Properties" value={properties.length} description="Across all categories" icon={Building} />
+        <MetricCard title="Net Gain" value={formatCurrency(totalGain)} description="Since acquisition" icon={TrendingUp} trend={{ value: averageYoyGain, period: "avg YOY" }} />
+        <MetricCard title="Owned Properties" value={ownedProperties.length} description="In your portfolio" icon={Key} />
       </div>
 
       {/* Controls */}
       <Card className="mb-6">
         <CardContent className="p-4">
           <div className="flex flex-col md:flex-row gap-4 items-center">
-            <div className="flex-1 w-full">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder="Search properties..."
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
+            <div className="flex-1 w-full relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <input
+                type="text"
+                placeholder="Search properties..."
+                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
             </div>
 
-            <div className="flex gap-3 w-full md:w-auto">
-              <select
-                value={filterStatus}
-                onChange={(e) => setFilterStatus(e.target.value)}
-                className="flex-1 md:flex-none border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              >
-                <option value="All">All Status</option>
-                <option value="Owned">Owned</option>
-                <option value="Viewing Scheduled">Viewing Scheduled</option>
-                <option value="Saved">Saved</option>
-              </select>
+            <select
+              value={filterStatus}
+              onChange={(e) => setFilterStatus(e.target.value)}
+              className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+              <option value="All">All Status</option>
+              <option value="Owned">Owned</option>
+              <option value="Available">Available</option>
+            </select>
 
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="flex-1 md:flex-none border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              >
-                <option value="date">Sort by Date</option>
-                <option value="price">Sort by Price</option>
-                <option value="value">Sort by Value</option>
-              </select>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+              <option value="date">Sort by Date</option>
+              <option value="price">Sort by Price</option>
+            </select>
 
-              <Button>
-                <Plus className="h-4 w-4 mr-2" />
-                Add Property
-              </Button>
-            </div>
+            <Button>
+              <Plus className="h-4 w-4 mr-2" />
+              Add Property
+            </Button>
           </div>
         </CardContent>
       </Card>
@@ -505,7 +325,7 @@ export default function Properties() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
         {filteredProperties.map((property) => (
           <PropertyCard
-            key={property.id}
+            key={property._id}
             property={property}
             onViewDetails={handleViewDetails}
           />
@@ -516,14 +336,8 @@ export default function Properties() {
         <Card>
           <CardContent className="p-12 text-center">
             <Building className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              No properties found
-            </h3>
-            <p className="text-gray-600 mb-4">
-              {searchTerm || filterStatus !== "All"
-                ? "Try adjusting your search or filter criteria"
-                : "Get started by adding your first property"}
-            </p>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">No properties found</h3>
+            <p className="text-gray-600 mb-4">Try adjusting your search or filter criteria</p>
             <Button>
               <Plus className="h-4 w-4 mr-2" />
               Add Property
@@ -542,9 +356,7 @@ export default function Properties() {
                   <CardTitle>{selectedProperty.title}</CardTitle>
                   <CardDescription>{selectedProperty.location}</CardDescription>
                 </div>
-                <Button variant="ghost" onClick={closeModal} className="p-1">
-                  ✕
-                </Button>
+                <Button variant="ghost" onClick={closeModal} className="p-1">✕</Button>
               </div>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -553,59 +365,21 @@ export default function Properties() {
                 alt={selectedProperty.title}
                 className="w-full h-64 object-cover rounded-lg"
               />
-
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-3">
                   <div>
-                    <label className="text-sm font-medium text-gray-600">
-                      Property Type
-                    </label>
-                    <p className="text-gray-900">{selectedProperty.type}</p>
+                    <label className="text-sm font-medium text-gray-600">Property Type</label>
+                    <p className="text-gray-900">{selectedProperty.propertyType}</p>
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-gray-600">
-                      Status
-                    </label>
-                    <Badge
-                      variant={
-                        selectedProperty.status === "Owned"
-                          ? "success"
-                          : selectedProperty.status === "Viewing Scheduled"
-                          ? "warning"
-                          : "default"
-                      }
-                    >
-                      {selectedProperty.status}
-                    </Badge>
+                    <label className="text-sm font-medium text-gray-600">Price</label>
+                    <p className="text-gray-900 font-semibold">{formatCurrency(Number(selectedProperty.price))}</p>
                   </div>
-                </div>
-                <div className="space-y-3">
-                  <div>
-                    <label className="text-sm font-medium text-gray-600">
-                      Purchase Price
-                    </label>
-                    <p className="text-gray-900 font-semibold">
-                      {selectedProperty.priceDisplay}
-                    </p>
-                  </div>
-                  {selectedProperty.currentValue && (
-                    <div>
-                      <label className="text-sm font-medium text-gray-600">
-                        Current Value
-                      </label>
-                      <p className="text-gray-900 font-semibold">
-                        {selectedProperty.currentValueDisplay}
-                      </p>
-                    </div>
-                  )}
                 </div>
               </div>
-
               <div className="flex gap-3">
                 <Button className="flex-1">Contact Agent</Button>
-                <Button variant="outline" className="flex-1">
-                  Schedule Visit
-                </Button>
+                <Button variant="outline" className="flex-1">Schedule Visit</Button>
               </div>
             </CardContent>
           </Card>
