@@ -49,7 +49,6 @@ const ShareMenu = ({ iconColor = "black", isMobileView = false }) => {
     const url = encodeURIComponent(currentMeta.url);
     const title = encodeURIComponent(currentMeta.title);
     const desc = encodeURIComponent(currentMeta.description);
-    const image = encodeURIComponent(currentMeta.image);
 
     const shareUrls = {
       linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
@@ -63,7 +62,6 @@ const ShareMenu = ({ iconColor = "black", isMobileView = false }) => {
 
   return (
     <div className="relative flex items-center">
-      {/* Share Button */}
       <button
         onClick={handleShareClick}
         title="Share"
@@ -76,7 +74,6 @@ const ShareMenu = ({ iconColor = "black", isMobileView = false }) => {
         <Share2 color={iconColor} size={22} />
       </button>
 
-      {/* Share Menu */}
       <AnimatePresence>
         {showShareMenu && !isMobileView && (
           <motion.div
