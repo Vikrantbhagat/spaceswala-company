@@ -1,46 +1,21 @@
+
 const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const cors = require("cors");
-
-
-// Middleware
+const connectDB = require("./config/db");
 const { protect } = require("./middleware/authMiddleware");
-
-// Routes
-const authRoutes = require("./routes/authRoutes");
-const propertyRoutes = require("./routes/properties");
-const leadRoutes = require("./routes/leads");
-const meetingRoutes = require("./routes/meetings");
-const brokerRoutes = require("./routes/brokerRoutes");
-const customerRoutes = require("./routes/customer/customerRoutes");
-const sellPropertiesRoutes = require("./routes/sellProperties");
-const luxuryPropertyRoutes = require("./routes/luxuryProperties");
-const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
-const enquiryRoutes = require("./routes/enquiryRoutes");
-const paymentRoutes = require("./routes/paymentRoutes");
-const newProjectRoutes = require("./routes/newProjectRoutes");
-const adminRoutes = require("./routes/admin/adminRoutes");
-const commercialPropertyRoutes = require("./routes/commercialPropertyRoutes");
-
-// Developer panel routes
-const developerRoutes = require("./routes/developer/developerRoutes");
-const teamRoutes = require("./routes/developer/teamRoutes");
-const projectRoutes = require("./routes/developer/projectRoutes");
-const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
-const developermeetingRoutes = require("./routes/developer/developermeetingRoutes");
-const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
-const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
-const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
-const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
 // Load environment variables
 dotenv.config();
 
-//  Initialize Express app
+// ✅ Connect MongoDB
+connectDB();
+
+// Initialize Express
 const app = express();
 
-//  Allowed origins
+// ✅ Allowed Origins for CORS
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
@@ -50,7 +25,7 @@ const allowedOrigins = [
   "https://spaceswala.com",
 ];
 
-//  Middleware setup
+// ✅ Middleware setup
 app.use(express.json());
 app.use(
   cors({
@@ -67,19 +42,35 @@ app.use(
   })
 );
 
-// MongoDB connection
-mongoose
-  .connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/spaceswala", {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
-  .then(() => console.log(" MongoDB connected"))
-  .catch((err) => console.error("❌ MongoDB connection error:", err));
-
-// Serve static files (e.g., uploads)
+// ✅ Static file serving (uploads)
 app.use("/uploads", express.static("uploads"));
 
-// Routes
+// ✅ Routes
+const authRoutes = require("./routes/authRoutes");
+const propertyRoutes = require("./routes/properties");
+const leadRoutes = require("./routes/leads");
+const meetingRoutes = require("./routes/meetings");
+const brokerRoutes = require("./routes/brokerRoutes");
+const customerRoutes = require("./routes/customer/customerRoutes");
+const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
+
+// Developer routes
+const developerRoutes = require("./routes/developer/developerRoutes");
+const teamRoutes = require("./routes/developer/teamRoutes");
+const projectRoutes = require("./routes/developer/projectRoutes");
+const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
+const developerMeetingRoutes = require("./routes/developer/developermeetingRoutes");
+const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
+const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
+const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
+const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
+
+
+// ✅ Admin routes
+const adminRoutes = require("./routes/admin/adminRoutes");
+
+// ✅ Register Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/sell-property", sellPropertyRoutes);
 app.use("/api/properties", propertyRoutes);
@@ -96,7 +87,7 @@ app.use("/api/newprojects", newProjectRoutes);
 app.use("/api/commercial-properties", commercialPropertyRoutes);
 app.use("/api/payments", protect, paymentRoutes);
 
-// Developer panel routes
+// ✅ Developer Panel Routes
 app.use("/api/developer/team", teamRoutes);
 app.use("/api/developer/projects", projectRoutes);
 app.use("/api/developer/developerleads", developerLeadRoutes);
@@ -107,7 +98,7 @@ app.use("/api/developer/developerpayments", developerPaymentRoutes);
 app.use("/api/developer/developernotifications", developerNotificationRoutes);
 app.use("/api/developer/developers", developerRoutes);
 
-//  protected user Profile route
+// ✅ Protected Profile Route
 app.get("/api/auth/profile", protect, (req, res) => {
   res.json({
     success: true,
@@ -116,10 +107,10 @@ app.get("/api/auth/profile", protect, (req, res) => {
   });
 });
 
-//  Admin routes
-app.use("/api/admin", protect, adminRoutes);
+// ✅ Admin Routes (Protected)
+// app.use("/api/admin", protect, adminRoutes);
 
-//  Health check
+// ✅ Health Check
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",
@@ -128,7 +119,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-//  Global error handler
+// ✅ Global Error Handler
 app.use((err, req, res, next) => {
   console.error("❌ Server Error:", err.stack);
   res.status(err.status || 500).json({
@@ -137,6 +128,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-//  Start server
+// ✅ Start Server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
