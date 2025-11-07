@@ -136,6 +136,8 @@ const Projects = () => {
             transition={{ delay: 0.9, duration: 0.8, ease: "easeOut" }}
             className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
+
+            
             {/* <motion.button
               className="bg-blue-600 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-blue-700 transition-colors" // Removed flex items-center gap-3 and FaHome
               whileHover={{ scale: 1.05 }}
