@@ -1,4 +1,4 @@
-const TeamMember = require("../../models/teammember");
+const TeamMember = require("../../models/teammember")
 
 // ✅ Get all team members
 exports.getAllTeamMembers = async (req, res) => {
