@@ -232,7 +232,7 @@ const Footer = () => {
                     </a> */}
                   </li>
                   <li>
-                    <a href="" className="hover:text-teal-400 transition-colors">
+                    <a href="/investorrelations" className="hover:text-teal-400 transition-colors">
                       Investor Relations
                     </a>
                   </li>

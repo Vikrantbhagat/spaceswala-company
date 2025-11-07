@@ -1,0 +1,20 @@
+const mongoose = require("mongoose");
+
+const newProjectSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  description: { type: String, required: true },
+  startprice: { type: Number, required: true },
+  endprice: { type: Number, required: true },
+  location: { type: String, required: true },
+  owner: { type: String },
+  email: { type: String, required: true },
+  phone: { type: Number, required: true },
+  propertystatus: { type: String, required: true },
+  images: [{ type: String, required: true }],
+  amenities: { type: String, required: true },
+  type: { type: String, required: true },
+  area: { type: String, required: true },
+  createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" }
+}, { timestamps: true });
+
+module.exports = mongoose.model("NewProject", newProjectSchema);
