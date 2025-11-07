@@ -1,5 +1,5 @@
 const jwt = require("jsonwebtoken");
-const User = require("../models/User");
+const User = require("../models/user");
 
 exports.protect = async (req, res, next) => {
   let token;
@@ -18,7 +18,7 @@ exports.protect = async (req, res, next) => {
   }
 };
 
-// Add the authorize middleware
+// ✅ Role-based authorization (already present)
 exports.authorize = (...roles) => {
   return (req, res, next) => {
     if (!req.user) {
@@ -32,4 +32,15 @@ exports.authorize = (...roles) => {
     }
     next();
   };
+};
+
+// ✅ Admin-only access (added)
+exports.adminOnly = (req, res, next) => {
+  if (req.user && req.user.role === "admin") {
+    next();
+  } else {
+    res.status(403).json({
+      message: "Access denied — Admins only",
+    });
+  }
 };

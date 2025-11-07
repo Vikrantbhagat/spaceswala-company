@@ -1,4 +1,4 @@
-const Project = require("../../models/Project");
+const Project = require("../../models/project");
 
 // ✅ Get all projects
 exports.getAllProjects = async (req, res) => {

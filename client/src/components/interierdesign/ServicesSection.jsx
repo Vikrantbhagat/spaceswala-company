@@ -47,7 +47,8 @@ const ServicesSection = () => {
           viewport={{ once: true }}
         >
           <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6">
-            Our <span className="text-blue-600 font-semibold">Core Design</span> Services
+             Comprehensive <span className="text-blue-600 font-semibold">Architectural </span> Solutions
+       
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
             Comprehensive interior design solutions, expertly tailored to harmonize with your space,

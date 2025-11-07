@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Check, X } from "lucide-react";
+import paymentService from "../../../Api/paymentService.js";
+import axiosConfig from "../../../Api/axiosConfig.js";
 
 // Plans Data
 const plansData = [
@@ -88,6 +90,51 @@ export default function PremiumPlans() {
   const [days, setDays] = useState(45);
   const [deadlineText] = useState("09 hrs : 31 mins : 19 secs");
   const ACCENT_COLOR = "#e83e89";
+
+  const handlePayment = async (plan) => {
+    try {
+      const amount = plan.price[days];
+      
+      const orderResponse = await axiosConfig.post('/payment/create-order', {
+        amount,
+        packageName: `${plan.name} Premium Plan - ${days} days`,
+        customerInfo: {}
+      });
+
+      if (orderResponse.data.success) {
+        await paymentService.initiatePayment({
+          amount,
+          orderId: orderResponse.data.order.id,
+          description: `Payment for ${plan.name} Premium Plan (${days} days)`,
+          onSuccess: async (response) => {
+            try {
+              await axiosConfig.post('/payment/verify-payment', {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                userId: 'user123',
+                userName: 'John Doe',
+                userEmail: 'user@example.com',
+                userPhone: '9876543210',
+                userType: 'premium',
+                planName: plan.name,
+                planType: 'premium_plan',
+                amount: plan.price[days]
+              });
+              alert('Payment successful! Your premium plan is now active.');
+            } catch (error) {
+              alert('Payment verification failed!');
+            }
+          },
+          onCancel: () => {
+            alert('Payment cancelled!');
+          }
+        });
+      }
+    } catch (error) {
+      alert('Payment initiation failed!');
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#350b4a] py-10 px-4">
@@ -194,7 +241,12 @@ export default function PremiumPlans() {
                       ₹{plan.price[days]} <span className="text-gray-400 text-sm line-through ml-2">₹{plan.originalPrice[days]}</span>
                     </div>
                     <div className="text-gray-400 text-sm mt-1">+ 18% GST</div>
-                    <button className={`mt-4 w-full py-2.5 rounded-md font-semibold text-white hover:brightness-110 transition ${plan.isFeatured ? 'bg-pink-600' : 'bg-gray-700'}`}>Choose Plan</button>
+                    <button 
+                      onClick={() => handlePayment(plan)}
+                      className={`mt-4 w-full py-2.5 rounded-md font-semibold text-white hover:brightness-110 transition ${plan.isFeatured ? 'bg-pink-600' : 'bg-gray-700'}`}
+                    >
+                      Pay ₹{plan.price[days]}
+                    </button>
                     {plan.isFeatured && <button className="mt-2 w-full text-xs py-1 rounded-md text-white bg-yellow-600 hover:bg-yellow-700 transition">Get AI Recommended Properties at just ₹199</button>}
                   </div>
                 </div>

@@ -1,28 +1,66 @@
-import React from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
-import commercialData from "./CommercialData";
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+// Import ArrowLeft for the back button icon
+import { ArrowLeft } from "lucide-react"; 
+import API from "../../../Api/axiosConfig";
 
 const BuyCommercial = () => {
-  const navigate = useNavigate();
-
   const defaultImageUrl =
     "https://img.freepik.com/free-vector/modern-office-building-flat-style_23-2147502524.jpg";
 
-  return (
-    <div className="font-sans text-gray-800 bg-white relative">
-      {/* 🔙 Back to Services Button */}
-      <div className="absolute top-24 left-4 z-20">
-        <button
-          onClick={() => navigate("/services")}
-          className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back Services
-        </button>
-      </div>
+  const [commercialData, setCommercialData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-      {/* 🏢 Hero Section */}
+  // Helper function to format price
+  const formatPrice = (price) => {
+    if (typeof price === "string") return price;
+    if (price >= 10000000) {
+      return `₹${(price / 10000000).toFixed(2)} Cr`;
+    } else if (price >= 100000) {
+      return `₹${(price / 100000).toFixed(2)} Lac`;
+    } else {
+      return `₹${price.toLocaleString("en-IN")}`;
+    }
+  };
+
+  // Function to handle going back
+  const handleGoBack = () => {
+    window.history.back();
+  };
+
+  // Fetch commercial properties from API
+  useEffect(() => {
+    const fetchCommercialProperties = async () => {
+      try {
+        setLoading(true);
+        const response = await API.get("/commercial-properties");
+        
+        if (response.data.success) {
+          // Transform the data to include formatted price
+          const transformedData = response.data.data.map((property) => ({
+            ...property,
+            price: formatPrice(property.price),
+            id: property._id || property.id, // Use MongoDB _id as id
+          }));
+          setCommercialData(transformedData);
+        } else {
+          setError("Failed to fetch commercial properties");
+        }
+      } catch (err) {
+        console.error("Error fetching commercial properties:", err);
+        setError("Failed to load commercial properties. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCommercialProperties();
+  }, []);
+
+  return (
+    <div className="font-sans text-gray-800 bg-white">
+      {/* Hero Section */}
       <section
         className="relative h-[100vh] w-full bg-cover bg-center bg-no-repeat flex items-center justify-center"
         style={{
@@ -32,40 +70,78 @@ const BuyCommercial = () => {
       >
         <div className="absolute inset-0 bg-black/60"></div>
 
+        {/* Back to Services Button - NEW */}
+        <div className="absolute top-24 left-10 z-20">
+          <button
+            onClick={handleGoBack}
+            className="flex cursor-pointer items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back
+          </button>
+        </div>
+
         <div className="relative text-center px-6 max-w-3xl mx-auto text-white">
           <h1 className="text-5xl md:text-6xl font-light mb-6 leading-tight drop-shadow-lg">
-            <span className="text-yellow-400">Spaceswala</span> Commercial
-            <br />
+            <span className="text-yellow-400">Spaceswala</span> Commercial <br />
             Properties
           </h1>
 
           <p className="text-lg font-semibold text-blue-50 drop-shadow-md">
-            Explore premium offices, shops, and showrooms in top business hubs.
-            <br />
+            Explore premium offices, shops, and showrooms in top business hubs. <br />
             Discover your next business address with Spaceswala.
           </p>
         </div>
       </section>
 
-      {/* ✅ Main Content */}
-      <div className="max-w-7xl mx-auto mt-16 px-4 md:px-6 pb-16">
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto mt-16 px-4 md:px-6">
         {/* Title Section */}
         <h2 className="text-2xl md:text-3xl font-semibold text-gray-800 mb-8">
           Commercial Properties for Sale in Pimpri Chinchwad
         </h2>
 
+        {/* Loading State */}
+        {loading && (
+          <div className="text-center py-12">
+            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
+            <p className="mt-4 text-gray-600">Loading commercial properties...</p>
+          </div>
+        )}
+
+        {/* Error State */}
+        {error && !loading && (
+          <div className="text-center py-12">
+            <p className="text-red-600 text-lg">{error}</p>
+            <button
+              onClick={() => window.location.reload()}
+              className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!loading && !error && commercialData.length === 0 && (
+          <div className="text-center py-12">
+            <p className="text-gray-600 text-lg">No commercial properties available at the moment.</p>
+          </div>
+        )}
+
         {/* Property Cards */}
-        <div className="space-y-8">
-          {commercialData.map((property) => {
+        {!loading && !error && commercialData.length > 0 && (
+          <div className="space-y-8">
+            {commercialData.map((property) => {
             const imageUrl =
               property.image || property.images?.[0] || defaultImageUrl;
 
             return (
               <div
-                key={property.id}
+                key={property._id || property.id}
                 className="bg-white shadow-lg hover:shadow-2xl transition-all duration-300 rounded-2xl overflow-hidden flex flex-col md:flex-row"
               >
-                {/* ✅ Left - Image Section */}
+                {/* Left - Image Section */}
                 <div className="relative w-full md:w-1/3 group">
                   <div className="relative w-full h-52 sm:h-56 overflow-hidden">
                     <img
@@ -78,7 +154,7 @@ const BuyCommercial = () => {
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
 
-                    {/* ✅ Tag Badge */}
+                    {/* Tag Badge */}
                     {property.tags?.length > 0 && (
                       <div className="absolute top-3 left-3">
                         <span className="bg-indigo-600 text-white text-xs font-medium px-3 py-1 rounded-full shadow-md">
@@ -87,18 +163,18 @@ const BuyCommercial = () => {
                       </div>
                     )}
 
-                    {/* ✅ Posted Date Badge */}
+                    {/* Posted Date Badge */}
                     <span className="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-3 py-1 rounded-full">
                       Posted: {property.posted}
                     </span>
                   </div>
                 </div>
 
-                {/* ✅ Middle - Property Details */}
+                {/* Middle - Property Details */}
                 <div className="flex-1 p-6 flex flex-col justify-between">
                   <div>
                     <Link
-                      to={`/commercial/${property.id}`}
+                      to={`/commercial/${property._id || property.id}`}
                       className="text-lg md:text-xl font-semibold text-blue-700 hover:underline"
                     >
                       {property.title}
@@ -111,7 +187,7 @@ const BuyCommercial = () => {
                       </span>
                     </p>
 
-                    {/* ✅ Property Info */}
+                    {/* Property Info */}
                     <div className="flex flex-wrap gap-8 mt-4 text-sm text-gray-700">
                       <div>
                         <p className="font-semibold">CARPET AREA</p>
@@ -127,16 +203,16 @@ const BuyCommercial = () => {
                       </div>
                     </div>
 
-                    {/* ✅ Description */}
+                    {/* Description */}
                     <p className="mt-4 text-gray-600 text-sm leading-relaxed">
                       {property.description}
                     </p>
                   </div>
 
-                  {/* ✅ View Details Button */}
+                  {/* View Details Button */}
                   <div className="mt-6">
                     <Link
-                      to={`/commercial/${property.id}`}
+                      to={`/commercial/${property._id || property.id}`}
                       className="text-red-600 font-semibold hover:underline text-sm"
                     >
                       ➜ View Property Details
@@ -144,7 +220,7 @@ const BuyCommercial = () => {
                   </div>
                 </div>
 
-                {/* ✅ Right - Price & Contact */}
+                {/* Right - Price & Contact */}
                 <div className="md:w-1/4 border-t md:border-t-0 md:border-l border-gray-200 flex flex-col items-center justify-center p-6 bg-gray-50">
                   <h3 className="text-2xl font-bold text-gray-800">
                     {property.price}
@@ -165,7 +241,8 @@ const BuyCommercial = () => {
               </div>
             );
           })}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

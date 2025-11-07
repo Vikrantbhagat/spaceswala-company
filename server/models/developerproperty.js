@@ -15,34 +15,37 @@ const developerPropertySchema = new mongoose.Schema(
     location: {
       type: String,
       required: true,
+      trim: true,
     },
     propertyType: {
       type: String,
-      enum: ["Residential", "Commercial", "Mixed Use"],
-      default: "Residential",
+      enum: ["Apartment", "Villa", "Plot", "Commercial", "Other"], // ✅ added your values
+      default: "Apartment",
     },
     totalUnits: {
       type: Number,
       default: 0,
     },
     priceRange: {
-      min: Number,
-      max: Number,
+      type: String,
     },
     description: {
       type: String,
     },
-    amenities: [String],
+    amenities: [
+      {
+        type: String,
+      },
+    ],
     images: [
       {
-        url: String,
-        publicId: String,
+        type: String, // ✅ allow array of image URLs or names
       },
     ],
     status: {
       type: String,
-      enum: ["Active", "Inactive"],
-      default: "Active",
+      enum: ["Available", "Sold", "Under Construction", "Completed"], // ✅ updated enum
+      default: "Available",
     },
   },
   { timestamps: true }

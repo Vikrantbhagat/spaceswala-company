@@ -11,6 +11,8 @@ import {
   LayoutGrid,
   FileText,
 } from "lucide-react";
+import paymentService from "../../../Api/paymentService.js";
+import axiosConfig from "../../../Api/axiosConfig.js";
 
 // Plan data
 const plans = [
@@ -111,6 +113,56 @@ const PricingCard = ({ plan }) => {
   const isRecommended = plan.isRecommended;
   const priceTextColor = isRecommended ? "text-orange-400" : "text-orange-300";
 
+  const handlePayment = async () => {
+    if (plan.price === "Free" || plan.price === "Custom Pricing") {
+      alert(plan.price === "Free" ? "Free plan activated!" : "Please contact us for custom pricing");
+      return;
+    }
+
+    try {
+      const amount = plan.title === "Premium" ? 2999 : 6999;
+      
+      const orderResponse = await axiosConfig.post('/payment/create-order', {
+        amount,
+        packageName: `${plan.title} Developer Plan`,
+        customerInfo: {}
+      });
+
+      if (orderResponse.data.success) {
+        await paymentService.initiatePayment({
+          amount,
+          orderId: orderResponse.data.order.id,
+          description: `Payment for ${plan.title} Developer Plan`,
+          onSuccess: async (response) => {
+            try {
+              await axiosConfig.post('/payment/verify-payment', {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                userId: 'user123',
+                userName: 'John Doe',
+                userEmail: 'user@example.com',
+                userPhone: '9876543210',
+                userType: 'developer',
+                planName: plan.title,
+                planType: 'developer_plan',
+                amount: amount
+              });
+              alert('Payment successful! Your plan is now active.');
+            } catch (error) {
+              alert('Payment verification failed!');
+            }
+          },
+          onCancel: () => {
+            alert('Payment cancelled!');
+          }
+        });
+      }
+    } catch (error) {
+      alert('Payment initiation failed!');
+    }
+  };
+
   return (
     <div
       className={`rounded-2xl shadow-md hover:scale-[1.02] transition-all relative overflow-hidden flex flex-col h-full ${
@@ -165,9 +217,12 @@ const PricingCard = ({ plan }) => {
           </ul>
         </div>
         <button
+          onClick={handlePayment}
           className={`${plan.btnColor} text-white py-2.5 rounded-xl font-medium text-base tracking-wide transition hover:-translate-y-0.5`}
         >
-          {plan.price === "Custom Pricing" ? "Inquire Now" : "Get Started"}
+          {plan.price === "Free" ? "Get Started" : 
+           plan.price === "Custom Pricing" ? "Inquire Now" : 
+           `Pay ${plan.price}`}
         </button>
       </div>
     </div>
