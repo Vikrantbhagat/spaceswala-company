@@ -173,6 +173,8 @@ function Navbar() {
     "/termsconditions",
     "/investorrelations" ,
     "/commercial",
+    "/owner",
+    "/enquiry",
   ];
 
   const isOverDarkHero =
@@ -247,7 +249,7 @@ function Navbar() {
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center space-x-4 font-semibold relative">
+        <div className="hidden lg:flex items-center space-x-3 font-semibold relative">
           <MenuItem to="/" icon={Home} label="Home" />
           <MenuItem to="/properties" icon={Building2} label="Properties" />
           <MenuItem to="/services" icon={Globe2} label="Services" />
@@ -349,7 +351,7 @@ function Navbar() {
         </div>
 
         {/* Right Utility Buttons with extra spacing */}
-        <div className="flex items-center space-x-2 relative pr-2 lg:pr-4">
+        <div className="flex items-center space-x-1 relative pr-2 lg:pr-4">
           {/* ✅ New Share Component */}
           <ShareMenu iconColor={iconColor} isMobileView={isMobileView} />
 
