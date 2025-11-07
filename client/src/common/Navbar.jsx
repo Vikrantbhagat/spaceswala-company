@@ -172,6 +172,7 @@ function Navbar() {
     "/termsconditions",
     "/investorrelations",
     "/featuredproperties",
+    "/packages"
   ];
 
   const isOverDarkHero =

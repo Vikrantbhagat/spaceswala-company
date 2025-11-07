@@ -61,6 +61,7 @@ const customerRoutes = require("./routes/customer/customerRoutes");
 const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 
+
 // Developer Routes
 const developerRoutes = require("./routes/developer/developerRoutes");
 const teamRoutes = require("./routes/developer/teamRoutes");

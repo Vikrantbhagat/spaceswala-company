@@ -42,6 +42,7 @@ import PremiumPlans from "./components/packages/primium/Primiumplans";
 import Pricing from "./components/packages/pricingplans/Pricing";
 import HouseKeeping from "./components/housekeeping/HouseKeeping";
 import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
+import PackagesSection from "./components/interierdesign/PackagesSection";
 
 // All About Us
 import CompanyOverview from "./components/allaboutus/CompanyOverview";
@@ -188,6 +189,7 @@ function App() {
             <Route path="/owner" element={<OwnerPage />} />
             <Route path="/primium" element={<PremiumPlans />} />
             <Route path="/pricing" element={<Pricing />} />
+            <Route path="/packages" element={<PackagesSection />} />
 
             {/* Housekeeping */}
             <Route path="/housekeeping" element={<HouseKeeping />} />
