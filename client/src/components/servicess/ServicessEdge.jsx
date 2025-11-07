@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
   CreditCardIcon,
@@ -92,12 +91,11 @@ const services = [
   },
 ];
 
-export default function HousingEdge() {
+// The main component must be named App and exported as default
+function App() {
   return (
     // FULL WIDTH BACKGROUND: Applied to the section itself
     <section className="bg-gray-100 py-24 px-4 sm:px-6 md:px-10 lg:px-16 xl:px-20 overflow-hidden font-inter">
-      {" "}
-      {/* Added font-inter */}
       <div className="max-w-7xl mx-auto">
         {/* Header with Animations */}
         <motion.div
@@ -116,38 +114,37 @@ export default function HousingEdge() {
             style={{ originX: 0 }}
           />
 
-         <div className="mt-6">
-  <motion.h2
-    className="text-3xl sm:text-4xl font-light text-gray-600 leading-snug font-inter" // reduced size, softer tone
-    variants={headerTextVariants}
-  >
-    Elevate Your Home Journey
-    <motion.span
-      className="block text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-blue-700 font-light font-inter" // lighter gradient text
-      variants={headerTextVariantsRight}
-    >
-      with SpaceWala Edge
-    </motion.span>
-  </motion.h2>
+          <div className="mt-6">
+            <motion.h2
+              className="text-3xl sm:text-4xl font-light text-gray-600 leading-snug font-inter" // reduced size, softer tone
+              variants={headerTextVariants}
+            >
+              Elevate Your Home Journey
+              <motion.span
+                className="block text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-blue-700 font-light font-inter" // lighter gradient text
+                variants={headerTextVariantsRight}
+              >
+                with SpaceWala Edge
+              </motion.span>
+            </motion.h2>
 
-  <motion.p
-    className="text-base sm:text-lg text-gray-500 mt-3 max-w-2xl font-light font-inter" // smaller & lighter paragraph
-    initial={{ opacity: 0 }}
-    whileInView={{ opacity: 1 }}
-    viewport={{ once: true, amount: 0.5 }}
-    transition={{ delay: 0.5 }}
-  >
-    Discover exclusive services designed to simplify every aspect of your
-    property experience.
-  </motion.p>
-</div>
-
+            <motion.p
+              className="text-base sm:text-lg text-gray-500 mt-3 max-w-2xl font-light font-inter" // smaller & lighter paragraph
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ delay: 0.5 }}
+            >
+              Discover exclusive services designed to simplify every aspect of your
+              property experience.
+            </motion.p>
+          </div>
 
           <motion.button
-            className="group relative inline-flex items-center justify-center px-7 py-3 font-bold rounded-full bg-blue-600 text-white shadow-lg hover:bg-blue-700 transition-colors duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 text-lg font-inter" /* Added font-inter */
+            className="group relative inline-flex items-center justify-center px-6 py-3 font-semibold rounded-xl bg-blue-600 text-white shadow-xl hover:bg-blue-700 transition-all duration-300 ease-out focus:outline-none focus:ring-4 focus:ring-blue-500/50 text-base font-inter whitespace-nowrap self-end"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.05, boxShadow: "0 10px 20px rgba(37, 99, 235, 0.5)" }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.5 }}
           >
@@ -171,7 +168,7 @@ export default function HousingEdge() {
             return (
               <motion.div
                 key={index}
-                className="group bg-white rounded-3xl shadow-xl p-8 flex flex-col space-y-5 border border-gray-200 relative overflow-hidden cursor-pointer font-inter" /* Added font-inter */
+                className="group bg-white rounded-3xl shadow-xl p-8 flex flex-col space-y-5 border border-gray-200 relative overflow-hidden cursor-pointer font-inter transform hover:border-blue-300 transition-all duration-300"
                 variants={cardVariants}
                 whileHover="hover"
               >
@@ -188,13 +185,9 @@ export default function HousingEdge() {
                 {/* Content */}
                 <div className="relative z-10 space-y-2">
                   <h3 className="text-xl font-bold text-gray-900 group-hover:text-blue-800 transition-colors duration-300 font-inter">
-                    {" "}
-                    {/* Added font-inter */}
                     {service.title}
                   </h3>
                   <p className="text-base text-gray-600 font-inter">
-                    {" "}
-                    {/* Added font-inter */}
                     {service.description}
                   </p>
                 </div>
@@ -207,8 +200,6 @@ export default function HousingEdge() {
                   transition={{ duration: 0.3 }}
                 >
                   <span className="text-blue-600 font-semibold text-base flex items-center font-inter">
-                    {" "}
-                    {/* Added font-inter */}
                     Learn More
                     <svg
                       className="w-5 h-5 ml-2"
@@ -234,3 +225,5 @@ export default function HousingEdge() {
     </section>
   );
 }
+
+export default App;

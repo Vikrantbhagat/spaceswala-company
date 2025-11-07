@@ -15,7 +15,7 @@ import HomePage from "./components/Homesection/HomePage";
 import Contactus from "./components/Contactus";
 import Properties from "./components/properties/Properties";
 import PropertyDetails from "./components/properties/PropertyDetails";
-// import Buyresidential from "./components/properties/buyresidential/Buyresidential";
+import Buyresidential from "./components/properties/buyresidential/Buyresidential";
 import AboutUs from "./components/Aboutus";
 import PayRent from "./components/Payrent";
 import Servicess from "./components/servicess/Services";
@@ -50,6 +50,7 @@ import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 
 // Explore Properties
 import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
+import BuyResidential from "./components/properties/buyresidential/Buyresidential";
 import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
 import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
 import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
@@ -62,10 +63,10 @@ import Projects from "./components/exploreproperties/newproject/Projects";
 import ProjectDetails from "./components/exploreproperties/newproject/ProjectDetails";
 import InteriorDesign from "./components/interierdesign/InteriorDesign";
 import Bookings from "./views/developerpanel/pages/Bookings";
-// import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
+import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
 import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
 import TermsConditions from "./components/company/terms-conditions/TermsConditions";
-import BuyResidential from "./components/properties/buyresidential/Buyresidential";
+import InvestorRelations from "./components/company/investorrelations/InvestorRelations";
 
 
 
@@ -196,10 +197,13 @@ function App() {
             <Route path="/companyoverview" element={<CompanyOverview />} />
             <Route path="/sustainability" element={<Sustainability />} />
             <Route path="/corporategovernance" element={<CorporateGovernance />} />
-            
-            {/* // component wrapper for SEO */}
-            <Route path="/componentwrapper/:route" element={<ComponentWrapper/>} />
 
+            {/* // component wrapper for SEO */}
+            <Route path="/componentwrapper/:route" element={<ComponentWrapper />} />
+
+            {/* Buy Residential */}
+            <Route path="/buyresidential" element={<Buyresidential />} />
+            <Route path="/buyresidential/:id" element={<ViewDetailsBuyResidential />} />
 
             <Route
               path="/brokerpanel/*"
@@ -218,7 +222,7 @@ function App() {
               }
             />
           {/* developerpanel routes */}
-            <Route path="/developer/*" element={<DeveloperDashboard />} />
+            <Route path="/developerpanel/*" element={<DeveloperDashboard />} />
             <Route path="/developer/bookings" element={<Bookings />} />
 
 
@@ -236,20 +240,26 @@ function App() {
             <Route path="/commercial" element={<BuyCommercial />} />
             <Route path="/commercial/:id" element={<CommercialDetails />} />
             <Route path="/projects" element={<Projects />} />
-             <Route path="/projects/:id" element={<ProjectDetails />} />
+            <Route path="/projects/:id" element={<ProjectDetails />} />
+            <Route path="/project-details/:id" element={<ViewDetailsBuyResidential />} />    //Utkarsh_Kadu
+//              <Route path="/projects/:id" element={<ProjectDetails />} />
              <Route path="/buyresidential" element={<BuyResidential />} />
 
 
             {/* services for housekeeping / interir design */}
             <Route path="/housekeeping" element={<HouseKeeping />} />
             <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
-             <Route path="/interiordesign" element={<InteriorDesign />} />
+            <Route path="/interiordesign" element={<InteriorDesign />} />
+
+
+            {/* privacy policy */}
 
             
              {/* privacy policy */}
           
-            <Route path="/privacypolicy" element={<PrivacyPolicy/>}/>
-             <Route path="/termsconditions" element={<TermsConditions/>}/>
+            <Route path="/privacypolicy" element={<PrivacyPolicy />}/>
+            <Route path="/termsconditions" element={<TermsConditions />}/>
+            <Route path="/investorrelations" element={<InvestorRelations />}/>
             {/* 404 Page */}
             <Route path="*" element={<NotFound />} />
           </Routes>

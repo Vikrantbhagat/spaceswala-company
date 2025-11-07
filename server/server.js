@@ -78,14 +78,20 @@ app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
-app.use("/api/sellproperty", protect, sellPropertyRoutes);
+app.use("/api/sellproperty", sellPropertiesRoutes);
+app.use("/api/luxuryproperty", luxuryPropertyRoutes);
+
+app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/payment", paymentRoutes);
+app.use("/api/newprojects", newProjectRoutes);
+app.use("/api/commercial-properties", commercialPropertyRoutes);
 app.use("/api/payments", protect, paymentRoutes);
 
 // ✅ Developer Panel Routes
 app.use("/api/developer/team", teamRoutes);
 app.use("/api/developer/projects", projectRoutes);
 app.use("/api/developer/developerleads", developerLeadRoutes);
-app.use("/api/developer/developermeetings", developerMeetingRoutes);
+app.use("/api/developer/developermeetings", developermeetingRoutes);
 app.use("/api/developer/developerproperties", developerPropertyRoutes);
 app.use("/api/developer/developerbookings", developerBookingRoutes);
 app.use("/api/developer/developerpayments", developerPaymentRoutes);
@@ -102,7 +108,7 @@ app.get("/api/auth/profile", protect, (req, res) => {
 });
 
 // ✅ Admin Routes (Protected)
-app.use("/api/admin", protect, adminRoutes);
+// app.use("/api/admin", protect, adminRoutes);
 
 // ✅ Health Check
 app.get("/api/health", (req, res) => {
