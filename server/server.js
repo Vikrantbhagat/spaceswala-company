@@ -59,6 +59,12 @@ const allowedOrigins = [
 // ✅ Middleware setup
 app.use(express.json());
 app.use(
+<<<<<<< HEAD
+    cors({
+        origin: ["http://localhost:5173"], // your frontend URL
+        credentials: true,
+    })
+=======
   cors({
     origin: function (origin, callback) {
       if (!origin || allowedOrigins.includes(origin)) {
@@ -71,6 +77,7 @@ app.use(
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   })
+>>>>>>> 138cccd01bcfe2e3964ec68a35540a2b3dcc361e
 );
 
 // ✅ Static file serving (uploads)
@@ -129,11 +136,11 @@ app.use("/api/developer/developers", developerRoutes);
 
 // ✅ Protected Profile Route
 app.get("/api/auth/profile", protect, (req, res) => {
-  res.json({
-    success: true,
-    message: "User profile loaded successfully",
-    user: req.user,
-  });
+    res.json({
+        success: true,
+        message: "User profile loaded successfully",
+        user: req.user,
+    });
 });
 
 // ✅ Admin Routes (Protected)
@@ -141,20 +148,20 @@ app.get("/api/auth/profile", protect, (req, res) => {
 
 // Health check route
 app.get("/api/health", (req, res) => {
-  res.json({
-    status: "OK",
-    message: "Server is running",
-    timestamp: new Date().toISOString(),
-  });
+    res.json({
+        status: "OK",
+        message: "Server is running",
+        timestamp: new Date().toISOString(),
+    });
 });
 
 // ✅ Global Error Handler
 app.use((err, req, res, next) => {
-  console.error("❌ Server Error:", err.stack);
-  res.status(err.status || 500).json({
-    success: false,
-    message: err.message || "Internal Server Error",
-  });
+    console.error("❌ Server Error:", err.stack);
+        res.status(err.status || 500).json({
+        success: false,
+        message: err.message || "Internal Server Error",
+    });
 });
 
 // ✅ Start Server
