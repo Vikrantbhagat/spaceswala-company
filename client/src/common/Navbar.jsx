@@ -168,6 +168,10 @@ function Navbar() {
     "/affordable",
     "/housekeeping",
     "/interiordesign",
+    "/privacypolicy",
+    "/termsconditions",
+    "/investorrelations",
+    "/featuredproperties",
   ];
 
   const isOverDarkHero =
@@ -242,7 +246,7 @@ function Navbar() {
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center space-x-8 font-semibold relative">
+        <div className="hidden lg:flex items-center space-x-6 font-semibold relative">
           <MenuItem to="/" icon={Home} label="Home" />
           <MenuItem to="/properties" icon={Building2} label="Properties" />
           <MenuItem to="/services" icon={Globe2} label="Services" />
@@ -259,9 +263,8 @@ function Navbar() {
                          bg-gradient-to-r from-[#8b5cf6] via-[#a855f7] to-[#ec4899] 
                          shadow-lg overflow-hidden transition-all hover:-translate-y-[2px]"
             >
-              <span className="relative z-10 flex items-center gap-2">
-                New Services
-              </span>
+              <span className="relative z-10 flex items-center gap-2">New Services</span>
+             <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>
             </button>
 
             <AnimatePresence>
