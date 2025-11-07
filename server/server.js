@@ -115,7 +115,7 @@ app.use("/api/payments", protect, paymentRoutes);
 app.use("/api/developer/team", teamRoutes);
 app.use("/api/developer/projects", projectRoutes);
 app.use("/api/developer/developerleads", developerLeadRoutes);
-app.use("/api/developer/developermeetings", developerMeetingRoutes); // ✅ FIXED variable name
+app.use("/api/developer/developermeetings", developermeetingRoutes); // ✅ FIXED variable name
 app.use("/api/developer/developerproperties", developerPropertyRoutes);
 app.use("/api/developer/developerbookings", developerBookingRoutes);
 app.use("/api/developer/developerpayments", developerPaymentRoutes);
