@@ -1,4 +1,3 @@
-
 const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
@@ -97,9 +96,11 @@ const developerBookingRoutes = require("./routes/developer/developerBookingRoute
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
-
 // ✅ Admin routes
 const adminRoutes = require("./routes/admin/adminRoutes");
+
+app.use(express.json({ limit: "50mb" }));
+app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
 // ✅ Register Routes
 app.use("/api/auth", authRoutes);
@@ -129,11 +130,11 @@ app.use("/api/developer/developers", developerRoutes);
 
 // ✅ Protected Profile Route
 app.get("/api/auth/profile", protect, (req, res) => {
-    res.json({
-        success: true,
-        message: "User profile loaded successfully",
-        user: req.user,
-    });
+  res.json({
+    success: true,
+    message: "User profile loaded successfully",
+    user: req.user,
+  });
 });
 
 // ✅ Admin Routes (Protected)
@@ -141,20 +142,20 @@ app.get("/api/auth/profile", protect, (req, res) => {
 
 // Health check route
 app.get("/api/health", (req, res) => {
-    res.json({
-        status: "OK",
-        message: "Server is running",
-        timestamp: new Date().toISOString(),
-    });
+  res.json({
+    status: "OK",
+    message: "Server is running",
+    timestamp: new Date().toISOString(),
+  });
 });
 
 // ✅ Global Error Handler
 app.use((err, req, res, next) => {
-    console.error("❌ Server Error:", err.stack);
-        res.status(err.status || 500).json({
-        success: false,
-        message: err.message || "Internal Server Error",
-    });
+  console.error("❌ Server Error:", err.stack);
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || "Internal Server Error",
+  });
 });
 
 // ✅ Start Server
