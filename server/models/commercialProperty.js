@@ -12,6 +12,11 @@ const commercialPropertySchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    furnishing: {
+      type: String, 
+      required: true,
+      enum: ["Fully Furnished", "Semi-Furnished", "Unfurnished"],
+    },
     location: {
       type: String,
       required: true,

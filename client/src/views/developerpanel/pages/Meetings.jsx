@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
-import API from "../../../Api/axiosConfig"; // make sure this has baseURL = "http://localhost:5000/api"
+import API from "../../../Api/axiosConfig";
 import TableView from "../components/TableView";
 
 const Meetings = () => {
   const [meetings, setMeetings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     fetchMeetings();
@@ -13,7 +14,6 @@ const Meetings = () => {
 
   const fetchMeetings = async () => {
     try {
-      // ✅ Fetch all meetings from backend
       const res = await API.get("/developer/developermeetings");
       setMeetings(res.data.data || []);
     } catch (err) {
@@ -41,7 +41,7 @@ const Meetings = () => {
         };
         return (
           <span
-            className={`px-3 py-1 rounded-full text-sm font-medium ${
+            className={`px-3 py-1 rounded-full text-sm font-medium transition-all duration-200 ${
               statusColors[r.status] || "bg-gray-200 text-gray-800"
             }`}
           >
@@ -52,20 +52,56 @@ const Meetings = () => {
     },
   ];
 
-  return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <h2 className="text-3xl font-bold mb-6 text-gray-800">Developer Meetings</h2>
+  // ✅ Search filter logic
+  const filteredMeetings = meetings.filter((m) =>
+    m.leadId?.name?.toLowerCase().includes(search.toLowerCase())
+  );
 
-      <div className="bg-white p-6 rounded-xl shadow-md overflow-x-auto">
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 py-10 px-6">
+      {/* 🌟 Page Header */}
+      <div className="max-w-6xl mx-auto text-center mb-10">
+        <h1 className="text-4xl font-extrabold text-gray-800 mb-2">
+          Developer Meetings
+        </h1>
+        <p className="text-gray-500 text-lg">
+          Manage and track all your scheduled, completed, and cancelled meetings in one place.
+        </p>
+      </div>
+
+      {/* 🔍 Search Bar */}
+      <div className="max-w-4xl mx-auto mb-6 flex justify-center">
+        <input
+          type="text"
+          placeholder="Search by Lead name..."
+          className="w-full md:w-1/2 px-4 py-2 rounded-full border border-gray-300 focus:ring-2 focus:ring-blue-400 outline-none shadow-sm transition-all"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
+
+      {/* 🧾 Table Card */}
+      <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-xl p-6 transform transition-all duration-500 hover:shadow-2xl hover:scale-[1.01]">
         {loading ? (
-          <div className="text-gray-500 text-center">Loading meetings...</div>
+          <div className="text-center text-gray-500 py-10 animate-pulse">
+            Loading meetings...
+          </div>
         ) : error ? (
           <div className="text-red-500 text-center">{error}</div>
-        ) : meetings.length === 0 ? (
-          <div className="text-gray-500 text-center">No meetings found.</div>
+        ) : filteredMeetings.length === 0 ? (
+          <div className="text-gray-500 text-center py-10">
+            No meetings found.
+          </div>
         ) : (
-          <TableView columns={columns} data={meetings} />
+          <div className="overflow-x-auto">
+            <TableView columns={columns} data={filteredMeetings} />
+          </div>
         )}
+      </div>
+
+      {/* ✨ Footer Section */}
+      <div className="text-center mt-10 text-gray-400 text-sm">
+        <p>© {new Date().getFullYear()} Spaceswala Developer Panel</p>
       </div>
     </div>
   );

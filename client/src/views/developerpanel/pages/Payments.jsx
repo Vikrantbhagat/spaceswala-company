@@ -52,9 +52,12 @@ const Payments = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 p-6">
-      <h2 className="text-3xl font-bold mb-6 text-gray-800">Developer Payments</h2>
+      {/* ✅ Updated Heading for consistency */}
+      <h3 className="text-2xl font-bold text-gray-800 mb-3 md:mb-0 text-center">
+        Developer Payments
+      </h3>
 
-      <div className="bg-white shadow-md rounded-xl p-6 overflow-x-auto">
+      <div className="bg-white shadow-md rounded-xl p-6 overflow-x-auto mt-6">
         {loading ? (
           <div className="text-gray-500 text-center py-10">Loading payments...</div>
         ) : error ? (

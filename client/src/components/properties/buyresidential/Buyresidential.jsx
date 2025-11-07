@@ -158,7 +158,7 @@ const BuyResidential = () => {
                 </div>
 
                 <button
-                  onClick={() => navigate(`/buyresidential/${property.id}`)}
+                  onClick={() => navigate(`/buyresidential/${property.id}?from=buyresidential`)}
                   className="mt-6 bg-gradient-to-r from-blue-400 to-blue-600 text-white font-semibold py-2 rounded-md shadow-md hover:opacity-90 transition-all"
                 >
                   View Details
