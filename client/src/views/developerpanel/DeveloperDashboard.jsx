@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion"; // for smooth animations
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import Bookings from "./pages/Bookings";
@@ -147,6 +148,7 @@ export default function DeveloperDashboard() {
 
         {/* === Charts Section === */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Revenue Chart */}
           <div className="bg-white backdrop-blur-sm bg-opacity-60 rounded-2xl shadow-lg p-6 transition-transform hover:scale-105">
             <h3 className="text-lg sm:text-xl font-semibold text-gray-800 mb-4">
               Total Revenue
@@ -158,14 +160,34 @@ export default function DeveloperDashboard() {
                 <Tooltip
                   contentStyle={{ borderRadius: "10px", border: "none" }}
                 />
-                <Bar dataKey="current" fill="url(#currentGradient)" radius={[8, 8, 0, 0]} />
-                <Bar dataKey="previous" fill="url(#previousGradient)" radius={[8, 8, 0, 0]} />
+                <Bar
+                  dataKey="current"
+                  fill="url(#currentGradient)"
+                  radius={[8, 8, 0, 0]}
+                />
+                <Bar
+                  dataKey="previous"
+                  fill="url(#previousGradient)"
+                  radius={[8, 8, 0, 0]}
+                />
                 <defs>
-                  <linearGradient id="currentGradient" x1="0" y1="0" x2="0" y2="1">
+                  <linearGradient
+                    id="currentGradient"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
                     <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.8} />
                     <stop offset="100%" stopColor="#3b82f6" stopOpacity={0.3} />
                   </linearGradient>
-                  <linearGradient id="previousGradient" x1="0" y1="0" x2="0" y2="1">
+                  <linearGradient
+                    id="previousGradient"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
                     <stop offset="0%" stopColor="#10b981" stopOpacity={0.8} />
                     <stop offset="100%" stopColor="#10b981" stopOpacity={0.3} />
                   </linearGradient>
@@ -174,6 +196,7 @@ export default function DeveloperDashboard() {
             </ResponsiveContainer>
           </div>
 
+          {/* Visitor Chart */}
           <div className="bg-white backdrop-blur-sm bg-opacity-60 rounded-2xl shadow-lg p-6 transition-transform hover:scale-105">
             <h3 className="text-lg sm:text-xl font-semibold text-gray-800 mb-4">
               Visitor Insights
@@ -268,22 +291,41 @@ export default function DeveloperDashboard() {
       </div>
     </div>
   );
-}
+};
 
-/* === Soft UI Stat Card === */
+/* === Soft UI Stat Card with Stable Icon Animation === */
 const SoftStatCard = ({ title, value, icon, color, trend }) => (
-  <div
-    className={`relative p-5 rounded-2xl shadow-lg bg-gradient-to-br ${color} transition-transform transform hover:scale-105`}
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
+    whileHover={{ scale: 1.05 }} // card scales independently
+    className={`relative p-5 rounded-2xl shadow-lg bg-gradient-to-br ${color} cursor-pointer`}
   >
-    <div className="flex flex-col items-center justify-center text-center space-y-2">
-      <div className="bg-white/30 p-4 rounded-full flex items-center justify-center shadow-md">
+    <div className="flex flex-col items-center justify-center text-center space-y-3">
+      {/* Icon stays stable even when card hovers */}
+      <motion.div
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ type: "spring", stiffness: 260, damping: 20 }}
+        className="bg-white/30 p-4 rounded-full flex items-center justify-center shadow-md"
+      >
         <span className="text-4xl">{icon}</span>
-      </div>
+      </motion.div>
+
       <p className="text-sm text-gray-700 font-medium">{title}</p>
       <h2 className="text-3xl font-bold text-gray-900">{value}</h2>
+
       {trend && (
-        <p className="text-green-600 text-sm font-medium">{trend} since last week</p>
+        <motion.p
+          initial={{ x: -10, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="text-green-600 text-sm font-medium"
+        >
+          {trend} since last week
+        </motion.p>
       )}
     </div>
-  </div>
+  </motion.div>
 );
