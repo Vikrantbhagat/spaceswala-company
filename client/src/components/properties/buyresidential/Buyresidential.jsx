@@ -14,7 +14,7 @@ const BuyResidential = () => {
   useEffect(() => {
     const fetchProperties = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/sell-property");
+        const response = await fetch("http://localhost:5000/api/sell-properties");
         const data = await response.json();
         if (data.success && data.data) {
           // Transform API data to match UI structure

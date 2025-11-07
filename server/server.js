@@ -60,6 +60,8 @@ const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
 const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
+const enquiryRoutes = require("./routes/enquiryRoutes");
+const newProjectRoutes = require("./routes/newProjectRoutes");
 
 // Developer Routes
 const developerRoutes = require("./routes/developer/developerRoutes");
@@ -81,8 +83,10 @@ const adminRoutes = require("./routes/admin/adminRoutes");
 
 // Public Routes
 app.use("/api/auth", authRoutes);
-// app.use("/api/sell-property", sellPropertyRoutes);
+app.use("/api/sell-properties", sellPropertyRoutes);
 app.use("/api/properties", propertyRoutes);
+app.use("/api/properties:id", propertyRoutes);
+
 
 // Protected Routes
 app.use("/api/broker", protect, brokerRoutes);
