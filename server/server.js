@@ -16,6 +16,8 @@ const leadRoutes = require("./routes/leads");
 const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
+const sellPropertiesRoutes = require("./routes/sellProperties");
+const luxuryPropertyRoutes = require("./routes/luxuryProperties");
 const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
@@ -84,6 +86,9 @@ app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/customer", protect, customerRoutes);
+app.use("/api/sellproperty", sellPropertiesRoutes);
+app.use("/api/luxuryproperty", luxuryPropertyRoutes);
+
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/newprojects", newProjectRoutes);
