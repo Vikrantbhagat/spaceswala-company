@@ -1,15 +1,92 @@
 // src/components/CommercialDetails.jsx
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import commercialData from "./CommercialData";
 import { FileDown } from "lucide-react";
+import API from "../../../Api/axiosConfig";
 
 const CommercialDetails = () => {
   const { id } = useParams();
-  const property = commercialData.find((p) => p.id === parseInt(id));
+  const [property, setProperty] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  if (!property) {
-    return <div className="text-center mt-20 text-xl">Property not found.</div>;
+  // Helper function to format price
+  const formatPrice = (price) => {
+    if (typeof price === "string") return price;
+    if (price >= 10000000) {
+      return `₹${(price / 10000000).toFixed(2)} Cr`;
+    } else if (price >= 100000) {
+      return `₹${(price / 100000).toFixed(2)} Lac`;
+    } else {
+      return `₹${price.toLocaleString("en-IN")}`;
+    }
+  };
+
+  // Fetch commercial property by ID
+  useEffect(() => {
+    const fetchCommercialProperty = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        const response = await API.get(`/commercial-properties/${id}`);
+        
+        if (response.data.success && response.data.data) {
+          // Format price if it's a number
+          const propertyData = response.data.data;
+          if (typeof propertyData.price === "number") {
+            propertyData.price = formatPrice(propertyData.price);
+          }
+          setProperty(propertyData);
+        } else {
+          setError(response.data.message || "Property not found");
+        }
+      } catch (err) {
+        console.error("Error fetching commercial property:", err);
+        // Handle different error scenarios
+        if (err.response) {
+          // Server responded with error status
+          const errorMessage = err.response.data?.message || err.response.data?.error || "Failed to load property details";
+          setError(errorMessage);
+        } else if (err.request) {
+          // Request was made but no response received
+          setError("Unable to connect to server. Please check your connection.");
+        } else {
+          // Something else happened
+          setError("Failed to load property details. Please try again later.");
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (id) {
+      fetchCommercialProperty();
+    }
+  }, [id]);
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="text-center mt-20">
+        <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
+        <p className="mt-4 text-gray-600">Loading property details...</p>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error || !property) {
+    return (
+      <div className="text-center mt-20">
+        <p className="text-xl text-red-600">{error || "Property not found."}</p>
+        <Link
+          to="/commercial"
+          className="mt-4 inline-block px-6 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors"
+        >
+          Back to Commercial Properties
+        </Link>
+      </div>
+    );
   }
 
   return (
@@ -176,7 +253,7 @@ const CommercialDetails = () => {
         {/* <button className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium px-5 py-3 rounded-2xl shadow-sm flex items-center justify-center gap-2">
           <FileDown size={18} /> Download Brochure
         </button> */}
-      // </div>
+       </div>
     // </div>
   );
 };

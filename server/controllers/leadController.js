@@ -1,5 +1,5 @@
 const asyncHandler = require('express-async-handler');
-const Lead = require('../models/Lead');
+const Lead = require('../models/lead');
 
 const createLead = asyncHandler(async (req, res) => {
   const lead = await Lead.create(req.body);

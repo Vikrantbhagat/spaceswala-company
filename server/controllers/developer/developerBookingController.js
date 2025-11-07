@@ -1,4 +1,8 @@
 const DeveloperBooking = require("../../models/developerbooking");
+const Developer = require("../../models/developer");
+const Property = require("../../models/property");
+const PropertyUnit = require("../../models/propertyUnit");
+
 
 // ➤ Create new booking
 exports.createBooking = async (req, res) => {

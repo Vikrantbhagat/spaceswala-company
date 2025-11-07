@@ -9,6 +9,7 @@ import ServicesSection from "./ServicesSection";
 import GallerySection from "./GallerySection";
 import DesignProcessSection from "./DesignProcessSection";
 import WhyChooseUsSection from "./WhyChooseUsSection";
+import ArchitecturalDesign from "./ArchitecturalDesign";
 
 const InteriorDesign = () => {
   const navigate = useNavigate();
@@ -108,6 +109,10 @@ const InteriorDesign = () => {
 
       {/* 🧩 Design Process Section */}
       <DesignProcessSection />
+
+
+      {/* 🧩 Design Process Section */}
+      <ArchitecturalDesign />
 
       {/* 🛠 Services Section */}
       <ServicesSection />
