@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import axios from "axios";
 import { GoogleLogin } from "@react-oauth/google";
 
-// Accept an 'onClose' prop to handle closing the form
 export default function EnquiryForm({ onClose }) {
   const [formData, setFormData] = useState({
     name: "",
@@ -13,11 +12,12 @@ export default function EnquiryForm({ onClose }) {
     propertyType: "",
     transactionType: "",
     city: "",
-    // budget: "",
   });
 
   const [status, setStatus] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  const API = import.meta.env.VITE_API_URL; // ✅ Production friendly
 
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -33,30 +33,29 @@ export default function EnquiryForm({ onClose }) {
         setIsLoading(false);
         return;
       }
+
       if (!formData.transactionType) {
         setStatus("error_transaction_type");
         setIsLoading(false);
         return;
       }
 
-      const { data } = await axios.post(
-        "http://localhost:5000/api/enquiries",
-        formData
-      );
+      const { data } = await axios.post(`${API}/enquiries`, formData);
+
       console.log("Backend response:", data);
+
       setStatus("success");
       setFormData({
         name: "",
         email: "",
-        phone: "",
+       phone: "",
         message: "",
         propertyType: "",
         transactionType: "",
         city: "",
-        // budget: "",
       });
     } catch (err) {
-      console.error(err);
+      console.error("Error submitting enquiry:", err);
       setStatus("error");
     } finally {
       setIsLoading(false);
@@ -65,12 +64,11 @@ export default function EnquiryForm({ onClose }) {
 
   const handleGoogleSuccess = async (credentialResponse) => {
     try {
-      const { credential } = credentialResponse;
-      console.log("Google credential:", credential);
+      console.log("Google credential:", credentialResponse.credential);
       alert("Google Sign-In Successful!");
-    } catch (err) {
-      console.error(err);
-      alert("Google login failed. Please try again.");
+    } catch (error) {
+      console.error("Google error:", error);
+      alert("Google login failed.");
     }
   };
 
@@ -90,16 +88,15 @@ export default function EnquiryForm({ onClose }) {
 
   return (
     <div className="min-h-screen flex items-center justify-center relative p-3 md:p-6 overflow-hidden">
-      {/* Enhanced Background */}
+      {/* Background */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1600&q=80"
           alt="Luxury Home Background"
           className="w-full h-full object-cover filter brightness-50 blur-sm"
         />
-        {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-tr from-blue-900/40 via-teal-900/30 to-indigo-900/40"></div>
-        {/* Animated floating shapes */}
+
         <div className="absolute top-[-50px] left-[-50px] w-72 h-72 bg-blue-400 opacity-20 rounded-full animate-pulse-slow"></div>
         <div className="absolute bottom-[-60px] right-[-60px] w-96 h-96 bg-teal-400 opacity-20 rounded-full animate-pulse-slow delay-500"></div>
       </div>
@@ -115,9 +112,11 @@ export default function EnquiryForm({ onClose }) {
             transform: translateY(0);
           }
         }
+
         .animate-fade-in-up {
           animation: fade-in-up 0.7s ease-out forwards;
         }
+
         @keyframes pulse-slow {
           0%, 100% {
             transform: scale(1);
@@ -128,38 +127,25 @@ export default function EnquiryForm({ onClose }) {
             opacity: 0.4;
           }
         }
+
         .animate-pulse-slow {
           animation: pulse-slow 12s ease-in-out infinite;
         }
       `}</style>
 
-      <div className="bg-white rounded-xl shadow-2xl p-4 md:p-8 w-full max-w-xl relative z-10 transform opacity-0 animate-fade-in-up mt-20">
-        
-        {/* Close Button: Made subtle with text-gray-400 and hover:text-gray-900 */}
+      <div className="bg-white rounded-xl shadow-2xl p-4 md:p-8 w-full max-w-xl relative z-10 animate-fade-in-up mt-20">
+
+        {/* Close Button */}
         {onClose && (
           <button
             onClick={onClose}
-            // Key change: text-gray-400 makes it subtle/hidden, hover:text-gray-900 reveals it clearly
-            className="absolute top-4 right-4 p-1 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-900 transition duration-150 z-20"
+            className="absolute top-4 right-4 p-1 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-900 transition z-20"
             aria-label="Close form"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={1.5}
-              stroke="currentColor"
-              className="w-6 h-6"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+            ✕
           </button>
         )}
-        
+
         <div className="text-center mb-4">
           <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900">
             Enquire Now 🏡
@@ -175,36 +161,40 @@ export default function EnquiryForm({ onClose }) {
               name="name"
               placeholder="Full Name"
               className={inputClass}
-              onChange={handleChange}
               value={formData.name}
+              onChange={handleChange}
               required
             />
+
             <input
               name="email"
               placeholder="Email Address"
               type="email"
               className={inputClass}
-              onChange={handleChange}
               value={formData.email}
+              onChange={handleChange}
               required
             />
+
             <input
               name="phone"
               placeholder="Mobile Number"
               type="tel"
               className={inputClass}
-              onChange={handleChange}
               value={formData.phone}
+              onChange={handleChange}
               required
             />
+
             <input
               name="city"
               placeholder="City / Location"
               className={inputClass}
-              onChange={handleChange}
               value={formData.city}
+              onChange={handleChange}
               required
             />
+
             <select
               name="propertyType"
               value={formData.propertyType}
@@ -222,14 +212,6 @@ export default function EnquiryForm({ onClose }) {
               <option value="Commercial">Commercial</option>
               <option value="Land">Land/Plot</option>
             </select>
-            {/* <input
-              name="budget"
-              placeholder="Budget (₹)"
-              type="number"
-              className={inputClass}
-              onChange={handleChange}
-              value={formData.budget}
-            /> */}
           </div>
 
           <div>
@@ -256,10 +238,10 @@ export default function EnquiryForm({ onClose }) {
 
           <textarea
             name="message"
+            placeholder="Your message or requirements..."
+            rows="3"
             value={formData.message}
             onChange={handleChange}
-            rows="3"
-            placeholder="Your message or requirements..."
             className={inputClass + " resize-none"}
             required
           ></textarea>
@@ -267,7 +249,7 @@ export default function EnquiryForm({ onClose }) {
           <button
             type="submit"
             disabled={isLoading}
-            className={`w-full bg-gradient-to-r from-blue-500 to-teal-500 text-white font-bold py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 text-base mt-3 transform hover:-translate-y-0.5 hover:scale-[1.01] ${
+            className={`w-full bg-gradient-to-r from-blue-500 to-teal-500 text-white font-bold py-2.5 rounded-lg shadow-md transition transform hover:-translate-y-0.5 hover:scale-[1.01] ${
               isLoading ? "bg-gray-400 cursor-not-allowed" : ""
             }`}
           >
@@ -282,7 +264,9 @@ export default function EnquiryForm({ onClose }) {
         {status && (
           <p
             className={`mt-3 text-center text-sm font-medium p-2 rounded-lg ${
-              status === "success" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
+              status === "success"
+                ? "bg-green-100 text-green-700"
+                : "bg-red-100 text-red-700"
             }`}
           >
             {status === "success"

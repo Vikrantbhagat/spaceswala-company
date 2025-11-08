@@ -49,6 +49,21 @@ const ViewDetailsBuyResidential = () => {
   const [property, setProperty] = useState(null);
   const [loading, setLoading] = useState(true);
   const [similarProperties, setSimilarProperties] = useState([]);
+  
+  // Get the referrer from URL state or determine from current path
+  const getBackPath = () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const from = urlParams.get('from');
+    if (from) return `/${from}`;
+    
+    // Fallback: check document referrer
+    const referrer = document.referrer;
+    if (referrer.includes('/properties')) return '/properties';
+    if (referrer.includes('/buyresidential')) return '/buyresidential';
+    
+    // Default fallback
+    return '/properties';
+  };
 
   // Handle call button click
   const handleCallClick = () => {
@@ -674,7 +689,7 @@ const ViewDetailsBuyResidential = () => {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8">
           <div className="flex items-center space-x-3 text-sm text-gray-600 mb-4 lg:mb-0">
             <button
-              onClick={() => navigate("/buyresidential")}
+              onClick={() => navigate(getBackPath())}
               className="flex items-center gap-2 text-gray-600 hover:text-red-600 transition-colors font-medium bg-white px-4 py-2 rounded-lg border border-gray-200 hover:border-red-200 hover:bg-red-50"
             >
               <ArrowLeft className="w-4 h-4" />

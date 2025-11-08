@@ -2,26 +2,75 @@ const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const cors = require("cors");
-
-
-// Middleware
+const connectDB = require("./config/db");
 const { protect } = require("./middleware/authMiddleware");
 
-// Routes
+// Load environment variables
+dotenv.config();
+
+// ✅ Connect MongoDB
+connectDB();
+
+const app = express();
+
+/* =======================
+   ✅ CORS Configuration
+======================= */
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://127.0.0.1:5173",
+  "http://127.0.0.1:5174",
+  "https://www.spaceswala.com",
+  "https://spaceswala.com",
+];
+
+app.use(express.json());
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        console.warn("❌ CORS blocked for origin:", origin);
+         callback(new Error("Not allowed by CORS"));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  })
+);
+
+/* =======================
+   ✅ Static Uploads
+======================= */
+app.use("/uploads", express.static("uploads"));
+
+/* =======================
+   ✅ Import Routes
+======================= */
+
+// General Routes
 const authRoutes = require("./routes/authRoutes");
 const propertyRoutes = require("./routes/properties");
 const leadRoutes = require("./routes/leads");
 const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
-const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
-const enquiryRoutes = require("./routes/enquiryRoutes");
-const paymentRoutes = require("./routes/paymentRoutes");
-const newProjectRoutes = require("./routes/newProjectRoutes");
-const adminRoutes = require("./routes/admin/adminRoutes");
-const commercialPropertyRoutes = require("./routes/commercialPropertyRoutes");
 
-// Developer panel routes
+// ✅ ONLY correct file (this exists)
+const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
+
+const paymentRoutes = require("./routes/paymentRoutes");
+
+// ✅ FIXED (removed wrong absolute path)
+const enquiryRoutes = require("./routes/enquiryRoutes");
+
+// ✅ These must exist in routes folder
+const luxuryProperties = require("./routes/luxuryProperties");
+const newProjectRoutes = require("./routes/newProjectRoutes");
+
+// Developer routes
 const developerRoutes = require("./routes/developer/developerRoutes");
 const teamRoutes = require("./routes/developer/teamRoutes");
 const projectRoutes = require("./routes/developer/projectRoutes");
@@ -32,77 +81,51 @@ const developerBookingRoutes = require("./routes/developer/developerBookingRoute
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
-// Load environment variables
-dotenv.config();
+// ✅ Admin routes
+const adminRoutes = require("./routes/admin/adminRoutes");
 
-//  Initialize Express app
-const app = express();
+app.use(express.json({ limit: "50mb" }));
+app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
-//  Allowed origins
-const allowedOrigins = [
-  "http://localhost:5173",
-  "http://localhost:5174",
-  "http://127.0.0.1:5173",
-  "http://127.0.0.1:5174",
-  "https://www.spaceswala.com",
-  "https://spaceswala.com",
-];
-
-//  Middleware setup
-app.use(express.json());
-app.use(
-  cors({
-    origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        console.warn("❌ CORS blocked for origin:", origin);
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    credentials: true,
-  })
-);
-
-// MongoDB connection
-mongoose
-  .connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/spaceswala", {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
-  .then(() => console.log(" MongoDB connected"))
-  .catch((err) => console.error("❌ MongoDB connection error:", err));
-
-// Serve static files (e.g., uploads)
-app.use("/uploads", express.static("uploads"));
-
-// Routes
+// ✅ Register Routes
 app.use("/api/auth", authRoutes);
-app.use("/api/sell-property", sellPropertyRoutes);
+// app.use("/api/sell-property", sellPropertyRoutes);
 app.use("/api/properties", propertyRoutes);
+
+// Protected Routes
 app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
+
+app.use("/api/luxuryproperties", luxuryProperties);
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/newprojects", newProjectRoutes);
-app.use("/api/commercial-properties", commercialPropertyRoutes);
+
+// Developer routes
+// app.use("/api/developer/team", teamRoutes);
+// app.use("/api/developer/projects", projectRoutes);
+// app.use("/api/developer/developerleads", developerLeadRoutes);
+// app.use("/api/developer/developermeetings", developerMeetingRoutes);
+app.use("/api/sellproperty", protect, sellPropertyRoutes);
 app.use("/api/payments", protect, paymentRoutes);
 
-// Developer panel routes
+// Developer Panel
 app.use("/api/developer/team", teamRoutes);
 app.use("/api/developer/projects", projectRoutes);
 app.use("/api/developer/developerleads", developerLeadRoutes);
-app.use("/api/developer/developermeetings", developermeetingRoutes);
+app.use("/api/developer/developermeetings", developermeetingRoutes); // ✅ FIXED variable name
 app.use("/api/developer/developerproperties", developerPropertyRoutes);
 app.use("/api/developer/developerbookings", developerBookingRoutes);
 app.use("/api/developer/developerpayments", developerPaymentRoutes);
 app.use("/api/developer/developernotifications", developerNotificationRoutes);
 app.use("/api/developer/developers", developerRoutes);
 
-//  protected user Profile route
+// Admin
+app.use("/api/admin", adminRoutes);
+
+// Profile Route
 app.get("/api/auth/profile", protect, (req, res) => {
   res.json({
     success: true,
@@ -111,10 +134,7 @@ app.get("/api/auth/profile", protect, (req, res) => {
   });
 });
 
-//  Admin routes
-app.use("/api/admin", protect, adminRoutes);
-
-//  Health check
+// ✅ Health check route
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",
@@ -123,7 +143,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-//  Global error handler
+// ✅ Global error handler
 app.use((err, req, res, next) => {
   console.error("❌ Server Error:", err.stack);
   res.status(err.status || 500).json({
@@ -132,6 +152,19 @@ app.use((err, req, res, next) => {
   });
 });
 
-//  Start server
+// ✅ Start Server
+/* =======================
+   ✅ Root Test Route
+======================= */
+app.get("/", (req, res) => {
+  res.send("🚀 Spaceswala backend running successfully!");
+});
+
+/* =======================
+   ✅ Start Server
+======================= */
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`✅ Server running on port ${PORT}`);
+});
+

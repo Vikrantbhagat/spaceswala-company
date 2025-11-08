@@ -59,13 +59,16 @@ const BuyResidential = () => {
     <div className="min-h-screen bg-[#ecf0f5] text-black font-sans pt-16">
       {/* Header */}
       <header className="flex flex-col items-center justify-center py-6 lg:py-10 border-b border-gray-700 px-4">
-        <button
-          onClick={() => navigate(-1)}
-          className="absolute left-6 top-6 flex items-center gap-2 px-5 py-2 bg-blue-600 text-white rounded-md font-medium shadow-md hover:bg-blue-700 hover:scale-105 transition-all duration-300"
-        >
-          <ArrowLeft size={18} />
-          Back
-        </button>
+        {/* 🔙 Back Button (Top-Left Corner) */}
+<div className="fixed top-20 left-6 z-30">
+  <button
+    onClick={() => navigate("/services")}
+    className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
+  >
+    <ArrowLeft className="w-4 h-4" />
+    
+  </button>
+</div>
 
         <h1 className="text-3xl md:text-4xl font-semibold text-center mt-6">
           Buy{" "}
@@ -155,7 +158,7 @@ const BuyResidential = () => {
                 </div>
 
                 <button
-                  onClick={() => navigate(`/buyresidential/${property.id}`)}
+                  onClick={() => navigate(`/buyresidential/${property.id}?from=buyresidential`)}
                   className="mt-6 bg-gradient-to-r from-blue-400 to-blue-600 text-white font-semibold py-2 rounded-md shadow-md hover:opacity-90 transition-all"
                 >
                   View Details

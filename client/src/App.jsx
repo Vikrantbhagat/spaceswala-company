@@ -50,6 +50,7 @@ import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 
 // Explore Properties
 import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
+import BuyResidential from "./components/properties/buyresidential/Buyresidential";
 import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
 import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
 import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
@@ -67,6 +68,7 @@ import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
 import TermsConditions from "./components/company/terms-conditions/TermsConditions";
 import BuyResidential from "./components/properties/buyresidential/Buyresidential";
 import AdminDashboard from "./views/adminpanel/AdminDashboard";
+import InvestorRelations from "./components/company/investorrelations/InvestorRelations";
 
 
 
@@ -269,8 +271,9 @@ function App() {
             
              {/* privacy policy */}
           
-            <Route path="/privacypolicy" element={<PrivacyPolicy/>}/>
-             <Route path="/termsconditions" element={<TermsConditions/>}/>
+            <Route path="/privacypolicy" element={<PrivacyPolicy />}/>
+            <Route path="/termsconditions" element={<TermsConditions />}/>
+            <Route path="/investorrelations" element={<InvestorRelations />}/>
             {/* 404 Page */}
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -29,7 +29,7 @@ const AffordableDetail = () => {
         <img
           src={property.image}
           alt={property.title}
-          className="w-full h-[70vh] object-cover rounded-b-3xl shadow-lg"
+          className="w-full h-[8vh] object-cover rounded-b-3xl shadow-lg"
         />
 
         {/* 🔙 Back Button */}
@@ -37,7 +37,7 @@ const AffordableDetail = () => {
           onClick={() => navigate("/affordable")}
           className="absolute top-6 left-6 bg-white/80 hover:bg-white text-gray-800 font-medium px-4 py-2 rounded-full shadow-lg flex items-center gap-2 transition"
         >
-          <ArrowLeft size={18} /> Back to Listings
+          <ArrowLeft size={18} /> Back
         </button>
       </div>
 
@@ -63,9 +63,9 @@ const AffordableDetail = () => {
 
             {/* Tabs */}
             <div className="flex gap-6 border-b mt-6 text-gray-600 font-medium">
-              <button className="pb-2 border-b-2 border-red-500 text-red-500">Overview</button>
-              <button className="pb-2 hover:text-red-500">Amenities</button>
-              <button className="pb-2 hover:text-red-500">Location</button>
+              <button className="pb-2 border-b-2 border-red-500 text-blue-500">Overview</button>
+              <button className="pb-2 hover:text-blue-500">Amenities</button>
+              <button className="pb-2 hover:text-blue-500">Location</button>
             </div>
           </div>
 
@@ -107,7 +107,7 @@ const AffordableDetail = () => {
           {/* Agent Info */}
           <div className="bg-white p-6 rounded-2xl shadow space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-red-500 text-white flex items-center justify-center rounded-full text-lg font-bold">
+              <div className="w-12 h-12 bg-blue-500 text-white flex items-center justify-center rounded-full text-lg font-bold">
                 RK
               </div>
               <div>
@@ -116,7 +116,7 @@ const AffordableDetail = () => {
               </div>
             </div>
 
-            <button className="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition flex items-center justify-center gap-2">
+            <button className="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition flex items-center justify-center gap-2">
               <Phone size={16} /> Call Agent
             </button>
 
@@ -137,14 +137,14 @@ const AffordableDetail = () => {
                 type="time"
                 className="border rounded-lg px-3 py-2 w-full text-gray-700"
               />
-              <button className="bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition flex items-center justify-center gap-2">
+              <button className="bg-blue-500 text-white py-2 rounded-lg hover:bg-green-700 transition flex items-center justify-center gap-2">
                 <Calendar size={16} /> Schedule Tour
               </button>
             </div>
           </div>
 
           {/* Property Facts */}
-         <div className="bg-red-600 p-6 rounded-2xl shadow space-y-3 text-white">
+         <div className="bg-blue-500 p-6 rounded-2xl shadow space-y-3 text-white">
   <h3 className="font-semibold">Property Facts</h3>
   <p className="flex justify-between">
     <span>Type:</span> <span>Apartment</span>

@@ -53,19 +53,19 @@ const AboutUs = () => {
 
   const valueData = [
     {
-      icon: <Shield className="w-8 h-8 text-white" />,
+      icon: <Shield className="w-6 h-6 sm:w-8 sm:h-8 text-white" />,
       title: "Integrity",
       desc: "We uphold the highest standards of ethics and transparency.",
       color: "bg-indigo-600",
     },
     {
-      icon: <Users className="w-8 h-8 text-white" />,
+      icon: <Users className="w-6 h-6 sm:w-8 sm:h-8 text-white" />,
       title: "Customer Focus",
       desc: "Our clients' satisfaction drives every decision we make.",
       color: "bg-yellow-500",
     },
     {
-      icon: <TrendingUp className="w-8 h-8 text-white" />,
+      icon: <TrendingUp className="w-6 h-6 sm:w-8 sm:h-8 text-white" />,
       title: "Innovation",
       desc: "Driving the market forward with AI and predictive analytics.",
       color: "bg-blue-600",
@@ -74,41 +74,40 @@ const AboutUs = () => {
 
   return (
     <ComponentWrapper route="/aboutus">
-      
-      <main className="min-h-screen bg-gray-50 text-gray-900 font-sans tracking-wide leading-relaxed">
-        {/* Hero Section */}
+      <main className="min-h-screen bg-gray-50 text-gray-900 font-sans tracking-wide leading-relaxed overflow-x-hidden">
+        {/* --- HERO --- */}
         <section
-          className="relative text-white py-32 md:py-48 overflow-hidden bg-cover bg-center"
+          className="relative text-white py-16 sm:py-24 md:py-32 lg:py-48 bg-cover bg-center bg-no-repeat min-h-[60vh] sm:min-h-[70vh] md:min-h-[80vh] flex items-center"
           style={{ backgroundImage: `url(${heroBg})` }}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-indigo-900/80 to-blue-900/70" />
-          <div className="container mx-auto px-6 relative z-10 text-center">
+          <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center w-full">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
-              animate={{ y: [0, -15, 0], opacity: 1 }}
+              animate={{ y: [0, -10, 0], opacity: 1 }}
               transition={{
                 duration: 4,
                 repeat: Infinity,
                 repeatType: "loop",
                 ease: "easeInOut",
               }}
-              className="max-w-4xl mx-auto"
+              className="max-w-3xl sm:max-w-4xl mx-auto w-full"
             >
               <motion.span
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="inline-block mb-6 px-6 py-2 bg-yellow-400/20 backdrop-blur-sm border border-yellow-400/30 rounded-full text-yellow-300 font-medium text-sm uppercase tracking-widest shadow-md"
+                className="inline-block mb-4 sm:mb-6 px-3 sm:px-4 py-1 sm:py-2 bg-yellow-400/20 backdrop-blur-sm border border-yellow-400/30 rounded-full text-yellow-300 font-medium text-xs sm:text-sm uppercase tracking-widest shadow-md"
               >
                 The Spaceswala Story
               </motion.span>
-              <h1 className="text-5xl md:text-5xl font-light mb-6 leading-tight tracking-wider drop-shadow-lg">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light mb-3 sm:mb-4 md:mb-6 leading-tight sm:leading-snug tracking-wide drop-shadow-lg">
                 Building Trust in Real Estate
-                <span className="text-yellow-400 block mt-2 font-normal">
+                <span className="text-yellow-400 block mt-1 sm:mt-2 font-normal">
                   Through Innovation
                 </span>
               </h1>
-              <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto font-light leading-relaxed tracking-wide">
+              <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 max-w-2xl sm:max-w-3xl mx-auto font-light leading-relaxed tracking-wide px-2 sm:px-0">
                 India's most trusted platform combining cutting-edge technology
                 with deep market expertise to deliver unparalleled property
                 solutions.
@@ -117,19 +116,20 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* Team & Story */}
-        <section className="py-24 px-6 bg-white">
-          <div className="container mx-auto max-w-7xl grid lg:grid-cols-2 gap-16 items-center">
+        {/* --- TEAM STORY --- */}
+        <section className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 bg-white">
+          <div className="container mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, x: -60 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7 }}
+              className="order-2 lg:order-1"
             >
-              <div className="relative p-4 bg-gray-100 rounded-3xl shadow-2xl">
+              <div className="relative p-2 sm:p-3 md:p-4 bg-gray-100 rounded-xl sm:rounded-2xl lg:rounded-3xl shadow-lg sm:shadow-xl lg:shadow-2xl">
                 <img
                   src={teamHero}
                   alt="Spaceswala Team"
-                  className="rounded-2xl w-full h-auto object-cover"
+                  className="rounded-xl sm:rounded-2xl w-full h-auto object-cover"
                   style={{ aspectRatio: "4/3" }}
                 />
               </div>
@@ -139,14 +139,15 @@ const AboutUs = () => {
               initial={{ opacity: 0, x: 60 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7 }}
+              className="order-1 lg:order-2"
             >
-              <span className="text-yellow-600 font-medium text-sm uppercase tracking-widest mb-3 block">
+              <span className="text-yellow-600 font-medium text-xs sm:text-sm uppercase tracking-widest mb-2 sm:mb-3 block">
                 Our Journey
               </span>
-              <h2 className="text-4xl md:text-5xl font-light mb-6 text-gray-900 tracking-wide">
+              <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light mb-4 sm:mb-5 md:mb-6 text-gray-900 tracking-wide">
                 Trusted Partnership Since 2018
               </h2>
-              <div className="space-y-5 text-gray-700 text-base font-light tracking-wide leading-relaxed">
+              <div className="space-y-3 sm:space-y-4 md:space-y-5 text-gray-700 text-sm sm:text-base font-light tracking-wide leading-relaxed">
                 <p>
                   Founded in 2018, <strong>Spaceswala</strong> emerged from a
                   vision to revolutionize India's real estate landscape by
@@ -172,84 +173,86 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* Mission, Vision & Values */}
-        <section className="py-24 px-6 bg-indigo-50">
+        {/* --- MISSION, VISION & VALUES --- */}
+        <section className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 bg-indigo-50">
           <div className="container mx-auto max-w-7xl">
             <motion.div
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-center mb-16"
+              className="text-center mb-8 sm:mb-12 md:mb-16"
             >
-              <h2 className="text-4xl md:text-5xl font-light mb-4 text-indigo-900 tracking-wide">
+              <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light mb-3 sm:mb-4 text-indigo-900 tracking-wide">
                 Our Foundation: Principles & Values
               </h2>
-              <p className="text-lg text-indigo-700 max-w-3xl mx-auto font-light tracking-wide">
+              <p className="text-sm sm:text-base md:text-lg text-indigo-700 max-w-3xl mx-auto font-light tracking-wide px-2 sm:px-0">
                 The core beliefs and objectives that guide every transaction and
                 decision.
               </p>
             </motion.div>
 
-            <div className="grid lg:grid-cols-2 gap-12 mb-16">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 mb-8 sm:mb-12 md:mb-16">
+              {/* Mission */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
-                className="bg-white p-8 rounded-3xl shadow-xl border-t-4 border-indigo-600 h-full"
+                className="bg-white p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl lg:rounded-3xl shadow-lg sm:shadow-xl border-t-4 border-indigo-600"
               >
-                <div className="flex items-center mb-6">
-                  <Target className="w-8 h-8 text-indigo-600 mr-4" />
-                  <h3 className="text-2xl font-normal text-indigo-900 tracking-wide">
+                <div className="flex items-center mb-3 sm:mb-4 md:mb-5">
+                  <Target className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-indigo-600 mr-2 sm:mr-3 md:mr-4" />
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-normal text-indigo-900 tracking-wide">
                     Our Mission
                   </h3>
                 </div>
-                <p className="text-gray-700 leading-relaxed text-base font-light tracking-wide">
-                  To empower every individual with the{" "}
+                <p className="text-gray-700 text-sm sm:text-base leading-relaxed font-light tracking-wide">
+                  To empower every individual with{" "}
                   <strong>tools, insights, and support</strong> needed to make
-                  confident, informed property decisions through seamless
-                  technology and expert guidance.
+                  confident, informed property decisions.
                 </p>
               </motion.div>
 
+              {/* Vision */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
-                className="bg-white p-8 rounded-3xl shadow-xl border-t-4 border-yellow-500 h-full"
+                className="bg-white p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl lg:rounded-3xl shadow-lg sm:shadow-xl border-t-4 border-yellow-500"
               >
-                <div className="flex items-center mb-6">
-                  <Building2 className="w-8 h-8 text-yellow-600 mr-4" />
-                  <h3 className="text-2xl font-normal text-indigo-900 tracking-wide">
+                <div className="flex items-center mb-3 sm:mb-4 md:mb-5">
+                  <Building2 className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-yellow-600 mr-2 sm:mr-3 md:mr-4" />
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-normal text-indigo-900 tracking-wide">
                     Our Vision
                   </h3>
                 </div>
-                <p className="text-gray-700 leading-relaxed text-base font-light tracking-wide">
+                <p className="text-gray-700 text-sm sm:text-base leading-relaxed font-light tracking-wide">
                   To become India's{" "}
                   <strong>most trusted and innovative</strong> real estate
-                  platform, setting new standards for transparency, efficiency,
-                  and client satisfaction across all property segments.
+                  platform, setting new standards for transparency and client
+                  satisfaction.
                 </p>
               </motion.div>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            {/* Values */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
               {valueData.map((item, idx) => (
                 <motion.div
                   key={idx}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: idx * 0.2 }}
-                  className="bg-white rounded-2xl shadow-lg p-8 text-center group hover:scale-[1.03] transition-transform duration-300"
+                  className="bg-white rounded-xl sm:rounded-2xl shadow-md sm:shadow-lg p-4 sm:p-6 md:p-8 text-center group hover:scale-[1.02] sm:hover:scale-[1.03] transition-transform duration-300"
                 >
                   <div
-                    className={`w-16 h-16 ${item.color} rounded-full flex items-center justify-center mx-auto mb-5`}
+                    className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 ${item.color} rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 md:mb-5`}
                   >
                     {item.icon}
                   </div>
-                  <h3 className="text-xl font-normal mb-3 text-indigo-900 tracking-wide">
+                  <h3 className="text-base sm:text-lg md:text-xl font-normal mb-1 sm:mb-2 text-indigo-900 tracking-wide">
                     {item.title}
                   </h3>
-                  <p className="text-gray-600 text-sm font-light tracking-wide">
+                  <p className="text-gray-600 text-xs sm:text-sm font-light tracking-wide">
                     {item.desc}
                   </p>
                 </motion.div>
@@ -258,49 +261,37 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* Achievements */}
-        <section className="py-24 px-6 bg-gray-900 text-white">
+        {/* --- ACHIEVEMENTS --- */}
+        <section className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 bg-gray-900 text-white">
           <div className="container mx-auto max-w-7xl text-center">
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
-              className="text-4xl md:text-5xl font-light mb-12 text-yellow-400 tracking-wide"
+              className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light mb-8 sm:mb-10 md:mb-12 text-yellow-400 tracking-wide"
             >
               Our Achievements
             </motion.h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              {[
-                {
-                  icon: <Award className="w-10 h-10 text-yellow-400" />,
-                  value: "Best Startup",
-                  sub: "Real Estate India 2022",
-                },
-                {
-                  icon: <Building2 className="w-10 h-10 text-yellow-400" />,
-                  value: "500+",
-                  sub: "Properties Sold",
-                },
-                {
-                  icon: <Users className="w-10 h-10 text-yellow-400" />,
-                  value: "98%",
-                  sub: "Client Satisfaction Rate",
-                },
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+              {[ 
+                { icon: <Award className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-yellow-400" />, value: "Best Startup", sub: "Real Estate India 2022" },
+                { icon: <Building2 className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-yellow-400" />, value: "500+", sub: "Properties Sold" },
+                { icon: <Users className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-yellow-400" />, value: "98%", sub: "Client Satisfaction Rate" },
               ].map((item, idx) => (
                 <motion.div
                   key={idx}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: idx * 0.2 }}
-                  className="bg-gray-800/50 rounded-2xl shadow-xl p-8 hover:bg-gray-700/50 transition-colors duration-300"
+                  className="bg-gray-800/50 rounded-xl sm:rounded-2xl shadow-lg sm:shadow-xl p-4 sm:p-6 md:p-8 hover:bg-gray-700/50 transition-colors duration-300"
                 >
-                  <div className="flex justify-center items-center mb-4">
+                  <div className="flex justify-center items-center mb-2 sm:mb-3 md:mb-4">
                     {item.icon}
                   </div>
-                  <h3 className="text-5xl font-light mb-1 tracking-wider">
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light mb-1 tracking-wider">
                     {item.value}
                   </h3>
-                  <p className="text-yellow-300 text-sm font-light tracking-wide">
+                  <p className="text-yellow-300 text-xs sm:text-sm font-light tracking-wide">
                     {item.sub}
                   </p>
                 </motion.div>
@@ -309,58 +300,58 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* Featured Properties */}
-        <section className="py-24 px-6 bg-white">
+        {/* --- FEATURED PROPERTIES --- */}
+        <section className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 bg-white">
           <div className="container mx-auto max-w-7xl">
             <motion.div
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="text-center mb-16"
+              className="text-center mb-8 sm:mb-12 md:mb-16"
             >
-              <span className="text-indigo-600 font-medium text-sm uppercase tracking-widest mb-3 block">
+              <span className="text-indigo-600 font-medium text-xs sm:text-sm uppercase tracking-widest mb-2 sm:mb-3 block">
                 Our Portfolio
               </span>
-              <h2 className="text-4xl md:text-5xl font-light mb-4 text-gray-900 tracking-wide">
+              <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light mb-2 sm:mb-3 md:mb-4 text-gray-900 tracking-wide">
                 Featured Premium Properties
               </h2>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto font-light tracking-wide">
+              <p className="text-xs sm:text-sm md:text-base lg:text-lg text-gray-600 max-w-3xl mx-auto font-light tracking-wide px-2 sm:px-0">
                 Explore our curated selection of top-tier residential and
                 commercial properties.
               </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
               {properties.map((property, idx) => (
                 <motion.div
                   key={idx}
                   initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: idx * 0.1 }}
-                  className="group relative overflow-hidden rounded-3xl cursor-pointer shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-500"
+                  className="group relative overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-3xl cursor-pointer shadow-md sm:shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-500"
                 >
-                  <div className="aspect-[3/4] relative">
+                  <div className="aspect-[3/4] sm:aspect-[4/5] relative">
                     <img
                       src={property.img}
                       alt={property.title}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                    <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 md:p-6 text-white">
                       <span
-                        className={`inline-block px-3 py-1 ${
+                        className={`inline-block px-2 sm:px-3 py-1 ${
                           property.type === "Residential"
                             ? "bg-yellow-400 text-gray-900"
                             : "bg-indigo-600 text-white"
-                        } rounded-full text-xs font-medium mb-3 tracking-wide`}
+                        } rounded-full text-[10px] sm:text-xs font-medium mb-1 sm:mb-2 md:mb-3 tracking-wide`}
                       >
                         {property.type}
                       </span>
-                      <h3 className="text-lg font-normal mb-1 tracking-wide">
+                      <h3 className="text-sm sm:text-base md:text-lg font-normal mb-1 tracking-wide">
                         {property.title}
                       </h3>
-                      <p className="text-sm text-white/90 flex items-center font-light tracking-wide">
-                        <MapPin className="w-4 h-4 mr-1 text-yellow-400" />
+                      <p className="text-xs sm:text-sm text-white/90 flex items-center font-light tracking-wide">
+                        <MapPin className="w-3 h-3 sm:w-4 sm:h-4 mr-1 text-yellow-400" />
                         {property.location}
                       </p>
                     </div>
@@ -371,27 +362,27 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="py-20 px-6 bg-indigo-700">
-          <div className="container mx-auto max-w-4xl text-center">
+        {/* --- CTA --- */}
+        <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-indigo-700 text-center">
+          <div className="container mx-auto max-w-4xl">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
-              <h2 className="text-3xl md:text-4xl font-light mb-4 text-white tracking-wide">
+              <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-light mb-2 sm:mb-3 md:mb-4 text-white tracking-wide">
                 Ready to Partner with the Best?
               </h2>
-              <p className="text-base text-indigo-200 mb-8 max-w-2xl mx-auto font-light tracking-wide">
+              <p className="text-xs sm:text-sm md:text-base text-indigo-200 mb-4 sm:mb-6 md:mb-8 max-w-2xl mx-auto font-light tracking-wide px-2 sm:px-0">
                 Schedule a personalized consultation and let us help you find
                 your next success story.
               </p>
               <a
                 href="/contact"
-                className="inline-flex items-center justify-center bg-yellow-400 text-gray-900 hover:bg-yellow-300 shadow-2xl text-base px-8 py-3 rounded-full font-medium group transition-all duration-300 transform hover:scale-[1.05] tracking-wide"
+                className="inline-flex items-center justify-center bg-yellow-400 text-gray-900 hover:bg-yellow-300 shadow-lg sm:shadow-xl text-xs sm:text-sm md:text-base px-4 sm:px-6 md:px-8 py-2 sm:py-3 rounded-full font-medium group transition-all duration-300 transform hover:scale-[1.05] tracking-wide"
               >
                 Contact Our Experts
-                <MapPin className="ml-2 w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+                <MapPin className="ml-1 sm:ml-2 w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 group-hover:translate-x-0.5 transition-transform" />
               </a>
             </motion.div>
           </div>
