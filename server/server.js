@@ -1,4 +1,3 @@
-
 const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
@@ -34,7 +33,7 @@ app.use(
         callback(null, true);
       } else {
         console.warn("❌ CORS blocked for origin:", origin);
-        callback(new Error("Not allowed by CORS"));
+         callback(new Error("Not allowed by CORS"));
       }
     },
     methods: ["GET", "POST", "PUT", "DELETE"],
@@ -58,11 +57,20 @@ const leadRoutes = require("./routes/leads");
 const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
+
+// ✅ ONLY correct file (this exists)
 const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
+
 const paymentRoutes = require("./routes/paymentRoutes");
 
+// ✅ FIXED (removed wrong absolute path)
+const enquiryRoutes = require("./routes/enquiryRoutes");
 
-// Developer Routes
+// ✅ These must exist in routes folder
+const luxuryProperties = require("./routes/luxuryProperties");
+const newProjectRoutes = require("./routes/newProjectRoutes");
+
+// Developer routes
 const developerRoutes = require("./routes/developer/developerRoutes");
 const teamRoutes = require("./routes/developer/teamRoutes");
 const projectRoutes = require("./routes/developer/projectRoutes");
@@ -73,14 +81,13 @@ const developerBookingRoutes = require("./routes/developer/developerBookingRoute
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
-// Admin Routes
+// ✅ Admin routes
 const adminRoutes = require("./routes/admin/adminRoutes");
 
-/* =======================
-   ✅ Use Routes
-======================= */
+app.use(express.json({ limit: "50mb" }));
+app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
-// Public Routes
+// ✅ Register Routes
 app.use("/api/auth", authRoutes);
 // app.use("/api/sell-property", sellPropertyRoutes);
 app.use("/api/properties", propertyRoutes);
@@ -90,6 +97,8 @@ app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
+
+app.use("/api/luxuryproperties", luxuryProperties);
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/newprojects", newProjectRoutes);

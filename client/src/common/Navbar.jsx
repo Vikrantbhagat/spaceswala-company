@@ -165,6 +165,7 @@ function Navbar() {
     "/developer",
     "/rentproperties",
     "/luxuryproperties",
+    "/featuredproperties",
     "/affordable",
     "/housekeeping",
     "/interiordesign",
@@ -247,7 +248,7 @@ function Navbar() {
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center space-x-6 font-semibold relative">
+        <div className="hidden lg:flex items-center space-x-4 font-semibold relative">
           <MenuItem to="/" icon={Home} label="Home" />
           <MenuItem to="/properties" icon={Building2} label="Properties" />
           <MenuItem to="/services" icon={Globe2} label="Services" />
@@ -259,13 +260,27 @@ function Navbar() {
             onMouseLeave={() => setDropdownOpen(false)}
           >
             <button
-              onClick={() => {}}
               className="ml-4 relative px-4 py-2.5 rounded-xl font-semibold text-white 
                          bg-gradient-to-r from-[#8b5cf6] via-[#a855f7] to-[#ec4899] 
                          shadow-lg overflow-hidden transition-all hover:-translate-y-[2px]"
             >
-              <span className="relative z-10 flex items-center gap-2">New Services</span>
-             <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>
+              <span className="relative z-10 flex items-center gap-2">
+                New Services
+              </span>
+              <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>
+
+            <style>{`
+              @keyframes border-spin {
+                0% { clip-path: inset(0 100% 0 0); }
+                25% { clip-path: inset(0 0 100% 0); }
+                50% { clip-path: inset(100% 0 0 0); }
+                75% { clip-path: inset(0 0 0 100%); }
+                100% { clip-path: inset(0 100% 0 0); }
+              }
+              .animate-border-spin {
+                animation: border-spin 3s linear infinite;
+              }
+            `}</style>
             </button>
 
             <AnimatePresence>
@@ -310,34 +325,32 @@ function Navbar() {
           </div>
 
           <MenuItem to="/aboutus" icon={UserCircle} label="About" />
-           
-    {/* Enquiry button */}
-         <button 
-  onClick={() => navigate("/enquiry")}
-  className="ml-6 relative px-4 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-base overflow-hidden group shadow-lg transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 hover:bg-blue-700 font-inter"
->
-  <span className="relative z-10 font-inter">Enquire Now</span>
-  <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>
 
-  {/* Button border spin animation */}
-  <style>{`
-    @keyframes border-spin {
-      0% { clip-path: inset(0 100% 0 0); }
-      25% { clip-path: inset(0 0 100% 0); }
-      50% { clip-path: inset(100% 0 0 0); }
-      75% { clip-path: inset(0 0 0 100%); }
-      100% { clip-path: inset(0 100% 0 0); }
-    }
-    .animate-border-spin {
-      animation: border-spin 3s linear infinite;
-    }
-  `}</style>
-  </button>
+          {/* Enquiry button with added spacing */}
+          <button
+            onClick={() => navigate("/enquiry")}
+            className="ml-8 relative px-4 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-base overflow-hidden group shadow-lg transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 hover:bg-blue-700 font-inter"
+          >
+            <span className="relative z-10 font-inter">Enquire Now</span>
+            <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>
 
+            <style>{`
+              @keyframes border-spin {
+                0% { clip-path: inset(0 100% 0 0); }
+                25% { clip-path: inset(0 0 100% 0); }
+                50% { clip-path: inset(100% 0 0 0); }
+                75% { clip-path: inset(0 0 0 100%); }
+                100% { clip-path: inset(0 100% 0 0); }
+              }
+              .animate-border-spin {
+                animation: border-spin 3s linear infinite;
+              }
+            `}</style>
+          </button>
         </div>
 
-        {/* Right Utility Buttons */}
-        <div className="flex items-center space-x-3 relative">
+        {/* Right Utility Buttons with extra spacing */}
+        <div className="flex items-center space-x-2 relative pr-2 lg:pr-4">
           {/* ✅ New Share Component */}
           <ShareMenu iconColor={iconColor} isMobileView={isMobileView} />
 
