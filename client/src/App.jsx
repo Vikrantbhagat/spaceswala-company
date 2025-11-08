@@ -66,6 +66,8 @@ import Bookings from "./views/developerpanel/pages/Bookings";
 import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
 import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
 import TermsConditions from "./components/company/terms-conditions/TermsConditions";
+import BuyResidential from "./components/properties/buyresidential/Buyresidential";
+import AdminDashboard from "./views/adminpanel/AdminDashboard";
 import InvestorRelations from "./components/company/investorrelations/InvestorRelations";
 
 
@@ -81,7 +83,7 @@ const ProtectedRoute = ({ role, children }) => {
   if (role && userRole !== role) {
     if (userRole === "broker") return <Navigate to="/brokerpanel" replace />;
     if (userRole === "customer") return <Navigate to="/customerdashboard" replace />;
-    if (userRole === "admin") return <Navigate to="/adminpanel" replace />;
+    if (userRole === "admin") return <Navigate to="/admin/dashboard" replace />;
     return <Navigate to="/" replace />;
   }
 
@@ -111,6 +113,7 @@ function App() {
     "/customerdashboard",
     "/adminpanel",
     "/developer",
+    "/admin/dashboard"
   ];
 
   const shouldHideNavAndFooter = NO_NAV_FOOTER_PATHS.some((path) =>
@@ -221,6 +224,17 @@ function App() {
                 </ProtectedRoute>
               }
             />
+
+            {/* Admin Dashboard panel */}
+            <Route
+              path="/admin/dashboard"
+              element={
+                <ProtectedRoute role="admin">
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+
           {/* developerpanel routes */}
             <Route path="/developerpanel/*" element={<DeveloperDashboard />} />
             <Route path="/developer/bookings" element={<Bookings />} />
@@ -241,9 +255,9 @@ function App() {
             <Route path="/commercial/:id" element={<CommercialDetails />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:id" element={<ProjectDetails />} />
-            <Route path="/project-details/:id" element={<ViewDetailsBuyResidential />} />    //Utkarsh_Kadu
-//              <Route path="/projects/:id" element={<ProjectDetails />} />
-             <Route path="/buyresidential" element={<BuyResidential />} />
+            <Route path="/project-details/:id" element={<ViewDetailsBuyResidential />} />    //Utkarsh_Kadu          
+            <Route path="/projects/:id" element={<ProjectDetails />} />
+            <Route path="/buyresidential" element={<BuyResidential />} />
 
 
             {/* services for housekeeping / interir design */}
