@@ -51,7 +51,6 @@ import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 
 // Explore Properties
 import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
-import BuyResidential from "./components/properties/buyresidential/Buyresidential";
 import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
 import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
 import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
@@ -67,7 +66,6 @@ import Bookings from "./views/developerpanel/pages/Bookings";
 import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
 import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
 import TermsConditions from "./components/company/terms-conditions/TermsConditions";
-import BuyResidential from "./components/properties/buyresidential/Buyresidential";
 import AdminDashboard from "./views/adminpanel/AdminDashboard";
 import InvestorRelations from "./components/company/investorrelations/InvestorRelations";
 
@@ -259,7 +257,7 @@ function App() {
             <Route path="/projects/:id" element={<ProjectDetails />} />
             <Route path="/project-details/:id" element={<ViewDetailsBuyResidential />} />    //Utkarsh_Kadu          
             <Route path="/projects/:id" element={<ProjectDetails />} />
-            <Route path="/buyresidential" element={<BuyResidential />} />
+            
 
 
             {/* services for housekeeping / interir design */}

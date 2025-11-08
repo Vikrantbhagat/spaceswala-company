@@ -171,14 +171,10 @@ function Navbar() {
     "/interiordesign",
     "/privacypolicy",
     "/termsconditions",
-<<<<<<< HEAD
     "/investorrelations",
     "/featuredproperties",
-    "/packages"
-=======
-    "/investorrelations" ,
-    "/commercial",
->>>>>>> 2106927e131a835d1d359832d1463148eb3f029b
+    "/packages",
+    "/enquiry",
   ];
 
   const isOverDarkHero =

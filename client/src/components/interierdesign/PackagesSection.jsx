@@ -1,6 +1,14 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { CheckCircle, Crown, ShieldCheck, ArrowRight, TrendingUp, Zap } from "lucide-react";
+import {
+  CheckCircle,
+  Crown,
+  ShieldCheck,
+  ArrowRight,
+  TrendingUp,
+  Zap,
+  ArrowLeft,
+} from "lucide-react";
 
 // --- PACKAGE DATA ---
 const packages = [
@@ -95,7 +103,7 @@ const HeroSection = () => (
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     transition={{ duration: 0.8 }}
-    className="relative bg-slate-50 pt-40 pb-52 overflow-hidden border-b border-gray-200"
+    className="relative pt-40 pb-52 overflow-hidden border-b border-gray-200"
   >
     <div
       className="absolute inset-0 bg-cover bg-center"
@@ -141,9 +149,8 @@ const PricingPackagesSection = () => {
     "bg-teal-500 hover:bg-teal-600 text-white shadow-lg shadow-teal-500/50 transition-all duration-300 ease-in-out";
 
   return (
-    <div className="bg-slate-100 py-20 md:py-28 font-sans">
+    <div className="py-20 md:py-28 font-sans">
       <div className="w-full max-w-7xl mx-auto px-6">
-
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -187,12 +194,9 @@ const PricingPackagesSection = () => {
                   boxShadow: "0 20px 40px -8px rgba(0,0,0,0.15)",
                   transition: { duration: 0.3 },
                 }}
-                className={`
-                  relative ${cardBg} rounded-xl shadow-2xl 
+                className={`relative ${cardBg} rounded-xl shadow-2xl 
                   flex flex-col p-6 h-full transition duration-300
-                  ${highlightClass}
-                  w-full max-w-[280px] mx-auto
-                `}
+                  ${highlightClass} w-full max-w-[280px] mx-auto`}
               >
                 {pkg.popular && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 
@@ -211,7 +215,7 @@ const PricingPackagesSection = () => {
                   <h3 className="text-2xl font-medium text-gray-800">{pkg.title}</h3>
                 </div>
 
-                {/* FEATURES (Reduced height) */}
+                {/* FEATURES */}
                 <ul className="space-y-3 flex-grow mb-4">
                   {pkg.features.map((feature, i) => (
                     <li key={i} className="flex items-start gap-3 text-gray-700">
@@ -226,9 +230,7 @@ const PricingPackagesSection = () => {
                   <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">
                     Estimated Cost Range (INR)
                   </p>
-                  <p className="text-3xl font-extrabold text-teal-600">
-                    {pkg.price}
-                  </p>
+                  <p className="text-3xl font-extrabold text-teal-600">{pkg.price}</p>
                 </div>
 
                 {/* BUTTON */}
@@ -237,8 +239,7 @@ const PricingPackagesSection = () => {
                   whileTap={{ scale: 0.98 }}
                   className={`w-full py-3 rounded-lg font-medium text-lg 
                     ${unifiedButtonClass}
-                    flex items-center justify-center border-2 border-transparent
-                  `}
+                    flex items-center justify-center border-2 border-transparent`}
                 >
                   Start Consultation
                   <ArrowRight className="w-5 h-5 ml-2" />
@@ -252,10 +253,21 @@ const PricingPackagesSection = () => {
   );
 };
 
-// MAIN APP
+// --- MAIN APP ---
 const App = () => {
   return (
-    <div className="bg-slate-50 font-sans min-h-screen">
+    // ✅ PAGE BACKGROUND UPDATED HERE
+    <div className="bg-gradient-to-b from-slate-100 via-teal-50 to-white font-sans min-h-screen relative">
+      {/* ✅ BACK BUTTON */}
+      <button
+        onClick={() => window.history.back()}
+        className="absolute top-20 left-6 bg-white/80 backdrop-blur-md border border-gray-200 text-gray-700 
+                   px-4 py-2 rounded-lg flex items-center gap-2 shadow-md hover:bg-white transition-all z-50"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Back
+      </button>
+
       <HeroSection />
       <PricingPackagesSection />
     </div>
