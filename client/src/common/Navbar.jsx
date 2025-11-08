@@ -171,8 +171,10 @@ function Navbar() {
     "/interiordesign",
     "/privacypolicy",
     "/termsconditions",
-    "/investorrelations" ,
-    "/commercial",
+    "/investorrelations",
+    "/featuredproperties",
+    "/packages",
+    "/enquiry",
   ];
 
   const isOverDarkHero =
