@@ -52,6 +52,7 @@ const leadRoutes = require("./routes/leads");
 const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
+
 const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 
@@ -93,6 +94,8 @@ app.use("/api/developerpanel/developerbookings", developerBookingRoutes);
 app.use("/api/developerpanel/developerpayments", developerPaymentRoutes);
 app.use("/api/developerpanel/developernotifications", developerNotificationRoutes);
 app.use("/api/developerpanel/developers", developerRoutes);
+app.use("/api/customer", require("./routes/customer/customerRoutes"));
+
 
 // ✅ Protected Profile Route
 app.get("/api/auth/profile", protect, (req, res) => {
