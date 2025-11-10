@@ -88,6 +88,7 @@ const SellProperty = () => {
                 setImages([]);
                 navigate('/sellproperties')
                 setSubmitted(true)
+                setTimeout(() => setSubmitted(false), 2000)
                 alert("Property submitted successfully")
             }
             else {
@@ -101,8 +102,7 @@ const SellProperty = () => {
             setSubmitted(false)
         }
         finally {
-            setLoading(false)
-            setTimeout(() => setSubmitted(false), 2000)
+            setLoading(false)            
         }
     }
 
