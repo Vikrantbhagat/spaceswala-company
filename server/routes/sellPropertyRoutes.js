@@ -1,4 +1,5 @@
 const express = require("express");
+const upload = require("../middleware/multer")
 const {
   getAllSellProperties,
   createProperty,
@@ -7,7 +8,7 @@ const {
 const router = express.Router();
 
 // POST /api/sellproperty/createproperty
-router.post("/createproperty", createProperty);
+router.post("/createproperty", upload.array("images", 10), createProperty);
 
 // GET /api/sellproperty
 router.get("/", getAllSellProperties);
