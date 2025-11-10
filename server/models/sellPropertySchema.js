@@ -7,7 +7,7 @@ const sellPropertySchema = new mongoose.Schema({
   location: { type: String, required: true },
   expectedPrice: { type: Number, required: true },
   ownerName: { type: String, required: true },
-  emailAddress: { type: String, required: true },
+  email: { type: String, required: true },
   phoneNumber: { type: String, required: true },
   amenities: [{ type: String, required: true }], // ['wifi', 'parking', 'furnished']
   images: [{ type: String, required: true }], // URLs of property images,
