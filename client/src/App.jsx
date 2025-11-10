@@ -66,7 +66,7 @@ import Bookings from "./views/developerpanel/pages/Bookings";
 import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
 import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
 import TermsConditions from "./components/company/terms-conditions/TermsConditions";
-import BuyResidential from "./components/properties/buyresidential/Buyresidential";
+// import BuyResidential from "./components/properties/buyresidential/Buyresidential";
 import AdminDashboard from "./views/adminpanel/AdminDashboard";
 import InvestorRelations from "./components/company/investorrelations/InvestorRelations";
 
