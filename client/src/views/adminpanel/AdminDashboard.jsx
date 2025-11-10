@@ -35,7 +35,7 @@ const sections = [
   },
   {
     key: "customers",
-    label: "Customer Panel",
+    label: "User Management",
     description: "Customer insights and lead activity",
     icon: Users,
   },
@@ -556,7 +556,7 @@ export default function AdminDashboard() {
         setUsers(usersRes.data.data || []);
         setProperties(propsRes.data.data || []);
         setLeads(leadsRes.data.data || []);
-        setMeetings(meetsRes.data.data || []);
+        setMeetings(meetingsRes.data.data || []);
       } catch (error) {
         console.error("Admin dashboard fetch error", error);
         showNotification(
@@ -612,15 +612,19 @@ export default function AdminDashboard() {
     setActionLoading(true);
     try {
       if (modalState.mode === "create") {
-        await API.post("/admin/users", {
+        const payload = {
           name: formState.name,
           email: formState.email,
           role: formState.role,
-          password: formState.password,
           phoneNumber: formState.phoneNumber,
           company: formState.company,
           location: formState.location,
-        });
+        };
+        // Only include password if provided
+        if (formState.password && formState.password.trim()) {
+          payload.password = formState.password.trim();
+        }
+        await API.post("/admin/users", payload);
         showNotification(
           "success",
           `${roleLabels[formState.role]} created successfully`

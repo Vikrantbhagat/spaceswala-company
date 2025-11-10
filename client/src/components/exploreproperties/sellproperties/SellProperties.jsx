@@ -20,18 +20,17 @@ const backendUrl = import.meta.env.VITE_API_URL
 const SellProperty = () => {
     const navigate = useNavigate()
     const [formData, setFormData] = useState({
-    title: "",
+    propertyTitle: "",
     location: "",
-    price: "",
-    owner: "",
-    email: "",
-    phone: "",
+    expectedPrice: "",
+    ownerName: "",
+    emailAddress: "",
+    phoneNumber: "",
     amenities: "",
     description: "",
     propertystatus: "available",
     type:"",
     area: "",
-    image: null,
     latitude:"",
     longitude:""
     });
@@ -41,23 +40,28 @@ const SellProperty = () => {
     const [submitted, setSubmitted] = useState(false);
 
     const handleChange = (e) => {
-        setFormData({...formData, [e.target.name]: e.target.value})
+        const { name, value } = e.target
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value,
+        }))
     }
 
-    const handleFileChange = (e) => {
-        const filesArray = Array.from(e.target.files)
-        setImages(filesArray)
+    const handleFileChange = async (e) => {
+        const files = Array.from(e.target.files)
+        setImages(files)
     }
 
     const handleSubmit = async (e) => {
         e.preventDefault()
         axios.defaults.withCredentials = true;
 
-        const datatosubmit = new FormData()        
+        const datatosubmit = new FormData();
         Object.entries(formData).forEach(([key, value]) => {
-            datatosubmit.append(key, value)
-        })
-        images.forEach((img) => datatosubmit.append("images", img))
+            datatosubmit.append(key, value);
+        });
+
+        images.forEach((img) => datatosubmit.append("images", img));
 
         setLoading(true)
 
@@ -67,12 +71,12 @@ const SellProperty = () => {
             })
             if (data.success) {
                 setFormData({
-                    title: "",
+                    propertyTitle: "",
                     location: "",
-                    price: "",
-                    owner: "",
-                    email: "",
-                    phone: "",
+                    expectedPrice: "",
+                    ownerName: "",
+                    emailAddress: "",
+                    phoneNumber: "",
                     amenities: "",
                     description: "",
                     propertystatus: "available",
@@ -83,18 +87,21 @@ const SellProperty = () => {
                 });
                 setImages([]);
                 navigate('/sellproperties')
+                setSubmitted(true)
+                alert("Property submitted successfully")
             }
             else {
                 alert("Upload failed")
+                setSubmitted(false)
             }
         }
         catch (err) {
             console.log(err)
             alert("Upload failed")
+            setSubmitted(false)
         }
         finally {
             setLoading(false)
-            setSubmitted(true)
             setTimeout(() => setSubmitted(false), 2000)
         }
     }
@@ -120,12 +127,12 @@ const SellProperty = () => {
                 `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
                 );
                 const data = await response.json();
-                const cityName = data.display_name || "Unknown";
+                const fullLocation = data.display_name || "Unknown";
 
                 // ✅ Update location field automatically
                 setFormData((prev) => ({
                     ...prev,
-                    location: cityName,
+                    location: fullLocation,
                     latitude: latitude,
                     longitude: longitude
                 }));
@@ -198,9 +205,9 @@ const SellProperty = () => {
                         <Home className="text-sky-600 mr-2" />
                         <input
                         type="text"
-                        name="title"
+                        name="propertyTitle"
                         placeholder="Property Title"
-                        value={formData.title}
+                        value={formData.propertyTitle}
                         onChange={handleChange}
                         className="w-full bg-transparent outline-none placeholder-gray-500 font-normal"
                         required
@@ -224,9 +231,9 @@ const SellProperty = () => {
                             <IndianRupee className="text-sky-600 mr-2" />
                             <input
                             type="number"
-                            name="price"
+                            name="expectedPrice"
                             placeholder="Expected Price"
-                            value={formData.price}
+                            value={formData.expectedPrice}
                             onChange={handleChange}
                             className="w-full bg-transparent outline-none placeholder-gray-500 font-normal"
                             required
@@ -237,9 +244,9 @@ const SellProperty = () => {
                             <User className="text-sky-600 mr-2" />
                             <input
                             type="text"
-                            name="owner"
+                            name="ownerName"
                             placeholder="Owner Name"
-                            value={formData.owner}
+                            value={formData.ownerName}
                             onChange={handleChange}
                             className="w-full bg-transparent outline-none placeholder-gray-500 font-normal"
                             required
@@ -250,9 +257,9 @@ const SellProperty = () => {
                             <Mail className="text-sky-600 mr-2" />
                             <input
                             type="email"
-                            name="email"
+                            name="emailAddress"
                             placeholder="Email Address"
-                            value={formData.email}
+                            value={formData.emailAddress}
                             onChange={handleChange}
                             className="w-full bg-transparent outline-none placeholder-gray-500 font-normal"
                             required
@@ -263,9 +270,9 @@ const SellProperty = () => {
                             <Phone className="text-sky-600 mr-2" />
                             <input
                             type="tel"
-                            name="phone"
+                            name="phoneNumber"
                             placeholder="Phone Number"
-                            value={formData.phone}
+                            value={formData.phoneNumber}
                             onChange={handleChange}
                             className="w-full bg-transparent outline-none font-normal"
                             required
@@ -348,7 +355,7 @@ const SellProperty = () => {
                             <span className="font-normal">Click to Upload Property Images</span>
                             <input
                             type="file"
-                            name="image"
+                            name="images"
                             accept="image/*"
                             multiple
                             onChange={handleFileChange}
@@ -395,7 +402,7 @@ const SellProperty = () => {
                     <CheckCircle className="w-10 h-10 text-green-500 mb-2" />
                     {/* FONT WEIGHT CHANGE: font-medium -> font-semibold */}
                         <p className="text-lg font-semibold">
-                            Property Submitted Successfully 🎉
+                            Property submitted successfully 🎉
                         </p>
                     </motion.div>
                     )}

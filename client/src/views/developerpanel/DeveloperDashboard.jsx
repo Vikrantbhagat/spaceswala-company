@@ -58,10 +58,10 @@ export default function DeveloperDashboard() {
   const fetchDashboardData = async () => {
     try {
       const [propRes, bookRes, payRes, meetRes] = await Promise.all([
-        API.get("/developer/developerproperties"),
-        API.get("/developer/developerbookings"),
-        API.get("/developer/developerpayments"),
-        API.get("/developer/developermeetings"),
+        API.get("http://localhost:5000/api/developerpanel/developerproperties"),
+        API.get("http://localhost:5000/api/developerpanel/developerbookings"),
+        API.get("http://localhost:5000/api/developerpanel/developerpayments"),
+        API.get("http://localhost:5000/api/developerpanel/developermeetings"),
       ]);
 
       const totalProperties = Array.isArray(propRes.data?.data)

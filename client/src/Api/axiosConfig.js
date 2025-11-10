@@ -5,12 +5,14 @@ const API = axios.create({
   timeout: 10000,
 });
 
-// Attach JWT token from sessionStorage
+// ✅ Automatically attach the token from sessionStorage for every request
 API.interceptors.request.use(
   (config) => {
     const token = sessionStorage.getItem("token");
     if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+      config.headers.Authorization = `Bearer ${token}`; // attach token to header
+    } else {
+      console.warn("⚠️ No token found in sessionStorage!");
     }
     return config;
   },
