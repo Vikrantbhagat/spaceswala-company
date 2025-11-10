@@ -216,7 +216,7 @@ function Navbar() {
     return (
       <button
         onClick={() => navigate(to)}
-        className={`relative flex items-center gap-2 px-3 py-1 font-medium text-base xl:text-lg transition-all group text-white ${hoverColor}`}
+        className={`relative flex items-center gap-2 px-3 py-1 font-medium text-sm xl:text-lg transition-all group text-white cursor-pointer ${hoverColor}`}
       >
         {/* <Icon size={18} className={iconClass} /> */}
         {/* <ChevronDown /> */}
@@ -248,7 +248,7 @@ function Navbar() {
 
         {/* Desktop Menu */}
         <motion.div 
-          className="hidden lg:flex items-center space-x-4 cursor-pointer font-semibold relative"
+          className="hidden lg:flex items-center space-x-2 cursor-pointer font-semibold text-sm relative"
           initial={{ opacity: 1, y: 0 }}
           animate={isScrolled ? { opacity: 0, y: -20 } : { opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
@@ -266,7 +266,7 @@ function Navbar() {
             onMouseLeave={() => setDropdownOpen(false)}
           >
             <button
-              className="ml-4 relative px-4 py-2.5 rounded-xl font-semibold text-white 
+              className="ml-4 relative py-2.5 rounded-xl font-semibold text-white 
                          overflow-hidden cursor-pointer"
             >
               <span className="relative z-10 flex items-center gap-2">
@@ -377,7 +377,7 @@ function Navbar() {
               >
                 <form onSubmit={handleSearchSubmit} className="relative mb-3">
                   <div className="flex items-center border-b border-gray-200">
-                    <Search size={22} className="text-gray-500 mr-3" />
+                    <Search size={22} className="text-gray-500 mr-3 cursor-pointer" />
                     <input
                       ref={inputRef}
                       type="text"
@@ -421,7 +421,7 @@ function Navbar() {
           </button>
           <button
             onClick={() => setIsSidebarOpen(true)}
-            className="hidden lg:flex items-center justify-center w-10 h-10 bg-amber-50 rounded-full"
+            className="hidden lg:flex items-center justify-center w-10 h-10 bg-white cursor-pointer rounded-full"
           >
             <HamburgerIcon size={24} color={iconColor} />
           </button>
