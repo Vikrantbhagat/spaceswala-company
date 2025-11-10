@@ -135,7 +135,7 @@ const SlideOne = () => {
   return (
     <section className="relative w-full min-h-screen flex flex-col items-center justify-center text-center overflow-hidden">
       <AnimatedBackground backgroundImage={slide1} />
-      <div className="absolute inset-0 bg-black/50" />
+      <div className="absolute inset-0 " />
       <motion.div
         className="relative z-10 w-full max-w-4xl px-6 flex flex-col items-center gap-6"
         initial={{ opacity: 0, y: 50 }}
