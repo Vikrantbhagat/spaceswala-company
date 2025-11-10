@@ -12,7 +12,7 @@ const createProperty = async (req, res) => {
       location,
       expectedPrice,
       ownerName,
-      emailAddress,
+      email,
       phoneNumber,
       amenities,
       description,
@@ -23,7 +23,7 @@ const createProperty = async (req, res) => {
       longitude,
     } = req.body;
 
-    if (!propertyTitle || !location || !expectedPrice || !ownerName || !emailAddress || !phoneNumber || !amenities || !description || !propertystatus || !type || !area) {
+    if (!propertyTitle || !location || !expectedPrice || !ownerName || !email || !phoneNumber || !amenities || !description || !propertystatus || !type || !area) {
         return res.status(400).json({success : false, message : "Please fill all required fields", test: req.body})
     }
 
@@ -48,7 +48,7 @@ const createProperty = async (req, res) => {
       location,
       expectedPrice,
       ownerName,
-      emailAddress,
+      email,
       phoneNumber,
       amenities : amenitiesArray,
       description,
