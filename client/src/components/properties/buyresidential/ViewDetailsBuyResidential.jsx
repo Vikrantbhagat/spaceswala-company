@@ -216,7 +216,7 @@ const ViewDetailsBuyResidential = () => {
         }
 
         // Fallback to sell-property API if not found in newProject
-        const response = await fetch("http://localhost:5000/api/sell-property");
+        const response = await fetch("http://localhost:5000/api/sell-properties");
         const data = await response.json();
         if (data.success && data.data) {
           const foundProperty = data.data.find(item => item._id === id);
