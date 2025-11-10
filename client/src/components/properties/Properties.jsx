@@ -61,9 +61,9 @@ const Properties = () => {
     try {
       let apiUrl;
       if (tab === "RENT") {
-        apiUrl = "http://localhost:5000/api/properties";
+        apiUrl = `${import.meta.env.VITE_API_URL}/properties`;
       } else {
-        apiUrl = "http://localhost:5000/api/sell-properties";
+        apiUrl = `${import.meta.env.VITE_API_URL}/sellproperty`;
       }
       const res = await fetch(apiUrl);
       const result = await res.json();
