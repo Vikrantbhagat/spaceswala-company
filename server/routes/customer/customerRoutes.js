@@ -1,5 +1,7 @@
+// server/routes/customer/customerRoutes.js
 const express = require("express");
 const router = express.Router();
+
 const {
   getCustomerDashboard,
   saveProperty,
@@ -14,10 +16,10 @@ const {
   updateProfile,
 } = require("../../controllers/customer/customerController");
 
-// Import middleware - now both protect and authorize are available
+// Import middleware - protect routes & authorize customer role
 const { protect, authorize } = require("../../middleware/authMiddleware");
 
-// Apply both middlewares
+// Apply both middlewares to all routes
 router.use(protect);
 router.use(authorize("customer"));
 
