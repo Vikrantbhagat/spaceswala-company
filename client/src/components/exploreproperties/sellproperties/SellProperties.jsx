@@ -204,6 +204,7 @@ const SellProperty = () => {
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">
                         <Home className="text-sky-600 mr-2" />
                         <input
+
                         type="text"
                         name="propertyTitle"
                         placeholder="Property Title"
