@@ -5,18 +5,16 @@ const springTransition = {
   type: "spring",
   stiffness: 180,
   damping: 22,
-  mass: 1,
 };
 
 const Homesidebar = ({
   sections = [],
   scrollToSection,
-  defaultLineColor = "#edeaeaff", // gray color for the line
+  defaultLineColor = "#d9d9d9", // light gray
 }) => {
   const [activeSection, setActiveSection] = useState(sections[0]?.id || null);
   const [textColor, setTextColor] = useState("white");
 
-  // Handle scroll-based active section and color logic
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + window.innerHeight / 3;
@@ -33,14 +31,16 @@ const Homesidebar = ({
 
       setActiveSection(current);
 
-      // Change text color based on section
       if (
-        current === "contact" ||
-        current === "whyus" ||
-        current === "properties" ||
-        current === "features" ||
-        current === "home" ||
-        current === "innovative"
+        [
+          "contact",
+          "whyus",
+          "showcase",
+          "properties",
+          "features",
+          "home",
+          "innovative",
+        ].includes(current)
       ) {
         setTextColor("black");
       } else {
@@ -54,45 +54,39 @@ const Homesidebar = ({
 
   return (
     <div className="hidden md:block fixed top-1/2 -translate-y-1/2 left-6 z-40">
-      <nav className="flex flex-col items-center space-y-14">
+      <nav className="flex flex-col items-center space-y-12">
         {sections.map((item) => {
           const isActive = activeSection === item.id;
 
           return (
             <div
               key={item.id}
-              className="relative flex justify-center cursor-pointer group py-3 px-2"
+              className="relative flex justify-center cursor-pointer"
               onClick={() => {
                 scrollToSection(item.ref);
                 setActiveSection(item.id);
               }}
             >
-              {/* Line Animation */}
+              {/* SHARP HORIZONTAL LINE */}
               <motion.div
-                className="h-1 rounded-full"
+                className="h-[4px]"               // bold thickness
                 style={{ backgroundColor: defaultLineColor }}
-                initial={{ width: 18, opacity: 0.7 }}
+                initial={{ width: 20, opacity: 0.6 }}
                 animate={{
-                  width: isActive ? 60 : 18,
-                  opacity: isActive ? 1 : 0.7,
+                  width: isActive ? 75 : 20,   // expands horizontally
+                  opacity: isActive ? 1 : 0.6,
                 }}
-                whileHover={{ width: isActive ? 65 : 35, opacity: 1 }}
+                whileHover={{
+                  width: isActive ? 85 : 40,   // hover expansion
+                  opacity: 1,
+                }}
                 transition={springTransition}
               />
 
-              {/* Label */}
+              {/* LABEL */}
               <motion.span
                 className="absolute left-1/2 top-[calc(100%+8px)] font-semibold whitespace-nowrap text-xs uppercase tracking-wider"
-                style={{
-                  color:
-                    item.id === "contact" ||
-                    item.id === "whyus" ||
-                    item.id === "home" ||
-                    item.id === "features" ||
-                    item.id === "innovative"
-                      ? "black"
-                      : textColor,
-                }}
+                style={{ color: textColor }}
                 initial={{ opacity: 0, y: -5, x: "-50%" }}
                 animate={{
                   opacity: isActive ? 1 : 0,
@@ -103,16 +97,8 @@ const Homesidebar = ({
                   opacity: 1,
                   y: 0,
                   x: "-50%",
-                  color:
-                    item.id === "contact" ||
-                    item.id === "whyus" ||
-                    item.id === "home" ||
-                    item.id === "features" ||
-                    item.id === "innovative"
-                      ? "black"
-                      : textColor,
                 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.25 }}
               >
                 {item.name}
               </motion.span>
