@@ -12,7 +12,7 @@ const Leads = () => {
 
   const fetchLeads = async () => {
     try {
-      const res = await API.get("/developer/developerleads");
+      const res = await API.get("http://localhost:5000/api/developerpanel/developerleads");
       setLeads(res.data.data || res.data || []);
     } catch (err) {
       console.error("❌ Leads fetch error:", err);
