@@ -102,8 +102,6 @@ app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
 app.use("/api/sellproperty", sellPropertyRoutes);
-
-<<<<<<< HEAD
 app.use("/api/luxuryproperties", luxuryProperties);
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/payment", paymentRoutes);
@@ -117,10 +115,8 @@ app.use("/api/newprojects", newProjectRoutes);
 app.use("/api/sellproperty", sellPropertyRoutes);
 app.use("/api/payments", protect, paymentRoutes);
 
-// Developer Panel
-=======
-// Developer protected
->>>>>>> bb99d38b8ed46e487257caf75a0a7943f956dd73
+// Developer protect
+
 app.use("/api/developer/team", teamRoutes);
 app.use("/api/developer/projects", projectRoutes);
 app.use("/api/developer/developerleads", developerLeadRoutes);
