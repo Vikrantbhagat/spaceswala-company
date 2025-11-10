@@ -24,7 +24,7 @@ const SellProperty = () => {
     location: "",
     expectedPrice: "",
     ownerName: "",
-    emailAddress: "",
+    email: "",
     phoneNumber: "",
     amenities: "",
     description: "",
@@ -75,7 +75,7 @@ const SellProperty = () => {
                     location: "",
                     expectedPrice: "",
                     ownerName: "",
-                    emailAddress: "",
+                    email: "",
                     phoneNumber: "",
                     amenities: "",
                     description: "",
@@ -88,6 +88,7 @@ const SellProperty = () => {
                 setImages([]);
                 navigate('/sellproperties')
                 setSubmitted(true)
+                setTimeout(() => setSubmitted(false), 2000)
                 alert("Property submitted successfully")
             }
             else {
@@ -101,8 +102,7 @@ const SellProperty = () => {
             setSubmitted(false)
         }
         finally {
-            setLoading(false)
-            setTimeout(() => setSubmitted(false), 2000)
+            setLoading(false)            
         }
     }
 
@@ -204,8 +204,8 @@ const SellProperty = () => {
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">
                         <Home className="text-sky-600 mr-2" />
                         <input
-                        type="text"
                         name="propertyTitle"
+                        type="text"
                         placeholder="Property Title"
                         value={formData.propertyTitle}
                         onChange={handleChange}
@@ -217,8 +217,8 @@ const SellProperty = () => {
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100 relative">
                             <MapPin className="text-sky-600 mr-2 flex-shrink-0 hover:cursor-pointer" onClick={detectLocation}/>
                             <input
-                            type="text"
                             name="location"
+                            type="text"
                             placeholder="Address"
                             value={locationSuccess ? formData.location : detecting ? "Locating..." : formData.location}
                             onChange={handleChange}
@@ -230,8 +230,8 @@ const SellProperty = () => {
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">
                             <IndianRupee className="text-sky-600 mr-2" />
                             <input
-                            type="number"
                             name="expectedPrice"
+                            type="number"
                             placeholder="Expected Price"
                             value={formData.expectedPrice}
                             onChange={handleChange}
@@ -243,8 +243,8 @@ const SellProperty = () => {
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">
                             <User className="text-sky-600 mr-2" />
                             <input
-                            type="text"
                             name="ownerName"
+                            type="text"
                             placeholder="Owner Name"
                             value={formData.ownerName}
                             onChange={handleChange}
@@ -256,10 +256,10 @@ const SellProperty = () => {
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">
                             <Mail className="text-sky-600 mr-2" />
                             <input
+                            name="email"
                             type="email"
-                            name="emailAddress"
                             placeholder="Email Address"
-                            value={formData.emailAddress}
+                            value={formData.email}
                             onChange={handleChange}
                             className="w-full bg-transparent outline-none placeholder-gray-500 font-normal"
                             required
@@ -269,8 +269,8 @@ const SellProperty = () => {
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">
                             <Phone className="text-sky-600 mr-2" />
                             <input
-                            type="tel"
                             name="phoneNumber"
+                            type="tel"
                             placeholder="Phone Number"
                             value={formData.phoneNumber}
                             onChange={handleChange}
@@ -282,8 +282,8 @@ const SellProperty = () => {
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">
                             <Loader className="text-sky-600 mr-2" />
                             <select
-                            type="text"
                             name="propertystatus"
+                            type="text"
                             placeholder="Status"
                             value={formData.propertystatus}
                             onChange={handleChange}
@@ -298,8 +298,8 @@ const SellProperty = () => {
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">
                             <Home className="text-sky-600 mr-2" />
                             <input
-                            type="text"
                             name="type"
+                            type="text"
                             placeholder="Type (e.g. 1BHK, 2BHK)"
                             value={formData.type}
                             onChange={handleChange}
@@ -311,8 +311,8 @@ const SellProperty = () => {
                         <div className="flex items-center bg-white/60 rounded-2xl p-3 shadow-sm border border-sky-100">
                             <Maximize className="text-sky-600 mr-2" />
                             <input
-                            type="text"
                             name="area"
+                            type="text"
                             placeholder="Area (in Sq Ft)"
                             value={formData.area}
                             onChange={handleChange}
@@ -354,8 +354,8 @@ const SellProperty = () => {
                             <Upload className="mb-2" />
                             <span className="font-normal">Click to Upload Property Images</span>
                             <input
-                            type="file"
                             name="images"
+                            type="file"
                             accept="image/*"
                             multiple
                             onChange={handleFileChange}
