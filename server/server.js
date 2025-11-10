@@ -5,10 +5,10 @@ const cors = require("cors");
 const connectDB = require("./config/db");
 const { protect } = require("./middleware/authMiddleware");
 
-// Load environment variables
+// Load env variables
 dotenv.config();
 
-// ✅ Connect MongoDB
+// Connect DB
 connectDB();
 
 const app = express();
@@ -25,7 +25,6 @@ const allowedOrigins = [
   "https://spaceswala.com",
 ];
 
-app.use(express.json());
 app.use(
   cors({
     origin: function (origin, callback) {
@@ -41,16 +40,17 @@ app.use(
   })
 );
 
+app.use(express.json({ limit: "50mb" }));
+app.use(express.urlencoded({ limit: "50mb", extended: true }));
+
 /* =======================
-   ✅ Static Uploads
+   ✅ Static Folder
 ======================= */
 app.use("/uploads", express.static("uploads"));
 
 /* =======================
    ✅ Import Routes
 ======================= */
-
-// General Routes
 const authRoutes = require("./routes/authRoutes");
 const propertyRoutes = require("./routes/properties");
 const leadRoutes = require("./routes/leads");
@@ -60,11 +60,13 @@ const customerRoutes = require("./routes/customer/customerRoutes");
 const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
+const enquiryRoutes = require("./routes/enquiryRoutes");
+const luxuryProperties = require("./routes/luxuryProperties");
 const newProjectRoutes = require("./routes/newProjectRoutes");
-const sellPropertiesRoutes = require("./routes/sellProperties");
-const luxuryPropertyRoutes = require("./routes/luxuryProperties");
+const sellProperties = require("./routes/sellProperties");
 
-// Developer Routes
+
+// Developer routes
 const developerRoutes = require("./routes/developer/developerRoutes");
 const teamRoutes = require("./routes/developer/teamRoutes");
 const projectRoutes = require("./routes/developer/projectRoutes");
@@ -75,43 +77,36 @@ const developerBookingRoutes = require("./routes/developer/developerBookingRoute
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
-// Admin Routes
+
+// Admin
 const adminRoutes = require("./routes/admin/adminRoutes");
 
 /* =======================
-   ✅ Use Routes
+   ✅ Register Routes
 ======================= */
 
-// Public Routes
+/* Public */
 app.use("/api/auth", authRoutes);
-// app.use("/api/sell-property", sellPropertyRoutes);
 app.use("/api/properties", propertyRoutes);
+app.use("/api/luxuryproperties", luxuryProperties);
+app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/newprojects", newProjectRoutes);
+app.use("/api/payment", paymentRoutes);
+app.use("/api/createproperty", sellProperties)
 
-// Protected Routes
+/* Protected */
 app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/properties", protect, propertyRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
-app.use("/api/enquiries", enquiryRoutes);
-app.use("/api/payment", paymentRoutes);
-app.use("/api/newprojects", newProjectRoutes);
+app.use("/api/sellproperty", protect, sellPropertyRoutes);
 
-// Developer routes
-// app.use("/api/developer/team", teamRoutes);
-// app.use("/api/developer/projects", projectRoutes);
-// app.use("/api/developer/developerleads", developerLeadRoutes);
-// app.use("/api/developer/developermeetings", developerMeetingRoutes);
-// app.use("/api/sellproperty", protect, sellPropertyRoutes);
-app.use("/api/payments", protect, paymentRoutes);
-app.use("/api/sellproperty", sellPropertiesRoutes);
-app.use("/api/luxuryproperty", luxuryPropertyRoutes);
-
-// Developer Panel
+// Developer protected
 app.use("/api/developer/team", teamRoutes);
 app.use("/api/developer/projects", projectRoutes);
 app.use("/api/developer/developerleads", developerLeadRoutes);
-app.use("/api/developer/developermeetings", developermeetingRoutes); // ✅ FIXED variable name
+app.use("/api/developer/developermeetings", developermeetingRoutes);
 app.use("/api/developer/developerproperties", developerPropertyRoutes);
 app.use("/api/developer/developerbookings", developerBookingRoutes);
 app.use("/api/developer/developerpayments", developerPaymentRoutes);
@@ -121,7 +116,9 @@ app.use("/api/developer/developers", developerRoutes);
 // Admin
 app.use("/api/admin", adminRoutes);
 
-// Profile Route
+/* =======================
+   ✅ Profile (Protected)
+======================= */
 app.get("/api/auth/profile", protect, (req, res) => {
   res.json({
     success: true,
@@ -130,7 +127,9 @@ app.get("/api/auth/profile", protect, (req, res) => {
   });
 });
 
-// ✅ Health check route
+/* =======================
+   ✅ Health Check
+======================= */
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",
@@ -139,21 +138,22 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// ✅ Global error handler
+/* =======================
+   ✅ Root Route
+======================= */
+app.get("/", (req, res) => {
+  res.send("🚀 Spaceswala backend running successfully!");
+});
+
+/* =======================
+   ✅ Global Error Handler
+======================= */
 app.use((err, req, res, next) => {
   console.error("❌ Server Error:", err.stack);
   res.status(err.status || 500).json({
     success: false,
     message: err.message || "Internal Server Error",
   });
-});
-
-// ✅ Start Server
-/* =======================
-   ✅ Root Test Route
-======================= */
-app.get("/", (req, res) => {
-  res.send("🚀 Spaceswala backend running successfully!");
 });
 
 /* =======================
@@ -163,4 +163,3 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`✅ Server running on port ${PORT}`);
 });
-

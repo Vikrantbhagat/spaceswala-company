@@ -1,9 +1,15 @@
-const express = require('express');
-const { getAllSellProperties } = require("../controllers/sellPropertyController");
+const express = require("express");
+const {
+  getAllSellProperties,
+  createProperty,
+} = require("../controllers/sellPropertyController");
 
 const router = express.Router();
 
-// Route: GET /api/sell-properties
+// POST /api/sellproperty/createproperty
+router.post("/createproperty", createProperty);
+
+// GET /api/sellproperty
 router.get("/", getAllSellProperties);
 
 module.exports = router;
