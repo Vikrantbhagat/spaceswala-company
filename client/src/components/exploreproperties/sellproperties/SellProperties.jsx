@@ -66,7 +66,7 @@ const SellProperty = () => {
         setLoading(true)
 
         try {
-            const {data} = await axios.post(backendUrl + "/sellproperty/createproperty", datatosubmit, {
+            const {data} = await axios.post(`${import.meta.env.VITE_API_URL}/sellproperty/createproperty`, datatosubmit, {
                 headers: { "Content-Type": "multipart/form-data"},
             })
             if (data.success) {
