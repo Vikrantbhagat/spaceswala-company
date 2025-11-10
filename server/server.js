@@ -1,4 +1,3 @@
-
 const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
@@ -12,10 +11,11 @@ dotenv.config();
 // ✅ Connect MongoDB
 connectDB();
 
-// Initialize Express
 const app = express();
 
-// ✅ Allowed Origins for CORS
+/* =======================
+   ✅ CORS Configuration
+======================= */
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
@@ -25,7 +25,6 @@ const allowedOrigins = [
   "https://spaceswala.com",
 ];
 
-// ✅ Middleware setup
 app.use(express.json());
 app.use(
   cors({
@@ -34,7 +33,7 @@ app.use(
         callback(null, true);
       } else {
         console.warn("❌ CORS blocked for origin:", origin);
-        callback(new Error("Not allowed by CORS"));
+         callback(new Error("Not allowed by CORS"));
       }
     },
     methods: ["GET", "POST", "PUT", "DELETE"],
@@ -42,10 +41,16 @@ app.use(
   })
 );
 
-// ✅ Static file serving (uploads)
+/* =======================
+   ✅ Static Uploads
+======================= */
 app.use("/uploads", express.static("uploads"));
 
-// ✅ Routes
+/* =======================
+   ✅ Import Routes
+======================= */
+
+// General Routes
 const authRoutes = require("./routes/authRoutes");
 const propertyRoutes = require("./routes/properties");
 const leadRoutes = require("./routes/leads");
@@ -53,8 +58,17 @@ const meetingRoutes = require("./routes/meetings");
 const brokerRoutes = require("./routes/brokerRoutes");
 const customerRoutes = require("./routes/customer/customerRoutes");
 
+// ✅ ONLY correct file (this exists)
 const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
+
 const paymentRoutes = require("./routes/paymentRoutes");
+
+// ✅ FIXED (removed wrong absolute path)
+const enquiryRoutes = require("./routes/enquiryRoutes");
+
+// ✅ These must exist in routes folder
+const luxuryProperties = require("./routes/luxuryProperties");
+const newProjectRoutes = require("./routes/newProjectRoutes");
 
 // Developer routes
 // ✅ Developer routes
@@ -62,42 +76,57 @@ const developerRoutes = require("./routes/developer/developerRoutes");
 const teamRoutes = require("./routes/developer/teamRoutes");
 const projectRoutes = require("./routes/developer/projectRoutes");
 const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
-const developerMeetingRoutes = require("./routes/developer/developermeetingRoutes");
+const developermeetingRoutes = require("./routes/developer/developermeetingRoutes");
 const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
 const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
-
-
 // ✅ Admin routes
 const adminRoutes = require("./routes/admin/adminRoutes");
 
+app.use(express.json({ limit: "50mb" }));
+app.use(express.urlencoded({ limit: "50mb", extended: true }));
+
 // ✅ Register Routes
 app.use("/api/auth", authRoutes);
-app.use("/api/sell-property", sellPropertyRoutes);
+// app.use("/api/sell-property", sellPropertyRoutes);
 app.use("/api/properties", propertyRoutes);
+
+// Protected Routes
 app.use("/api/broker", protect, brokerRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
+
+app.use("/api/luxuryproperties", luxuryProperties);
+app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/payment", paymentRoutes);
+app.use("/api/newprojects", newProjectRoutes);
+
+// Developer routes
+// app.use("/api/developer/team", teamRoutes);
+// app.use("/api/developer/projects", projectRoutes);
+// app.use("/api/developer/developerleads", developerLeadRoutes);
+// app.use("/api/developer/developermeetings", developerMeetingRoutes);
 app.use("/api/sellproperty", protect, sellPropertyRoutes);
 app.use("/api/payments", protect, paymentRoutes);
 
-// ✅ Developer Panel Routes
-app.use("/api/developerpanel/team", teamRoutes);
-app.use("/api/developerpanel/projects", projectRoutes);
-app.use("/api/developerpanel/developerleads", developerLeadRoutes);
-app.use("/api/developerpanel/developermeetings", developerMeetingRoutes);
-app.use("/api/developerpanel/developerproperties", developerPropertyRoutes);
-app.use("/api/developerpanel/developerbookings", developerBookingRoutes);
-app.use("/api/developerpanel/developerpayments", developerPaymentRoutes);
-app.use("/api/developerpanel/developernotifications", developerNotificationRoutes);
-app.use("/api/developerpanel/developers", developerRoutes);
-app.use("/api/customer", require("./routes/customer/customerRoutes"));
+// Developer Panel
+app.use("/api/developer/team", teamRoutes);
+app.use("/api/developer/projects", projectRoutes);
+app.use("/api/developer/developerleads", developerLeadRoutes);
+app.use("/api/developer/developermeetings", developermeetingRoutes); // ✅ FIXED variable name
+app.use("/api/developer/developerproperties", developerPropertyRoutes);
+app.use("/api/developer/developerbookings", developerBookingRoutes);
+app.use("/api/developer/developerpayments", developerPaymentRoutes);
+app.use("/api/developer/developernotifications", developerNotificationRoutes);
+app.use("/api/developer/developers", developerRoutes);
 
+// Admin
+app.use("/api/admin", adminRoutes);
 
-// ✅ Protected Profile Route
+// Profile Route
 app.get("/api/auth/profile", protect, (req, res) => {
   res.json({
     success: true,
@@ -106,10 +135,7 @@ app.get("/api/auth/profile", protect, (req, res) => {
   });
 });
 
-// ✅ Admin Routes (Protected)
-app.use("/api/admin", protect, adminRoutes);
-
-// ✅ Health Check
+// ✅ Health check route
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",
@@ -118,7 +144,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// ✅ Global Error Handler
+// ✅ Global error handler
 app.use((err, req, res, next) => {
   console.error("❌ Server Error:", err.stack);
   res.status(err.status || 500).json({
@@ -128,5 +154,18 @@ app.use((err, req, res, next) => {
 });
 
 // ✅ Start Server
+/* =======================
+   ✅ Root Test Route
+======================= */
+app.get("/", (req, res) => {
+  res.send("🚀 Spaceswala backend running successfully!");
+});
+
+/* =======================
+   ✅ Start Server
+======================= */
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`✅ Server running on port ${PORT}`);
+});
+
