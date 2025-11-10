@@ -66,11 +66,11 @@ const enquiryRoutes = require("./routes/enquiryRoutes");
 const newProjectRoutes = require("./routes/newProjectRoutes");
 
 // ✅ FIXED (removed wrong absolute path)
-const enquiryRoutes = require("./routes/enquiryRoutes");
+// const enquiryRoutes = require("./routes/enquiryRoutes");    UK
 
 // ✅ These must exist in routes folder
 const luxuryProperties = require("./routes/luxuryProperties");
-const newProjectRoutes = require("./routes/newProjectRoutes");
+// const newProjectRoutes = require("./routes/newProjectRoutes");    UK 
 
 // Developer routes
 const developerRoutes = require("./routes/developer/developerRoutes");
@@ -91,9 +91,9 @@ app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
 // ✅ Register Routes
 app.use("/api/auth", authRoutes);
-app.use("/api/sell-properties", sellPropertyRoutes);
-app.use("/api/properties", propertyRoutes);
-app.use("/api/properties:id", propertyRoutes);
+app.use("/api/sell-properties", sellPropertyRoutes);     //UK
+app.use("/api/properties", propertyRoutes);      //UK
+// app.use("/api/properties:id", propertyRoutes);    UK
 
 
 // Protected Routes
