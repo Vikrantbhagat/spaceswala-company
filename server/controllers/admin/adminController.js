@@ -59,7 +59,8 @@ exports.createUser = async (req, res) => {
       return res.status(400).json({ success: false, message: "Invalid role" });
     }
 
-    const existing = await User.findOne({ email: email.toLowerCase() });
+    const normalizedEmail = email.toLowerCase().trim();
+    const existing = await User.findOne({ email: normalizedEmail });
     if (existing) {
       return res
         .status(409)
@@ -69,23 +70,26 @@ exports.createUser = async (req, res) => {
     const tempPassword = password && password.trim() ? password.trim() : generateTempPassword();
 
     const user = new User({
-      name,
-      email,
+      name: name.trim(),
+      email: normalizedEmail,
       password: tempPassword,
       role,
-      phoneNumber,
-      location,
-      company,
+      phoneNumber: phoneNumber?.trim() || "",
+      location: location?.trim() || "",
+      company: company?.trim() || "",
     });
     await user.save();
 
     const safe = user.toObject();
     delete safe.password;
 
+    // Only include tempPassword in meta if we generated it (password was not provided)
+    const wasPasswordProvided = password && password.trim();
+    
     res.status(201).json({
       success: true,
       data: safe,
-      meta: password ? undefined : { tempPassword },
+      ...(wasPasswordProvided ? {} : { meta: { tempPassword } }),
     });
   } catch (error) {
     console.error("Admin createUser error:", error);
@@ -104,10 +108,14 @@ exports.updateUser = async (req, res) => {
       return res.status(404).json({ success: false, message: "User not found" });
     }
 
-    if (updates.email && updates.email !== user.email) {
-      const exists = await User.findOne({ email: updates.email });
-      if (exists) {
-        return res.status(409).json({ success: false, message: "Email already in use" });
+    if (updates.email) {
+      const normalizedEmail = updates.email.toLowerCase().trim();
+      if (normalizedEmail !== user.email) {
+        const exists = await User.findOne({ email: normalizedEmail });
+        if (exists) {
+          return res.status(409).json({ success: false, message: "Email already in use" });
+        }
+        user.email = normalizedEmail;
       }
     }
 
@@ -115,13 +123,16 @@ exports.updateUser = async (req, res) => {
       return res.status(400).json({ success: false, message: "Invalid role" });
     }
 
-    const fields = ["name", "email", "role", "phoneNumber", "location", "company"];
-    fields.forEach((f) => {
-      if (updates[f] !== undefined) user[f] = updates[f];
-    });
+    if (updates.name !== undefined) user.name = updates.name.trim();
+    if (updates.role !== undefined) user.role = updates.role;
+    if (updates.phoneNumber !== undefined) user.phoneNumber = updates.phoneNumber?.trim() || "";
+    if (updates.location !== undefined) user.location = updates.location?.trim() || "";
+    if (updates.company !== undefined) user.company = updates.company?.trim() || "";
 
     if (updates.password && updates.password.trim()) {
       user.password = updates.password.trim();
+      // Mark password as modified to ensure pre-save hook runs
+      user.markModified("password");
     }
 
     await user.save();
