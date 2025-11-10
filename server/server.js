@@ -61,7 +61,6 @@ const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
 // const enquiryRoutes = require("./routes/enquiryRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
-<<<<<<< HEAD
 const newProjectRoutes = require("./routes/newProjectRoutes");
 
 // ✅ FIXED (removed wrong absolute path)
@@ -70,12 +69,9 @@ const newProjectRoutes = require("./routes/newProjectRoutes");
 // ✅ These must exist in routes folder
 const luxuryProperties = require("./routes/luxuryProperties");
 // const newProjectRoutes = require("./routes/newProjectRoutes");    UK 
-=======
-const luxuryProperties = require("./routes/luxuryProperties");
-const newProjectRoutes = require("./routes/newProjectRoutes");
+//const luxuryProperties = require("./routes/luxuryProperties");
+//const newProjectRoutes = require("./routes/newProjectRoutes");
 const sellProperties = require("./routes/sellProperties");
-
->>>>>>> 49d915c33581b4b636082e8f5bcb1fd18c955abd
 
 // Developer routes
 // ✅ Developer routes
