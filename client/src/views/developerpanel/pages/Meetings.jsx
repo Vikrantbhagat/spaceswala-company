@@ -14,7 +14,7 @@ const Meetings = () => {
 
   const fetchMeetings = async () => {
     try {
-      const res = await API.get("/developer/developermeetings");
+      const res = await API.get("http://localhost:5000/api/developerpanel/developermeetings");
       setMeetings(res.data.data || []);
     } catch (err) {
       console.error("Error fetching meetings:", err);

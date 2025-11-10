@@ -67,6 +67,7 @@ const sellProperties = require("./routes/sellProperties");
 
 
 // Developer routes
+// ✅ Developer routes
 const developerRoutes = require("./routes/developer/developerRoutes");
 const teamRoutes = require("./routes/developer/teamRoutes");
 const projectRoutes = require("./routes/developer/projectRoutes");
