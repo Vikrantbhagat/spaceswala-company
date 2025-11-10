@@ -172,9 +172,9 @@ function Navbar() {
     "/interiordesign",
     "/privacypolicy",
     "/termsconditions",
-    "/investorrelations",
-    "/featuredproperties",
-    "/packages",
+    "/investorrelations" ,
+    "/commercial",
+    "/owner",
     "/enquiry",
   ];
 
@@ -247,17 +247,10 @@ function Navbar() {
         </div>
 
         {/* Desktop Menu */}
-        <motion.div 
-          className="hidden lg:flex items-center space-x-2 cursor-pointer font-semibold text-sm relative"
-          initial={{ opacity: 1, y: 0 }}
-          animate={isScrolled ? { opacity: 0, y: -20 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-        >
-          <MenuItem to="/" label="Home" />
-          <MenuItem to="/properties" label="Properties" />
-          <MenuItem to="/services" label="Services" />
-
-          <MenuItem to="/aboutus" icon={UserCircle} label="About" />
+        <div className="hidden lg:flex items-center space-x-3 font-semibold relative">
+          <MenuItem to="/" icon={Home} label="Home" />
+          <MenuItem to="/properties" icon={Building2} label="Properties" />
+          <MenuItem to="/services" icon={Globe2} label="Services" />
 
           {/* Dropdown */}
           <div
@@ -353,7 +346,7 @@ function Navbar() {
         </motion.div>
 
         {/* Right Utility Buttons with extra spacing */}
-        <div className="flex items-center space-x-2 relative pr-2 lg:pr-4">
+        <div className="flex items-center space-x-1 relative pr-2 lg:pr-4">
           {/* ✅ New Share Component */}
           <ShareMenu  iconColor={iconColor} isMobileView={isMobileView} />
 

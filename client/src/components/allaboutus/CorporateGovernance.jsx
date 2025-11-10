@@ -112,7 +112,7 @@ export default function App() {
           className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center"
         >
           {/* Using font-semibold */}
-          <h1 className="text-4xl sm:text-6xl font-semibold text-white mb-4 leading-tight">
+          <h1 className="text-4xl sm:text-6xl font-light text-white mb-4 leading-tight">
             Upholding Integrity in <span className="text-teal-400">Corporate Governance</span>
           </h1>
           <p className="text-lg sm:text-xl max-w-4xl mx-auto text-gray-300 font-normal">

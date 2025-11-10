@@ -39,7 +39,7 @@ import Developer from "./components/packages/developer/Developer";
 import BrokerPage from "./components/packages/broker/Broker";
 import OwnerPage from "./components/packages/owner/Owner";
 import PremiumPlans from "./components/packages/primium/Primiumplans";
-import Pricing from "./components/packages/pricingplans/Pricing";
+
 import HouseKeeping from "./components/housekeeping/HouseKeeping";
 import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
 import PackagesSection from "./components/interierdesign/PackagesSection";
@@ -51,6 +51,7 @@ import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 
 // Explore Properties
 import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
+
 import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
 import LuxuryPropertiesDetails from "./components/exploreproperties/luxury/LuxuryPropertiesDetails";
 import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
@@ -67,9 +68,14 @@ import Bookings from "./views/developerpanel/pages/Bookings";
 import ViewDetailsBuyResidential from "./components/properties/buyresidential/ViewDetailsBuyResidential";
 import PrivacyPolicy from "./components/company/privacy-policy/PrivacyPolicy";
 import TermsConditions from "./components/company/terms-conditions/TermsConditions";
-// import BuyResidential from "./components/properties/buyresidential/Buyresidential";
+
 import AdminDashboard from "./views/adminpanel/AdminDashboard";
 import InvestorRelations from "./components/company/investorrelations/InvestorRelations";
+import PackersMoversDetails from "./components/housekeeping/PackersMoversDetails";
+import BenefitsMember from "./components/packages/benefitsmembers/BenefitsMembers";
+import Pricing from "./components/packages/pricingplan/pricing";
+
+
 
 
 
@@ -191,8 +197,7 @@ function App() {
             <Route path="/broker" element={<BrokerPage />} />
             <Route path="/owner" element={<OwnerPage />} />
             <Route path="/primium" element={<PremiumPlans />} />
-            <Route path="/pricing" element={<Pricing />} />
-            <Route path="/packages" element={<PackagesSection />} />
+         
 
             {/* Housekeeping */}
             <Route path="/housekeeping" element={<HouseKeeping />} />
@@ -262,21 +267,27 @@ function App() {
             <Route path="/projects/:id" element={<ProjectDetails />} />
             
 
-
             {/* services for housekeeping / interir design */}
             <Route path="/housekeeping" element={<HouseKeeping />} />
             <Route path="/housekeeping/:id" element={<HouseKeepingDetails />} />
+            <Route path="/packersmovers" element={<PackersMoversDetails />} />
+            
             <Route path="/interiordesign" element={<InteriorDesign />} />
 
-
-            {/* privacy policy */}
-
-            
+    
              {/* privacy policy */}
           
             <Route path="/privacypolicy" element={<PrivacyPolicy />}/>
-            <Route path="/termsconditions" element={<TermsConditions />}/>
-            <Route path="/investorrelations" element={<InvestorRelations />}/>
+            <Route path="/termsconditions" element={<TermsConditions/>}/>
+            <Route path="/investorrelations" element={<InvestorRelations/>}/>
+
+
+
+            {/* benifitmember */}
+            <Route path="/benefitsmembers" element={<BenefitsMember/>}/>
+                <Route path="/pricing" element={<Pricing/>}/>
+            
+
             {/* 404 Page */}
             <Route path="*" element={<NotFound />} />
           </Routes>
