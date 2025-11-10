@@ -13,7 +13,7 @@ const Payments = () => {
 
   const fetchPayments = async () => {
     try {
-      const res = await API.get("/developer/developerPayments");
+      const res = await API.get("http://localhost:5000/api/developerpanel/developerPayments");
       setPayments(res.data.data || res.data || []);
     } catch (err) {
       console.error("Payments fetch:", err);

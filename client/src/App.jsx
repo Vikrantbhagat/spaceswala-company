@@ -42,6 +42,7 @@ import PremiumPlans from "./components/packages/primium/Primiumplans";
 
 import HouseKeeping from "./components/housekeeping/HouseKeeping";
 import HouseKeepingDetails from "./components/housekeeping/HouseKeepingDetails";
+import PackagesSection from "./components/interierdesign/PackagesSection";
 
 // All About Us
 import CompanyOverview from "./components/allaboutus/CompanyOverview";
@@ -52,6 +53,7 @@ import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
 
 import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
+import LuxuryPropertiesDetails from "./components/exploreproperties/luxury/LuxuryPropertiesDetails";
 import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
 import SellProperties from "./components/exploreproperties/sellproperties/SellProperties";
 import RentProperties from "./components/exploreproperties/rentproperties/RentProperties";
@@ -251,6 +253,7 @@ function App() {
             {/* Explore Properties */}
             <Route path="/featuredproperties" element={<FeaturedProperties />} />
             <Route path="/luxuryproperties" element={<LuxuryProperties />} />
+            <Route path="/luxuryproperties/:id" element={<LuxuryPropertiesDetails />} />
             <Route path="/pgcoliving" element={<PGColiving />} />
             <Route path="/sellproperties" element={<SellProperties />} />
             <Route path="/rentproperties" element={<RentProperties />} />
