@@ -35,7 +35,7 @@ const InteriorDesign = () => {
     <div className="font-sans text-gray-800 bg-white">
       {/* 🏠 Hero Section */}
       <section className="relative h-screen flex items-center justify-center text-center overflow-hidden">
-        {/* --- Slide Transition (with smooth background animation) --- */}
+        {/* --- Slide Transition --- */}
         <AnimatePresence mode="wait">
           {slides.map((slide, index) =>
             activeSlide === index ? (
@@ -63,8 +63,8 @@ const InteriorDesign = () => {
         {/* Dark Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/40 z-10"></div>
 
-        {/* 🔙 Back to Services Button */}
-        <div className="absolute top-24 left-10 z-20">
+        {/* 🔙 Back Button (Fixed for mobile) */}
+        <div className="absolute z-20 left-6 top-24 sm:left-10 sm:top-24 md:top-28">
           <button
             onClick={() => navigate("/services")}
             className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
@@ -76,13 +76,13 @@ const InteriorDesign = () => {
 
         {/* ✨ Hero Content */}
         <motion.div
-          className="relative z-20 text-white max-w-4xl p-6"
+          className="relative z-20 text-white max-w-4xl p-6 mt-12 sm:mt-0"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
         >
           <motion.h1
-            className="text-5xl md:text-7xl font-light mb-6 leading-tight"
+            className="text-4xl sm:text-5xl md:text-7xl font-light mb-6 leading-tight"
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.5 }}
           >
@@ -93,7 +93,7 @@ const InteriorDesign = () => {
           </motion.h1>
 
           <motion.p
-            className="text-xl md:text-2xl mb-8 font-normal max-w-2xl mx-auto leading-relaxed text-blue-100"
+            className="text-lg sm:text-xl md:text-2xl mb-8 font-normal max-w-2xl mx-auto leading-relaxed text-blue-100"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.3 }}
@@ -110,8 +110,7 @@ const InteriorDesign = () => {
       {/* 🧩 Design Process Section */}
       <DesignProcessSection />
 
-
-      {/* 🧩 Design Process Section */}
+      {/* 🧱 Architectural Design Section */}
       <ArchitecturalDesign />
 
       {/* 🛠 Services Section */}
