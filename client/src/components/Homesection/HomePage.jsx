@@ -7,7 +7,7 @@ import HomeHero from "../Homesection/HomeHero";
 import HomeStats from "../Homesection/HomeStats";
 import HomeProperties from "../Homesection/HomeProperties";
 import HomeFeaturesInnovative from "../Homesection/HomeFeaturesInnovative";
-import HomeShowcase from "../Homesection/HomeShowcase";
+import HomeShowcase from "./HomeShowcase";
 import HomeContact from "../Homesection/HomeContact";
 import HomeFeature from "../Homesection/HomeFeature";
 
