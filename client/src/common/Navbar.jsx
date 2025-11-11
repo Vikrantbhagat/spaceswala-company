@@ -7,11 +7,12 @@ import {
   UserCircle,
   Search,
   X,
+  ChevronDown,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import spaceswalalogo from "../assets/home/spaceswalalogo.png";
 import Sidebar from "./Sidebar";
-import ShareMenu from "./ShareMenu"; // ✅ Imported new ShareMenu component
+import ShareMenu from "./ShareMenu";
 
 // --- SEARCHABLE PAGES AND TERMS ---
 const PAGES_AND_SEARCH_TERMS = [
@@ -171,7 +172,7 @@ function Navbar() {
     "/interiordesign",
     "/privacypolicy",
     "/termsconditions",
-    "/investorrelations" ,
+    "/investorrelations",
     "/commercial",
     "/owner",
     "/enquiry",
@@ -180,7 +181,7 @@ function Navbar() {
   const isOverDarkHero =
     !isScrolled && darkBackgroundPaths.includes(location.pathname);
 
-  const iconColor = isOverDarkHero ? "white" : "black";
+  const iconColor = "black";
 
   const UtilityButton = ({
     icon: Icon,
@@ -205,23 +206,18 @@ function Navbar() {
     );
   };
 
-  const MenuItem = ({ to, icon: Icon, label }) => {
-    const baseColor = isOverDarkHero ? "text-white" : "text-gray-900";
+  const MenuItem = ({ to, label }) => {
     const hoverColor = isOverDarkHero
       ? "hover:text-blue-300"
       : "hover:text-blue-600";
-    const iconClass = isOverDarkHero
-      ? "text-white group-hover:text-blue-300"
-      : "text-gray-700 group-hover:text-blue-600";
     const underline = isOverDarkHero
       ? "after:bg-blue-300"
       : "after:bg-blue-600";
     return (
       <button
         onClick={() => navigate(to)}
-        className={`relative flex items-center gap-2 px-3 py-1 font-medium text-base xl:text-lg transition-all group ${baseColor} ${hoverColor}`}
+        className={`relative flex items-center gap-2 px-3 py-1 font-medium text-sm xl:text-lg transition-all group text-white cursor-pointer ${hoverColor}`}
       >
-        <Icon size={18} className={iconClass} />
         <span
           className={`after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] ${underline} after:transition-all group-hover:after:w-full`}
         >
@@ -235,9 +231,7 @@ function Navbar() {
     <>
       <nav
         className={`flex items-center justify-between px-6 sm:px-10 h-20 fixed top-0 w-full z-50 transition-all ${
-          isScrolled
-            ? "bg-white/30 backdrop-blur-lg border-b border-gray-200 shadow-xl"
-            : "bg-transparent"
+          isScrolled ? "border-gray-200 text-white" : "bg-transparent"
         }`}
       >
         {/* Logo */}
@@ -261,27 +255,25 @@ function Navbar() {
             onMouseLeave={() => setDropdownOpen(false)}
           >
             <button
-              className="ml-4 relative px-4 py-2.5 rounded-xl font-semibold text-white 
-                         bg-gradient-to-r from-[#8b5cf6] via-[#a855f7] to-[#ec4899] 
-                         shadow-lg overflow-hidden transition-all hover:-translate-y-[2px]"
+              className="ml-4 relative py-2.5 rounded-xl font-semibold text-white overflow-hidden cursor-pointer"
             >
               <span className="relative z-10 flex items-center gap-2">
                 New Services
+                <ChevronDown />
               </span>
-              <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>
 
-            <style>{`
-              @keyframes border-spin {
-                0% { clip-path: inset(0 100% 0 0); }
-                25% { clip-path: inset(0 0 100% 0); }
-                50% { clip-path: inset(100% 0 0 0); }
-                75% { clip-path: inset(0 0 0 100%); }
-                100% { clip-path: inset(0 100% 0 0); }
-              }
-              .animate-border-spin {
-                animation: border-spin 3s linear infinite;
-              }
-            `}</style>
+              <style>{`
+                @keyframes border-spin {
+                  0% { clip-path: inset(0 100% 0 0); }
+                  25% { clip-path: inset(0 0 100% 0); }
+                  50% { clip-path: inset(100% 0 0 0); }
+                  75% { clip-path: inset(0 0 0 100%); }
+                  100% { clip-path: inset(0 100% 0 0); }
+                }
+                .animate-border-spin {
+                  animation: border-spin 3s linear infinite;
+                }
+              `}</style>
             </button>
 
             <AnimatePresence>
@@ -291,30 +283,24 @@ function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
-                  className="absolute left-0 top-full mt-3 flex flex-col 
-                             bg-white shadow-2xl border border-gray-200 
-                             rounded-xl w-52 py-2 z-50"
+                  className="absolute left-0 top-full flex flex-col bg-white shadow-2xl border border-gray-200 rounded-sm w-52 py-1 z-50"
                 >
                   {[
                     {
                       label: "🧹 Housekeeping",
                       path: "/housekeeping",
-                      gradient: "from-blue-500 to-cyan-400",
                     },
                     {
                       label: "🏠 Interior Design",
                       path: "/interiordesign",
-                      gradient: "from-purple-500 to-pink-500",
                     },
                   ].map((item) => (
                     <button
                       key={item.path}
                       onClick={() => navigate(item.path)}
-                      className="relative px-5 py-2.5 text-gray-800 text-left font-medium transition group/item"
+                      className="relative px-5 py-2.5 cursor-pointer text-gray-800 text-left font-medium transition group/item"
                     >
-                      <span
-                        className={`absolute inset-0 bg-gradient-to-r ${item.gradient} opacity-0 group-hover/item:opacity-100 transition-opacity`}
-                      ></span>
+                      <span className="absolute inset-0 bg-neutral-700 opacity-0 group-hover/item:opacity-100 transition-opacity"></span>
                       <span className="relative z-10 group-hover/item:text-white">
                         {item.label}
                       </span>
@@ -324,38 +310,12 @@ function Navbar() {
               )}
             </AnimatePresence>
           </div>
+        </div> {/* ✅ fixed closing tag */}
 
-          <MenuItem to="/aboutus" icon={UserCircle} label="About" />
-
-          {/* Enquiry button with added spacing */}
-          <button
-            onClick={() => navigate("/enquiry")}
-            className="ml-8 relative px-4 py-2.5 bg-blue-600 text-white rounded-xl font-bold text-base overflow-hidden group shadow-lg transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 hover:bg-blue-700 font-inter"
-          >
-            <span className="relative z-10 font-inter">Enquire Now</span>
-            <span className="absolute inset-0 rounded-xl border-[1px] border-white pointer-events-none animate-border-spin"></span>
-
-            <style>{`
-              @keyframes border-spin {
-                0% { clip-path: inset(0 100% 0 0); }
-                25% { clip-path: inset(0 0 100% 0); }
-                50% { clip-path: inset(100% 0 0 0); }
-                75% { clip-path: inset(0 0 0 100%); }
-                100% { clip-path: inset(0 100% 0 0); }
-              }
-              .animate-border-spin {
-                animation: border-spin 3s linear infinite;
-              }
-            `}</style>
-          </button>
-        </div>
-
-        {/* Right Utility Buttons with extra spacing */}
+        {/* Right Utility Buttons */}
         <div className="flex items-center space-x-1 relative pr-2 lg:pr-4">
-          {/* ✅ New Share Component */}
           <ShareMenu iconColor={iconColor} isMobileView={isMobileView} />
 
-          {/* Search Button */}
           <UtilityButton
             icon={Search}
             onClick={() => setShowSearchPopup(!showSearchPopup)}
@@ -363,7 +323,6 @@ function Navbar() {
             active={showSearchPopup}
           />
 
-          {/* Search Popup */}
           <AnimatePresence>
             {showSearchPopup && (
               <motion.div
@@ -375,7 +334,7 @@ function Navbar() {
               >
                 <form onSubmit={handleSearchSubmit} className="relative mb-3">
                   <div className="flex items-center border-b border-gray-200">
-                    <Search size={22} className="text-gray-500 mr-3" />
+                    <Search size={22} className="text-gray-500 mr-3 cursor-pointer" />
                     <input
                       ref={inputRef}
                       type="text"
@@ -410,7 +369,6 @@ function Navbar() {
             )}
           </AnimatePresence>
 
-          {/* Sidebar Buttons */}
           <button
             onClick={() => setIsSidebarOpen(true)}
             className="lg:hidden flex items-center justify-center w-12 h-12"
@@ -419,7 +377,7 @@ function Navbar() {
           </button>
           <button
             onClick={() => setIsSidebarOpen(true)}
-            className="hidden lg:flex items-center justify-center w-10 h-10"
+            className="hidden lg:flex items-center justify-center w-10 h-10 bg-white cursor-pointer rounded-full"
           >
             <HamburgerIcon size={24} color={iconColor} />
           </button>

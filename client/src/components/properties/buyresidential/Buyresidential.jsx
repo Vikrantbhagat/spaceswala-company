@@ -14,7 +14,7 @@ const BuyResidential = () => {
   useEffect(() => {
     const fetchProperties = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/sell-property");
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/sellproperty`,);
         const data = await response.json();
         if (data.success && data.data) {
           // Transform API data to match UI structure

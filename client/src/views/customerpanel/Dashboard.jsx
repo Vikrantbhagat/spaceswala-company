@@ -242,7 +242,7 @@ const PropertyDashboard = ({ userData, dashboardData }) => {
     <div className="min-h-screen bg-gray-50 p-6">
       {/* Header */}
       <div className="mb-8">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">
               Good morning, {data.customer?.name?.split(" ")[0] || "Customer"}
@@ -251,18 +251,30 @@ const PropertyDashboard = ({ userData, dashboardData }) => {
               Here's your property portfolio overview
             </p>
           </div>
-          <div className="flex items-center space-x-3">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search properties..."
-                className="pl-10 pr-4 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
+
+          {/* ✅ Modern Search Bar */}
+          <div className="flex flex-col sm:flex-row items-center sm:space-x-3 w-full sm:w-auto">
+            <div className="relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg">
+              <div className="flex items-center bg-white border border-gray-200 rounded-full shadow-sm focus-within:ring-2 focus-within:ring-blue-500 transition-all duration-200 hover:shadow-md">
+                <Search className="h-4 w-4 text-gray-400 ml-4" />
+                <input
+                  type="text"
+                  placeholder="Search for properties, locations, or brokers..."
+                  className="flex-1 bg-transparent border-none text-sm text-gray-700 placeholder-gray-400 focus:outline-none px-3 py-2"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+                {searchTerm && (
+                  <button
+                    onClick={() => setSearchTerm("")}
+                    className="mr-3 text-gray-400 hover:text-gray-600 transition-colors"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
             </div>
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" className="mt-3 sm:mt-0">
               <Filter className="h-4 w-4 mr-2" />
               Filter
             </Button>
@@ -270,7 +282,7 @@ const PropertyDashboard = ({ userData, dashboardData }) => {
         </div>
       </div>
 
-      {/* Key Metrics Grid */}
+      {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <MetricCard
           title="Portfolio Value"
@@ -302,8 +314,8 @@ const PropertyDashboard = ({ userData, dashboardData }) => {
         />
       </div>
 
+      {/* Portfolio Growth & Property Type */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        {/* Portfolio Growth Chart */}
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>Portfolio Growth</CardTitle>
@@ -330,7 +342,6 @@ const PropertyDashboard = ({ userData, dashboardData }) => {
           </CardContent>
         </Card>
 
-        {/* Property Type Distribution */}
         <Card>
           <CardHeader>
             <CardTitle>Property Types</CardTitle>
@@ -365,8 +376,8 @@ const PropertyDashboard = ({ userData, dashboardData }) => {
         </Card>
       </div>
 
+      {/* Recommended Properties */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Recent Properties */}
         <Card>
           <CardHeader>
             <div className="flex items-center justify-between">
@@ -443,7 +454,6 @@ const PropertyDashboard = ({ userData, dashboardData }) => {
 
         {/* Upcoming Viewings & Quick Actions */}
         <div className="space-y-6">
-          {/* Upcoming Viewings */}
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
@@ -472,9 +482,8 @@ const PropertyDashboard = ({ userData, dashboardData }) => {
                     </div>
                     <div className="flex items-center text-xs text-gray-500 mb-2">
                       <Clock className="h-3 w-3 mr-1" />
-                      {new Date(
-                        viewing.scheduledDate
-                      ).toLocaleDateString()} at {viewing.time}
+                      {new Date(viewing.scheduledDate).toLocaleDateString()} at{" "}
+                      {viewing.time}
                     </div>
                     <p className="text-xs text-gray-600 line-clamp-2">
                       {viewing.notes}
@@ -517,12 +526,12 @@ const PropertyDashboard = ({ userData, dashboardData }) => {
                   <span className="text-xs">Saved Properties</span>
                 </Button>
                 <Button variant="outline" className="flex-col h-16">
-                  <Calendar className="h-5 w-5 mb-1" />
-                  <span className="text-xs">Schedule Viewing</span>
+                  <Users className="h-5 w-5 mb-1" />
+                  <span className="text-xs">Contact Broker</span>
                 </Button>
                 <Button variant="outline" className="flex-col h-16">
                   <BarChart3 className="h-5 w-5 mb-1" />
-                  <span className="text-xs">Portfolio Analytics</span>
+                  <span className="text-xs">View Reports</span>
                 </Button>
               </div>
             </CardContent>

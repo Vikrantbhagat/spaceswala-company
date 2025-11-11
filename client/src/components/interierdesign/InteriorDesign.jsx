@@ -35,7 +35,10 @@ const InteriorDesign = () => {
     <div className="font-sans text-gray-800 bg-white">
       {/* 🏠 Hero Section */}
       <section className="relative h-screen flex items-center justify-center text-center overflow-hidden">
+<<<<<<< HEAD
         {/* --- Slide Transition --- */}
+=======
+>>>>>>> 2243b6559312424fe11c69c365ab3fb05fb42b2c
         <AnimatePresence mode="wait">
           {slides.map((slide, index) =>
             activeSlide === index ? (
@@ -63,8 +66,13 @@ const InteriorDesign = () => {
         {/* Dark Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/40 z-10"></div>
 
+<<<<<<< HEAD
         {/* 🔙 Back Button (Fixed for mobile) */}
         <div className="absolute z-20 left-6 top-24 sm:left-10 sm:top-24 md:top-28">
+=======
+        {/* 🔙 Back Button */}
+        <div className="absolute top-24 left-10 z-20">
+>>>>>>> 2243b6559312424fe11c69c365ab3fb05fb42b2c
           <button
             onClick={() => navigate("/services")}
             className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
@@ -101,25 +109,46 @@ const InteriorDesign = () => {
             Maximizing Every Square Foot with Smart, Value-Driven Interior
             Design Solutions
           </motion.p>
+
+          {/* ✅ NEW MODERN ANIMATED BUTTON */}
+          <motion.button
+            onClick={() => navigate("/packages")}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileHover={{
+              scale: 1.08,
+              boxShadow: "0 0 25px rgba(59,130,246,0.7)",
+            }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="
+              mt-4 px-10 py-3 
+              text-lg font-medium 
+              rounded-full 
+              bg-gradient-to-r from-blue-500 to-blue-700 
+              text-white 
+              shadow-xl 
+              backdrop-blur-md
+              hover:from-blue-600 hover:to-blue-800
+              transition-all duration-300
+            "
+          >
+            View Packages
+          </motion.button>
         </motion.div>
       </section>
 
-      {/* 🌟 Why Choose Us Section */}
+      {/* Sections */}
       <WhyChooseUsSection />
-
-      {/* 🧩 Design Process Section */}
       <DesignProcessSection />
+<<<<<<< HEAD
 
       {/* 🧱 Architectural Design Section */}
+=======
+>>>>>>> 2243b6559312424fe11c69c365ab3fb05fb42b2c
       <ArchitecturalDesign />
-
-      {/* 🛠 Services Section */}
       <ServicesSection />
-
-      {/* 🖼 Gallery Section */}
       <GallerySection />
-
-      {/* 💬 Testimonials Section */}
       <TestimonialsSection />
     </div>
   );

@@ -34,12 +34,12 @@ const Notifications = () => {
         leadsRes,
         projectsRes,
       ] = await Promise.all([
-        API.get("/developer/developernotifications"),
-        API.get("/developer/developerbookings"),
-        API.get("/developer/developerpayments"),
-        API.get("/developer/developermeetings"),
-        API.get("/developer/developerleads"),
-        API.get("/developer/projects"),
+        API.get("http://localhost:5000/api/developerpanel/developernotifications"),
+        API.get("http://localhost:5000/api/developerpanel/developerbookings"),
+        API.get("http://localhost:5000/api/developerpanel/developerpayments"),
+        API.get("http://localhost:5000/api/developerpanel/developermeetings"),
+        API.get("http://localhost:5000/api/developerpanel/developerleads"),
+        API.get("http://localhost:5000/api/developerpanel/projects"),
       ]);
 
       setNotes(notesRes.data.data || []);
@@ -59,7 +59,7 @@ const Notifications = () => {
 
   const markRead = async (id) => {
     try {
-      const res = await API.put(`/developer/developernotifications/${id}`);
+      const res = await API.put(`http://localhost:5000/api/developerpanel/developernotifications/${id}`);
       if (res.data.success) {
         setNotes((prev) =>
           prev.map((n) => (n._id === id ? { ...n, isRead: true } : n))
@@ -74,7 +74,7 @@ const Notifications = () => {
     try {
       const unreadIds = notes.filter((n) => !n.isRead).map((n) => n._id);
       await Promise.all(
-        unreadIds.map((id) => API.put(`/developer/developernotifications/${id}`))
+        unreadIds.map((id) => API.put(`http://localhost:5000/api/developerpanel/developernotifications/${id}`))
       );
       setNotes((prev) => prev.map((n) => ({ ...n, isRead: true })));
     } catch (err) {
