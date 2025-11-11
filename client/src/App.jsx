@@ -273,6 +273,7 @@ function App() {
             <Route path="/packersmovers" element={<PackersMoversDetails />} />
             
             <Route path="/interiordesign" element={<InteriorDesign />} />
+            <Route path="/packages" element={<PackagesSection />} />
 
     
              {/* privacy policy */}

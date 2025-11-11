@@ -211,7 +211,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white flex flex-col items-center justify-center p-4 sm:p-8 md:p-12">
       <h1 className="text-3xl sm:text-4xl md:text-5xl font-light mb-6">
-        MODERN LISTINGS
+        MODERN  LISTINGS
       </h1>
 
       <AccordionSlider />

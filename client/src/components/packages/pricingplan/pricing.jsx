@@ -308,12 +308,12 @@ export default function App() {
             Premium workspaces designed for productivity and growth
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <button className="px-6 py-3 bg-white text-indigo-700 rounded-xl font-semibold hover:bg-gray-100">
+            {/* <button className="px-6 py-3 bg-white text-indigo-700 rounded-xl font-semibold hover:bg-gray-100">
               Book a Tour
-            </button>
-            <button className="px-6 py-3 border-2 border-white rounded-xl text-white hover:bg-white/10">
+            </button> */}
+            {/* <button className="px-6 py-3 border-2 border-white rounded-xl text-white hover:bg-white/10">
               View Virtual Tour
-            </button>
+            </button> */}
           </div>
         </div>
       </section>
