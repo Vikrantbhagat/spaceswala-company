@@ -212,7 +212,9 @@ const PricingPackagesSection = () => {
                   <div className="w-12 h-12 rounded-full bg-teal-100/70 flex items-center justify-center mb-3">
                     <IconComponent className="w-6 h-6 text-teal-500" />
                   </div>
-                  <h3 className="text-2xl font-medium text-gray-800">{pkg.title}</h3>
+                  <h3 className="text-2xl font-medium text-gray-800">
+                    {pkg.title}
+                  </h3>
                 </div>
 
                 {/* FEATURES */}
@@ -230,7 +232,9 @@ const PricingPackagesSection = () => {
                   <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">
                     Estimated Cost Range (INR)
                   </p>
-                  <p className="text-3xl font-extrabold text-teal-600">{pkg.price}</p>
+                  <p className="text-3xl font-extrabold text-teal-600">
+                    {pkg.price}
+                  </p>
                 </div>
 
                 {/* BUTTON */}
@@ -256,16 +260,30 @@ const PricingPackagesSection = () => {
 // --- MAIN APP ---
 const App = () => {
   return (
-    // ✅ PAGE BACKGROUND UPDATED HERE
     <div className="bg-gradient-to-b from-slate-100 via-teal-50 to-white font-sans min-h-screen relative">
-      {/* ✅ BACK BUTTON */}
+
+      {/* ✅ UPDATED BACK BUTTON (smaller + lower on mobile) */}
       <button
         onClick={() => window.history.back()}
-        className="absolute top-20 left-6 bg-white/80 backdrop-blur-md border border-gray-200 text-gray-700 
-                   px-4 py-2 rounded-lg flex items-center gap-2 shadow-md hover:bg-white transition-all z-50"
+        className="
+          absolute 
+          top-24 left-6                /* Lower on mobile */
+          sm:top-20 sm:left-6          /* Desktop original */
+          bg-white/80 backdrop-blur-md 
+          border border-gray-200 
+          text-gray-700
+          px-2 py-1                    /* Smaller mobile padding */
+          sm:px-3 sm:py-1.5            /* Normal desktop padding */
+          rounded-lg 
+          flex items-center gap-1
+          text-[10px]                  /* Smaller mobile text */
+          sm:text-sm                   /* Normal desktop text */
+          shadow-md 
+          hover:bg-white 
+          transition-all z-50
+        "
       >
-        <ArrowLeft className="w-4 h-4" />
-        Back
+        <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4" /> 
       </button>
 
       <HeroSection />
