@@ -120,10 +120,18 @@ const InteriorDesign = () => {
 
       {/* SECTIONS */}
       <WhyChooseUsSection />
+
+      {/* 🧩 Design Process Section */}
       <DesignProcessSection />
       <ArchitecturalDesign />
+
+      {/* 🛠 Services Section */}
       <ServicesSection />
+
+      {/* 🖼 Gallery Section */}
       <GallerySection />
+
+      {/* 💬 Testimonials Section */}
       <TestimonialsSection />
 
     </div>
