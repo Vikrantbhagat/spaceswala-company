@@ -10,23 +10,252 @@ import {
   Twitter,
   Linkedin,
   Home,
+  Plus, // 👈 New import for the slider animation
 } from "lucide-react";
-import buyProperties from "../assets/images/buy-properties.jpg"
-import commercialProperties from "../assets/images/commercial.jpg"
-import rentProperties from "../assets/images/rent-properties.jfif"
-import sellProperties from "../assets/images/sell-properties.jpeg"
-import luxuryProperties from "../assets/images/luxury-properties.jpeg"
 
+// The original image imports are now redundant for the "Navigate your next" section,
+// but I'll keep them commented out in case they're used elsewhere or for reference.
+// import buyProperties from "../assets/images/buy-properties.jpg";
+// import commercialProperties from "../assets/images/commercial.jpg";
+// import rentProperties from "../assets/images/rent-properties.jfif";
+// import sellProperties from "../assets/images/sell-properties.jpeg";
+// import luxuryProperties from "../assets/images/luxury-properties.jpeg";
+
+// ========================================
+// 1. PROPERTY DATA (FOR SLIDER)
+// ========================================
+const PROPERTY_DATA = [
+  {
+    id: 1,
+    image:
+      "https://i.pinimg.com/1200x/b9/b2/1f/b9b21f27dd6bc357c2143713b9b0093b.jpg",
+    type: "Oceanfront Estate",
+    address: "The Azure Estate",
+    subtitle: "Architectural design with stunning infinity pool",
+    specs: [
+      { label: "Beds", value: "2" },
+      { label: "Baths", value: "2" },
+      { label: "Area", value: "1,500 SqFt" },
+      { label: "Price", value: "₹ 5 Cr" },
+    ],
+    badges: ["Infinity Pool", "Gated Access", "Smart Home"],
+  },
+  {
+    id: 2,
+    image:
+      "https://i.pinimg.com/1200x/14/e9/58/14e9589228777056baf1d4a72ca1cb3e.jpg",
+    type: "Suburban Haven",
+    address: "Willow Creek Manor",
+    subtitle: "Warm traditional home with large family garden",
+    specs: [
+      { label: "Beds", value: "4" },
+      { label: "Baths", value: "3" },
+      { label: "Area", value: "3,500 SqFt" },
+      { label: "Price", value: "₹ 7.4 Cr" },
+    ],
+    badges: ["Quiet Street", "Top School District", "Two-Car Garage"],
+  },
+  {
+    id: 3,
+    image:
+      "https://i.pinimg.com/1200x/42/a8/bb/42a8bb16d1babbdfc7491adb51dcef38.jpg",
+    type: "Sky Tower Residence",
+    address: "Skyline Apex Loft",
+    subtitle: "Sleek Urban Loft with Panoramic Cityscape",
+    specs: [
+      { label: "Beds", value: "1" },
+      { label: "Baths", value: "1" },
+      { label: "Area", value: "950 SqFt" },
+      { label: "Price", value: "₹ 75 Lakh" },
+    ],
+    badges: ["Concierge", "City View", "Private Balcony"],
+  },
+  {
+    id: 4,
+    image:
+      "https://i.pinimg.com/1200x/99/51/43/99514316becb49ed7b2ea57724c17536.jpg",
+    type: "Alpine Chalet",
+    address: "Whisperwind Lodge",
+    subtitle: "Secluded Log Cabin by the forest edge",
+    specs: [
+      { label: "Beds", value: "3" },
+      { label: "Baths", value: "2" },
+      { label: "Area", value: "2,100 SqFt" },
+      { label: "Price", value: "₹ 5.2 Cr" },
+    ],
+    badges: ["Secluded", "Forest Views", "Fireplace"],
+  },
+];
+
+// ========================================
+// 2. SLIDE COMPONENT (FOR SLIDER)
+// ========================================
+const Slide = ({ property, index, isActive, setActiveIndex }) => {
+  const { image, type, address, subtitle, specs, badges } = property;
+
+  const slideClass = isActive
+    ? "flex-[2] md:flex-[2.5]"
+    : "flex-[0.6] md:flex-1 grayscale hover:filter-none";
+
+  const numberPosition = isActive
+    ? "top-2 left-2 text-lg sm:text-2xl md:text-4xl"
+    : "top-2 left-2 text-xl sm:text-5xl md:text-7xl";
+
+  const handleClick = () => {
+    setActiveIndex(isActive ? -1 : index);
+  };
+
+  return (
+    <div
+      className={`relative h-full bg-cover bg-center transition-all duration-700 ease-in-out cursor-pointer overflow-hidden ${slideClass}`}
+      style={{ backgroundImage: `url('${image}')` }}
+      onClick={handleClick}
+    >
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+
+      {/* NUMBER FIXED FOR MOBILE */}
+      <div
+        className={`absolute font-light text-white/70 z-30 transition-all duration-700 ${numberPosition}`}
+      >
+        {String(index + 1).padStart(2, "0")}
+      </div>
+
+      {/* SIDE LABEL */}
+      <div
+        className={`absolute bottom-24 left-2 text-[10px] sm:text-sm text-white/70 transition-all duration-700 ${
+          isActive ? "opacity-0" : "rotate-[-90deg] opacity-100"
+        }`}
+      >
+        {type}
+      </div>
+
+      {/* ADD / MINUS BUTTON */}
+      <div
+        className={`absolute bottom-4 right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-green-400 flex items-center justify-center z-30 transition-all ${
+          isActive
+            ? "bg-green-400/20 hover:bg-green-400/30"
+            : "hover:bg-green-400/20"
+        }`}
+      >
+        <Plus
+          className={`w-4 h-4 text-green-400 absolute transition-all ${
+            isActive ? "opacity-0 scale-0 rotate-180" : "opacity-100 rotate-0"
+          }`}
+        />
+
+        <div
+          className={`absolute w-4 h-[2px] bg-green-400 transition-all ${
+            isActive ? "opacity-100 scale-100" : "opacity-0 scale-0"
+          }`}
+        />
+      </div>
+
+      {/* CONTENT */}
+      <div
+        className={`absolute left-4 right-4 bottom-6 sm:bottom-10 md:bottom-20 text-white z-20 transition-all duration-700 ${
+          isActive ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <p className="text-xs sm:text-sm font-light mb-1">{type}</p>
+
+        <h2 className="text-2xl sm:text-3xl md:text-5xl font-light mb-1">
+          {address}
+        </h2>
+
+        <p className="text-xs sm:text-sm text-white/80 mb-4">{subtitle}</p>
+
+        <div className="grid grid-cols-2 gap-x-3 gap-y-1 border-t border-b border-white/20 py-3 text-xs sm:text-sm md:text-lg">
+          {specs.map((spec, i) => (
+            <div key={i} className="flex justify-between">
+              <span className="text-white/70">{spec.label}</span>
+              <span className="text-white">{spec.value}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap gap-2 mt-3">
+          {badges.map((badge, i) => (
+            <div
+              key={i}
+              className="px-2 py-1 bg-white/10 text-green-300 text-xs rounded-full"
+            >
+              • {badge}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ========================================
+// 3. NAVIGATE NEXT CONTENT (ACCORDION SLIDER)
+// ========================================
+const NavigateNextContent = ({ onClose, handleRedirect }) => {
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const navigate = useNavigate(); // Should be inherited or passed, but redefining for simplicity
+
+  // The AccordionSlider component logic from the second code block, slightly adapted
+  const AccordionSlider = () => {
+    return (
+      // The wrapper for the full-screen effect needs to occupy the full available space
+      // which is now managed by the parent MegaSidebar and the sub-menu styling.
+      <div
+        className="
+          w-full 
+          max-w-full
+          h-full
+          relative overflow-hidden shadow-xl
+        "
+      >
+        {/* You can re-enable the badge if needed, but the full content of the accordion slider 
+            was already using the full space. I'll remove the height constraints like h-[65vh] 
+            and max-width classes to allow it to fill the sub-menu container. */}
+        
+        {/* <div className="absolute top-3 left-3 text-[10px] sm:text-xs font-semibold flex items-center gap-1 bg-white/40 px-2 py-1 rounded-full backdrop-blur-sm border z-20">
+          <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+          Featured Listings
+        </div> */}
+
+        <div className="flex h-full">
+          {PROPERTY_DATA.map((property, index) => (
+            <Slide
+              key={property.id}
+              property={property}
+              index={index}
+              isActive={activeIndex === index}
+              setActiveIndex={setActiveIndex}
+              // You might want to add a proper redirect handler here based on a click.
+              // For now, the Slide component only handles expanding/collapsing.
+            />
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="w-full h-full">
+        {/* We need to use the full height of the sub-menu div */}
+        <AccordionSlider />
+    </div>
+  );
+};
+
+
+// ========================================
+// 4. MENU DATA
+// ========================================
 const menuData = [
-  { 
-    title: "Navigate your next", 
+  {
+    title: "Navigate your next",
     subItems: [
       "Buy Properties",
       "Rent Properties",
       "Buy Commercial Properties",
       "Sell Properties",
-      "Luxury Apartments"
-    ] 
+      "Luxury Apartments",
+    ],
   },
   { title: "Signup", subItems: ["Owner Signup", "Broker Signup", "Developer Signup"] },
   { title: "Login", subItems: ["Owner Login", "Broker Login", "Developer Login"] },
@@ -65,6 +294,9 @@ const menuData = [
   { title: "Contact Us", subItems: [], link: "/contact" },
 ];
 
+// ========================================
+// 5. MEGA SIDEBAR
+// ========================================
 const MegaSidebar = ({ isOpen, onClose }) => {
   const [activeItem, setActiveItem] = useState(null);
   const [wavePlayed, setWavePlayed] = useState(false);
@@ -96,18 +328,22 @@ const MegaSidebar = ({ isOpen, onClose }) => {
       "Developer Membership": "/developer",
       "Benefits for Members": "/benefitsmembers",
       "Pricing & Plans": "/pricing",
-      Premium: "/primium",
+      "Premium": "/primium",
       "Company Overview": "/companyoverview",
-      Sustainability: "/sustainability",
+      "Sustainability": "/sustainability",
       "Corporate Governance": "/corporategovernance",
       "Contact Us": "/contact",
       "Buy Properties": "/buyresidential",
       "Rent Properties": "/rentproperties",
-      "Buy Commercial Properties": "/commercial",
+      "Buy Commercial spaces": "/commercial",
       "Sell Properties": "/sellproperties",
       "Luxury Apartments": "/luxuryproperties",
-      Housekeeping: "/housekeeping",
-      InteriorDesign: "/interiordesign",
+      "Housekeeping": "/housekeeping",
+      "InteriorDesign": "/interiordesign",
+      "PG/Co-living": "/pgcoliving",
+      "Affordable Housing": "/affordable",
+      "New Projects": "/projects",
+      "Featured Properties": "/featuredproperties",
     };
     if (routes[subItem]) {
       navigate(routes[subItem]);
@@ -124,7 +360,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
 
   return (
     <>
-      {/* White semicircle wave animation */}
+      {/* White wave animation */}
       <AnimatePresence>
         {isOpen && !wavePlayed && (
           <motion.div
@@ -195,13 +431,14 @@ const MegaSidebar = ({ isOpen, onClose }) => {
               </button>
             </div>
 
-            {/* Menu Content */}
+            {/* Menu Content - This is the main scrollable area of the sidebar */}
             <div className="flex-1 flex flex-col w-full overflow-y-auto px-4 sm:px-6 py-6 pb-24">
               {isMobile && !activeItem && (
                 <div
                   onClick={() => {
                     navigate("/");
                     onClose();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                   className="flex items-center gap-3 px-5 py-4 mb-4 bg-blue-100 text-blue-600 font-semibold rounded-lg hover:bg-blue-200 transition-all cursor-pointer"
                 >
@@ -227,7 +464,13 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                 return (
                   <div
                     key={item.title}
-                    className="relative w-full mb-0 sm:mb-4"
+                    className={`relative w-full ${
+                    item.title === "Services" ||
+                    item.title === "Properties" ||
+                    item.title === "Contact Us"
+                    ? "mb-0 sm:mb-0" // Reduced spacing
+                    : "mb-0 sm:mb-0" // Normal spacing for others
+               }`}
                     onMouseEnter={() => !isMobile && setActiveItem(item.title)}
                     onMouseLeave={() => !isMobile && setActiveItem(null)}
                   >
@@ -277,7 +520,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                             className={`${
                               isMobile
                                 ? "relative w-full overflow-hidden"
-                                : "fixed top-0 left-0 h-full bg-white shadow-2xl z-40"
+                                : "fixed top-0 left-0 h-full bg-white shadow-2xl z-60" // ✅ Z-INDEX CHANGED TO Z-60 TO APPEAR OVER SIDEBAR
                             }`}
                             style={{
                               width: isMobile ? "100%" : "calc(100vw - 24rem)",
@@ -286,81 +529,47 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                             <div
                               className={
                                 isMobile
-                                  ? "px-0 pb-4"
-                                  : "px-6 py-6 sm:py-8 w-full h-full overflow-auto"
+                                  ? "px-0 "
+                                  : "w-full h-full overflow-y-auto"
                               }
                             >
                               {!isMobile && item.title !== "Navigate your next" && (
-                                <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6">
+                                <h2 className="text-xl sm:text-2xl font-bold text-gray-800 p-8 pb-4">
                                   {item.title}
                                 </h2>
                               )}
 
-                              {/* Special Layout for "Navigate your next" */}
+                              {/* NEW: ACCORDION SLIDER (for 'Navigate your next') */}
                               {item.title === "Navigate your next" ? (
-                                <div className="grid grid-cols-4 grid-rows-2 gap-0 w-full h-full overflow-hidden">
-                                  {/* Top full-width image */}
-                                  <div
-                                    onClick={() => handleRedirect("Buy Properties")}
-                                    className="relative col-span-4 row-span-1 cursor-pointer overflow-hidden group"
-                                  >
-                                    <img
-                                      src={buyProperties}
-                                      alt="Buy Properties"
-                                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                    />
-                                    <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-all"></div>
-                                    <p className="absolute bottom-6 left-8 text-white text-2xl font-semibold">
-                                      Buy Properties
-                                    </p>
-                                  </div>
-
-                                  {/* 4 equal bottom images */}
-                                  {[
-                                    { name: "Rent Properties", img: rentProperties },
-                                    { name: "Buy Commercial Properties", img: commercialProperties },
-                                    { name: "Sell Properties", img: sellProperties },
-                                    { name: "Luxury Apartments", img: luxuryProperties },
-                                  ].map((sub, idx) => (
-                                    <div
-                                      key={idx}
-                                      onClick={() => handleRedirect(sub.name)}
-                                      className="relative cursor-pointer overflow-hidden group"
-                                    >
-                                      <img
-                                        src={sub.img}
-                                        alt={sub.name}
-                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                      />
-                                      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-all"></div>
-                                      <p className="absolute bottom-4 left-6 text-white text-lg font-semibold">
-                                        {sub.name}
-                                      </p>
+                                <NavigateNextContent 
+                                    onClose={onClose} 
+                                    handleRedirect={handleRedirect} 
+                                />
+                              ) : (
+                                // NORMAL SUBMENU LAYOUT
+                                <div className="grid sm:grid-cols-3 gap-y-2 sm:gap-y-4 px-4 sm:px-8 py-4 sm:py-0">
+                                  {getColumns(item.subItems).map((col, i) => (
+                                    <div key={i} className="flex flex-col">
+                                      {col.map((sub, j) => (
+                                        <a
+                                          key={j}
+                                          href="#"
+                                          onClick={(e) => {
+                                            e.preventDefault();
+                                            handleRedirect(sub);
+                                          }}
+                                          className="group py-3 px-4 text-gray-700 text-sm hover:text-blue-600 hover:bg-gray-50 rounded flex items-center justify-between transition-all border-b border-gray-200 last:border-b-0" // ✅ ADDED BORDER FOR LINE BELOW ITEM
+                                        >
+                                          {sub}
+                                          <ArrowRight
+                                            size={14}
+                                            className="text-blue-500 group-hover:text-blue-600"
+                                          />
+                                        </a>
+                                      ))}
                                     </div>
                                   ))}
                                 </div>
-                              ) : (
-                                getColumns(item.subItems).map((col, i) => (
-                                  <div key={i} className="flex flex-col">
-                                    {col.map((sub, j) => (
-                                      <a
-                                        key={j}
-                                        href="#"
-                                        onClick={(e) => {
-                                          e.preventDefault();
-                                          handleRedirect(sub);
-                                        }}
-                                        className="group py-3 px-4 text-gray-700 text-sm hover:text-blue-600 hover:bg-gray-50 rounded flex items-center justify-between transition-all"
-                                      >
-                                        {sub}
-                                        <ArrowRight
-                                          size={14}
-                                          className="text-blue-500 group-hover:text-blue-600"
-                                        />
-                                      </a>
-                                    ))}
-                                  </div>
-                                ))
                               )}
                             </div>
                           </motion.div>
@@ -370,29 +579,20 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                 );
               })}
 
-              <div className="flex justify-between" >
-              <button
-                onClick={() => {
-                  navigate("/enquiry");
-                  onClose();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="w-40 px-4 py-2 bg-blue-500  text-white rounded-md text-sm font-semibold shadow-md hover:bg-blue-700 transition-all cursor-pointer duration-300 mt-4"
-              >
-                Enquire Now
-              </button>
-              {/* <button
-                onClick={() => {
-                  navigate("/contact");
-                  onClose();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="w-40 px-5 py-3 bg-blue-600 text-white rounded-md text-sm font-semibold shadow-md hover:bg-blue-700 transition-all cursor-pointer duration-300 mt-4"
-              >
-                Contact Us
-              </button> */}
+              <div className="flex justify-between">
+                <button
+                  onClick={() => {
+                    navigate("/enquiry");
+                    onClose();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className="w-40 px-4 py-2 bg-blue-500 text-white rounded-md text-sm font-semibold shadow-md hover:bg-blue-700 transition-all cursor-pointer duration-300 mt-4"
+                >
+                  Enquire Now
+                </button>
               </div>
 
+              {/* Social Icons */}
               <div className="mt-8 border-t border-gray-300 pt-6 pb-8">
                 <div className="flex items-center justify-center gap-6 text-gray-600">
                   <Instagram className="text-pink-500 hover:text-pink-600" />

@@ -184,10 +184,10 @@ const AccordionSlider = () => {
       relative overflow-hidden shadow-xl
     "
     >
-      <div className="absolute top-3 left-3 text-[10px] sm:text-xs font-semibold flex items-center gap-1 bg-white/40 px-2 py-1 rounded-full backdrop-blur-sm border z-20">
+      {/* <div className="absolute top-3 left-3 text-[10px] sm:text-xs font-semibold flex items-center gap-1 bg-white/40 px-2 py-1 rounded-full backdrop-blur-sm border z-20">
         <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
         Featured Listings
-      </div>
+      </div> */}
 
       <div className="flex h-full">
         {PROPERTY_DATA.map((property, index) => (

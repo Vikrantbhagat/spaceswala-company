@@ -119,7 +119,7 @@ function App() {
     "/brokerpanel",
     "/customerdashboard",
     "/adminpanel",
-    "/developer",
+    "/developerpanel",
     "/admin/dashboard"
   ];
 

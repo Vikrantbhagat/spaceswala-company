@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import ComponentWrapper from "../../ComponentWrapper";
 
 // --- Image imports ---
 import sitetakeImg from "../../../assets/images/sitetech.jpg";
@@ -19,7 +18,7 @@ const ArrowButton = ({ direction, onClick }) => (
     onClick={onClick}
     className={`absolute top-1/2 ${
       direction === "next" ? "right-4" : "left-4"
-    } transform -translate-y-1/2 bg-white text-indigo-600 p-2 rounded-full shadow-lg hover:bg-indigo-50 transition`}
+    } transform -translate-y-1/2 bg-white text-indigo-600 p-2 rounded-full shadow-lg hover:bg-indigo-50 transition z-20`}
   >
     {direction === "next" ? (
       <svg
@@ -28,7 +27,12 @@ const ArrowButton = ({ direction, onClick }) => (
         stroke="currentColor"
         viewBox="0 0 24 24"
       >
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          d="M9 5l7 7-7 7"
+        />
       </svg>
     ) : (
       <svg
@@ -37,7 +41,12 @@ const ArrowButton = ({ direction, onClick }) => (
         stroke="currentColor"
         viewBox="0 0 24 24"
       >
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          d="M15 19l-7-7 7-7"
+        />
       </svg>
     )}
   </button>
@@ -65,15 +74,15 @@ export default function Developer() {
   };
 
   return (
-    <ComponentWrapper route="/developer">
-      <div className="bg-white text-gray-900 font-sans tracking-wide leading-relaxed">
+    <div className="bg-white text-gray-900 font-sans tracking-wide leading-relaxed">
+
       {/* Hero Section */}
       <section
         className="relative h-[65vh] bg-cover bg-center flex items-center justify-center"
         style={{ backgroundImage: `url(${sitetakeImg})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/0"></div>
-        <div className="relative z-10 text-center px-6">
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/0 z-10"></div>
+        <div className="relative z-20 text-center px-6">
           <h1 className="text-4xl md:text-5xl font-light text-white mb-4 drop-shadow-lg tracking-wide">
             Showcase Your Properties. Reach Genuine Buyers.
           </h1>
@@ -111,7 +120,23 @@ export default function Developer() {
         {activeTab === "content" && <Contentproduct />}
         {activeTab === "developer" && <DeveloperPlans />}
       </section>
-      </div>
-    </ComponentWrapper>
+
+      {/* Optional: Slider for creativeProperties */}
+      <section className="max-w-6xl mx-auto py-12">
+        <Slider {...sliderSettings}>
+          {creativeProperties.map((property, index) => (
+            <div key={index} className="px-4">
+              <div className="rounded-lg overflow-hidden shadow-lg">
+                <img src={property.img} alt={property.title} className="w-full h-64 object-cover" />
+                <div className="p-4 bg-white">
+                  <h3 className="text-lg font-semibold">{property.title}</h3>
+                  <p className="text-gray-600">{property.location}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </Slider>
+      </section>
+    </div>
   );
 }
