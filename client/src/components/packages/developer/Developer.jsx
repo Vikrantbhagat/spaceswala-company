@@ -17,12 +17,12 @@ const ArrowButton = ({ direction, onClick }) => (
   <button
     onClick={onClick}
     className={`absolute top-1/2 ${
-      direction === "next" ? "right-4" : "left-4"
-    } transform -translate-y-1/2 bg-white text-indigo-600 p-2 rounded-full shadow-lg hover:bg-indigo-50 transition z-20`}
+      direction === "next" ? "right-2 sm:right-4" : "left-2 sm:left-4"
+    } transform -translate-y-1/2 bg-white text-indigo-600 p-2 sm:p-3 rounded-full shadow-lg hover:bg-indigo-50 transition z-20`}
   >
     {direction === "next" ? (
       <svg
-        className="w-5 h-5"
+        className="w-4 h-4 sm:w-5 sm:h-5"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -36,7 +36,7 @@ const ArrowButton = ({ direction, onClick }) => (
       </svg>
     ) : (
       <svg
-        className="w-5 h-5"
+        className="w-4 h-4 sm:w-5 sm:h-5"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -56,9 +56,21 @@ export default function Developer() {
   const [activeTab, setActiveTab] = useState("content"); // "content" or "developer"
 
   const creativeProperties = [
-    { title: "Luxury Apartment in Mumbai", img: property1, location: "Mumbai, India" },
-    { title: "Premium Villas in Bangalore", img: property2, location: "Bangalore, India" },
-    { title: "Top Commercial Space in Chennai", img: property3, location: "Chennai, India" },
+    {
+      title: "Luxury Apartment in Mumbai",
+      img: property1,
+      location: "Mumbai, India",
+    },
+    {
+      title: "Premium Villas in Bangalore",
+      img: property2,
+      location: "Bangalore, India",
+    },
+    {
+      title: "Top Commercial Space in Chennai",
+      img: property3,
+      location: "Chennai, India",
+    },
   ];
 
   const sliderSettings = {
@@ -78,36 +90,40 @@ export default function Developer() {
 
       {/* Hero Section */}
       <section
-        className="relative h-[65vh] bg-cover bg-center flex items-center justify-center"
+        className="relative h-[50vh] sm:h-[60vh] md:h-[65vh] bg-cover bg-center flex items-center justify-center"
         style={{ backgroundImage: `url(${sitetakeImg})` }}
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/0 z-10"></div>
-        <div className="relative z-20 text-center px-6">
-          <h1 className="text-4xl md:text-5xl font-light text-white mb-4 drop-shadow-lg tracking-wide">
+        <div className="relative z-20 text-center px-4 sm:px-6 md:px-10">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-light text-white mb-3 sm:mb-4 drop-shadow-lg tracking-wide leading-snug">
             Showcase Your Properties. Reach Genuine Buyers.
           </h1>
-          <p className="text-gray-200 text-lg font-light max-w-2xl mx-auto mb-6 leading-relaxed">
+          <p className="text-gray-200 text-sm sm:text-base md:text-lg font-light max-w-2xl mx-auto mb-4 sm:mb-6 leading-relaxed">
             Partner with Spaceswala to present your real estate projects with stunning visual appeal.
           </p>
-          <button className="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition tracking-wide">
+          <button className="bg-indigo-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium hover:bg-indigo-700 transition tracking-wide text-sm sm:text-base">
             Get Started Today
           </button>
         </div>
       </section>
 
       {/* Hero Buttons to switch tabs */}
-      <div className="max-w-6xl mx-auto text-center py-12 flex justify-center gap-4">
+      <div className="max-w-6xl mx-auto text-center py-8 sm:py-12 flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 px-4">
         <button
-          className={`px-6 py-2 rounded-lg font-light transition tracking-wide ${
-            activeTab === "content" ? "bg-indigo-600 text-white" : "bg-gray-200 text-gray-700"
+          className={`w-full sm:w-auto px-5 sm:px-6 py-2 sm:py-2.5 rounded-lg font-light transition tracking-wide ${
+            activeTab === "content"
+              ? "bg-indigo-600 text-white"
+              : "bg-gray-200 text-gray-700"
           }`}
           onClick={() => setActiveTab("content")}
         >
           Content Products
         </button>
         <button
-          className={`px-6 py-2 rounded-lg font-light transition tracking-wide ${
-            activeTab === "developer" ? "bg-indigo-600 text-white" : "bg-gray-200 text-gray-700"
+          className={`w-full sm:w-auto px-5 sm:px-6 py-2 sm:py-2.5 rounded-lg font-light transition tracking-wide ${
+            activeTab === "developer"
+              ? "bg-indigo-600 text-white"
+              : "bg-gray-200 text-gray-700"
           }`}
           onClick={() => setActiveTab("developer")}
         >
@@ -116,21 +132,29 @@ export default function Developer() {
       </div>
 
       {/* Tabbed Section */}
-      <section>
+      <section className="px-3 sm:px-6 md:px-10">
         {activeTab === "content" && <Contentproduct />}
         {activeTab === "developer" && <DeveloperPlans />}
       </section>
 
-      {/* Optional: Slider for creativeProperties */}
-      <section className="max-w-6xl mx-auto py-12">
+      {/* Property Slider Section */}
+      <section className="max-w-6xl mx-auto py-10 sm:py-12 px-3 sm:px-6">
         <Slider {...sliderSettings}>
           {creativeProperties.map((property, index) => (
-            <div key={index} className="px-4">
+            <div key={index} className="px-2 sm:px-4">
               <div className="rounded-lg overflow-hidden shadow-lg">
-                <img src={property.img} alt={property.title} className="w-full h-64 object-cover" />
-                <div className="p-4 bg-white">
-                  <h3 className="text-lg font-semibold">{property.title}</h3>
-                  <p className="text-gray-600">{property.location}</p>
+                <img
+                  src={property.img}
+                  alt={property.title}
+                  className="w-full h-52 sm:h-64 md:h-72 object-cover"
+                />
+                <div className="p-3 sm:p-4 bg-white text-center sm:text-left">
+                  <h3 className="text-base sm:text-lg font-semibold">
+                    {property.title}
+                  </h3>
+                  <p className="text-gray-600 text-sm sm:text-base">
+                    {property.location}
+                  </p>
                 </div>
               </div>
             </div>
