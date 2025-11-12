@@ -819,6 +819,7 @@ export default function AdminDashboard() {
                   tone="purple"
                 />
                 <StatBadge
+
                   icon={Activity}
                   label="Properties"
                   value={stats?.totalProperties}
