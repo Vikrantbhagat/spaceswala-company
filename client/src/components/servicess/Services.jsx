@@ -109,12 +109,40 @@ export default function PropertySearch() {
   return (
     <div className="font-sans tracking-wide text-gray-900 overflow-x-hidden">
       <Helmet>
-        <title>{`${activeTab} Properties in ${selectedCity} | Spaceswala`}</title>
-        <meta
-          name="description"
-          content={`Explore top ${activeTab.toLowerCase()} properties in ${selectedCity}. Verified listings with top developers on Spaceswala.`}
-        />
-      </Helmet>
+  {/* Dynamic SEO title + description */}
+  <title>{`${activeTab} Services in ${selectedCity} | Spaceswala`}</title>
+  <meta
+    name="description"
+    content={`Explore top ${activeTab.toLowerCase()} services in ${selectedCity}. Verified listings with top developers on Spaceswala.`}
+  />
+
+  {/* ✅ Open Graph Meta Tags (for social sharing) */}
+  <meta property="og:title" content={`${activeTab} services in ${selectedCity} | Spaceswala`} />
+  <meta
+    property="og:description"
+    content={`Explore top ${activeTab.toLowerCase()} services in ${selectedCity}. Verified listings with top developers on Spaceswala.`}
+  />
+  <meta
+    property="og:image"
+    content="https://spaceswala.com/og/services-thumbnail.png" // <-- your thumbnail image
+  />
+  <meta property="og:url" content="https://spaceswala.com/services" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Spaceswala" />
+
+  {/* ✅ Twitter Card (for Twitter/X previews) */}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={`${activeTab} services in ${selectedCity} | Spaceswala`} />
+  <meta
+    name="twitter:description"
+    content={`Explore top ${activeTab.toLowerCase()} services in ${selectedCity}. Verified listings with top developers on Spaceswala.`}
+  />
+  <meta
+    name="twitter:image"
+    content="https://spaceswala.com/og/services-thumbnail.png"
+  />
+</Helmet>
+
 
       {/* HERO SECTION */}
       <section className="relative w-full min-h-[550px] sm:min-h-[650px] flex flex-col items-center justify-center overflow-hidden pt-24 sm:pt-0">
