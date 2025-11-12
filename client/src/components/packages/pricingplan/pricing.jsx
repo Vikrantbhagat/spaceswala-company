@@ -204,19 +204,19 @@ export default function App() {
             <Icon className="h-6 w-6" />
           </div>
           <div>
-            <h3 className="text-lg sm:text-xl font-bold">
+            <h3 className="text-lg sm:text-xl font-light">
               {plan.name}
             </h3>
-            <p className="text-sm text-gray-500">{plan.tag}</p>
+            <p className="text-sm text-gray-500 font-light">{plan.tag}</p>
           </div>
         </div>
 
         <div className="mb-4">
-          <p className="text-3xl sm:text-4xl font-bold">
+          <p className="text-3xl sm:text-4xl font-light">
             {format(price)}
           </p>
           {billing === "yearly" && plan.priceMonth && (
-            <p className="text-green-600 text-sm">
+            <p className="text-green-600 text-sm font-light">
               Save ₹
               {(
                 plan.priceMonth * 12 -
@@ -229,7 +229,7 @@ export default function App() {
 
         <ul className="text-sm space-y-2 flex-1">
           {plan.features.map((f, i) => (
-            <li key={i} className="flex items-start">
+            <li key={i} className="flex items-start font-light">
               <CheckCircle className="h-5 w-5 mr-2 text-green-500" />
               {f}
             </li>
@@ -237,7 +237,7 @@ export default function App() {
         </ul>
 
         <button
-          className={`mt-6 py-3 rounded-xl font-semibold shadow-md transition-all duration-300
+          className={`mt-6 py-3 rounded-xl font-light shadow-md transition-all duration-300
           ${
             plan.priceMonth
               ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white"
@@ -275,11 +275,11 @@ export default function App() {
             <Icon className="h-5 w-5" />
           </div>
           <div>
-            <h4 className="font-semibold">{addon.label}</h4>
-            <p className="text-sm text-gray-600 mt-1">
+            <h4 className="font-light">{addon.label}</h4>
+            <p className="text-sm text-gray-600 mt-1 font-light">
               {addon.description}
             </p>
-            <p className="font-semibold text-indigo-700 mt-2">
+            <p className="font-light text-indigo-700 mt-2">
               {format(addon.price)} /mo
             </p>
           </div>
@@ -301,17 +301,17 @@ export default function App() {
         }}
       >
         <div className="px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold mb-4">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-light mb-4">
             Elevate Your Work Experience
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-gray-200 max-w-2xl mx-auto mb-6">
+          <p className="text-base sm:text-lg md:text-xl text-gray-200 max-w-2xl mx-auto mb-6 font-light">
             Premium workspaces designed for productivity and growth
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            {/* <button className="px-6 py-3 bg-white text-indigo-700 rounded-xl font-semibold hover:bg-gray-100">
+            {/* <button className="px-6 py-3 bg-white text-indigo-700 rounded-xl font-light hover:bg-gray-100">
               Book a Tour
             </button> */}
-            {/* <button className="px-6 py-3 border-2 border-white rounded-xl text-white hover:bg-white/10">
+            {/* <button className="px-6 py-3 border-2 border-white rounded-xl text-white hover:bg-white/10 font-light">
               View Virtual Tour
             </button> */}
           </div>
@@ -320,7 +320,7 @@ export default function App() {
 
       {/* Features */}
       <section className="py-14 bg-white text-center px-4 sm:px-8">
-        <h2 className="text-3xl sm:text-4xl font-bold mb-6">
+        <h2 className="text-3xl sm:text-4xl font-light mb-6">
           Everything You Need to Succeed
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
@@ -331,7 +331,7 @@ export default function App() {
                 <div className="bg-indigo-100 w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-3">
                   <Icon className="h-6 w-6 text-indigo-600" />
                 </div>
-                <p className="text-sm">{f.text}</p>
+                <p className="text-sm font-light">{f.text}</p>
               </div>
             );
           })}
@@ -341,13 +341,13 @@ export default function App() {
       {/* Pricing */}
       <section className="px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-10">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-3">
+          <h2 className="text-3xl sm:text-4xl font-light mb-3">
             Flexible Plans for Every Team
           </h2>
           <div className="inline-flex rounded-xl bg-gray-100 p-1">
             <button
               onClick={() => setBilling("monthly")}
-              className={`px-4 py-2 rounded-lg text-sm sm:text-base font-semibold ${
+              className={`px-4 py-2 rounded-lg text-sm sm:text-base font-light ${
                 billing === "monthly"
                   ? "bg-white text-gray-900 shadow"
                   : "text-gray-600"
@@ -357,7 +357,7 @@ export default function App() {
             </button>
             <button
               onClick={() => setBilling("yearly")}
-              className={`px-4 py-2 rounded-lg text-sm sm:text-base font-semibold ${
+              className={`px-4 py-2 rounded-lg text-sm sm:text-base font-light ${
                 billing === "yearly"
                   ? "bg-white text-gray-900 shadow"
                   : "text-gray-600"
@@ -376,7 +376,7 @@ export default function App() {
 
         {/* Add-ons */}
         <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl p-6 sm:p-10 text-white">
-          <h3 className="text-2xl sm:text-3xl font-bold mb-4 text-center">
+          <h3 className="text-2xl sm:text-3xl font-light mb-4 text-center">
             Customize Your Workspace
           </h3>
 
@@ -389,16 +389,16 @@ export default function App() {
           {selectedAddons.size > 0 && (
             <div className="mt-8 bg-white/10 rounded-2xl p-6 flex flex-col sm:flex-row justify-between items-center gap-4">
               <div>
-                <h4 className="font-semibold text-lg">
+                <h4 className="font-light text-lg">
                   {selectedAddons.size} Add-on
                   {selectedAddons.size > 1 ? "s" : ""} selected
                 </h4>
               </div>
               <div className="text-right">
-                <p className="text-xl font-bold">
+                <p className="text-xl font-light">
                   {format(calculateTotal())}
                 </p>
-                <p className="text-sm">
+                <p className="text-sm font-light">
                   {billing === "monthly"
                     ? "per month"
                     : "per year"}
