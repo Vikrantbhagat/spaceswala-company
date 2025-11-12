@@ -88,7 +88,7 @@ const PROPERTY_DATA = [
 ];
 
 // ========================================
-// 2. SLIDE COMPONENT (FOR SLIDER)
+// 2. SLIDE COMPONENT
 // ========================================
 const Slide = ({ property, index, isActive, setActiveIndex }) => {
   const { image, type, address, subtitle, specs, badges } = property;
@@ -97,6 +97,7 @@ const Slide = ({ property, index, isActive, setActiveIndex }) => {
     ? "flex-[2] md:flex-[2.5]"
     : "flex-[0.6] md:flex-1 grayscale hover:filter-none";
 
+  // FIX: NUMBER ALWAYS VISIBLE ON MOBILE
   const numberPosition = isActive
     ? "top-2 left-2 text-lg sm:text-2xl md:text-4xl"
     : "top-2 left-2 text-xl sm:text-5xl md:text-7xl";
@@ -189,58 +190,68 @@ const Slide = ({ property, index, isActive, setActiveIndex }) => {
 };
 
 // ========================================
-// 3. NAVIGATE NEXT CONTENT (ACCORDION SLIDER)
+// 3. MAIN SLIDER
 // ========================================
-const NavigateNextContent = ({ onClose, handleRedirect }) => {
+const AccordionSlider = () => {
   const [activeIndex, setActiveIndex] = useState(-1);
-  const navigate = useNavigate(); // Should be inherited or passed, but redefining for simplicity
-
-  // The AccordionSlider component logic from the second code block, slightly adapted
-  const AccordionSlider = () => {
-    return (
-      // The wrapper for the full-screen effect needs to occupy the full available space
-      // which is now managed by the parent MegaSidebar and the sub-menu styling.
-      <div
-        className="
-          w-full 
-          max-w-full
-          h-full
-          relative overflow-hidden shadow-xl
-        "
-      >
-        {/* You can re-enable the badge if needed, but the full content of the accordion slider 
-            was already using the full space. I'll remove the height constraints like h-[65vh] 
-            and max-width classes to allow it to fill the sub-menu container. */}
-        
-        {/* <div className="absolute top-3 left-3 text-[10px] sm:text-xs font-semibold flex items-center gap-1 bg-white/40 px-2 py-1 rounded-full backdrop-blur-sm border z-20">
-          <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-          Featured Listings
-        </div> */}
-
-        <div className="flex h-full">
-          {PROPERTY_DATA.map((property, index) => (
-            <Slide
-              key={property.id}
-              property={property}
-              index={index}
-              isActive={activeIndex === index}
-              setActiveIndex={setActiveIndex}
-              // You might want to add a proper redirect handler here based on a click.
-              // For now, the Slide component only handles expanding/collapsing.
-            />
-          ))}
-        </div>
-      </div>
-    );
-  };
 
   return (
-    <div className="w-full h-full">
-        {/* We need to use the full height of the sub-menu div */}
-        <AccordionSlider />
+    <div
+      className="
+      w-full 
+      max-w-full sm:max-w-3xl md:max-w-5xl lg:max-w-6xl
+      h-[65vh] sm:h-[75vh] md:h-[90vh]
+      relative overflow-hidden shadow-xl
+    "
+    >
+      <div className="flex h-full">
+        {PROPERTY_DATA.map((property, index) => (
+          <Slide
+            key={property.id}
+            property={property}
+            index={index}
+            isActive={activeIndex === index}
+            setActiveIndex={setActiveIndex}
+          />
+        ))}
+      </div>
     </div>
   );
 };
+
+// ========================================
+// 4. WRAPPER COMPONENT (FINAL UPDATES)
+// ========================================
+const NavigateNextContent = () => {
+  return (
+    <div
+      className="
+        w-full h-full flex flex-col items-center justify-start 
+        pt-8 sm:pt-10 md:pt-12 lg:pt-14  /* Reduced Top Padding */
+        pb-6 sm:pb-8 md:pb-12 lg:pb-16  /* Bottom Padding */
+        px-6 sm:px-8 md:px-12 lg:px-16  /* Left/Right Padding */
+        space-y-4 overflow-hidden
+      "
+    >
+      <h2
+        className="
+          text-3xl md:text-4xl font-bold text-gray-900 tracking-tight
+          mt-0 mb-0 /* Title moved up */
+        "
+      >
+        MODERN LISTINGS
+      </h2>
+      <p className="text-gray-600 text-sm md:text-base max-w-2xl text-center mb-4">
+        {/* Placeholder for subtitle text */}
+      </p>
+
+      {/* Accordion Animation */}
+      <AccordionSlider />
+    </div>
+  );
+};
+
+
 
 
 // ========================================
@@ -287,7 +298,7 @@ const menuData = [
   { title: "New Services", subItems: ["Housekeeping", "InteriorDesign"] },
   {
     title: "About Us",
-    subItems: ["Company Overview", "Sustainability", "Corporate Governance", "Contact Us"],
+    subItems: ["Company Overview", "Sustainability", "Corporate Governance", "Contact Us", "aboutus"],
   },
   { title: "Services", subItems: [], link: "/services" },
   { title: "Properties", subItems: [], link: "/properties" },
@@ -344,6 +355,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
       "Affordable Housing": "/affordable",
       "New Projects": "/projects",
       "Featured Properties": "/featuredproperties",
+      "aboutus": "/aboutus",
     };
     if (routes[subItem]) {
       navigate(routes[subItem]);
@@ -549,7 +561,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                                 // NORMAL SUBMENU LAYOUT
                                 <div className="grid sm:grid-cols-3 gap-y-2 sm:gap-y-4 px-4 sm:px-8 py-4 sm:py-0">
                                   {getColumns(item.subItems).map((col, i) => (
-                                    <div key={i} className="flex flex-col">
+                                    <div key={i} className="flex flex-col gap-8">
                                       {col.map((sub, j) => (
                                         <a
                                           key={j}
