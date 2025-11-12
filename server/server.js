@@ -61,10 +61,17 @@ const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
 // const enquiryRoutes = require("./routes/enquiryRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
-const luxuryProperties = require("./routes/luxuryProperties");
 const newProjectRoutes = require("./routes/newProjectRoutes");
-const sellProperties = require("./routes/sellProperties");
 
+// ✅ FIXED (removed wrong absolute path)
+// const enquiryRoutes = require("./routes/enquiryRoutes");    UK
+
+// ✅ These must exist in routes folder
+const luxuryProperties = require("./routes/luxuryProperties");
+// const newProjectRoutes = require("./routes/newProjectRoutes");    UK 
+//const luxuryProperties = require("./routes/luxuryProperties");
+//const newProjectRoutes = require("./routes/newProjectRoutes");
+const sellProperties = require("./routes/sellProperties");
 
 // Developer routes
 // ✅ Developer routes
@@ -101,9 +108,22 @@ app.use("/api/properties", protect, propertyRoutes);
 app.use("/api/leads", protect, leadRoutes);
 app.use("/api/meetings", protect, meetingRoutes);
 app.use("/api/customer", protect, customerRoutes);
-app.use("/api/sellproperty", protect, sellPropertyRoutes);
+app.use("/api/sellproperty", sellPropertyRoutes);
+app.use("/api/luxuryproperties", luxuryProperties);
+app.use("/api/enquiries", enquiryRoutes);
+app.use("/api/payment", paymentRoutes);
+app.use("/api/newprojects", newProjectRoutes);
 
-// Developer protected
+// Developer routes
+// app.use("/api/developer/team", teamRoutes);
+// app.use("/api/developer/projects", projectRoutes);
+// app.use("/api/developer/developerleads", developerLeadRoutes);
+// app.use("/api/developer/developermeetings", developerMeetingRoutes);
+app.use("/api/sellproperty", sellPropertyRoutes);
+app.use("/api/payments", protect, paymentRoutes);
+
+// Developer protect
+
 app.use("/api/developer/team", teamRoutes);
 app.use("/api/developer/projects", projectRoutes);
 app.use("/api/developer/developerleads", developerLeadRoutes);

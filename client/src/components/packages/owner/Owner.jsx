@@ -1,3 +1,4 @@
+// src/pages/OwnerPage.jsx
 import React, { useState, useRef, useMemo } from "react";
 import UpgradeBannerSection from "../owner/UpgradeBannerSection";
 import PricingComparisonTableSection from "../owner/PricingSection";
@@ -23,13 +24,13 @@ const OwnerPage = () => {
   const allPlansDetailed = useMemo(
     () => ({
       "For Rent": [
-        // ... keep all plan data unchanged
+        // your plan data here
       ],
       "For Sell": [
-        // ... keep all plan data unchanged
+        // your plan data here
       ],
       "For Buy": [
-        // ... keep all plan data unchanged
+        // your plan data here
       ],
     }),
     []
@@ -42,51 +43,57 @@ const OwnerPage = () => {
     <div className="bg-gradient-to-b from-blue-50 to-white min-h-screen font-sans tracking-wide">
       {/* 🌟 Hero Section */}
       <section
-        className="text-center py-28 px-6 rounded-b-xl shadow-xl text-white relative"
+        className="relative text-center py-20 sm:py-24 md:py-28 px-4 sm:px-6 md:px-10 text-white rounded-b-xl shadow-xl overflow-hidden"
         style={{
           backgroundImage: `linear-gradient(to bottom, rgba(99,102,241,0.6), rgba(139,92,246,0.6)), url('https://i.pinimg.com/736x/63/ca/be/63cabe1f5da579c0ac1cd112f2e28af6.jpg')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <h1 className="text-4xl md:text-5xl font-normal mb-4 tracking-wide leading-relaxed">
-          Welcome, Property Owners
-        </h1>
-        <p className="text-lg md:text-xl max-w-3xl mx-auto mb-10 opacity-90 font-light leading-relaxed tracking-wide">
-          Manage your listings, gain visibility insights, and upgrade your plan to reach
-          maximum potential buyers or renters.
-        </p>
-        <div className="flex justify-center gap-4">
-          <button className="bg-white text-indigo-700 px-8 py-3 font-normal rounded-full shadow-lg hover:bg-gray-100 transition duration-200 transform hover:scale-105 tracking-wide">
-            Manage Listings
-          </button>
-          <a
-            href="#pricing-compare"
-            className="inline-block border-2 border-white text-white px-8 py-3 font-normal rounded-full hover:bg-white hover:text-indigo-700 transition duration-200 transform hover:scale-105 tracking-wide"
-          >
-            View Pricing
-          </a>
+        <div className="max-w-5xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-4 tracking-wide leading-tight sm:leading-relaxed">
+            Welcome, Property Owners
+          </h1>
+          <p className="text-base sm:text-lg md:text-xl max-w-3xl mx-auto mb-8 sm:mb-10 opacity-90 font-light leading-relaxed tracking-wide">
+            Manage your listings, gain visibility insights, and upgrade your plan to
+            reach maximum potential buyers or renters.
+          </p>
+
+          <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
+            <button className="bg-white text-indigo-700 px-6 sm:px-8 py-3 sm:py-3.5 font-medium rounded-full shadow-md hover:bg-gray-100 transition duration-300 transform hover:scale-105">
+              Manage Listings
+            </button>
+            <a
+              href="#pricing-compare"
+              className="border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-3.5 font-medium rounded-full hover:bg-white hover:text-indigo-700 transition duration-300 transform hover:scale-105"
+            >
+              View Pricing
+            </a>
+          </div>
         </div>
       </section>
 
       {/* 💎 Upgrade Banner Section */}
-      <UpgradeBannerSection
-        propertyType={propertyType}
-        setPropertyType={setPropertyType}
-      />
+      <div className="px-4 sm:px-6 md:px-8 mt-10 sm:mt-14">
+        <UpgradeBannerSection
+          propertyType={propertyType}
+          setPropertyType={setPropertyType}
+        />
+      </div>
 
       {/* ⚡ Pricing Comparison Table */}
-      <PricingComparisonTableSection
-        id="pricing-compare"
-        plans={selectedPlansDetailed}
-      />
+      <div id="pricing-compare" className="px-4 sm:px-6 md:px-8 mt-10 sm:mt-16">
+        <PricingComparisonTableSection plans={selectedPlansDetailed} />
+      </div>
 
       {/* 🏢 Additional Sections */}
-      <OwnerTrustSection />
-      <BenefitsSection />
-      <HowItWorksSection />
-      <TestimonialsSection />
-      <FAQSection />
+      <div className="px-4 sm:px-6 md:px-8 space-y-16 sm:space-y-20 md:space-y-24 mt-12 sm:mt-16">
+        <OwnerTrustSection />
+        <BenefitsSection />
+        <HowItWorksSection />
+        <TestimonialsSection />
+        <FAQSection />
+      </div>
     </div>
   );
 };

@@ -140,7 +140,7 @@ const ViewDetailsBuyResidential = () => {
     const fetchPropertyDetails = async () => {
       try {
         // Try newProject API first
-        const newProjectResponse = await fetch("http://localhost:5000/api/newprojects");
+        const newProjectResponse = await fetch(`${import.meta.env.VITE_API_URL}/newprojects`);
         const newProjectData = await newProjectResponse.json();
         
         if (newProjectData.success && newProjectData.data) {
@@ -216,7 +216,7 @@ const ViewDetailsBuyResidential = () => {
         }
 
         // Fallback to sell-property API if not found in newProject
-        const response = await fetch("http://localhost:5000/api/sell-property");
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/sellproperty`);
         const data = await response.json();
         if (data.success && data.data) {
           const foundProperty = data.data.find(item => item._id === id);

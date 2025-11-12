@@ -1,5 +1,6 @@
 // controllers/sellPropertyController.js
 const SellProperty = require("../models/sellPropertySchema");
+const cloudinary = require("../config/cloudinary")
 
 // ✅ @desc   Create a new property for sale
 // ✅ @route  POST /api/sellproperty/createproperty
@@ -7,12 +8,12 @@ const SellProperty = require("../models/sellPropertySchema");
 const createProperty = async (req, res) => {
   try {
     const {
-      title,
+      propertyTitle,
       location,
-      price,
-      owner,
+      expectedPrice,
+      ownerName,
       email,
-      phone,
+      phoneNumber,
       amenities,
       description,
       propertystatus,
@@ -22,25 +23,41 @@ const createProperty = async (req, res) => {
       longitude,
     } = req.body;
 
-    // If you are uploading images using multer:
-    const images = req.files ? req.files.map((file) => file.path) : [];
+    if (!propertyTitle || !location || !expectedPrice || !ownerName || !email || !phoneNumber || !amenities || !description || !propertystatus || !type || !area) {
+        return res.status(400).json({success : false, message : "Please fill all required fields", test: req.body})
+    }
+
+    const amenitiesArray = typeof amenities === "string"
+    ? amenities.split(",").map((a) => a.trim())
+    : [];
+    
+    let uploadedImages = []
+    if (req.files && req.files.length > 0) {
+        for (const file of req.files) {
+            const base64 = `data:${file.mimetype};base64,${file.buffer.toString("base64")}`
+            const result = await cloudinary.uploader.upload(base64, {
+                folder: "properties",
+            })
+            uploadedImages.push(result.secure_url)
+        }
+    }
 
     // Create a new property document
     const newProperty = new SellProperty({
-      title,
+      propertyTitle,
       location,
-      price,
-      owner,
+      expectedPrice,
+      ownerName,
       email,
-      phone,
-      amenities,
+      phoneNumber,
+      amenities : amenitiesArray,
       description,
       propertystatus,
       type,
       area,
       latitude,
       longitude,
-      images,
+      images : uploadedImages,
     });
 
     // Save it to MongoDB
@@ -56,6 +73,7 @@ const createProperty = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Server error while creating property",
+      erros: error,
     });
   }
 };
