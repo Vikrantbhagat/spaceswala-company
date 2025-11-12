@@ -395,14 +395,8 @@ export default function Saved() {
               className="overflow-hidden transition-transform duration-500 hover:-translate-y-2 hover:shadow-2xl"
             >
               <div className="relative group">
-                <img
-                  src={
-                    property.images?.[0] ||
-                    "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&h=300&fit=crop"
-                  }
-                  alt={property.title}
-                  className="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                <img src={property.image} alt={property.title} className="w-full h-48 object-cover" />
+
                 <div className="absolute top-3 right-3">
                   <Button
                     variant="ghost"
