@@ -1,5 +1,5 @@
-// src/components/HouseKeeping.jsx
-import React from "react";
+// client/src/components/housekeeping/HouseKeeping.jsx
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
@@ -14,16 +14,13 @@ import {
   Sparkles,
 } from "lucide-react";
 
-// Assuming these external components exist
 import housekeepingData from "./HouseKeepingData";
 import HousekeepingPlans from "./HousekeepingPlans";
 import FAQSection from "./FAQSection";
 import TestimonialSection from "./TestimonialSection";
 import WhyChooseUsSection from "./WhyChooseUsSection";
-// NOTE: PackersMoversDetails is rendered by the router, not imported here.
-// import PackersMoversDetails from "./PackersMoversDetails"; 
 
-// Animation Variants
+// ===================== Animation Config =====================
 const fadeInUp = {
   hidden: { opacity: 0, y: 60, scale: 0.9 },
   visible: {
@@ -39,16 +36,48 @@ const containerStagger = {
   visible: { transition: { staggerChildren: 0.15 } },
 };
 
+// =============================================================
 const HouseKeeping = () => {
   const navigate = useNavigate();
 
-  // 1. Handler for Featured Packages (Housekeeping detail pages: /housekeeping/:id)
-  const handleCardClick = (id) => navigate(`/housekeeping/${id}`);
+  // 🧹 Hero Slider Images & Backgrounds
+  const images = [
+    "https://easy-peasy.ai/cdn-cgi/image/quality=95,format=auto,width=800/https://media.easy-peasy.ai/27feb2bb-aeb4-4a83-9fb6-8f3f2a15885e/e7ba74a5-e5ff-4157-a105-292790bae1bb.png",
+    "https://5.imimg.com/data5/SELLER/Default/2022/11/WM/HI/FQ/15518016/office-housekeeping-services-500x500.jpg",
+    "https://media.istockphoto.com/id/1417833200/photo/happy-professional-cleaners-cleaning-a-bathroom-at-an-apartment.jpg?s=612x612&w=0&k=20&c=98suJNqwaQnlzReilcdcfGDz_G7QNGUmha2Gm-6Yzug=",
+    "https://media.istockphoto.com/id/870219332/photo/cleaning-lady-with-a-bucket-and-cleaning-products.jpg?s=612x612&w=0&k=20&c=yJEWJWM0BNd4u0VZHA6rL11P1jrK78zWN2dBqoLaNZ0=",
+    "https://media.istockphoto.com/id/590277932/photo/nothing-is-better-than-team-work.jpg?s=612x612&w=0&k=20&c=ZU5PmR6RXaTp4PgwfUTmOuTJw00gLQ8PRGUQGRSzwbE=",
+  ];
 
-  // 2. Handler for Popular Services (Packers & Movers page: /packersmovers)
+  const backgrounds = [
+    "radial-gradient(50% 50% at 50% 50%, #D4F3E4 0%, #75C9B7 90%)",
+    "radial-gradient(50% 50% at 50% 50%, #FFF7D1 0%, #FFD56B 100%)",
+    "radial-gradient(50% 50% at 50% 50%, #E2E6F3 0%, #8CA6DB 100%)",
+    "radial-gradient(50% 50% at 50% 50%, #FFE2E2 0%, #FF8C8C 100%)",
+    "radial-gradient(50% 50% at 50% 50%, #D9F7FA 0%, #66D1D1 100%)",
+  ];
+
+  const [imageIndex, setImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setImageIndex((prev) => (prev + 1) % images.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [images.length]);
+
+  const getClassName = (index) => {
+    if (index === imageIndex) return "active";
+    if (index === (imageIndex + 1) % images.length) return "next";
+    if (index === (imageIndex - 1 + images.length) % images.length)
+      return "previous";
+    return "inactive";
+  };
+
+  // Navigation handlers
+  const handleCardClick = (id) => navigate(`/housekeeping/${id}`);
   const handlePopularServiceClick = (path) => navigate(path);
 
-  // Data for the "Home Cleaning Services" circular icons
   const circularCleaningServices = [
     { name: "Regular Home", image: housekeepingData[0].image, href: `/housekeeping/${housekeepingData[0].id}` },
     { name: "Floor Cleaning", image: housekeepingData[1].image, href: `/housekeeping/${housekeepingData[1].id}` },
@@ -57,7 +86,6 @@ const HouseKeeping = () => {
     { name: "Bathroom Deep", image: housekeepingData[5].image, href: `/housekeeping/${housekeepingData[5].id}` },
   ];
 
-  // Placeholder data for "Popular Services" - now using 'path' for navigation
   const popularServicesData = [
     { name: "Packers & Movers", img: "https://i.pinimg.com/736x/cd/43/da/cd43da61b7fefa1f7adf3fde3f510a7d.jpg", rating: 4.8, path: "/packersmovers" },
     { name: "Home Painting", img: "https://i.pinimg.com/1200x/bf/60/4f/bf604fa0b003445472ab8bf9388980d5.jpg", rating: 4.9, path: "/services/painting" },
@@ -67,81 +95,109 @@ const HouseKeeping = () => {
 
   return (
     <div className="font-sans text-gray-800 bg-white">
-      {/* 🏠 HERO SECTION */}
-      <section className="relative h-[80vh] sm:h-[80vh] md:h-[100vh] flex items-center justify-center overflow-hidden">
-        <motion.div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url('https://i.pinimg.com/1200x/40/4e/a9/404ea942258441ef89d52ed5e4923c68.jpg')",
-            filter: "brightness(0.65)",
-          }}
-          initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 2, ease: "easeOut" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-blue-900/30 to-black/70"></div>
-
-        {/* 🔙 Back Button */}
-        <div className="absolute top-24 left-10 z-20">
-          <button
-            onClick={() => navigate("/services")}
-            className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back
-          </button>
+      {/* 🧽 HERO SECTION */}
+      <section
+        className="slider-main relative flex items-center justify-between min-h-[90vh] overflow-hidden"
+        style={{ position: "relative", zIndex: 1 }}
+      >
+        {/* Backgrounds */}
+        <div id="backgrounds" className="absolute inset-0 -z-10 transition-all duration-1000">
+          {backgrounds.map((bg, i) => (
+            <div
+              key={i}
+              className="absolute inset-0 transition-opacity duration-2000 ease-in-out"
+              style={{
+                background: bg,
+                opacity: i === imageIndex ? 1 : 0,
+              }}
+            ></div>
+          ))}
         </div>
 
-        {/* Hero Text */}
-        <motion.div
-          className="relative z-10 max-w-3xl text-center space-y-4 sm:space-y-6 px-4 sm:px-6"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light mb-4 sm:mb-6 leading-tight text-white">
-            <span className="text-blue-400">Spaceswala</span>{" "}
-            <span className="text-white block sm:inline-block mt-2 sm:mt-0 ml-0 sm:ml-4">
-              Housekeeping
-            </span>{" "}
-            Services
-          </h1>
-          <p className="text-base sm:text-lg md:text-xl font-light text-gray-200 leading-relaxed">
-            Premium cleaning and property care — because your space deserves
-            nothing less than perfection.
-          </p>
-        </motion.div>
+        {/* Left Content */}
+        <div className="container px-6 md:w-1/2 z-10">
+          <div className="logo mb-6">
+            <motion.button
+              onClick={() => navigate("/")}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center gap-2 text-white border border-white rounded-full px-4 py-2 hover:bg-white hover:text-gray-900 transition-all duration-300"
+            >
+              <ArrowLeft className="w-5 h-5" />
+              <span className="font-medium text-sm sm:text-base">Back to Home</span>
+            </motion.button>
+          </div>
+
+          <div className="slider-content text-white max-w-xl mx-auto md:mx-0">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-normal leading-tight mb-4">
+              Professional Home & Office Cleaning Services
+            </h2>
+            <p className="text-base sm:text-lg leading-relaxed mb-5">
+              Experience spotless perfection with <b>Spaceswala Housekeeping</b> — from deep cleaning, sanitization,
+              and dust removal to complete home care. Our experts ensure your
+              space shines bright, smells fresh, and feels like new.
+            </p>
+            <h3 className="text-lg sm:text-xl font-semibold mb-6">
+              Starting at ₹499 per service
+            </h3>
+
+            <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+              <button
+                onClick={() => navigate("/book-now")}
+                className="bg-white text-gray-800 font-semibold px-6 py-2 sm:py-3 rounded-full hover:bg-gray-100 transition-all text-sm sm:text-base"
+              >
+                Book Now
+              </button>
+              <button
+                onClick={() => navigate("/contact")}
+                className="border-2 border-white text-white px-6 py-2 sm:py-3 rounded-full hover:bg-white hover:text-gray-900 transition-all text-sm sm:text-base"
+              >
+                Contact Us
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Animated Images */}
+        <div className="slider-images relative w-1/2 h-[80vh]">
+          {images.map((src, i) => (
+            <img
+              key={i}
+              src={src}
+              alt="Housekeeping Tools"
+              className={`absolute transition-all duration-[2000ms] ease-in-out ${getClassName(i)}`}
+              style={{
+                width: "500px",
+                height: "auto",
+                top: i === imageIndex ? "50%" : "0%",
+                left: i === imageIndex ? "0%" : "100%",
+                transform:
+                  getClassName(i) === "active"
+                    ? "translateY(-50%) scale(1)"
+                    : getClassName(i) === "next"
+                    ? "translate(-50%, -50%) scale(0.3)"
+                    : getClassName(i) === "previous"
+                    ? "translate(-50%, -50%) scale(0.3)"
+                    : "translate(10%, 10%) scale(0.3)",
+                filter:
+                  getClassName(i) === "active"
+                    ? "blur(0px)"
+                    : getClassName(i) === "inactive"
+                    ? "blur(35px)"
+                    : "blur(25px)",
+                opacity:
+                  getClassName(i) === "active" ||
+                  getClassName(i) === "previous" ||
+                  getClassName(i) === "next"
+                    ? 1
+                    : 0,
+              }}
+            />
+          ))}
+        </div>
       </section>
 
-      {/* 🌟 FEATURES BANNER */}
-      <section className="bg-gradient-to-r from-blue-600 to-cyan-500 py-6 sm:py-8">
-        <motion.div
-          className="max-w-7xl mx-auto px-4 sm:px-6"
-          variants={containerStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 text-white text-xs sm:text-sm">
-            {[
-              { icon: <Zap className="h-5 w-5 sm:h-6 sm:w-6" />, text: "Quick & Efficient" },
-              { icon: <Hand className="h-5 w-5 sm:h-6 sm:w-6" />, text: "Verified Professionals" },
-              { icon: <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />, text: "Spotless Cleaning" },
-              { icon: <Home className="h-5 w-5 sm:h-6 sm:w-6" />, text: "Customized Plans" },
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                variants={fadeInUp}
-                className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 text-center sm:text-left"
-              >
-                <div className="bg-white/20 p-2 rounded-lg">{item.icon}</div>
-                <span className="font-semibold">{item.text}</span>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </section>
+      {/* 🔹 Removed Blue Features Banner Section */}
 
       {/* NEW: Home Cleaning Services Section (Circular Icons) */}
       <section className="py-10 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto">
@@ -177,7 +233,7 @@ const HouseKeeping = () => {
 
       <div className="border-t border-gray-200 my-8 max-w-7xl mx-auto"></div> {/* Divider */}
 
-      {/* NEW: Popular Services Section (Cards) - Navigation applied using onClick */}
+      {/* Popular Services Section */}
       <section className="py-10 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto">
         <h2 className="text-2xl sm:text-3xl font-semibold text-gray-800 text-center mb-8">
           Popular Services
@@ -186,7 +242,7 @@ const HouseKeeping = () => {
           {popularServicesData.map((service, index) => (
             <motion.div
               key={index}
-              onClick={() => handlePopularServiceClick(service.path)} // 👈 Uses navigation handler
+              onClick={() => handlePopularServiceClick(service.path)}
               className="relative block rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 cursor-pointer"
               variants={fadeInUp}
               initial="hidden"
@@ -213,7 +269,7 @@ const HouseKeeping = () => {
         </div>
       </section>
 
-      {/* 🧹 FEATURED PACKAGES GRID (Original Service Cards) - Uses handleCardClick for details */}
+      {/* Featured Packages */}
       <section
         id="packages"
         className="py-10 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto"
@@ -255,9 +311,8 @@ const HouseKeeping = () => {
               whileHover={{ scale: 1.03 }}
               transition={{ type: "spring", stiffness: 200, damping: 10 }}
               className="bg-white rounded-2xl overflow-hidden border border-gray-100 cursor-pointer relative group shadow-md"
-              onClick={() => handleCardClick(service.id)} // 👈 Navigation to housekeeping details
+              onClick={() => handleCardClick(service.id)}
             >
-              {/* 🖼️ Image */}
               <motion.div className="relative overflow-hidden">
                 <motion.img
                   src={service.image}
@@ -271,7 +326,6 @@ const HouseKeeping = () => {
                 </div>
               </motion.div>
 
-              {/* 🧾 Content */}
               <div className="p-4 sm:p-5 space-y-2">
                 <div className="flex items-start justify-between">
                   <h3 className="text-base sm:text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
@@ -316,16 +370,16 @@ const HouseKeeping = () => {
         </motion.div>
       </section>
 
-      {/* 📋 PLANS SECTION */}
+      {/* PLANS SECTION */}
       <HousekeepingPlans />
 
-      {/* 🌟 WHY CHOOSE US SECTION */}
+      {/* WHY CHOOSE US */}
       <WhyChooseUsSection />
 
-      {/* 💬 FAQ SECTION */}
+      {/* FAQ SECTION */}
       <FAQSection />
 
-      {/* 🌟 TESTIMONIAL SECTION */}
+      {/* TESTIMONIALS */}
       <TestimonialSection />
     </div>
   );
