@@ -34,7 +34,7 @@ const BuyCommercial = () => {
     const fetchCommercialProperties = async () => {
       try {
         setLoading(true);
-        const response = await API.get("/commercial-properties");
+        const response = await API.get (`${import.meta.env.VITE_API_URL}/sellproperty`);
         
         if (response.data.success) {
           // Transform the data to include formatted price

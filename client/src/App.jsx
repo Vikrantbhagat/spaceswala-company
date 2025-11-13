@@ -51,7 +51,7 @@ import CorporateGovernance from "./components/allaboutus/CorporateGovernance";
 
 // Explore Properties
 import FeaturedProperties from "./components/exploreproperties/featured/FeaturedProperties";
-
+import RentProperty from "./components/properties/rent/RentProperty";
 import LuxuryProperties from "./components/exploreproperties/luxury/LuxuryProperties";
 import LuxuryPropertiesDetails from "./components/exploreproperties/luxury/LuxuryPropertiesDetails";
 import PGColiving from "./components/exploreproperties/pgcoliving/PGColiving";
@@ -252,6 +252,7 @@ function App() {
 
             {/* Explore Properties */}
             <Route path="/featuredproperties" element={<FeaturedProperties />} />
+            <Route path="/rentproperty" element={<RentProperty />} />
             <Route path="/luxuryproperties" element={<LuxuryProperties />} />
             <Route path="/luxuryproperties/:id" element={<LuxuryPropertiesDetails />} />
             <Route path="/pgcoliving" element={<PGColiving />} />
