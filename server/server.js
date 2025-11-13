@@ -4,6 +4,8 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const connectDB = require("./config/db");
 const { protect } = require("./middleware/authMiddleware");
+const { metadata } = require("./metadata")
+const { generateOGMeta } = require("./metaTagBuilder")
 
 // Load env variables
 dotenv.config();
@@ -68,7 +70,7 @@ const newProjectRoutes = require("./routes/newProjectRoutes");
 
 // ✅ These must exist in routes folder
 const luxuryProperties = require("./routes/luxuryProperties");
-// const newProjectRoutes = require("./routes/newProjectRoutes");    UK 
+// const newProjectRoutes = require("./routes/newProjectRoutes");    UK
 //const luxuryProperties = require("./routes/luxuryProperties");
 //const newProjectRoutes = require("./routes/newProjectRoutes");
 const sellProperties = require("./routes/sellProperties");
@@ -85,7 +87,6 @@ const developerBookingRoutes = require("./routes/developer/developerBookingRoute
 const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
 const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
 
-
 // Admin
 const adminRoutes = require("./routes/admin/adminRoutes");
 
@@ -100,7 +101,7 @@ app.use("/api/luxuryproperties", luxuryProperties);
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/newprojects", newProjectRoutes);
 app.use("/api/payment", paymentRoutes);
-app.use("/api/createproperty", sellProperties)
+app.use("/api/createproperty", sellProperties);
 
 /* Protected */
 app.use("/api/broker", protect, brokerRoutes);
@@ -183,4 +184,16 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`✅ Server running on port ${PORT}`);
+});
+
+app.get("/:page?", (req, res) => {
+    const page = req.params.page || "home"
+    const metaData = metadata[page] || metadata.home
+    const meta = generateOGMeta(metaData)
+    res.send(`
+        <html>
+            <head>${meta}</head>
+            <body><div id="root"></div></body>
+        </html>
+    `);
 });
