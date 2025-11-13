@@ -34,17 +34,15 @@ const HeroSection = ({ searchQuery, setSearchQuery, handleSearch }) => {
     >
       <div className="absolute inset-0 bg-blue-900/70"></div>
 
-                {/* 🔙 Back to Services Button */}
-                <div className="absolute top-24 left-10 z-20">
-                  <button
-                    onClick={() => navigate("/services")}
-                    className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                   
-                  </button>
-                </div>
-
+      {/* 🔙 Back to Services Button */}
+      <div className="absolute top-24 left-10 z-20">
+        <button
+          onClick={() => navigate("/services")}
+          className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
+        >
+          <ArrowLeft className="w-4 h-4" />
+        </button>
+      </div>
 
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
@@ -223,7 +221,7 @@ const PropertyCard = ({ p }) => {
   const getImageUrl = (image) => {
     if (!image) return "https://via.placeholder.com/400x300?text=No+Image";
     if (image.startsWith("http")) return image;
-    return `http://localhost:5000/${image}`;
+    return `${import.meta.env.VITE_API_URL}/${image}`;
   };
 
   return (
@@ -288,7 +286,9 @@ const PropertyCard = ({ p }) => {
         </div>
 
         <div className="flex justify-between items-center mt-2">
-          <p className="text-blue-700 text-lg font-semibold">₹{p.price}/month</p>
+          <p className="text-blue-700 text-lg font-semibold">
+            ₹{p.price}/month
+          </p>
           <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
             <Phone size={16} /> Contact
           </button>
@@ -317,7 +317,7 @@ const RentalPropertiesPage = () => {
   useEffect(() => {
     const fetchProperties = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/properties");
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/properties`);
         setProperties(res.data);
         setFilteredProperties(res.data);
       } catch (err) {
