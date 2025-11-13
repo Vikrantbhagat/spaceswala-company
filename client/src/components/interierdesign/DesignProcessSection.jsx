@@ -158,16 +158,14 @@ const DesignProcessSection = () => {
         >
           <h2 className="text-4xl md:text-6xl font-light mb-4 tracking-wide">
             Meet Our{" "}
-            <span className="font-semibold text-cyan-300">
-              Design Experts
-            </span>
+            <span className="font-semibold text-cyan-300">Design Experts</span>
           </h2>
           <p className="text-lg md:text-xl text-blue-100 max-w-3xl mx-auto">
             Explore our curated list of expert designers — creating timeless and functional interiors.
           </p>
         </motion.div>
 
-        {/* Selected Designer Display */}
+        {/* Selected Designer Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           {/* Designer Image */}
           <motion.div
@@ -310,18 +308,18 @@ const DesignProcessSection = () => {
               ))}
             </div>
 
-            {/* Scroll Buttons */}
+            {/* Scroll Buttons (spaced farther away) */}
             <button
               onClick={() => manualScroll("left")}
-              className="hidden sm:flex absolute -left-6 top-1/2 transform -translate-y-1/2 p-3 rounded-full bg-white/20 hover:bg-white/40 text-white shadow-lg z-10 transition"
+              className="hidden sm:flex absolute -left-17 top-1/2 transform -translate-y-1/2 p-3 rounded-full bg-white/20 hover:bg-white/40 text-white shadow-lg z-10 transition-all duration-300"
             >
-              <ArrowLeftCircle className="h-6 w-6" />
+              <ArrowLeftCircle className="h-7 w-7" />
             </button>
             <button
               onClick={() => manualScroll("right")}
-              className="hidden sm:flex absolute -right-6 top-1/2 transform -translate-y-1/2 p-3 rounded-full bg-white/20 hover:bg-white/40 text-white shadow-lg z-10 transition"
+              className="hidden sm:flex absolute -right-17 top-1/2 transform -translate-y-1/2 p-3 rounded-full bg-white/20 hover:bg-white/40 text-white shadow-lg z-10 transition-all duration-300"
             >
-              <ArrowRightCircle className="h-6 w-6" />
+              <ArrowRightCircle className="h-7 w-7" />
             </button>
           </div>
         </motion.div>

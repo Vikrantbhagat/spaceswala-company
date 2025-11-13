@@ -216,54 +216,100 @@ const AccordionSlider = () => {
 // 4. WRAPPER COMPONENT (FINAL PERFECTED)
 // ========================================
 const NavigateNextContent = () => {
+  const navigate = useNavigate();
+
+  // Motion Variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.2, duration: 0.5 } },
+  };
+
+  const fadeInLeft = {
+    hidden: { opacity: 0, x: -50 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.7 } },
+  };
+
+  const fadeInRight = {
+    hidden: { opacity: 0, x: 50 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.7 } },
+  };
+
+  const fadeInUp = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.7 } },
+  };
+
   return (
-    <div className="w-full h-full flex flex-col items-center justify-start overflow-hidden bg-gray-50">
-      {/* 🏡 Classy Top Advertising Section */}
-      <div className="w-full bg-gradient-to-br from-gray-900 to-gray-700 min-h-[250px] sm:min-h-[400px] flex flex-col items-center justify-center gap-8 py-10 shadow-xl">
+    <motion.div
+      className="w-full flex flex-col items-center justify-start overflow-hidden bg-gray-50"
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
+    >
+      {/* NEW Services Top Section */}
+      <motion.div
+        className="w-full bg-gradient-to-br from-gray-900 to-gray-700 flex flex-col items-center justify-center gap-8 py-10 shadow-xl relative overflow-hidden"
+        variants={fadeInUp}
+      >
+        {/* Decorative Circles */}
+        <div className="absolute top-0 left-1/4 w-40 h-40 bg-teal-400/20 rounded-full animate-ping"></div>
+        <div className="absolute bottom-0 right-1/4 w-56 h-56 bg-green-400/20 rounded-full animate-pulse"></div>
 
-        {/* 🌟 NEW Services Header (Classy Text) */}
-        <h1 className="text-4xl sm:text-5xl font-serif font-light text-white tracking-wider border-b border-white pb-2 mb-4">
-          ✨ **NEW** Services
-        </h1>
+        {/* Services Header */}
+        <motion.h1
+          className="text-4xl sm:text-5xl font-serif font-light text-white tracking-wider border-b border-white pb-2 mb-4"
+          variants={fadeInLeft}
+        >
+          ✨ NEW Services
+        </motion.h1>
 
-        {/* 🏷️ 70% Discount Banner (Attractive Advertising) */}
-        <div className="bg-teal-600 p-3 sm:p-4 rounded-lg shadow-2xl transform hover:scale-105 transition-transform duration-500 ease-in-out cursor-pointer">
+        {/* Discount Banner */}
+        <motion.div
+          className="bg-teal-600 p-4 sm:p-6 rounded-xl shadow-2xl transform hover:scale-105 transition-transform duration-500 ease-in-out cursor-pointer"
+          whileHover={{ scale: 1.07, boxShadow: "0px 0px 30px rgba(0,255,255,0.6)" }}
+          variants={fadeInRight}
+        >
           <p className="text-white text-xl sm:text-3xl font-extrabold uppercase tracking-widest">
-            🎉 **70% OFF** Your First Service!
+            🎉 70% OFF Your First Service!
           </p>
-        </div>
+        </motion.div>
 
-        {/* 🚀 Animated Buttons (Enhanced Style) */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 mt-6">
+        {/* Buttons for Navigation */}
+        <motion.div
+          className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 mt-6"
+          variants={fadeInUp}
+        >
+          {/* Housekeeping */}
           <motion.button
-            whileHover={{
-              scale: 1.05, // Slightly reduced scale for a classier feel
-              boxShadow: "0px 0px 20px rgba(0,255,255,0.8)", // Teal glow
-            }}
-            whileTap={{ scale: 0.98 }}
-            className="px-8 py-3 bg-white text-teal-700 font-bold uppercase tracking-wide rounded-lg shadow-lg hover:bg-teal-50 transition-all duration-300 border-2 border-teal-500"
+            whileHover={{ scale: 1.05, boxShadow: "0px 0px 25px rgba(0,255,255,0.8)" }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => navigate("/housekeeping")}
+            className="px-8 py-3 bg-white text-teal-700 font-bold uppercase tracking-wide rounded-xl shadow-lg hover:bg-teal-50 transition-all duration-300 border-2 border-teal-500"
           >
             🧹 Housekeeping
           </motion.button>
 
+          {/* Interior Design */}
           <motion.button
-            whileHover={{
-              scale: 1.05,
-              boxShadow: "0px 0px 20px rgba(0,255,0,0.8)", // Green glow
-            }}
-            whileTap={{ scale: 0.98 }}
-            className="px-8 py-3 bg-white text-green-700 font-bold uppercase tracking-wide rounded-lg shadow-lg hover:bg-green-50 transition-all duration-300 border-2 border-green-500"
+            whileHover={{ scale: 1.05, boxShadow: "0px 0px 25px rgba(0,255,0,0.8)" }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => navigate("/interiordesign")}
+            className="px-8 py-3 bg-white text-green-700 font-bold uppercase tracking-wide rounded-xl shadow-lg hover:bg-green-50 transition-all duration-300 border-2 border-green-500"
           >
             🛋️ Interior Design
           </motion.button>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
-      {/* 🔹 Accordion Slider Section (unchanged) */}
-      <AccordionSlider />
-    </div>
+      {/* ACCORDION SLIDER ATTACHED DIRECTLY */}
+      <motion.div className="w-full">
+        <AccordionSlider />
+      </motion.div>
+    </motion.div>
   );
 };
+
+
 
 
 
