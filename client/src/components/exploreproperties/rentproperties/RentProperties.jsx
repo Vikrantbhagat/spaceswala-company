@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
@@ -18,9 +18,6 @@ import {
   ArrowLeft,
 } from "lucide-react";
 
-// ------------------------------
-// HERO SECTION
-// ------------------------------
 const HeroSection = ({ searchQuery, setSearchQuery, handleSearch }) => {
   const navigate = useNavigate();
 
@@ -34,7 +31,6 @@ const HeroSection = ({ searchQuery, setSearchQuery, handleSearch }) => {
     >
       <div className="absolute inset-0 bg-blue-900/70"></div>
 
-      {/* 🔙 Back to Services Button */}
       <div className="absolute top-24 left-10 z-20">
         <button
           onClick={() => navigate("/services")}
@@ -87,9 +83,6 @@ const HeroSection = ({ searchQuery, setSearchQuery, handleSearch }) => {
   );
 };
 
-// ------------------------------
-// FILTER SIDEBAR
-// ------------------------------
 const FilterSidebar = ({ filters, setFilters }) => {
   const handleChange = (key, value) => {
     setFilters((prev) => ({
@@ -214,14 +207,11 @@ const FilterSidebar = ({ filters, setFilters }) => {
   );
 };
 
-// ------------------------------
-// PROPERTY CARD
-// ------------------------------
 const PropertyCard = ({ p }) => {
   const getImageUrl = (image) => {
     if (!image) return "https://via.placeholder.com/400x300?text=No+Image";
     if (image.startsWith("http")) return image;
-    return `${import.meta.env.VITE_API_URL}/${image}`;
+    return `${import.meta.env.VITE_API_URL}${image}`;
   };
 
   return (
@@ -244,7 +234,7 @@ const PropertyCard = ({ p }) => {
           }}
         />
         <span className="absolute bottom-0 left-0 bg-blue-700/80 text-white text-xs px-3 py-1 rounded-tr-xl font-medium">
-          {p.postedBy}
+          {p.postedBy || "Owner"}
         </span>
       </div>
 
@@ -274,14 +264,14 @@ const PropertyCard = ({ p }) => {
           </span>
           <span className="flex items-center gap-2">
             <CalendarDays size={16} className="text-blue-600" />{" "}
-            {p.availableFrom}
+            {p.availableFrom || "-"}
           </span>
           <span className="flex items-center gap-2">
             <DollarSign size={16} className="text-blue-600" /> Deposit: ₹
-            {p.deposit}
+            {p.deposit || 0}
           </span>
           <span className="flex items-center gap-2">
-            <Home size={16} className="text-blue-600" /> Facing: {p.facing}
+            <Home size={16} className="text-blue-600" /> Facing: {p.facing || "-"}
           </span>
         </div>
 
@@ -298,9 +288,6 @@ const PropertyCard = ({ p }) => {
   );
 };
 
-// ------------------------------
-// MAIN PAGE
-// ------------------------------
 const RentalPropertiesPage = () => {
   const [filters, setFilters] = useState({
     bhk: "",
@@ -314,10 +301,13 @@ const RentalPropertiesPage = () => {
   const [filteredProperties, setFilteredProperties] = useState([]);
   const [showFilters, setShowFilters] = useState(false);
 
+  // ✅ Fetch all rent properties from API
   useEffect(() => {
     const fetchProperties = async () => {
       try {
-        const res = await axios.get(`${import.meta.env.VITE_API_URL}/properties`);
+        const res = await axios.get(
+          `${import.meta.env.VITE_API_URL}/rentproperties`
+        );
         setProperties(res.data);
         setFilteredProperties(res.data);
       } catch (err) {
@@ -367,7 +357,6 @@ const RentalPropertiesPage = () => {
       />
 
       <main className="max-w-7xl mx-auto py-10 px-4 md:px-6 lg:px-8">
-        {/* Mobile Filter Toggle Button */}
         <div className="lg:hidden mb-4">
           <button
             onClick={() => setShowFilters(!showFilters)}
@@ -389,9 +378,7 @@ const RentalPropertiesPage = () => {
             <h2 className="text-lg text-blue-900 font-medium">
               Showing {finalFiltered.length} Results
             </h2>
-            <p className="text-sm text-gray-500">
-              Rental homes available in Pune
-            </p>
+            <p className="text-sm text-gray-500">Rental homes available in Pune</p>
           </div>
           <div className="flex items-center gap-3 text-gray-600">
             <p className="text-sm font-medium">
@@ -419,9 +406,7 @@ const RentalPropertiesPage = () => {
       </main>
 
       <footer className="bg-blue-900 text-white text-center py-14 mt-12">
-        <h3 className="text-2xl font-light mb-2">
-          Post Your Rental Requirement
-        </h3>
+        <h3 className="text-2xl font-light mb-2">Post Your Rental Requirement</h3>
         <p className="text-blue-200 text-sm mb-5">
           Let owners and agents reach out to you directly with listings.
         </p>
