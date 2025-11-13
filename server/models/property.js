@@ -67,6 +67,11 @@ const propertySchema = new mongoose.Schema(
       type: String,
       enum: ["East", "West", "North", "South"],
     },
+    createdBy: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "User",
+},
+
   },
   { timestamps: true } // adds createdAt and updatedAt
 );

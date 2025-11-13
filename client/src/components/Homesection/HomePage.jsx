@@ -7,6 +7,7 @@ import HomeHero from "../Homesection/HomeHero";
 import HomeStats from "../Homesection/HomeStats";
 import HomeProperties from "../Homesection/HomeProperties";
 import HomeFeaturesInnovative from "../Homesection/HomeFeaturesInnovative";
+import HomeShowcase from "../Homesection/homeShowcase";
 import HomeContact from "../Homesection/HomeContact";
 import HomeFeature from "../Homesection/HomeFeature";
 
@@ -20,6 +21,7 @@ const HomePage = () => {
   const propertiesRef = useRef(null);
   const innovativeRef = useRef(null);
   const contactRef = useRef(null);
+  const showcaseRef = useRef(null);
 
   const sections = [
     { id: "hero", name: "Home", ref: heroRef },
@@ -27,6 +29,7 @@ const HomePage = () => {
     { id: "features", name: "Features", ref: featuresRef },
     { id: "properties", name: "Properties", ref: propertiesRef },
     { id: "innovative", name: "Why Us", ref: innovativeRef },
+    { id: "showcase", name: "Showcase", ref: showcaseRef },
     { id: "contact", name: "Contact", ref: contactRef },
   ];
 
@@ -72,6 +75,11 @@ const HomePage = () => {
         <section ref={innovativeRef} id="innovative" className="scroll-mt-20">
           <HomeFeaturesInnovative />
         </section>
+
+        {/* Showcase Section */}
+        <section ref={showcaseRef} id="showcase" className="scroll-mt-20">
+          <HomeShowcase />
+        </section>  
 
         {/* Contact Section */}
         <section

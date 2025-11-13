@@ -23,6 +23,9 @@ import {
 import { Switch } from "@headlessui/react";
 import API from "../../Api/axiosConfig";
 
+// ==========================
+// Detail Item Component
+// ==========================
 const DetailItem = ({
   label,
   value,
@@ -56,8 +59,8 @@ const DetailItem = ({
       animate={{ opacity: 1, y: 0 }}
       className="group"
     >
-      <div className="flex items-center justify-between p-6 bg-white rounded-lg border border-gray-200 hover:border-blue-300 transition-all duration-200">
-        <div className="flex items-center space-x-4 flex-1">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-6 bg-white rounded-lg border border-gray-200 hover:border-blue-300 transition-all duration-200">
+        <div className="flex items-start sm:items-center space-x-4 flex-1">
           <div className="p-3 bg-gray-100 rounded-lg">
             <Icon className="text-gray-600" size={20} />
           </div>
@@ -69,16 +72,16 @@ const DetailItem = ({
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="flex items-center space-x-3"
+                className="flex flex-col sm:flex-row sm:items-center sm:space-x-3 space-y-2 sm:space-y-0"
               >
                 <input
                   type={type}
                   value={editValue}
                   onChange={(e) => setEditValue(e.target.value)}
-                  className="flex-1 bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900 font-medium focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-200"
+                  className="flex-1 bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900 font-medium focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-200 w-full"
                   autoFocus
                 />
-                <div className="flex space-x-2">
+                <div className="flex space-x-2 justify-end sm:justify-start">
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -99,7 +102,7 @@ const DetailItem = ({
               </motion.div>
             ) : (
               <div className="flex items-center justify-between">
-                <span className="text-gray-900 font-medium text-base">
+                <span className="text-gray-900 font-medium text-base break-words">
                   {value}
                 </span>
                 {isEditable && (
@@ -121,6 +124,9 @@ const DetailItem = ({
   );
 };
 
+// ==========================
+// Profile Header
+// ==========================
 const ProfileHeader = ({ user }) => {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -128,11 +134,11 @@ const ProfileHeader = ({ user }) => {
     <motion.div
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-lg border border-gray-200 p-6 mb-6 shadow-sm"
+      className="bg-white rounded-lg border border-gray-200 p-4 sm:p-6 mb-6 shadow-sm"
     >
-      <div className="flex items-center space-x-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-6 space-y-4 sm:space-y-0 text-center sm:text-left">
         <motion.div
-          className="relative"
+          className="relative self-center sm:self-auto"
           onHoverStart={() => setIsHovered(true)}
           onHoverEnd={() => setIsHovered(false)}
           whileHover={{ scale: 1.02 }}
@@ -143,7 +149,7 @@ const ProfileHeader = ({ user }) => {
               "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face"
             }
             alt="Profile"
-            className="w-16 h-16 rounded-lg object-cover border border-gray-300"
+            className="w-20 h-20 sm:w-16 sm:h-16 rounded-lg object-cover border border-gray-300 mx-auto sm:mx-0"
           />
           <AnimatePresence>
             {isHovered && (
@@ -160,34 +166,34 @@ const ProfileHeader = ({ user }) => {
         </motion.div>
 
         <div className="flex-1">
-          <div className="flex items-center space-x-3 mb-2">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-3 mb-2 justify-center sm:justify-start">
             <motion.h1
-              className="text-2xl font-semibold text-gray-900"
+              className="text-xl sm:text-2xl font-semibold text-gray-900"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.1 }}
             >
               {user?.name}
             </motion.h1>
-            <div className="flex items-center space-x-1 px-2 py-1 bg-green-100 rounded-full">
+            <div className="flex items-center justify-center space-x-1 px-2 py-1 bg-green-100 rounded-full mt-1 sm:mt-0">
               <BadgeCheck size={14} className="text-green-600" />
               <span className="text-xs font-medium text-green-700">
                 Verified
               </span>
             </div>
           </div>
-          <div className="flex items-center space-x-4 text-gray-600 text-sm">
-            <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap justify-center sm:justify-start gap-3 text-gray-600 text-xs sm:text-sm">
+            <div className="flex items-center space-x-1">
               <Mail size={14} />
               <span>{user?.email}</span>
             </div>
-            <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
-            <div className="flex items-center space-x-2">
+            <div className="hidden sm:block w-1 h-1 bg-gray-400 rounded-full"></div>
+            <div className="flex items-center space-x-1">
               <Phone size={14} />
               <span>{user?.phoneNumber}</span>
             </div>
-            <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
-            <div className="flex items-center space-x-2">
+            <div className="hidden sm:block w-1 h-1 bg-gray-400 rounded-full"></div>
+            <div className="flex items-center space-x-1">
               <Building size={14} />
               <span>Customer</span>
             </div>
@@ -197,7 +203,7 @@ const ProfileHeader = ({ user }) => {
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-all duration-200 border border-gray-300 flex items-center space-x-2 text-sm font-medium"
+          className="w-full sm:w-auto px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-all duration-200 border border-gray-300 flex items-center justify-center space-x-2 text-sm font-medium"
         >
           <LogOut size={14} />
           <span>Sign out</span>
@@ -207,19 +213,16 @@ const ProfileHeader = ({ user }) => {
   );
 };
 
-const SecurityCard = ({
-  enabled,
-  onChange,
-  label,
-  description,
-  icon: Icon,
-}) => (
+// ==========================
+// Security Card Component
+// ==========================
+const SecurityCard = ({ enabled, onChange, label, description, icon: Icon }) => (
   <motion.div
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
     className="bg-white rounded-lg border border-gray-200 p-5 hover:border-gray-300 transition-all duration-200"
   >
-    <div className="flex items-center justify-between">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div className="flex items-center space-x-4">
         <div
           className={`p-2 rounded-lg ${
@@ -229,29 +232,36 @@ const SecurityCard = ({
           <Icon size={18} />
         </div>
         <div>
-          <h3 className="font-medium text-gray-900">{label}</h3>
-          <p className="text-gray-600 text-sm mt-1">{description}</p>
+          <h3 className="font-medium text-gray-900 text-sm sm:text-base">
+            {label}
+          </h3>
+          <p className="text-gray-600 text-xs sm:text-sm mt-1">{description}</p>
         </div>
       </div>
-      <Switch
-        checked={enabled}
-        onChange={onChange}
-        className={clsx(
-          "relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2",
-          enabled ? "bg-blue-600" : "bg-gray-300"
-        )}
-      >
-        <span
+      <div className="self-end sm:self-auto">
+        <Switch
+          checked={enabled}
+          onChange={onChange}
           className={clsx(
-            "inline-block h-3 w-3 transform rounded-full bg-white shadow-sm transition-transform",
-            enabled ? "translate-x-4" : "translate-x-1"
+            "relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2",
+            enabled ? "bg-blue-600" : "bg-gray-300"
           )}
-        />
-      </Switch>
+        >
+          <span
+            className={clsx(
+              "inline-block h-3 w-3 transform rounded-full bg-white shadow-sm transition-transform",
+              enabled ? "translate-x-4" : "translate-x-1"
+            )}
+          />
+        </Switch>
+      </div>
     </div>
   </motion.div>
 );
 
+// ==========================
+// Quick Action Component
+// ==========================
 const QuickAction = ({ icon: Icon, title, description, onClick }) => (
   <motion.button
     whileHover={{ scale: 1.01 }}
@@ -267,17 +277,22 @@ const QuickAction = ({ icon: Icon, title, description, onClick }) => (
         />
       </div>
       <div className="flex-1">
-        <h3 className="font-medium text-gray-900 text-sm">{title}</h3>
-        <p className="text-gray-600 text-xs mt-1">{description}</p>
+        <h3 className="font-medium text-gray-900 text-sm sm:text-base">
+          {title}
+        </h3>
+        <p className="text-gray-600 text-xs sm:text-sm mt-1">{description}</p>
       </div>
       <ChevronRight
-        className="text-gray-400 group-hover:text-blue-600 transition-colors"
+        className="text-gray-400 group-hover:text-blue-600 transition-colors hidden sm:block"
         size={14}
       />
     </div>
   </motion.button>
 );
 
+// ==========================
+// Main Component
+// ==========================
 export default function Account({ userData }) {
   const [is2faEnabled, setIs2faEnabled] = useState(false);
   const [isLoginAlertsEnabled, setIsLoginAlertsEnabled] = useState(true);
@@ -296,7 +311,7 @@ export default function Account({ userData }) {
     } catch (error) {
       console.error("Error fetching user profile:", error);
       setUser({
-        name: "rohit kashid",
+        name: "Rohit Kashid",
         email: "pranav@gmail.com",
         phoneNumber: "9623432423",
       });
@@ -356,30 +371,30 @@ export default function Account({ userData }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-6">
       <div className="max-w-6xl mx-auto">
         {/* Profile Header */}
         <ProfileHeader user={user} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left Column - Personal Information */}
+          {/* Left Column */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Account Information */}
+            {/* Personal Info */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-white rounded-lg border border-gray-200 p-6"
+              className="bg-white rounded-lg border border-gray-200 p-4 sm:p-6"
             >
-              <div className="flex items-center space-x-3 mb-6">
+              <div className="flex flex-wrap items-center gap-3 mb-6">
                 <div className="p-2 bg-gray-100 rounded-lg">
                   <User className="text-gray-700" size={20} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-semibold text-gray-900">
+                  <h2 className="text-lg sm:text-xl font-semibold text-gray-900">
                     Personal Information
                   </h2>
-                  <p className="text-gray-600 text-sm">
+                  <p className="text-gray-600 text-xs sm:text-sm">
                     Manage your account details
                   </p>
                 </div>
@@ -435,17 +450,19 @@ export default function Account({ userData }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="bg-white rounded-lg border border-gray-200 p-6"
+              className="bg-white rounded-lg border border-gray-200 p-4 sm:p-6"
             >
-              <div className="flex items-center space-x-3 mb-6">
+              <div className="flex flex-wrap items-center gap-3 mb-6">
                 <div className="p-2 bg-gray-100 rounded-lg">
                   <ShieldCheck className="text-gray-700" size={20} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-semibold text-gray-900">
+                  <h2 className="text-lg sm:text-xl font-semibold text-gray-900">
                     Security
                   </h2>
-                  <p className="text-gray-600 text-sm">Protect your account</p>
+                  <p className="text-gray-600 text-xs sm:text-sm">
+                    Protect your account
+                  </p>
                 </div>
               </div>
 
@@ -468,13 +485,13 @@ export default function Account({ userData }) {
             </motion.div>
           </div>
 
-          {/* Right Column - Quick Actions */}
+          {/* Right Column */}
           <div className="space-y-6">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.4 }}
-              className="bg-white rounded-lg border border-gray-200 p-5"
+              className="bg-white rounded-lg border border-gray-200 p-4 sm:p-5"
             >
               <h3 className="font-semibold text-gray-900 text-base mb-4">
                 Quick actions
@@ -506,16 +523,16 @@ export default function Account({ userData }) {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.5 }}
-              className="bg-white rounded-lg border border-blue-200 p-5"
+              className="bg-white rounded-lg border border-blue-200 p-4 sm:p-5"
             >
               <div className="text-center">
                 <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
                   <ShieldCheck className="text-blue-600" size={18} />
                 </div>
-                <h3 className="font-semibold text-gray-900 text-sm mb-2">
+                <h3 className="font-semibold text-gray-900 text-sm sm:text-base mb-2">
                   Account secure
                 </h3>
-                <p className="text-gray-600 text-xs">
+                <p className="text-gray-600 text-xs sm:text-sm">
                   Your account security is up to date
                 </p>
               </div>
@@ -526,18 +543,20 @@ export default function Account({ userData }) {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.6 }}
-              className="bg-white rounded-lg border border-gray-200 p-5"
+              className="bg-white rounded-lg border border-gray-200 p-4 sm:p-5"
             >
               <div className="text-center">
                 <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-3">
                   <User className="text-gray-600" size={16} />
                 </div>
-                <h3 className="font-medium text-gray-900 text-sm mb-1">
+                <h3 className="font-medium text-gray-900 text-sm sm:text-base mb-1">
                   Member since
                 </h3>
-                <p className="text-gray-600 text-xs">January 2024</p>
+                <p className="text-gray-600 text-xs sm:text-sm">January 2024</p>
                 <div className="mt-3 pt-3 border-t border-gray-200">
-                  <p className="text-gray-500 text-xs">Last updated: Today</p>
+                  <p className="text-gray-500 text-xs sm:text-sm">
+                    Last updated: Today
+                  </p>
                 </div>
               </div>
             </motion.div>

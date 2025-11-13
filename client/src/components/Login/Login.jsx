@@ -19,15 +19,44 @@ export default function Login() {
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
+  // ✅ Redirect user based on their role
   const redirectByRole = (role) => {
-    if (role === "broker") navigate("/brokerpanel");
-    else if (role === "customer") navigate("/customerdashboard");
-    else if (role === "admin") navigate("/admin/dashboard");
-    else if (role === "developer") navigate("/developerpanel");
-    else navigate("/");
+    switch (role) {
+      case "broker":
+        navigate("/brokerpanel");
+        break;
+      case "customer":
+        navigate("/customerdashboard");
+        break;
+      case "admin":
+        navigate("/admin/dashboard");
+        break;
+      case "developer":
+        navigate("/developerpanel");
+        break;
+      default:
+        navigate("/");
+    }
   };
 
-  // ✅ Manual login
+  // ✅ Helper: Save token & user info in both storages
+  const saveUserSession = (token, user) => {
+    // Clear any existing session/local data first
+    sessionStorage.clear();
+    localStorage.clear();
+
+    // Save in sessionStorage
+    sessionStorage.setItem("token", token);
+    sessionStorage.setItem("role", user.role);
+    sessionStorage.setItem("user", JSON.stringify(user));
+
+    // Save in localStorage for persistence
+    localStorage.setItem("token", token);
+    localStorage.setItem("role", user.role);
+    localStorage.setItem("user", JSON.stringify(user));
+  };
+
+  // ✅ Manual login handler
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -36,9 +65,7 @@ export default function Login() {
       const response = await loginUser(form);
       if (response?.data?.token && response.data.user) {
         const { token, user } = response.data;
-        sessionStorage.setItem("token", token);
-        sessionStorage.setItem("role", user.role);
-        sessionStorage.setItem("user", JSON.stringify(user));
+        saveUserSession(token, user);
         redirectByRole(user.role);
       } else {
         alert("Login failed: Invalid server response");
@@ -50,7 +77,7 @@ export default function Login() {
     }
   };
 
-  // ✅ Google login
+  // ✅ Google login handler
   const handleGoogleSuccess = async (credentialResponse) => {
     setGoogleLoading(true);
     setGoogleError("");
@@ -68,9 +95,7 @@ export default function Login() {
 
       if (response?.data?.token && response.data.user) {
         const { token, user } = response.data;
-        sessionStorage.setItem("token", token);
-        sessionStorage.setItem("role", user.role);
-        sessionStorage.setItem("user", JSON.stringify(user));
+        saveUserSession(token, user);
         console.log("Google login successful, redirecting to:", user.role);
         redirectByRole(user.role);
       } else {
@@ -86,6 +111,7 @@ export default function Login() {
     }
   };
 
+  // ✅ Handle Google login errors
   const handleGoogleError = () => {
     const errorMsg =
       "Google login failed. Please make sure:\n• You're using http://localhost:5173\n• This domain is authorized in Google Cloud Console\n• Your Google OAuth client ID is properly configured";
@@ -97,10 +123,11 @@ export default function Login() {
     setGoogleError("");
   };
 
+  // ✅ UI
   return (
     <div className="min-h-screen flex items-center justify-center p-3 bg-gradient-to-br from-blue-50 to-blue-300">
       <div className="flex flex-col md:flex-row bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden">
-        {/* Left Image */}
+        {/* Left Image Section */}
         <div
           className="w-full md:w-1/2 h-48 md:h-auto relative flex items-center justify-center bg-gray-900"
           style={{ minHeight: "400px" }}
@@ -122,7 +149,7 @@ export default function Login() {
           </div>
         </div>
 
-        {/* Right Form */}
+        {/* Right Form Section */}
         <div className="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
           <div className="flex justify-center mb-3">
             <img src={spaceswalalogo} alt="Logo" className="h-10" />
@@ -131,7 +158,7 @@ export default function Login() {
             Welcome Back!
           </h2>
 
-          {/* Manual Login */}
+          {/* Manual Login Form */}
           <form onSubmit={handleSubmit} className="space-y-3">
             <input
               type="email"
@@ -175,6 +202,7 @@ export default function Login() {
             </p>
           </div>
 
+          {/* Divider */}
           <div className="flex items-center my-4">
             <hr className="flex-grow border-gray-200" />
             <span className="px-3 text-gray-500 text-xs">OR</span>
@@ -217,8 +245,8 @@ export default function Login() {
 
                 <div className="p-2 bg-yellow-50 border border-yellow-200 rounded-lg">
                   <p className="text-xs text-yellow-800 text-center">
-                    <strong>Note:</strong> Make sure localhost:5173 is
-                    authorized in Google Cloud Console
+                    <strong>Note:</strong> Make sure localhost:5173 is authorized
+                    in Google Cloud Console
                   </p>
                 </div>
               </div>

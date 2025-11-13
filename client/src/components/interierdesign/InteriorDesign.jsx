@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft, Plus } from "lucide-react";
+import { motion } from "framer-motion";
 
 // Imports for other sections
 import TestimonialsSection from "./TestimonialsSection";
@@ -11,125 +11,168 @@ import DesignProcessSection from "./DesignProcessSection";
 import WhyChooseUsSection from "./WhyChooseUsSection";
 import ArchitecturalDesign from "./ArchitecturalDesign";
 
+// ========================================
+// 1. HERO SLIDES DATA
+// ========================================
+const HERO_SLIDES = [
+  {
+    id: 1,
+    image:
+      "https://i.pinimg.com/1200x/a6/44/34/a644347405e9e84ba8f19fb5145353b7.jpg",
+    type: "Luxury 3BHK",
+    title: "Home Interior Design",
+    subtitle:
+      "Maximizing Every Square Foot with Smart, Value-Driven Interior Design Solutions",
+    badges: ["Living Room", "Kitchen", "Bedroom"],
+  },
+  {
+    id: 2,
+    image:
+      "https://i.pinimg.com/1200x/44/90/a1/4490a1fbbc960ad9e64c3967c7545fed.jpg",
+    type: "Modern Apartment",
+    title: "Home Interior Design",
+    subtitle:
+      "Maximizing Every Square Foot with Smart, Value-Driven Interior Design Solutions",
+    badges: ["Workspace", "Dining", "Bathroom"],
+  },
+  {
+    id: 3,
+    image:
+      "https://i.pinimg.com/1200x/a6/44/34/a644347405e9e84ba8f19fb5145353b7.jpg",
+    type: "Elegant Villa",
+    title: "Home Interior Design",
+    subtitle:
+      "Maximizing Every Square Foot with Smart, Value-Driven Interior Design Solutions",
+    badges: ["Patio", "Master Bedroom", "Kitchen"],
+  },
+];
+
+// ========================================
+// 2. SLIDE COMPONENT
+// ========================================
+const Slide = ({ slide, index, isActive, setActiveIndex }) => {
+  const slideClass = isActive
+    ? "flex-[2] md:flex-[2.5]"
+    : "flex-[0.6] md:flex-1 grayscale hover:filter-none";
+
+  const handleClick = () => setActiveIndex(isActive ? -1 : index);
+
+  return (
+    <motion.div
+      className={`relative h-full bg-cover bg-center transition-all duration-700 ease-in-out cursor-pointer overflow-hidden ${slideClass}`}
+      style={{ backgroundImage: `url('${slide.image}')` }}
+      onClick={handleClick}
+      layout
+      initial={{ opacity: 0, scale: 1.05 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 1.05 }}
+      transition={{ duration: 1 }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black/50"></div>
+
+      {/* Plus Button */}
+      <div
+        className={`absolute bottom-4 right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-green-400 flex items-center justify-center z-30 transition-all ${
+          isActive
+            ? "bg-green-400/20 hover:bg-green-400/30"
+            : "hover:bg-green-400/20"
+        }`}
+      >
+        <Plus
+          className={`w-4 h-4 text-green-400 absolute transition-all ${
+            isActive ? "opacity-0 scale-0 rotate-180" : "opacity-100 rotate-0"
+          }`}
+        />
+        <div
+          className={`absolute w-4 h-[2px] bg-green-400 transition-all ${
+            isActive ? "opacity-100 scale-100" : "opacity-0 scale-0"
+          }`}
+        />
+      </div>
+
+      {/* CONTENT */}
+      <motion.div
+        className={`absolute left-4 right-4 bottom-10 text-white z-20`}
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 40 }}
+        transition={{ duration: 0.8 }}
+      >
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-light mb-2">
+          {slide.title}{" "}
+          <span className="text-blue-300 block sm:inline-block mt-1 sm:mt-0 sm:ml-3">
+            by Spaceswala
+          </span>
+        </h1>
+        <p className="text-base sm:text-xl md:text-2xl mb-4 text-blue-100 max-w-2xl">
+          {slide.subtitle}
+        </p>
+        <div className="flex flex-wrap gap-2 mb-4">
+          {slide.badges.map((badge, i) => (
+            <span
+              key={i}
+              className="px-2 py-1 bg-white/10 text-green-300 text-xs rounded-full"
+            >
+              • {badge}
+            </span>
+          ))}
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+// ========================================
+// 3. ACCORDION HERO SLIDER
+// ========================================
+const AccordionHero = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Auto slide every 6 sec
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="w-full h-[90vh] sm:h-screen relative flex overflow-hidden">
+      {HERO_SLIDES.map((slide, index) => (
+        <Slide
+          key={slide.id}
+          slide={slide}
+          index={index}
+          isActive={activeIndex === index}
+          setActiveIndex={setActiveIndex}
+        />
+      ))}
+    </div>
+  );
+};
+
+// ========================================
+// 4. MAIN COMPONENT
+// ========================================
 const InteriorDesign = () => {
   const navigate = useNavigate();
 
-  // 🎞 Slides for hero section
-  const slides = [
-    "https://i.pinimg.com/1200x/a6/44/34/a644347405e9e84ba8f19fb5145353b7.jpg",
-    "https://i.pinimg.com/1200x/44/90/a1/4490a1fbbc960ad9e64c3967c7545fed.jpg",
-    "https://i.pinimg.com/1200x/a6/44/34/a644347405e9e84ba8f19fb5145353b7.jpg",
-  ];
-
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  // Auto-slide every 6 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, [slides.length]);
-
   return (
-    <div className="font-sans text-gray-800 bg-white">
-      {/* 🏠 Hero Section */}
-      <section className="relative h-screen flex items-center justify-center text-center overflow-hidden">
-        <AnimatePresence mode="wait">
-          {slides.map((slide, index) =>
-            activeSlide === index ? (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 1.05 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.05 }}
-                transition={{ duration: 1.2, ease: "easeInOut" }}
-                className="absolute inset-0 w-full h-full"
-              >
-                <motion.img
-                  src={slide}
-                  alt={`Slide ${index}`}
-                  className="w-full h-full object-cover"
-                  initial={{ scale: 1.05 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 6, ease: "easeOut" }}
-                />
-              </motion.div>
-            ) : null
-          )}
-        </AnimatePresence>
-
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/40 z-10"></div>
-
-        {/* 🔙 Back Button */}
-        <div className="absolute top-24 left-10 z-20">
-          <button
-            onClick={() => navigate("/services")}
-            className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-md"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back
-          </button>
-        </div>
-
-        {/* ✨ Hero Content */}
-        <motion.div
-          className="relative z-20 text-white max-w-4xl p-6"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
+    <div className="font-sans text-gray-800 bg-white w-full overflow-hidden relative">
+      {/* BACK BUTTON */}
+      <div className="absolute top-20 left-4 sm:top-20 sm:left-10 z-30">
+        <button
+          onClick={() => navigate("/services")}
+          className="flex items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium shadow-md hover:bg-gray-100 transition-all duration-300"
         >
-          <motion.h1
-            className="text-5xl md:text-7xl font-light mb-6 leading-tight"
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.5 }}
-          >
-            Home Interior Design{" "}
-            <span className="text-blue-300 block sm:inline-block mt-2 sm:mt-0 ml-0 sm:ml-4">
-              by Spaceswala
-            </span>
-          </motion.h1>
+          <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4" /> Back
+        </button>
+      </div>
 
-          <motion.p
-            className="text-xl md:text-2xl mb-8 font-normal max-w-2xl mx-auto leading-relaxed text-blue-100"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.3 }}
-          >
-            Maximizing Every Square Foot with Smart, Value-Driven Interior
-            Design Solutions
-          </motion.p>
+      {/* HERO SLIDER */}
+      <AccordionHero />
 
-          {/* ✅ NEW MODERN ANIMATED BUTTON */}
-          <motion.button
-            onClick={() => navigate("/packages")}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={{
-              scale: 1.08,
-              boxShadow: "0 0 25px rgba(59,130,246,0.7)",
-            }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="
-              mt-4 px-10 py-3 
-              text-lg font-medium 
-              rounded-full 
-              bg-gradient-to-r from-blue-500 to-blue-700 
-              text-white 
-              shadow-xl 
-              backdrop-blur-md
-              hover:from-blue-600 hover:to-blue-800
-              transition-all duration-300
-            "
-          >
-            View Packages
-          </motion.button>
-        </motion.div>
-      </section>
-
-      {/* Sections */}
+      {/* SECTIONS */}
       <WhyChooseUsSection />
       <DesignProcessSection />
       <ArchitecturalDesign />

@@ -73,7 +73,7 @@ const BrokerInfo = () => {
             />
           </div>
           <div className="md:w-1/2 mt-8 md:mt-0">
-            <h2 className="text-3xl font-extrabold text-gray-900 mb-4">
+            <h2 className="text-3xl font-light text-gray-900 mb-4">
               Property Features & Services
             </h2>
             <p className="text-gray-600 mb-6">
@@ -95,7 +95,7 @@ const BrokerInfo = () => {
             />
           </div>
           <div className="md:w-1/2 mt-8 md:mt-0">
-            <h2 className="text-3xl font-extrabold text-gray-900 mb-4">
+            <h2 className="text-3xl font-light text-gray-900 mb-4">
               Company Policies & Benefits
             </h2>
             <p className="text-gray-600 mb-6">
