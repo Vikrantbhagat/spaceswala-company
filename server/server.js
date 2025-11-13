@@ -1,14 +1,9 @@
-import express from "express";
-import mongoose from "mongoose";
-import dotenv from "dotenv";
-import cors from "cors";
-import connectDB from "./config/db.js";
-import { protect } from "./middleware/authMiddleware.js";
-import { metadata } from "./metadata.js";
-import { generateOGMeta } from "./metaTagBuilder.js";
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
+const express = require("express");
+const mongoose = require("mongoose");
+const dotenv = require("dotenv");
+const cors = require("cors");
+const connectDB = require("./config/db");
+const { protect } = require("./middleware/authMiddleware");
 
 // Load env variables
 dotenv.config();
@@ -17,15 +12,6 @@ dotenv.config();
 connectDB();
 
 const app = express();
-
-// Resolve current directory
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const withDistPath = path.join(__dirname, "../client/dist")
-const withoutDistPath = path.join(__dirname, "../client")
-const clientBuildPath = fs.existsSync(withDistPath) ? withDistPath : withoutDistPath;
-app.use(express.static(clientBuildPath));
 
 /* =======================
    ✅ CORS Configuration
@@ -65,42 +51,44 @@ app.use("/uploads", express.static("uploads"));
 /* =======================
    ✅ Import Routes
 ======================= */
-import authRoutes from "./routes/authRoutes.js"
-import propertyRoutes from "./routes/properties.js"
-import leadRoutes from "./routes/leads.js"
-import meetingRoutes from "./routes/meetings.js"
-import brokerRoutes from "./routes/brokerRoutes.js"
-import customerRoutes from "./routes/customer/customerRoutes.js"
-import sellPropertyRoutes from "./routes/sellPropertyRoutes.js"
-// import enquiryRoutes from "./routes/enquiryRoutes.js"
-import paymentRoutes from "./routes/paymentRoutes.js"
-import enquiryRoutes from "./routes/enquiryRoutes.js"
-import newProjectRoutes from "./routes/newProjectRoutes.js"
+const authRoutes = require("./routes/authRoutes");
+const propertyRoutes = require("./routes/properties");
+const leadRoutes = require("./routes/leads");
+const meetingRoutes = require("./routes/meetings");
+const brokerRoutes = require("./routes/brokerRoutes");
+const customerRoutes = require("./routes/customer/customerRoutes");
+const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
+// const enquiryRoutes = require("./routes/enquiryRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
+const enquiryRoutes = require("./routes/enquiryRoutes");
+const newProjectRoutes = require("./routes/newProjectRoutes");
+const rentPropertyRoutes = require("./routes/rentPropertyRoutes");
 
 // ✅ FIXED (removed wrong absolute path)
-// const enquiryRoutes = require("./routes/enquiryRoutes.js");    UK
+// const enquiryRoutes = require("./routes/enquiryRoutes");    UK
 
 // ✅ These must exist in routes folder
-import luxuryProperties from "./routes/luxuryProperties.js"
-// import newProjectRoutes from "./routes/newProjectRoutes.js");   UK
-//import luxuryProperties from "./routes/luxuryProperties.js"
-//import newProjectRoutes from "./routes/newProjectRoutes.js"
-import sellProperties from "./routes/sellProperties.js"
+const luxuryProperties = require("./routes/luxuryProperties");
+// const newProjectRoutes = require("./routes/newProjectRoutes");    UK 
+//const luxuryProperties = require("./routes/luxuryProperties");
+//const newProjectRoutes = require("./routes/newProjectRoutes");
+const sellProperties = require("./routes/sellProperties");
 
 // Developer routes
 // ✅ Developer routes
-import developerRoutes from "./routes/developer/developerRoutes.js"
-import teamRoutes from "./routes/developer/teamRoutes.js"
-import projectRoutes from "./routes/developer/projectRoutes.js"
-import developerLeadRoutes from "./routes/developer/developerLeadRoutes.js"
-import developermeetingRoutes from "./routes/developer/developermeetingRoutes.js"
-import developerPropertyRoutes from "./routes/developer/developerPropertyRoutes.js"
-import developerBookingRoutes from "./routes/developer/developerBookingRoutes.js"
-import developerPaymentRoutes from "./routes/developer/developerPaymentRoutes.js"
-import developerNotificationRoutes from "./routes/developer/developerNotificationRoutes.js"
+const developerRoutes = require("./routes/developer/developerRoutes");
+const teamRoutes = require("./routes/developer/teamRoutes");
+const projectRoutes = require("./routes/developer/projectRoutes");
+const developerLeadRoutes = require("./routes/developer/developerLeadRoutes");
+const developermeetingRoutes = require("./routes/developer/developermeetingRoutes");
+const developerPropertyRoutes = require("./routes/developer/developerPropertyRoutes");
+const developerBookingRoutes = require("./routes/developer/developerBookingRoutes");
+const developerPaymentRoutes = require("./routes/developer/developerPaymentRoutes");
+const developerNotificationRoutes = require("./routes/developer/developerNotificationRoutes");
+
 
 // Admin
-import adminRoutes from "./routes/admin/adminRoutes.js"
+const adminRoutes = require("./routes/admin/adminRoutes");
 
 /* =======================
    ✅ Register Routes
@@ -113,7 +101,8 @@ app.use("/api/luxuryproperties", luxuryProperties);
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/newprojects", newProjectRoutes);
 app.use("/api/payment", paymentRoutes);
-app.use("/api/createproperty", sellProperties);
+app.use("/api/createproperty", sellProperties)
+app.use("/api/rentproperties", rentPropertyRoutes);
 
 /* Protected */
 app.use("/api/broker", protect, brokerRoutes);
@@ -195,26 +184,5 @@ app.use((err, req, res, next) => {
 ======================= */
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`✅ Server running on port ${PORT}`);
-});
-
-app.get("/:page?", async (req, res, next) => {
-    const page = req.params.page || "home";
-    const metaData = metadata[page] || metadata.home;
-    const meta = generateOGMeta(metaData);
-
-    // Load your actual built index.html
-    const fs = await import("fs");
-    const indexPath = path.join(clientBuildPath, "index.html");
-    let html = fs.readFileSync(indexPath, "utf-8");
-
-    // Inject dynamic OG meta tags right before </head>
-    html = html.replace("</head>", `${meta}\n</head>`);
-
-    res.send(html);
-});
-
-// ✅ Fallback to React Router for all other paths
-app.get("*", (req, res) => {
-    res.sendFile(path.join(clientBuildPath, "index.html"));
+  console.log(`✅ Server running on port ${PORT}`);
 });
