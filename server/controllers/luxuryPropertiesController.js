@@ -3,10 +3,18 @@ const luxuryProperty = require("../models/luxuryProperties");
 const getLuxuryProperty = async (req, res) => {
   try {
     const luxuryProperties = await luxuryProperty.find();
-    return res.json(luxuryProperties);
+    res.status(201).json({
+      success: true,
+      message: "Properties fetched successfully",
+      data: luxuryProperties,
+    });
   } catch (error) {
-    console.log(error.message);
-    return res.json({ success: false, message: error.message });
+    console.error("❌ Error creating property:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error while fetching properties",
+      errors: error,
+    });
   }
 };
 

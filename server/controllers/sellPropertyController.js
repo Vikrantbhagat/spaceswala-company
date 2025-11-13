@@ -73,7 +73,7 @@ const createProperty = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Server error while creating property",
-      erros: error,
+      errors: error,
     });
   }
 };

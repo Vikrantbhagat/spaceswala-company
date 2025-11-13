@@ -17,8 +17,8 @@ const Luxury = () => {
     useEffect(() => {
         const fetchLuxuryProperties = async () => {
             try {
-                const res = await axios.get(backendUrl + "/luxuryproperty/getLuxuryProperty")
-                setProperties(res.data)
+                const {data} = await axios.get(backendUrl + "/sellproperty")
+                setProperties(data.data)
             }
             catch (err) {
                 console.log(err)

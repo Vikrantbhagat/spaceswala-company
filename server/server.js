@@ -63,6 +63,7 @@ const paymentRoutes = require("./routes/paymentRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
 const newProjectRoutes = require("./routes/newProjectRoutes");
 
+
 // ✅ FIXED (removed wrong absolute path)
 // const enquiryRoutes = require("./routes/enquiryRoutes");    UK
 
@@ -101,6 +102,7 @@ app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/newprojects", newProjectRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/createproperty", sellProperties)
+
 
 /* Protected */
 app.use("/api/broker", protect, brokerRoutes);
@@ -183,4 +185,5 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`✅ Server running on port ${PORT}`);
+
 });
