@@ -243,7 +243,11 @@ function Navbar() {
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center space-x-3 font-semibold relative">
+              <div
+        className={`hidden lg:flex items-center space-x-3 font-semibold relative transition-all duration-300 ${
+          isScrolled ? "opacity-0 pointer-events-none" : "opacity-100"
+        }`}
+>
           <MenuItem to="/" icon={Home} label="Home" />
           <MenuItem to="/properties" icon={Building2} label="Properties" />
           <MenuItem to="/services" icon={Globe2} label="Services" />
