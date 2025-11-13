@@ -22,7 +22,7 @@ import {
 // import luxuryProperties from "../assets/images/luxury-properties.jpeg";
 
 // ========================================
-// 1. PROPERTY DATA (FOR SLIDER)
+// 1. PROPERTY DATA
 // ========================================
 const PROPERTY_DATA = [
   {
@@ -97,7 +97,6 @@ const Slide = ({ property, index, isActive, setActiveIndex }) => {
     ? "flex-[2] md:flex-[2.5]"
     : "flex-[0.6] md:flex-1 grayscale hover:filter-none";
 
-  // FIX: NUMBER ALWAYS VISIBLE ON MOBILE
   const numberPosition = isActive
     ? "top-2 left-2 text-lg sm:text-2xl md:text-4xl"
     : "top-2 left-2 text-xl sm:text-5xl md:text-7xl";
@@ -114,14 +113,12 @@ const Slide = ({ property, index, isActive, setActiveIndex }) => {
     >
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
 
-      {/* NUMBER FIXED FOR MOBILE */}
       <div
         className={`absolute font-light text-white/70 z-30 transition-all duration-700 ${numberPosition}`}
       >
         {String(index + 1).padStart(2, "0")}
       </div>
 
-      {/* SIDE LABEL */}
       <div
         className={`absolute bottom-24 left-2 text-[10px] sm:text-sm text-white/70 transition-all duration-700 ${
           isActive ? "opacity-0" : "rotate-[-90deg] opacity-100"
@@ -130,7 +127,6 @@ const Slide = ({ property, index, isActive, setActiveIndex }) => {
         {type}
       </div>
 
-      {/* ADD / MINUS BUTTON */}
       <div
         className={`absolute bottom-4 right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-green-400 flex items-center justify-center z-30 transition-all ${
           isActive
@@ -143,7 +139,6 @@ const Slide = ({ property, index, isActive, setActiveIndex }) => {
             isActive ? "opacity-0 scale-0 rotate-180" : "opacity-100 rotate-0"
           }`}
         />
-
         <div
           className={`absolute w-4 h-[2px] bg-green-400 transition-all ${
             isActive ? "opacity-100 scale-100" : "opacity-0 scale-0"
@@ -151,7 +146,6 @@ const Slide = ({ property, index, isActive, setActiveIndex }) => {
         />
       </div>
 
-      {/* CONTENT */}
       <div
         className={`absolute left-4 right-4 bottom-6 sm:bottom-10 md:bottom-20 text-white z-20 transition-all duration-700 ${
           isActive ? "opacity-100" : "opacity-0"
@@ -198,9 +192,8 @@ const AccordionSlider = () => {
   return (
     <div
       className="
-      w-full 
-      max-w-full sm:max-w-3xl md:max-w-5xl lg:max-w-6xl
-      h-[65vh] sm:h-[75vh] md:h-[90vh]
+      w-full max-w-full sm:max-w-3xl md:max-w-5xl lg:max-w-6xl
+      h-[55vh] sm:h-[65vh] md:h-[75vh]    /* ✅ Reduced height for better fit */
       relative overflow-hidden shadow-xl
     "
     >
@@ -220,32 +213,53 @@ const AccordionSlider = () => {
 };
 
 // ========================================
-// 4. WRAPPER COMPONENT (FINAL UPDATES)
+// 4. WRAPPER COMPONENT (FINAL PERFECTED)
 // ========================================
 const NavigateNextContent = () => {
   return (
-    <div
-      className="
-        w-full h-full flex flex-col items-center justify-start 
-        pt-8 sm:pt-10 md:pt-12 lg:pt-14  /* Reduced Top Padding */
-        pb-6 sm:pb-8 md:pb-12 lg:pb-16  /* Bottom Padding */
-        px-6 sm:px-8 md:px-12 lg:px-16  /* Left/Right Padding */
-        space-y-4 overflow-hidden
-      "
-    >
-      <h2
-        className="
-          text-3xl md:text-4xl font-bold text-gray-900 tracking-tight
-          mt-0 mb-0 /* Title moved up */
-        "
-      >
-        MODERN LISTINGS
-      </h2>
-      <p className="text-gray-600 text-sm md:text-base max-w-2xl text-center mb-4">
-        {/* Placeholder for subtitle text */}
-      </p>
+    <div className="w-full h-full flex flex-col items-center justify-start overflow-hidden bg-gray-50">
+      {/* 🏡 Classy Top Advertising Section */}
+      <div className="w-full bg-gradient-to-br from-gray-900 to-gray-700 min-h-[250px] sm:min-h-[400px] flex flex-col items-center justify-center gap-8 py-10 shadow-xl">
 
-      {/* Accordion Animation */}
+        {/* 🌟 NEW Services Header (Classy Text) */}
+        <h1 className="text-4xl sm:text-5xl font-serif font-light text-white tracking-wider border-b border-white pb-2 mb-4">
+          ✨ **NEW** Services
+        </h1>
+
+        {/* 🏷️ 70% Discount Banner (Attractive Advertising) */}
+        <div className="bg-teal-600 p-3 sm:p-4 rounded-lg shadow-2xl transform hover:scale-105 transition-transform duration-500 ease-in-out cursor-pointer">
+          <p className="text-white text-xl sm:text-3xl font-extrabold uppercase tracking-widest">
+            🎉 **70% OFF** Your First Service!
+          </p>
+        </div>
+
+        {/* 🚀 Animated Buttons (Enhanced Style) */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 mt-6">
+          <motion.button
+            whileHover={{
+              scale: 1.05, // Slightly reduced scale for a classier feel
+              boxShadow: "0px 0px 20px rgba(0,255,255,0.8)", // Teal glow
+            }}
+            whileTap={{ scale: 0.98 }}
+            className="px-8 py-3 bg-white text-teal-700 font-bold uppercase tracking-wide rounded-lg shadow-lg hover:bg-teal-50 transition-all duration-300 border-2 border-teal-500"
+          >
+            🧹 Housekeeping
+          </motion.button>
+
+          <motion.button
+            whileHover={{
+              scale: 1.05,
+              boxShadow: "0px 0px 20px rgba(0,255,0,0.8)", // Green glow
+            }}
+            whileTap={{ scale: 0.98 }}
+            className="px-8 py-3 bg-white text-green-700 font-bold uppercase tracking-wide rounded-lg shadow-lg hover:bg-green-50 transition-all duration-300 border-2 border-green-500"
+          >
+            🛋️ Interior Design
+          </motion.button>
+        </div>
+      </div>
+
+      {/* 🔹 Accordion Slider Section (unchanged) */}
       <AccordionSlider />
     </div>
   );
