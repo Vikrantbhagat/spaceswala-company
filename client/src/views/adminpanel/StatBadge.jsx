@@ -37,3 +37,6 @@ const StatBadge = ({ icon: Icon, label, value, tone = "blue" }) => {
 };
 
 export default StatBadge;
+
+
+
