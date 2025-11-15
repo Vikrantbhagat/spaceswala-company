@@ -218,10 +218,12 @@ const AccordionSlider = () => {
 const NavigateNextContent = () => {
   const navigate = useNavigate();
 
-  // Motion Variants
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.2, duration: 0.5 } },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2, duration: 0.5 },
+    },
   };
 
   const fadeInLeft = {
@@ -246,62 +248,113 @@ const NavigateNextContent = () => {
       animate="visible"
       variants={containerVariants}
     >
-      {/* NEW Services Top Section */}
+      {/* TOP SECTION WITH BLURRED BACKGROUND */}
       <motion.div
-        className="w-full bg-gradient-to-br from-gray-900 to-gray-700 flex flex-col items-center justify-center gap-8 py-10 shadow-xl relative overflow-hidden"
+        className="relative w-full flex flex-col items-center justify-center py-16 px-6 shadow-xl overflow-hidden"
         variants={fadeInUp}
       >
-        {/* Decorative Circles */}
-        <div className="absolute top-0 left-1/4 w-40 h-40 bg-teal-400/20 rounded-full animate-ping"></div>
-        <div className="absolute bottom-0 right-1/4 w-56 h-56 bg-green-400/20 rounded-full animate-pulse"></div>
+        {/* --- BLURRED BACKGROUND IMAGE --- */}
+        <div
+          className="absolute inset-0 bg-cover bg-center blur-lg scale-110"
+          style={{
+            backgroundImage:
+              "url('https://i.pinimg.com/1200x/9c/ee/34/9cee34e7e00053fcfbdeda2cca3d1b8e.jpg')",
+          }}
+        ></div>
 
-        {/* Services Header */}
-        <motion.h1
-          className="text-4xl sm:text-5xl font-serif font-light text-white tracking-wider border-b border-white pb-2 mb-4"
-          variants={fadeInLeft}
-        >
-          ✨ NEW Services
-        </motion.h1>
+        {/* DARK OVERLAY */}
+        <div className="absolute inset-0 bg-black/60"></div>
 
-        {/* Discount Banner */}
-        <motion.div
-          className="bg-teal-600 p-4 sm:p-6 rounded-xl shadow-2xl transform hover:scale-105 transition-transform duration-500 ease-in-out cursor-pointer"
-          whileHover={{ scale: 1.07, boxShadow: "0px 0px 30px rgba(0,255,255,0.6)" }}
-          variants={fadeInRight}
-        >
-          <p className="text-white text-xl sm:text-3xl font-extrabold uppercase tracking-widest">
-            🎉 70% OFF Your First Service!
-          </p>
-        </motion.div>
+        {/* CONTENT ABOVE BACKGROUND */}
+        <div className="relative z-10 w-full flex flex-col items-center">
 
-        {/* Buttons for Navigation */}
-        <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 mt-6"
-          variants={fadeInUp}
-        >
-          {/* Housekeeping */}
-          <motion.button
-            whileHover={{ scale: 1.05, boxShadow: "0px 0px 25px rgba(0,255,255,0.8)" }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => navigate("/housekeeping")}
-            className="px-8 py-3 bg-white text-teal-700 font-bold uppercase tracking-wide rounded-xl shadow-lg hover:bg-teal-50 transition-all duration-300 border-2 border-teal-500"
+          {/* Top title */}
+          <motion.h1
+            className="text-4xl sm:text-5xl font-serif font-light text-white tracking-wider 
+             border-b border-white pb-2 mb-4 self-start ml-6 sm:ml-10"
+            variants={fadeInLeft}
           >
-            🧹 Housekeeping
-          </motion.button>
+            ✨ NEW Services
+          </motion.h1>
 
-          {/* Interior Design */}
-          <motion.button
-            whileHover={{ scale: 1.05, boxShadow: "0px 0px 25px rgba(0,255,0,0.8)" }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => navigate("/interiordesign")}
-            className="px-8 py-3 bg-white text-green-700 font-bold uppercase tracking-wide rounded-xl shadow-lg hover:bg-green-50 transition-all duration-300 border-2 border-green-500"
-          >
-            🛋️ Interior Design
-          </motion.button>
-        </motion.div>
+          {/* LEFT BUTTONS | RIGHT BANNER */}
+          <div className="w-full max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-10">
+            
+            {/* LEFT SIDE BUTTONS */}
+            <motion.div
+  className="flex flex-col items-start justify-start gap-6"
+  variants={fadeInLeft}
+>
+
+
+
+  {/* Housekeeping */}
+  <motion.button
+    whileHover={{ scale: 1.05 }}
+    whileTap={{ scale: 0.97 }}
+    onClick={() => navigate("/housekeeping")}
+    className="px-8 py-3 
+               bg-white/20 
+               backdrop-blur-xl 
+               border border-white/30
+               text-white 
+               font-bold uppercase tracking-wide 
+               rounded-xl shadow-xl 
+               hover:bg-white/30 
+               transition-all duration-300"
+  >
+    🧹 Housekeeping
+  </motion.button>
+
+  {/* Interior Design */}
+  <motion.button
+    whileHover={{ scale: 1.05 }}
+    whileTap={{ scale: 0.97 }}
+    onClick={() => navigate("/interiordesign")}
+    className="px-8 py-3 
+               bg-white/20 
+               backdrop-blur-xl 
+               border border-white/30
+               text-white 
+               font-bold uppercase tracking-wide 
+               rounded-xl shadow-xl 
+               hover:bg-white/30 
+               transition-all duration-300"
+  >
+    🛋️ Interior Design
+  </motion.button>
+
+</motion.div>
+
+            {/* RIGHT SIDE DISCOUNT BOX */}
+            <motion.div
+              className="p-4 sm:p-5 
+             rounded-xl 
+             w-60 sm:w-72 
+             cursor-pointer 
+             bg-white/20 
+             backdrop-blur-xl 
+             border border-white/30 
+             shadow-2xl 
+             hover:bg-white/30 
+             transition-all duration-300"
+              whileHover={{
+                scale: 1.07,
+                boxShadow: "0px 0px 30px rgba(140, 141, 141, 0.6)",
+              }}
+              variants={fadeInRight}
+            >
+              <p className="text-white text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-center">
+                🎉 70% OFF  
+                <br />
+                Your First Service!
+              </p>
+            </motion.div>
+          </div>
+        </div>
       </motion.div>
 
-      {/* ACCORDION SLIDER ATTACHED DIRECTLY */}
+      {/* ACCORDION SLIDER */}
       <motion.div className="w-full">
         <AccordionSlider />
       </motion.div>
