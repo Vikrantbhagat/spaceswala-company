@@ -213,10 +213,13 @@ function Navbar() {
     const underline = isOverDarkHero
       ? "after:bg-blue-300"
       : "after:bg-blue-600";
+    // --- CHANGE HERE: Conditionally set text color ---
+    const textColor = isOverDarkHero ? "text-white" : "text-black";
     return (
       <button
         onClick={() => navigate(to)}
-        className={`relative flex items-center gap-2 px-3 py-1 font-medium text-sm xl:text-lg transition-all group text-white cursor-pointer ${hoverColor}`}
+        // --- CHANGE HERE: Replaced 'text-white' with the dynamic textColor variable ---
+        className={`relative flex items-center gap-2 px-3 py-1 font-medium text-sm xl:text-lg transition-all group cursor-pointer ${hoverColor} ${textColor}`}
       >
         <span
           className={`after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] ${underline} after:transition-all group-hover:after:w-full`}
@@ -231,7 +234,7 @@ function Navbar() {
     <>
       <nav
         className={`flex items-center justify-between px-6 sm:px-10 h-20 fixed top-0 w-full z-50 transition-all ${
-          isScrolled ? "border-gray-200 text-white" : "bg-transparent"
+          isScrolled ? "border-gray-200" : "bg-transparent" // Removed text-white from here as it was conflicting
         }`}
       >
         {/* Logo */}
@@ -243,11 +246,11 @@ function Navbar() {
         </div>
 
         {/* Desktop Menu */}
-              <div
-        className={`hidden lg:flex items-center space-x-3 font-semibold relative transition-all duration-300 ${
-          isScrolled ? "opacity-0 pointer-events-none" : "opacity-100"
-        }`}
->
+        <div
+          className={`hidden lg:flex items-center space-x-3 font-semibold relative transition-all duration-300 ${
+            isScrolled ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+        >
           <MenuItem to="/" icon={Home} label="Home" />
           <MenuItem to="/properties" icon={Building2} label="Properties" />
           <MenuItem to="/services" icon={Globe2} label="Services" />
@@ -259,7 +262,8 @@ function Navbar() {
             onMouseLeave={() => setDropdownOpen(false)}
           >
             <button
-              className="ml-4 relative py-2.5 rounded-xl font-semibold text-white overflow-hidden cursor-pointer"
+              // --- CHANGE HERE: Conditionally set text color ---
+              className={`ml-4 relative py-2.5 rounded-xl font-semibold ${isOverDarkHero ? "text-white" : "text-black"} overflow-hidden cursor-pointer`}
             >
               <span className="relative z-10 flex items-center gap-2">
                 New Services

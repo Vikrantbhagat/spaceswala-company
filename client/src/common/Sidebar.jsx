@@ -13,13 +13,6 @@ import {
   Plus, // 👈 New import for the slider animation
 } from "lucide-react";
 
-// The original image imports are now redundant for the "Navigate your next" section,
-// but I'll keep them commented out in case they're used elsewhere or for reference.
-// import buyProperties from "../assets/images/buy-properties.jpg";
-// import commercialProperties from "../assets/images/commercial.jpg";
-// import rentProperties from "../assets/images/rent-properties.jfif";
-// import sellProperties from "../assets/images/sell-properties.jpeg";
-// import luxuryProperties from "../assets/images/luxury-properties.jpeg";
 
 // ========================================
 // 1. PROPERTY DATA
@@ -248,43 +241,42 @@ const NavigateNextContent = () => {
       animate="visible"
       variants={containerVariants}
     >
-      {/* TOP SECTION WITH BLURRED BACKGROUND */}
-      <motion.div
-        className="relative w-full flex flex-col items-center justify-center py-16 px-6 shadow-xl overflow-hidden"
-        variants={fadeInUp}
-      >
-        {/* --- BLURRED BACKGROUND IMAGE --- */}
-        <div
-          className="absolute inset-0 bg-cover bg-center blur-lg scale-110"
-          style={{
-            backgroundImage:
-              "url('https://i.pinimg.com/1200x/9c/ee/34/9cee34e7e00053fcfbdeda2cca3d1b8e.jpg')",
-          }}
-        ></div>
-
-        {/* DARK OVERLAY */}
-        <div className="absolute inset-0 bg-black/60"></div>
-
-        {/* CONTENT ABOVE BACKGROUND */}
-        <div className="relative z-10 w-full flex flex-col items-center">
-
-          {/* Top title */}
-          <motion.h1
-            className="text-4xl sm:text-5xl font-serif font-light text-white tracking-wider 
-             border-b border-white pb-2 mb-4 self-start ml-6 sm:ml-10"
-            variants={fadeInLeft}
+      {/* TOP SECTION */}
+          <motion.div
+            className="relative w-full flex flex-col items-center justify-center py-16 px-6 shadow-xl overflow-hidden"
+            variants={fadeInUp}
           >
-            ✨ NEW Services
-          </motion.h1>
+            {/* --- BACKGROUND IMAGE (Geometric Grid) --- */}
+            <div
+              className="absolute inset-0 bg-cover bg-center scale-110 opacity-70" 
+              style={{
+                backgroundImage:
+                  "url('https://img.freepik.com/free-vector/abstract-geometric-wireframe-background_52683-59421.jpg')",
+                backgroundAttachment: "fixed",
+              }}
+            ></div>
 
-          {/* LEFT BUTTONS | RIGHT BANNER */}
-          <div className="w-full max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-10">
-            
-            {/* LEFT SIDE BUTTONS */}
-            <motion.div
-  className="flex flex-col items-start justify-start gap-6"
-  variants={fadeInLeft}
->
+            {/* DARK RICH OVERLAY (Reduced opacity for brighter look) */}
+            <div className="absolute inset-0 bg-black/30"></div>
+
+            {/* CONTENT ABOVE BACKGROUND */}
+            <div className="relative z-10 w-full flex flex-col items-center">
+              {/* Top title */}
+              <motion.h1
+                className="text-4xl sm:text-5xl font-sans font-extralight text-white tracking-wider 
+                pb-2 mb-8 sm:mb-12 self-start ml-6 sm:ml-10" 
+                variants={fadeInLeft}
+              >
+                ACCESS EXCLUSIVE SERVICES
+              </motion.h1>
+
+              {/* LEFT BUTTONS | RIGHT DISCOUNT TEXT */}
+              <div className="w-full max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-10 px-4 sm:px-10">
+                {/* LEFT SIDE BUTTONS (Electric Blue Hover) */}
+                <motion.div
+                  className="flex flex-col items-start justify-start gap-6"
+                  variants={fadeInLeft}
+                >
 
 
 
@@ -326,33 +318,30 @@ const NavigateNextContent = () => {
 
 </motion.div>
 
-            {/* RIGHT SIDE DISCOUNT BOX */}
-            <motion.div
-              className="p-4 sm:p-5 
-             rounded-xl 
-             w-60 sm:w-72 
-             cursor-pointer 
-             bg-white/20 
-             backdrop-blur-xl 
-             border border-white/30 
-             shadow-2xl 
-             hover:bg-white/30 
-             transition-all duration-300"
-              whileHover={{
-                scale: 1.07,
-                boxShadow: "0px 0px 30px rgba(140, 141, 141, 0.6)",
-              }}
-              variants={fadeInRight}
-            >
-              <p className="text-white text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-center">
-                🎉 70% OFF  
-                <br />
-                Your First Service!
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </motion.div>
+           {/* RIGHT SIDE DISCOUNT TEXT (Prominent Black-Gray Text) */}
+                <motion.div
+                  className="flex flex-col items-center justify-center text-center p-4 sm:p-0"
+                  variants={fadeInRight}
+                >
+                  <p className="text-white/80 text-sm uppercase tracking-widest mb-1">
+                    Exclusive Offer
+                  </p>
+                  <p 
+                    // White text with subtle black-gray shadow/glow
+                    className="text-white text-6xl sm:text-7xl font-extrabold tracking-tight font-mono mb-2 promo-text"
+                  >
+                    70% OFF 
+                  </p>
+                  <p 
+                    className="text-white font-semibold text-base sm:text-xl"
+                    style={{ textShadow: '0 0 5px rgba(255,255,255,0.4)' }}
+                  >
+                    Your First Service Booking
+                  </p>
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
 
       {/* ACCORDION SLIDER */}
       <motion.div className="w-full">
