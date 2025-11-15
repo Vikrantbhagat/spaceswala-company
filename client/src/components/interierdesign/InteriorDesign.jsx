@@ -12,15 +12,15 @@ import WhyChooseUsSection from "./WhyChooseUsSection";
 import ArchitecturalDesign from "./ArchitecturalDesign";
 
 // ========================================
-// 1. HERO SLIDES DATA
+// 1. HERO SLIDES DATA (ADDED ONE NEW IMAGE)
 // ========================================
 const HERO_SLIDES = [
   {
     id: 1,
     image:
-      "https://i.pinimg.com/1200x/a6/44/34/a644347405e9e84ba8f19fb5145353b7.jpg",
+      "https://www.gharjunction.com/img/blog/218.jpg",
     type: "Luxury 3BHK",
-    title: "Home Interior Design",
+    title: "Luxury Penthouse",
     subtitle:
       "Maximizing Every Square Foot with Smart, Value-Driven Interior Design Solutions",
     badges: ["Living Room", "Kitchen", "Bedroom"],
@@ -38,17 +38,29 @@ const HERO_SLIDES = [
   {
     id: 3,
     image:
-      "https://i.pinimg.com/1200x/a6/44/34/a644347405e9e84ba8f19fb5145353b7.jpg",
+      "https://cdn.homedit.com/wp-content/uploads/scandinavian-design/Scandinavian-Interior-Design.jpg",
     type: "Elegant Villa",
-    title: "Home Interior Design",
+    title: "Scandinavian Minimal Living",
     subtitle:
       "Maximizing Every Square Foot with Smart, Value-Driven Interior Design Solutions",
     badges: ["Patio", "Master Bedroom", "Kitchen"],
   },
+
+  // ⭐⭐⭐ ADDED NEW SLIDE ⭐⭐⭐
+  {
+    id: 4,
+    image:
+      "https://www.decorpot.com/images/287848561Industrial-Style-Interior-Design-Ideas-Main.jpg",
+    type: "Industrial Workspace",
+    title: "Industrial Interior Design",
+    subtitle:
+      "A perfect blend of raw materials, open spaces & modern creative work culture.",
+    badges: ["Workspace", "Open Office", "Industrial"],
+  },
 ];
 
 // ========================================
-// 2. SLIDE COMPONENT
+// 2. SLIDE COMPONENT (UNCHANGED)
 // ========================================
 const Slide = ({ slide, index, isActive, setActiveIndex }) => {
   const slideClass = isActive
@@ -123,12 +135,11 @@ const Slide = ({ slide, index, isActive, setActiveIndex }) => {
 };
 
 // ========================================
-// 3. ACCORDION HERO SLIDER
+// 3. ACCORDION HERO SLIDER (UNCHANGED BUT NOW USES 4 SLIDES)
 // ========================================
 const AccordionHero = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Auto slide every 6 sec
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -152,7 +163,7 @@ const AccordionHero = () => {
 };
 
 // ========================================
-// 4. MAIN COMPONENT
+// 4. MAIN COMPONENT (UNCHANGED)
 // ========================================
 const InteriorDesign = () => {
   const navigate = useNavigate();
