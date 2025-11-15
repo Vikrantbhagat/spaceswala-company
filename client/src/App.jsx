@@ -26,7 +26,7 @@ import NotFound from "./components/NotFound";
 // Authentication
 import Login from "./components/Login/Login";
 import Register from "./components/Login/Register";
-
+import LoginRegister from "./components/Login/LoginRegister";
 
 // Dashboards & Forms
 import CustomerDashboard from "./views/customerpanel/CustomerDashboard";
@@ -182,6 +182,7 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/loginregister" element={<LoginRegister />} />
             <Route path="/contact" element={<Contactus />} />
             <Route path="/properties" element={<Properties />} />
             <Route path="/property/:id" element={<PropertyDetails />} />
