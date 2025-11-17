@@ -35,7 +35,7 @@
 //       try {
 //         setLoading(true);
 //         const response = await API.get("/commercial-properties");
-        
+
 //         if (response.data.success) {
 //           // Transform the data to include formatted price
 //           const transformedData = response.data.data.map((property) => ({
@@ -257,56 +257,8 @@
 
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-// Import ArrowLeft for the back button icon
 import { ArrowLeft } from "lucide-react";
-// import API from "../../../Api/axiosConfig"; // Not needed with mock data
-
-// --- Mock Data for Demonstration ---
-const mockCommercialProperties = [
-  {
-    _id: "6552a420b9910d5718a99d45",
-    title: "Premium Office Space in Viman Nagar",
-    complex: "Cyber City Phase 1",
-    price: 15500000,
-    carpetArea: "1200 Sq.ft",
-    status: "Ready to Move",
-    washroom: "2",
-    description: "A grade-A commercial office space located in a prime IT hub. Fully furnished with modern amenities, suitable for a tech startup or corporate branch.",
-    images: ["https://i.pinimg.com/1200x/69/91/a0/6991a06d2c0dfea1f6efa46286d65a81.jpg"],
-    pricePerSqft: "₹12,916/sq.ft",
-    tags: ["New Listing", "Premium"],
-    posted: "1 day ago",
-  },
-  {
-    _id: "6552a420b9910d5718a99d46",
-    title: "High Street Retail Shop for Sale",
-    complex: "Phoenix Market City",
-    price: 7500000,
-    carpetArea: "450 Sq.ft",
-    status: "Under Construction",
-    washroom: "Shared",
-    description: "Ground floor retail space perfect for a boutique, cafe, or salon. High foot traffic area with excellent visibility. Possession in 6 months.",
-    images: ["https://i.pinimg.com/1200x/ff/3e/10/ff3e10ecf29dfd86dd3aab4eb18f0e66.jpg"],
-    pricePerSqft: "₹16,666/sq.ft",
-    tags: ["Investment", "High Visibility"],
-    posted: "3 days ago",
-  },
-  {
-    _id: "6552a420b9910d5718a99d47",
-    title: "Industrial Warehouse in Chakan MIDC",
-    complex: "Chakan Logistic Park",
-    price: 32000000,
-    carpetArea: "5000 Sq.ft",
-    status: "Ready to Move",
-    washroom: "4",
-    description: "Large, modern warehouse facility with high ceilings, loading docks, and 24/7 security. Ideal for logistics, storage, or light manufacturing.",
-    images: ["https://i.pinimg.com/1200x/f7/98/79/f79879e5ea5e275bddeed58b6c039510.jpg"],
-    pricePerSqft: "₹6,400/sq.ft",
-    tags: ["Warehouse", "Industrial"],
-    posted: "1 week ago",
-  },
-];
-// ---------------------------------
+import axios from "axios";
 
 const BuyCommercial = () => {
   const defaultImageUrl =
@@ -330,33 +282,28 @@ const BuyCommercial = () => {
 
   // Function to handle going back
   const handleGoBack = () => {
-    // In a real browser environment, this will go back.
-    // In a limited environment, it might just log a message.
-    console.log("Going back in history...");
     window.history.back();
   };
 
-  // Fetch commercial properties (now using mock data)
+  // Fetch commercial properties from API
   useEffect(() => {
-    // Simulate API delay
     const fetchCommercialProperties = async () => {
       try {
         setLoading(true);
-        await new Promise(resolve => setTimeout(resolve, 1000)); // 1 second delay
+        const response = await axios.get("http://localhost:5000/api/commercialproperties");
 
-        // Simulate successful response
-        const responseData = mockCommercialProperties;
-
-        // Transform the data to include formatted price
-        const transformedData = responseData.map((property) => ({
-          ...property,
-          price: formatPrice(property.price),
-          id: property._id || property.id, // Use MongoDB _id as id
-        }));
-        setCommercialData(transformedData);
-
+        if (response.data.success) {
+          // Transform the data to include formatted price
+          const transformedData = response.data.data.map((property) => ({
+            ...property,
+            price: formatPrice(property.price),
+            id: property._id || property.id,
+          }));
+          setCommercialData(transformedData);
+        } else {
+          setError("Failed to fetch commercial properties");
+        }
       } catch (err) {
-        // This won't happen with mock data, but kept for structure
         console.error("Error fetching commercial properties:", err);
         setError("Failed to load commercial properties. Please try again later.");
       } finally {
@@ -379,14 +326,14 @@ const BuyCommercial = () => {
       >
         <div className="absolute inset-0 bg-black/60"></div>
 
-        {/* Back to Services Button - NEW */}
+        {/* Back to Services Button */}
         <div className="absolute top-8 left-8 z-20">
           <button
             onClick={handleGoBack}
             className="flex cursor-pointer items-center gap-1 bg-white text-gray-800 px-3 py-1.5 rounded-full text-sm font-medium hover:bg-gray-100 transition-all duration-300 shadow-lg"
           >
-            {/* <ArrowLeft className="w-4 h-4" />
-            Back */}
+            <ArrowLeft className="w-4 h-4" />
+            Back
           </button>
         </div>
 
@@ -442,115 +389,115 @@ const BuyCommercial = () => {
         {!loading && !error && commercialData.length > 0 && (
           <div className="space-y-10">
             {commercialData.map((property) => {
-            const imageUrl =
-              property.images?.[0] || property.image || defaultImageUrl;
+              const imageUrl =
+                property.images?.[0] || property.image || defaultImageUrl;
 
-            return (
-              <div
-                key={property.id}
-                className="bg-white shadow-xl hover:shadow-2xl transition-all duration-300 rounded-2xl overflow-hidden flex flex-col md:flex-row border border-gray-100"
-              >
-                {/* Left - Image Section */}
-                <div className="relative w-full md:w-1/3 group">
-                  <div className="relative w-full h-56 overflow-hidden">
-                    <img
-                      src={imageUrl}
-                      alt={property.title}
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = defaultImageUrl;
-                      }}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+              return (
+                <div
+                  key={property.id}
+                  className="bg-white shadow-xl hover:shadow-2xl transition-all duration-300 rounded-2xl overflow-hidden flex flex-col md:flex-row border border-gray-100"
+                >
+                  {/* Left - Image Section */}
+                  <div className="relative w-full md:w-1/3 group">
+                    <div className="relative w-full h-56 overflow-hidden">
+                      <img
+                        src={imageUrl}
+                        alt={property.title}
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = defaultImageUrl;
+                        }}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
 
-                    {/* Tag Badge */}
-                    {property.tags?.length > 0 && (
-                      <div className="absolute top-3 left-3">
-                        <span className="bg-indigo-600 text-white text-xs font-medium px-3 py-1 rounded-full shadow-md">
-                          {property.tags[0]}
-                        </span>
-                      </div>
-                    )}
+                      {/* Tag Badge */}
+                      {property.tags?.length > 0 && (
+                        <div className="absolute top-3 left-3">
+                          <span className="bg-indigo-600 text-white text-xs font-medium px-3 py-1 rounded-full shadow-md">
+                            {property.tags[0]}
+                          </span>
+                        </div>
+                      )}
 
-                    {/* Posted Date Badge */}
-                    <span className="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-3 py-1 rounded-full">
-                      Posted: {property.posted}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Middle - Property Details */}
-                <div className="flex-1 p-6 flex flex-col justify-between">
-                  <div>
-                    <Link
-                      to={`/commercial/${property.id}`}
-                      className="text-xl md:text-2xl font-bold text-blue-700 hover:text-red-600 transition-colors"
-                    >
-                      {property.title}
-                    </Link>
-
-                    <p className="text-sm text-gray-600 mt-2">
-                      Complex:{" "}
-                      <span className="underline font-medium text-gray-800">
-                        {property.complex}
+                      {/* Posted Date Badge */}
+                      <span className="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-3 py-1 rounded-full">
+                        Posted: {property.posted}
                       </span>
-                    </p>
+                    </div>
+                  </div>
 
-                    {/* Property Info */}
-                    <div className="grid grid-cols-3 gap-4 mt-5 text-sm text-gray-700">
-                      <div className="border-r border-gray-200 pr-4">
-                        <p className="font-bold text-gray-500">CARPET AREA</p>
-                        <p className="text-base font-semibold">{property.carpetArea}</p>
+                  {/* Middle - Property Details */}
+                  <div className="flex-1 p-6 flex flex-col justify-between">
+                    <div>
+                      <Link
+                        to={`/commercial/${property.id}`}
+                        className="text-xl md:text-2xl font-bold text-blue-700 hover:text-red-600 transition-colors"
+                      >
+                        {property.title}
+                      </Link>
+
+                      <p className="text-sm text-gray-600 mt-2">
+                        Complex:{" "}
+                        <span className="underline font-medium text-gray-800">
+                          {property.complex}
+                        </span>
+                      </p>
+
+                      {/* Property Info */}
+                      <div className="grid grid-cols-3 gap-4 mt-5 text-sm text-gray-700">
+                        <div className="border-r border-gray-200 pr-4">
+                          <p className="font-bold text-gray-500">CARPET AREA</p>
+                          <p className="text-base font-semibold">{property.carpetArea}</p>
+                        </div>
+                        <div className="border-r border-gray-200 pr-4">
+                          <p className="font-bold text-gray-500">STATUS</p>
+                          <p className="text-base font-semibold">{property.status}</p>
+                        </div>
+                        <div>
+                          <p className="font-bold text-gray-500">WASHROOM</p>
+                          <p className="text-base font-semibold">{property.washroom}</p>
+                        </div>
                       </div>
-                      <div className="border-r border-gray-200 pr-4">
-                        <p className="font-bold text-gray-500">STATUS</p>
-                        <p className="text-base font-semibold">{property.status}</p>
-                      </div>
-                      <div>
-                        <p className="font-bold text-gray-500">WASHROOM</p>
-                        <p className="text-base font-semibold">{property.washroom}</p>
-                      </div>
+
+                      {/* Description */}
+                      <p className="mt-5 text-gray-600 text-sm leading-relaxed line-clamp-2">
+                        {property.description}
+                      </p>
                     </div>
 
-                    {/* Description */}
-                    <p className="mt-5 text-gray-600 text-sm leading-relaxed line-clamp-2">
-                      {property.description}
+                    {/* View Details Button */}
+                    <div className="mt-5 pt-3 border-t border-gray-100">
+                      <Link
+                        to={`/commercial/${property.id}`}
+                        className="text-red-600 font-bold hover:text-blue-700 transition-colors text-base flex items-center gap-1"
+                      >
+                        {/* View Property Details  */}
+                        {/* <ArrowLeft className="w-4 h-4 transform rotate-180" /> */}
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Right - Price & Contact */}
+                  <div className="md:w-1/4 border-t md:border-t-0 md:border-l border-gray-200 flex flex-col items-center justify-center p-6 bg-gray-50/70">
+                    <h3 className="text-3xl font-extrabold text-red-600">
+                      {property.price}
+                    </h3>
+                    <p className="text-sm text-gray-500 mt-1 font-medium">
+                      {property.pricePerSqft}
                     </p>
-                  </div>
 
-                  {/* View Details Button */}
-                  <div className="mt-5 pt-3 border-t border-gray-100">
-                    <Link
-                      to={`/commercial/${property.id}`}
-                      className="text-red-600 font-bold hover:text-blue-700 transition-colors text-base flex items-center gap-1"
-                    >
-                      {/* View Property Details  */}
-                      {/* <ArrowLeft className="w-4 h-4 transform rotate-180" /> */}
-                    </Link>
+                    <div className="flex flex-col gap-3 mt-6 w-full max-w-xs">
+                      <button className="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2.5 rounded-lg w-full transition-all duration-200 shadow-md">
+                        Contact Agent
+                      </button>
+                      <button className="border border-red-600 text-red-600 hover:bg-red-600 hover:text-white font-semibold px-6 py-2.5 rounded-lg w-full transition-all duration-200">
+                        Get Phone No.
+                      </button>
+                    </div>
                   </div>
                 </div>
-
-                {/* Right - Price & Contact */}
-                <div className="md:w-1/4 border-t md:border-t-0 md:border-l border-gray-200 flex flex-col items-center justify-center p-6 bg-gray-50/70">
-                  <h3 className="text-3xl font-extrabold text-red-600">
-                    {property.price}
-                  </h3>
-                  <p className="text-sm text-gray-500 mt-1 font-medium">
-                    {property.pricePerSqft}
-                  </p>
-
-                  <div className="flex flex-col gap-3 mt-6 w-full max-w-xs">
-                    <button className="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2.5 rounded-lg w-full transition-all duration-200 shadow-md">
-                      Contact Agent
-                    </button>
-                    <button className="border border-red-600 text-red-600 hover:bg-red-600 hover:text-white font-semibold px-6 py-2.5 rounded-lg w-full transition-all duration-200">
-                      Get Phone No.
-                    </button>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
           </div>
         )}
       </div>
