@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import API from "../../Api/axiosConfig";
 import {
   MapPin,
   DollarSign,
@@ -10,8 +10,8 @@ import {
   Search,
   Eye,
   MoreHorizontal,
-  Filter,
-  ArrowDownUp,
+  CheckCircle,
+  XCircle,
 } from "lucide-react";
 
 // ==========================
@@ -19,7 +19,7 @@ import {
 // ==========================
 const Card = ({ children, className = "" }) => (
   <div
-    className={`bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow ${className}`}
+    className={`bg-white rounded-xl border border-gray-200 shadow-md hover:shadow-lg hover:-translate-y-1 hover:border-blue-200 transition-all duration-300 ease-in-out ${className}`}
   >
     {children}
   </div>
@@ -94,8 +94,11 @@ const Badge = ({ children, className = "", variant = "default" }) => {
   );
 };
 
+// ✅ Metric Card with smooth hover effect
 const MetricCard = ({ title, value, description, icon: Icon, trend, className = "" }) => (
-  <Card className={className}>
+  <Card
+    className={`transform hover:scale-[1.03] hover:shadow-xl transition-all duration-300 ${className}`}
+  >
     <CardContent className="p-6">
       <div className="flex items-center justify-between">
         <div>
@@ -108,11 +111,9 @@ const MetricCard = ({ title, value, description, icon: Icon, trend, className = 
                 trend.value > 0 ? "text-green-600" : "text-red-600"
               }`}
             >
-              {trend.value > 0 ? (
-                <TrendingUp className="h-3 w-3 mr-1" />
-              ) : (
-                <TrendingUp className="h-3 w-3 mr-1 transform rotate-180" />
-              )}
+              <TrendingUp
+                className={`h-3 w-3 mr-1 ${trend.value < 0 ? "transform rotate-180" : ""}`}
+              />
               {Math.abs(trend.value)}% {trend.period}
             </div>
           )}
@@ -126,7 +127,32 @@ const MetricCard = ({ title, value, description, icon: Icon, trend, className = 
 );
 
 // ==========================
-// Utility Function
+// Toast Component
+// ==========================
+const Toast = ({ message, type, onClose }) => {
+  if (!message) return null;
+
+  return (
+    <div
+      className={`fixed bottom-6 right-6 flex items-center gap-3 px-5 py-3 rounded-lg shadow-lg text-white z-50 animate-fade-in ${
+        type === "success" ? "bg-green-600" : "bg-red-600"
+      }`}
+    >
+      {type === "success" ? (
+        <CheckCircle className="h-5 w-5" />
+      ) : (
+        <XCircle className="h-5 w-5" />
+      )}
+      <span className="font-medium">{message}</span>
+      <button onClick={onClose} className="ml-3 text-white hover:text-gray-200">
+        ✕
+      </button>
+    </div>
+  );
+};
+
+// ==========================
+// Utility
 // ==========================
 const formatCurrency = (amount) => {
   if (!amount && amount !== 0) return "N/A";
@@ -136,19 +162,15 @@ const formatCurrency = (amount) => {
 };
 
 // ==========================
-// Property Card
+// Property Card (updated hover styles)
 // ==========================
 const PropertyCard = ({ property, onViewDetails, onSave, isSaved }) => {
   const isOwned = property.postedBy === "Owner";
 
   return (
-    <Card className="overflow-hidden hover:shadow-lg transition-all duration-300">
+    <Card className="overflow-hidden transform hover:scale-[1.03] hover:shadow-xl hover:brightness-105 transition-all duration-300 ease-in-out cursor-pointer">
       <div className="relative">
-        <img
-          src={property.image}
-          alt={property.title}
-          className="w-full h-48 object-cover"
-        />
+        <img src={property.image} alt={property.title} className="w-full h-48 object-cover" />
         <div className="absolute top-3 left-3">
           <Badge variant={isOwned ? "success" : "default"}>
             {isOwned ? "Owned" : "Available"}
@@ -157,7 +179,9 @@ const PropertyCard = ({ property, onViewDetails, onSave, isSaved }) => {
         <div className="absolute top-3 right-3">
           <Button variant="ghost" size="sm" className="p-1" onClick={() => onSave(property._id)}>
             <Heart
-              className={`h-4 w-4 ${isSaved ? "text-red-500 fill-red-500" : "text-gray-500"}`}
+              className={`h-5 w-5 transition-all ${
+                isSaved ? "text-red-500 fill-red-500" : "text-gray-500 hover:text-red-400"
+              }`}
             />
           </Button>
         </div>
@@ -172,32 +196,36 @@ const PropertyCard = ({ property, onViewDetails, onSave, isSaved }) => {
               {property.location}
             </p>
           </div>
-          <Badge variant="secondary" className="ml-2">{property.propertyType}</Badge>
+          <Badge variant="secondary" className="ml-2">
+            {property.propertyType}
+          </Badge>
         </div>
 
         <div className="grid grid-cols-3 gap-2 mb-4 text-center">
           {property.bedrooms && (
-            <div className="text-sm text-gray-600">
-              <div className="font-semibold text-gray-900">{property.bedrooms}</div>
-              <div className="text-xs">Beds</div>
+            <div>
+              <p className="font-semibold text-gray-900">{property.bedrooms}</p>
+              <p className="text-xs text-gray-600">Beds</p>
             </div>
           )}
           {property.bathrooms && (
-            <div className="text-sm text-gray-600">
-              <div className="font-semibold text-gray-900">{property.bathrooms}</div>
-              <div className="text-xs">Baths</div>
+            <div>
+              <p className="font-semibold text-gray-900">{property.bathrooms}</p>
+              <p className="text-xs text-gray-600">Baths</p>
             </div>
           )}
           {property.area && (
-            <div className="text-sm text-gray-600">
-              <div className="font-semibold text-gray-900">{property.area}</div>
-              <div className="text-xs">Area</div>
+            <div>
+              <p className="font-semibold text-gray-900">{property.area}</p>
+              <p className="text-xs text-gray-600">Area</p>
             </div>
           )}
         </div>
 
         <div className="flex justify-between items-center mb-4">
-          <div className="text-lg font-bold text-gray-900">{formatCurrency(Number(property.price))}</div>
+          <div className="text-lg font-bold text-gray-900">
+            {formatCurrency(Number(property.price))}
+          </div>
         </div>
 
         <div className="flex gap-2">
@@ -224,42 +252,53 @@ export default function Properties() {
   const [sortBy, setSortBy] = useState("date");
   const [selectedProperty, setSelectedProperty] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const [toast, setToast] = useState({ message: "", type: "" });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios
-      .get("http://localhost:5000/api/properties")
-      .then((res) => {
+    const fetchProperties = async () => {
+      try {
+        const res = await API.get("/properties");
         setProperties(res.data);
-        setLoading(false);
-      })
-      .catch((err) => {
+      } catch (err) {
         console.error("Error fetching properties:", err);
+      } finally {
         setLoading(false);
-      });
+      }
+    };
+    fetchProperties();
   }, []);
 
   useEffect(() => {
-    axios
-      .get("http://localhost:5000/api/customer/saved-properties")
-      .then((res) => {
+    const fetchSaved = async () => {
+      try {
+        const res = await API.get("/customer/saved-properties");
         const ids = res.data.data.map((item) => item._id);
         setSavedIds(ids);
-      })
-      .catch((err) => console.error("Error fetching saved properties:", err));
+      } catch (err) {
+        console.error("Error fetching saved properties:", err);
+      }
+    };
+    fetchSaved();
   }, []);
 
   const handleSaveProperty = async (propertyId) => {
     try {
       if (savedIds.includes(propertyId)) {
-        await axios.delete(`http://localhost:5000/api/customer/save-property/${propertyId}`);
+        await API.delete(`/customer/save-property/${propertyId}`);
         setSavedIds(savedIds.filter((id) => id !== propertyId));
+        setToast({ message: "Property removed successfully!", type: "error" });
       } else {
-        await axios.post(`http://localhost:5000/api/customer/save-property/${propertyId}`);
+        await API.post(`/customer/save-property/${propertyId}`);
         setSavedIds([...savedIds, propertyId]);
+        setToast({ message: "Property saved successfully!", type: "success" });
       }
+
+      setTimeout(() => setToast({ message: "", type: "" }), 3000);
     } catch (err) {
       console.error("Error saving/removing property:", err);
+      setToast({ message: "Something went wrong!", type: "error" });
+      setTimeout(() => setToast({ message: "", type: "" }), 3000);
     }
   };
 
@@ -299,12 +338,14 @@ export default function Properties() {
   if (loading) return <div className="p-6">Loading properties...</div>;
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 p-6 relative">
       {/* Header */}
       <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Property Portfolio</h1>
-          <p className="text-gray-600 mt-1">Manage and track your real estate investments</p>
+          <p className="text-gray-600 mt-1">
+            Manage and track your real estate investments
+          </p>
         </div>
 
         {/* Filters */}
@@ -412,7 +453,9 @@ export default function Properties() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-3">
                   <div>
-                    <label className="text-sm font-medium text-gray-600">Property Type</label>
+                    <label className="text-sm font-medium text-gray-600">
+                      Property Type
+                    </label>
                     <p className="text-gray-900">{selectedProperty.propertyType}</p>
                   </div>
                   <div>
@@ -425,12 +468,21 @@ export default function Properties() {
               </div>
               <div className="flex gap-3">
                 <Button className="flex-1">Contact Agent</Button>
-                <Button variant="outline" className="flex-1">Schedule Visit</Button>
+                <Button variant="outline" className="flex-1">
+                  Schedule Visit
+                </Button>
               </div>
             </CardContent>
           </Card>
         </div>
       )}
+
+      {/* Toast Notification */}
+      <Toast
+        message={toast.message}
+        type={toast.type}
+        onClose={() => setToast({ message: "", type: "" })}
+      />
     </div>
   );
 }

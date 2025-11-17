@@ -75,6 +75,7 @@ const AboutUs = () => {
   return (
     <ComponentWrapper route="/aboutus">
       <main className="min-h-screen bg-gray-50 text-gray-900 font-sans tracking-wide leading-relaxed overflow-x-hidden">
+
         {/* --- HERO --- */}
         <section
           className="relative text-white py-16 sm:py-24 md:py-32 lg:py-48 bg-cover bg-center bg-no-repeat min-h-[60vh] sm:min-h-[70vh] md:min-h-[80vh] flex items-center"
@@ -101,13 +102,13 @@ const AboutUs = () => {
               >
                 The Spaceswala Story
               </motion.span>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light mb-3 sm:mb-4 md:mb-6 leading-tight sm:leading-snug tracking-wide drop-shadow-lg">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light mb-3 sm:mb-4 md:mb-6 leading-tight sm:leading-snug tracking-wide drop-shadow-lg break-words">
                 Building Trust in Real Estate
                 <span className="text-yellow-400 block mt-1 sm:mt-2 font-normal">
                   Through Innovation
                 </span>
               </h1>
-              <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 max-w-2xl sm:max-w-3xl mx-auto font-light leading-relaxed tracking-wide px-2 sm:px-0">
+              <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 max-w-2xl sm:max-w-3xl mx-auto font-light leading-relaxed tracking-wide px-2 sm:px-0 break-words">
                 India's most trusted platform combining cutting-edge technology
                 with deep market expertise to deliver unparalleled property
                 solutions.
@@ -129,7 +130,7 @@ const AboutUs = () => {
                 <img
                   src={teamHero}
                   alt="Spaceswala Team"
-                  className="rounded-xl sm:rounded-2xl w-full h-auto object-cover"
+                  className="rounded-xl sm:rounded-2xl w-full h-auto object-cover max-h-[400px]"
                   style={{ aspectRatio: "4/3" }}
                 />
               </div>
@@ -147,7 +148,7 @@ const AboutUs = () => {
               <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light mb-4 sm:mb-5 md:mb-6 text-gray-900 tracking-wide">
                 Trusted Partnership Since 2018
               </h2>
-              <div className="space-y-3 sm:space-y-4 md:space-y-5 text-gray-700 text-sm sm:text-base font-light tracking-wide leading-relaxed">
+              <div className="space-y-3 sm:space-y-4 md:space-y-5 text-gray-700 text-sm sm:text-base font-light tracking-wide leading-relaxed break-words">
                 <p>
                   Founded in 2018, <strong>Spaceswala</strong> emerged from a
                   vision to revolutionize India's real estate landscape by
@@ -242,7 +243,7 @@ const AboutUs = () => {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: idx * 0.2 }}
-                  className="bg-white rounded-xl sm:rounded-2xl shadow-md sm:shadow-lg p-4 sm:p-6 md:p-8 text-center group hover:scale-[1.02] sm:hover:scale-[1.03] transition-transform duration-300"
+                  className="bg-white rounded-xl sm:rounded-2xl shadow-md sm:shadow-lg p-3 sm:p-6 md:p-8 text-center group hover:scale-[1.02] sm:hover:scale-[1.03] transition-transform duration-300"
                 >
                   <div
                     className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 ${item.color} rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 md:mb-5`}
@@ -252,7 +253,7 @@ const AboutUs = () => {
                   <h3 className="text-base sm:text-lg md:text-xl font-normal mb-1 sm:mb-2 text-indigo-900 tracking-wide">
                     {item.title}
                   </h3>
-                  <p className="text-gray-600 text-xs sm:text-sm font-light tracking-wide">
+                  <p className="text-gray-600 text-xs sm:text-sm font-light tracking-wide break-words">
                     {item.desc}
                   </p>
                 </motion.div>
@@ -273,10 +274,28 @@ const AboutUs = () => {
               Our Achievements
             </motion.h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-              {[ 
-                { icon: <Award className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-yellow-400" />, value: "Best Startup", sub: "Real Estate India 2022" },
-                { icon: <Building2 className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-yellow-400" />, value: "500+", sub: "Properties Sold" },
-                { icon: <Users className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-yellow-400" />, value: "98%", sub: "Client Satisfaction Rate" },
+              {[
+                {
+                  icon: (
+                    <Award className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-yellow-400" />
+                  ),
+                  value: "Best Startup",
+                  sub: "Real Estate India 2022",
+                },
+                {
+                  icon: (
+                    <Building2 className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-yellow-400" />
+                  ),
+                  value: "500+",
+                  sub: "Properties Sold",
+                },
+                {
+                  icon: (
+                    <Users className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-yellow-400" />
+                  ),
+                  value: "98%",
+                  sub: "Client Satisfaction Rate",
+                },
               ].map((item, idx) => (
                 <motion.div
                   key={idx}
@@ -288,10 +307,10 @@ const AboutUs = () => {
                   <div className="flex justify-center items-center mb-2 sm:mb-3 md:mb-4">
                     {item.icon}
                   </div>
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light mb-1 tracking-wider">
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light mb-1 tracking-wider break-words">
                     {item.value}
                   </h3>
-                  <p className="text-yellow-300 text-xs sm:text-sm font-light tracking-wide">
+                  <p className="text-yellow-300 text-xs sm:text-sm font-light tracking-wide break-words">
                     {item.sub}
                   </p>
                 </motion.div>
@@ -328,33 +347,22 @@ const AboutUs = () => {
                   initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: idx * 0.1 }}
-                  className="group relative overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-3xl cursor-pointer shadow-md sm:shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-500"
+                  className="group relative overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-3xl cursor-pointer shadow-md sm:shadow-lg hover:shadow-xl transition-shadow duration-300"
                 >
-                  <div className="aspect-[3/4] sm:aspect-[4/5] relative">
+                  <div className="aspect-[3/4] w-full">
                     <img
                       src={property.img}
                       alt={property.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      className="w-full h-full object-cover rounded-xl sm:rounded-2xl lg:rounded-3xl"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 md:p-6 text-white">
-                      <span
-                        className={`inline-block px-2 sm:px-3 py-1 ${
-                          property.type === "Residential"
-                            ? "bg-yellow-400 text-gray-900"
-                            : "bg-indigo-600 text-white"
-                        } rounded-full text-[10px] sm:text-xs font-medium mb-1 sm:mb-2 md:mb-3 tracking-wide`}
-                      >
-                        {property.type}
-                      </span>
-                      <h3 className="text-sm sm:text-base md:text-lg font-normal mb-1 tracking-wide">
-                        {property.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-white/90 flex items-center font-light tracking-wide">
-                        <MapPin className="w-3 h-3 sm:w-4 sm:h-4 mr-1 text-yellow-400" />
-                        {property.location}
-                      </p>
-                    </div>
+                  </div>
+                  <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 bg-gradient-to-t from-black/70 via-black/40 to-transparent rounded-b-xl sm:rounded-b-2xl">
+                    <h3 className="text-white text-sm sm:text-base md:text-lg font-semibold truncate">
+                      {property.title}
+                    </h3>
+                    <p className="text-gray-200 text-xs sm:text-sm truncate">
+                      {property.location} - {property.type}
+                    </p>
                   </div>
                 </motion.div>
               ))}
@@ -362,30 +370,28 @@ const AboutUs = () => {
           </div>
         </section>
 
-        {/* --- CTA --- */}
-        <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-indigo-700 text-center">
-          <div className="container mx-auto max-w-4xl">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
+        {/* --- CALL TO ACTION --- */}
+        <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-indigo-600 text-white text-center px-4 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="max-w-3xl mx-auto"
+          >
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light mb-4 sm:mb-6 tracking-wide break-words">
+              Ready to Find Your Dream Property?
+            </h2>
+            <p className="text-sm sm:text-base md:text-lg mb-6 sm:mb-8 font-light tracking-wide">
+              Connect with our expert advisors today and explore exclusive
+              listings tailored to your needs.
+            </p>
+            <a
+              href="/contact"
+              className="inline-block px-6 sm:px-8 py-3 sm:py-4 bg-yellow-400 text-indigo-900 font-medium rounded-lg sm:rounded-xl shadow-lg hover:bg-yellow-300 transition-colors duration-300 text-sm sm:text-base md:text-lg"
             >
-              <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-light mb-2 sm:mb-3 md:mb-4 text-white tracking-wide">
-                Ready to Partner with the Best?
-              </h2>
-              <p className="text-xs sm:text-sm md:text-base text-indigo-200 mb-4 sm:mb-6 md:mb-8 max-w-2xl mx-auto font-light tracking-wide px-2 sm:px-0">
-                Schedule a personalized consultation and let us help you find
-                your next success story.
-              </p>
-              <a
-                href="/contact"
-                className="inline-flex items-center justify-center bg-yellow-400 text-gray-900 hover:bg-yellow-300 shadow-lg sm:shadow-xl text-xs sm:text-sm md:text-base px-4 sm:px-6 md:px-8 py-2 sm:py-3 rounded-full font-medium group transition-all duration-300 transform hover:scale-[1.05] tracking-wide"
-              >
-                Contact Our Experts
-                <MapPin className="ml-1 sm:ml-2 w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 group-hover:translate-x-0.5 transition-transform" />
-              </a>
-            </motion.div>
-          </div>
+              Get in Touch
+            </a>
+          </motion.div>
         </section>
       </main>
     </ComponentWrapper>

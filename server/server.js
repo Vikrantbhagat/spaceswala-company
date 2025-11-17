@@ -62,6 +62,7 @@ const sellPropertyRoutes = require("./routes/sellPropertyRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
 const newProjectRoutes = require("./routes/newProjectRoutes");
+const rentPropertyRoutes = require("./routes/rentPropertyRoutes");
 
 // ✅ FIXED (removed wrong absolute path)
 // const enquiryRoutes = require("./routes/enquiryRoutes");    UK
@@ -69,10 +70,9 @@ const newProjectRoutes = require("./routes/newProjectRoutes");
 // ✅ These must exist in routes folder
 const luxuryProperties = require("./routes/luxuryProperties");
 // const newProjectRoutes = require("./routes/newProjectRoutes");    UK 
-// const luxuryProperties = require("./routes/luxuryProperties");
-// const newProjectRoutes = require("./routes/newProjectRoutes");
+//const luxuryProperties = require("./routes/luxuryProperties");
+//const newProjectRoutes = require("./routes/newProjectRoutes");
 const sellProperties = require("./routes/sellProperties");
-
 
 // Developer routes
 // ✅ Developer routes
@@ -102,6 +102,7 @@ app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/newprojects", newProjectRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/createproperty", sellProperties)
+app.use("/api/rentproperties", rentPropertyRoutes);
 
 /* Protected */
 app.use("/api/broker", protect, brokerRoutes);
@@ -183,5 +184,5 @@ app.use((err, req, res, next) => {
 ======================= */
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`✅ Server running on port ${PORT}`);
+  console.log(`✅ Server running on port ${PORT}`);
 });
