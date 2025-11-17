@@ -63,7 +63,7 @@ const Properties = () => {
       if (tab === "RENT") {
         apiUrl = "http://localhost:5000/api/properties";
       } else {
-        apiUrl = "http://localhost:5000/api/sell-properties";
+        apiUrl = "http://localhost:5000/api/sellproperty";
       }
       const res = await fetch(apiUrl);
       const result = await res.json();
