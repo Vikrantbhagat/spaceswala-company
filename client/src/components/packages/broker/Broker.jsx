@@ -102,44 +102,64 @@ const PackageCard = ({ pkg }) => {
   const handlePayment = async () => {
     try {
       const amount = pkg.price;
+
+      // Create order on backend
       const orderResponse = await axiosConfig.post("/payment/create-order", {
         amount,
         packageName: pkg.title,
         customerInfo: {},
       });
 
-      if (orderResponse.data.success) {
-        await paymentService.initiatePayment({
-          amount,
-          orderId: orderResponse.data.order.id,
-          description: `Payment for ${pkg.title} package`,
-          onSuccess: async (response) => {
-            try {
-              await axiosConfig.post("/payment/verify-payment", {
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-                userId: "user123",
-                userName: "John Doe",
-                userEmail: "user@example.com",
-                userPhone: "9876543210",
-                userType: "broker",
-                planName: pkg.title,
-                planType: "broker_plan",
-                amount: pkg.price,
-              });
-              alert("Payment successful!");
-            } catch (error) {
-              alert("Payment verification failed!");
-            }
-          },
-          onCancel: () => {
-            alert("Payment cancelled!");
-          },
-        });
+      if (!orderResponse.data.success) {
+        alert(`Order creation failed: ${orderResponse.data.message || 'Unknown error'}`);
+        return;
       }
+
+      // Initiate Razorpay payment
+      await paymentService.initiatePayment({
+        amount,
+        orderId: orderResponse.data.order.id,
+        description: `Payment for ${pkg.title} package`,
+        onSuccess: async (response) => {
+          try {
+            // Verify payment on backend
+            const verifyResponse = await axiosConfig.post("/payment/verify-payment", {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              userId: "user123",
+              userName: "John Doe",
+              userEmail: "user@example.com",
+              userPhone: "9876543210",
+              userType: "broker",
+              planName: pkg.title,
+              planType: "broker_plan",
+              amount: pkg.price,
+            });
+
+            if (verifyResponse.data.success) {
+              alert("✅ Payment successful! Your package has been activated.");
+            } else {
+              alert("⚠️ Payment verification failed. Please contact support.");
+            }
+          } catch (error) {
+            console.error("Payment verification error:", error);
+            alert("⚠️ Payment verification failed. Please contact support with your payment ID.");
+          }
+        },
+        onCancel: () => {
+          alert("❌ Payment cancelled by user.");
+        },
+      });
     } catch (error) {
-      alert("Payment initiation failed!");
+      console.error("Payment initiation error:", error);
+      const errorMessage = error.response?.data?.message || error.message || 'Unknown error';
+
+      if (errorMessage.includes('key_id') || errorMessage.includes('oauthToken')) {
+        alert("⚠️ Payment system is currently unavailable. The server configuration needs to be updated. Please contact support or try again later.");
+      } else {
+        alert(`❌ Payment initiation failed: ${errorMessage}`);
+      }
     }
   };
 
@@ -274,21 +294,19 @@ export default function BrokerPage() {
           <div className="flex justify-center md:justify-start space-x-6 sm:space-x-10 text-base sm:text-lg font-medium text-gray-700 py-4 overflow-x-auto hide-scrollbar">
             <button
               onClick={() => setActiveTab("broker")}
-              className={`pb-2 border-b-2 ${
-                activeTab === "broker"
-                  ? "text-indigo-600 border-indigo-600"
-                  : "border-transparent hover:text-gray-900"
-              }`}
+              className={`pb-2 border-b-2 ${activeTab === "broker"
+                ? "text-indigo-600 border-indigo-600"
+                : "border-transparent hover:text-gray-900"
+                }`}
             >
               Broker Plans
             </button>
             <button
               onClick={() => setActiveTab("developer")}
-              className={`pb-2 border-b-2 ${
-                activeTab === "developer"
-                  ? "text-indigo-600 border-indigo-600"
-                  : "border-transparent hover:text-gray-900"
-              }`}
+              className={`pb-2 border-b-2 ${activeTab === "developer"
+                ? "text-indigo-600 border-indigo-600"
+                : "border-transparent hover:text-gray-900"
+                }`}
             >
               Developer & Content
             </button>
@@ -318,3 +336,47 @@ export default function BrokerPage() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

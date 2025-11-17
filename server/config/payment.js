@@ -4,9 +4,16 @@ let razorpay;
 
 const getRazorpayInstance = () => {
   if (!razorpay) {
+    const keyId = process.env.RAZORPAY_KEY_ID;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+
+    if (!keyId || !keySecret) {
+      throw new Error('Razorpay credentials are not configured. Please check RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env file');
+    }
+
     razorpay = new Razorpay({
-      key_id: process.env.RAZORPAY_KEY_ID,
-      key_secret: process.env.RAZORPAY_KEY_SECRET,
+      key_id: keyId,
+      key_secret: keySecret,
     });
   }
   return razorpay;
@@ -20,7 +27,7 @@ const createOrder = async (amount, currency = 'INR', receipt) => {
       currency,
       receipt,
     };
-    
+
     const order = await razorpayInstance.orders.create(options);
     return order;
   } catch (error) {
@@ -35,7 +42,7 @@ const verifyPayment = (razorpayOrderId, razorpayPaymentId, razorpaySignature) =>
     .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
     .update(body.toString())
     .digest('hex');
-  
+
   return expectedSignature === razorpaySignature;
 };
 
