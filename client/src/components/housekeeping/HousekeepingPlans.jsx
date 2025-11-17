@@ -1,5 +1,5 @@
 // ================================================
-//  HouseKeepingPlans.jsx (FINAL CLEAN WHITE VERSION)
+//     HouseKeepingPlans.jsx (ULTRA MODERN UI)
 // ================================================
 
 import React, { useState } from "react";
@@ -7,21 +7,14 @@ import { CheckCircle, Zap, Shield, Briefcase, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // ------------------------------------------
-// Booking Handler
-// ------------------------------------------
-const handleBooking = (planName) => {
-  console.log(`Booking request initiated for: ${planName}`);
-};
-
-// ------------------------------------------
-// Ambient Animated Background Blobs
+// Background Floating Blobs
 // ------------------------------------------
 const AmbientBlob = ({ delay, color }) => (
   <motion.div
-    className="absolute w-[450px] h-[450px] rounded-full blur-[160px] opacity-30"
+    className="absolute w-[450px] h-[450px] rounded-full blur-[170px] opacity-30"
     style={{ background: color }}
     initial={{ opacity: 0, scale: 0.9 }}
-    animate={{ opacity: [0.15, 0.3, 0.2], scale: [1, 1.05, 1] }}
+    animate={{ opacity: [0.1, 0.25, 0.18], scale: [1, 1.05, 1] }}
     transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay }}
   />
 );
@@ -48,7 +41,6 @@ const corporateServicePlans = [
       "Part-time supervisor available",
     ],
     button: "Get Quote",
-    highlight: false,
     gradient: "from-green-400 to-teal-400",
     iconColor: "text-teal-500",
   },
@@ -57,7 +49,7 @@ const corporateServicePlans = [
     tagline: "Complete end-to-end facility management with automation.",
     price: "Custom Pricing",
     description:
-      "All soft services + technical + security + maintenance under one roof.",
+      "Soft services + technical + security + maintenance under one roof.",
     features: [
       { text: "24/7 Security & Access Control", icon: Shield },
       { text: "Pantry, Cleaning, Deep Cleaning", icon: CheckCircle },
@@ -70,7 +62,6 @@ const corporateServicePlans = [
       "Advanced reporting dashboard",
     ],
     button: "Request Proposal",
-    highlight: true,
     gradient: "from-cyan-500 to-blue-500",
     iconColor: "text-blue-600",
   },
@@ -92,13 +83,12 @@ const corporateServicePlans = [
       "AMC coordination included",
     ],
     button: "Inquire Now",
-    highlight: false,
     gradient: "from-purple-500 to-pink-500",
     iconColor: "text-purple-600",
   },
   {
     name: "Enterprise Custom Solution",
-    tagline: "Designed for large corporate campuses & multi-site ops.",
+    tagline: "For large corporate campuses & multi-site operations.",
     price: "Custom Contract",
     description:
       "Full customization across soft, hard, security & tech services.",
@@ -108,13 +98,8 @@ const corporateServicePlans = [
       { text: "Flexible Contracts & Billing", icon: CheckCircle },
       { text: "Enterprise-grade Facility Dashboard", icon: Zap },
     ],
-    extras: [
-      "SLA-backed performance",
-      "Volume discounts",
-      "Multi-region integration",
-    ],
+    extras: ["SLA-backed performance", "Volume discounts", "Multi-region integration"],
     button: "Schedule Consultation",
-    highlight: false,
     gradient: "from-orange-400 to-yellow-400",
     iconColor: "text-orange-500",
   },
@@ -129,7 +114,7 @@ const HouseKeepingPlans = () => {
   return (
     <section className="relative py-20 px-4 bg-white text-black overflow-hidden min-h-screen">
 
-      {/* Blobs */}
+      {/* Background Blobs */}
       <div className="absolute inset-0 -z-10">
         <AmbientBlob delay={0} color="#00c9a7" />
         <AmbientBlob delay={2} color="#4f46e5" />
@@ -140,87 +125,72 @@ const HouseKeepingPlans = () => {
       <motion.div
         initial={{ opacity: 0, y: -25 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-14"
+        className="text-center mb-16"
       >
-        <h2 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500">
+        <h2 className="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-teal-500 drop-shadow-lg">
           Corporate Housekeeping & Facility Plans
         </h2>
-        <p className="text-gray-600 max-w-2xl mx-auto mt-3">
-          Enterprise-grade modern service plans designed for all industries.
+        <p className="text-gray-600 max-w-2xl mx-auto mt-3 text-lg">
+          Powerful, scalable & enterprise-ready service frameworks.
         </p>
       </motion.div>
 
-      {/* Cards Grid */}
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={{
-          hidden: { opacity: 0, y: 70 },
-          visible: {
-            opacity: 1,
-            y: 0,
-            transition: { staggerChildren: 0.17, duration: 0.6 },
-          },
-        }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10"
+      {/* Responsive Grid */}
+      <div
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10"
       >
         {corporateServicePlans.map((plan, index) => (
           <motion.div
             key={index}
-            variants={{
-              hidden: { opacity: 0, y: 70 },
-              visible: { opacity: 1, y: 0 },
-            }}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
             whileHover={{
-              scale: 1.06,
+              y: -18,
+              scale: 1.03,
               rotateX: 4,
               rotateY: -4,
-              boxShadow: "0 20px 50px rgba(0,0,0,0.18)",
+              boxShadow: "0 25px 60px rgba(0,0,0,0.2)",
             }}
-            className="relative cursor-pointer p-7 rounded-3xl 
-                       bg-white/70 backdrop-blur-xl
-                       border border-gray-200 shadow-lg hover:shadow-2xl
-                       transition-all duration-300"
+            className="relative flex flex-col justify-between p-7 rounded-3xl bg-white/70 
+                       backdrop-blur-xl border border-gray-200 shadow-lg hover:shadow-2xl 
+                       transition-all duration-300 min-h-[520px]"
             onClick={() => setSelectedPlan(plan)}
           >
-            {/* {plan.highlight && (
-              <div className="absolute top-4 right-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white 
-                              text-xs px-3 py-1 rounded-full font-semibold shadow-md">
-                Recommended
+            <div>
+              <h3 className={`text-xl font-semibold mb-2 ${plan.iconColor}`}>
+                {plan.name}
+              </h3>
+
+              <p className="text-gray-600 text-sm mb-3">{plan.tagline}</p>
+
+              <h4 className="text-xl font-bold mb-3">{plan.price}</h4>
+
+              <p className="text-gray-500 text-sm mb-6">{plan.description}</p>
+
+              {/* Features */}
+              <div className="space-y-2">
+                {plan.features.map((f, i) => (
+                  <div key={i} className="flex items-center text-sm text-gray-700">
+                    <f.icon className={`${plan.iconColor} w-4 h-4 mr-2`} />
+                    {f.text}
+                  </div>
+                ))}
               </div>
-            )} */}
-
-            <h3 className={`text-xl font-semibold mb-2 ${plan.iconColor}`}>
-              {plan.name}
-            </h3>
-
-            <p className="text-gray-600 text-sm mb-3">{plan.tagline}</p>
-
-            <h4 className="text-xl font-bold mb-3">{plan.price}</h4>
-
-            <p className="text-gray-500 text-sm mb-6">{plan.description}</p>
-
-            {/* Features */}
-            <div className="space-y-2">
-              {plan.features.map((f, i) => (
-                <div key={i} className="flex items-center text-sm text-gray-700">
-                  <f.icon className={`${plan.iconColor} w-4 h-4 mr-2`} />
-                  {f.text}
-                </div>
-              ))}
             </div>
 
+            {/* Button always at bottom */}
             <motion.button
               whileHover={{ scale: 1.07 }}
               whileTap={{ scale: 0.95 }}
-              className={`mt-6 w-full py-3 rounded-xl text-sm font-bold 
+              className={`mt-8 w-full py-3 rounded-xl text-sm font-bold 
                          text-white bg-gradient-to-r ${plan.gradient}`}
             >
               {plan.button}
             </motion.button>
           </motion.div>
         ))}
-      </motion.div>
+      </div>
 
       {/* Modal */}
       <AnimatePresence>
@@ -234,9 +204,8 @@ const HouseKeepingPlans = () => {
             <motion.div
               initial={{ scale: 0.85, y: 40 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.85, y: -30 }}
-              className="relative bg-white text-black rounded-3xl p-8 w-full max-w-xl 
-                         shadow-2xl border border-gray-200"
+              exit={{ scale: 0.85, y: -40 }}
+              className="relative bg-white rounded-3xl p-8 w-full max-w-xl shadow-2xl border border-gray-200"
             >
               <button
                 onClick={() => setSelectedPlan(null)}
@@ -248,13 +217,10 @@ const HouseKeepingPlans = () => {
               <h3 className="text-2xl font-bold mb-1">{selectedPlan.name}</h3>
               <p className="text-gray-600 text-sm mb-4">{selectedPlan.tagline}</p>
 
-              <h4 className="text-xl font-bold text-teal-600 mb-3">
-                {selectedPlan.price}
-              </h4>
+              <h4 className="text-xl font-bold text-teal-600 mb-3">{selectedPlan.price}</h4>
 
               <p className="text-gray-600 text-sm mb-6">{selectedPlan.description}</p>
 
-              {/* Features */}
               <h5 className="text-sm font-bold mb-2">Included Services:</h5>
               <ul className="space-y-2 mb-6 text-sm">
                 {selectedPlan.features.map((f, i) => (
@@ -265,7 +231,6 @@ const HouseKeepingPlans = () => {
                 ))}
               </ul>
 
-              {/* Extras */}
               <h5 className="text-sm font-bold mb-2">Contract Benefits:</h5>
               <ul className="list-disc ml-5 text-sm text-gray-600 mb-6">
                 {selectedPlan.extras.map((e, i) => (
@@ -276,12 +241,8 @@ const HouseKeepingPlans = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.94 }}
-                onClick={() => {
-                  handleBooking(selectedPlan.name);
-                  setSelectedPlan(null);
-                }}
-                className="w-full bg-gradient-to-r from-teal-500 to-blue-500 
-                           py-3 rounded-xl font-bold shadow-lg text-white"
+                onClick={() => setSelectedPlan(null)}
+                className="w-full py-3 rounded-xl text-white font-bold bg-gradient-to-r from-teal-500 to-blue-500"
               >
                 {selectedPlan.button}
               </motion.button>

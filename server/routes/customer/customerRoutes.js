@@ -14,6 +14,12 @@ const {
   getApplications,
   submitInquiry,
   updateProfile,
+
+
+    // NEW IMPORTS
+  getCommercialProperties,
+  getSellProperties,
+  getRentProperties,
 } = require("../../controllers/customer/customerController");
 
 // Import middleware - protect routes & authorize customer role
@@ -45,5 +51,12 @@ router.get("/applications", getApplications);
 
 // Inquiry routes
 router.post("/submit-inquiry", submitInquiry);
+
+
+// NEW API ROUTES FOR PROPERTY FETCHING
+// ======================================
+router.get("/commercialproperties", getCommercialProperties);
+router.get("/sellproperty", getSellProperties);
+router.get("/rentproperties", getRentProperties);
 
 module.exports = router;

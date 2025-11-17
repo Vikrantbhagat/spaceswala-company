@@ -75,6 +75,10 @@ import PackersMoversDetails from "./components/housekeeping/PackersMoversDetails
 import BenefitsMember from "./components/packages/benefitsmembers/BenefitsMembers";
 import Pricing from "./components/packages/pricingplan/pricing";
 
+// import PackersMoversDetails from "./components/housekeeping/PackersMoversDetails";
+import PaintingDetails from "./components/housekeeping/PaintingDetails";
+import RenovationDetails from "./components/housekeeping/RenovationDetails";
+import PanellingDetails from "./components/housekeeping/PanellingDetails";
 
 
 
@@ -276,6 +280,11 @@ function App() {
             
             <Route path="/interiordesign" element={<InteriorDesign />} />
             <Route path="/packages" element={<PackagesSection />} />
+
+            <Route path="/packersmovers" element={<PackersMoversDetails />} />
+<Route path="/services/painting" element={<PaintingDetails />} />
+<Route path="/services/renovation" element={<RenovationDetails />} />
+<Route path="/services/panelling" element={<PanellingDetails />} />
 
     
              {/* privacy policy */}
