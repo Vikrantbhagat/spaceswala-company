@@ -1,101 +1,159 @@
-// src/components/WhyChooseUsSection.jsx
+// src/components/housekeeping/WhyChooseUsSection.jsx
 import React from "react";
 import { motion } from "framer-motion";
-import { Award, ShieldCheck, CheckCircle, Recycle, Zap } from "lucide-react";
+import {
+  Award,
+  ShieldCheck,
+  CheckCircle,
+  Recycle,
+  Zap,
+} from "lucide-react";
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
+// Card entrance animation
+const fadeUp = {
+  hidden: { opacity: 0, y: 60 },
   visible: {
     opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: "easeOut" },
+  },
+};
+
+// Continuous floating animation
+const floatAnimation = {
+  animate: {
+    y: [0, -10, 0],
     transition: {
-      staggerChildren: 0.2
-    }
-  }
+      duration: 4,
+      repeat: Infinity,
+      ease: "easeInOut",
+    },
+  },
+};
+
+// Icon pulsing animation
+const pulseAnimation = {
+  animate: {
+    scale: [1, 1.09, 1],
+    transition: {
+      duration: 2.2,
+      repeat: Infinity,
+      ease: "easeInOut",
+    },
+  },
+};
+
+const staggerParent = {
+  visible: {
+    transition: { staggerChildren: 0.25 },
+  },
 };
 
 const WhyChooseUsSection = () => {
   return (
-    <section className="bg-gradient-to-br from-blue-50 to-cyan-50 py-20">
-      <div className="max-w-6xl mx-auto text-center px-6">
+    <section className="relative w-full py-24 bg-gradient-to-b from-white to-blue-50 overflow-hidden">
+      {/* Decorative Lights */}
+      <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-300 blur-[200px] opacity-20"></div>
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-teal-300 blur-[240px] opacity-20"></div>
+
+      <div className="relative max-w-7xl mx-auto px-6 text-center">
+        {/* Heading */}
         <motion.div
-          variants={fadeInUp}
+          variants={fadeUp}
           initial="hidden"
           whileInView="visible"
+          viewport={{ once: true }}
+          className="mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full mb-4 shadow-sm">
-            <Award className="h-4 w-4 text-blue-600" />
-            <span className="text-blue-600 font-semibold text-sm">WHY CHOOSE US</span>
+          <div className="inline-flex items-center gap-2 bg-white/70 backdrop-blur-md px-5 py-2 rounded-full shadow-md border border-white/40">
+            <Award className="h-5 w-5 text-blue-600" />
+            <span className="text-blue-600 font-semibold">WHY CHOOSE US</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-light text-gray-600 mb-6">
-            The <span className="text-blue-600">Spaceswala</span> Difference
+
+          {/* Title → Changed as you requested */}
+          <h2 className="text-3xl md:text-4xl font-bold mt-4 tracking-tight text-gray-800">
+            The Spaceswala Excellence
           </h2>
-          <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-12">
-            We go beyond cleaning to deliver an exceptional experience that keeps our customers coming back
+
+          <p className="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
+            Experience industry-leading quality with trusted professionals,
+            modern tools and eco-safe cleaning solutions.
           </p>
         </motion.div>
 
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-          variants={staggerContainer}
+        {/* Feature Cards */}
+        <motion.div
+          variants={staggerParent}
           initial="hidden"
           whileInView="visible"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10"
         >
           {[
             {
               icon: <ShieldCheck className="h-12 w-12 text-white" />,
-              bg: "from-blue-500 to-cyan-400",
               title: "Verified Professionals",
-              text: "Background-checked, trained cleaners with 5+ years of experience",
-              stats: "500+ Experts"
+              text: "Certified, background-checked experts with 5+ years of experience.",
+              stats: "500+ Experts",
+              gradient: "from-blue-500 to-cyan-500",
             },
             {
               icon: <CheckCircle className="h-12 w-12 text-white" />,
-              bg: "from-green-500 to-emerald-400",
               title: "100% Satisfaction",
-              text: "We don't stop until you're completely happy with our service",
-              stats: "99% Happy Clients"
+              text: "We ensure perfection—your happiness is our top priority.",
+              stats: "99% Happy Clients",
+              gradient: "from-green-500 to-emerald-400",
             },
             {
               icon: <Recycle className="h-12 w-12 text-white" />,
-              bg: "from-purple-500 to-pink-500",
               title: "Eco-Friendly Products",
-              text: "Safe, non-toxic cleaning solutions for your family and pets",
-              stats: "Eco Safe"
+              text: "Safe, non-toxic, biodegradable products for homes & offices.",
+              stats: "Eco Safe",
+              gradient: "from-purple-500 to-pink-500",
             },
             {
               icon: <Zap className="h-12 w-12 text-white" />,
-              bg: "from-orange-500 to-yellow-400",
               title: "Quick Response",
-              text: "Book same-day service and get instant confirmation",
-              stats: "15 Min Response"
+              text: "Get instant confirmation with same-day service availability.",
+              stats: "15 Min Response",
+              gradient: "from-orange-500 to-yellow-400",
             },
-          ].map((feature, i) => (
+          ].map((item, i) => (
             <motion.div
               key={i}
-              variants={fadeInUp}
-              whileHover={{ 
-                y: -10,
-                boxShadow: "0 20px 40px -10px rgba(0,0,0,0.1)"
+              variants={fadeUp}
+              {...floatAnimation} // continuous floating
+              whileHover={{
+                y: -18,
+                scale: 1.05,
+                rotate: 1,
+                boxShadow: "0 30px 80px -10px rgba(0,0,0,0.25)",
+                transition: { duration: 0.4 },
               }}
-              className="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition-all group"
+              className="group p-7 rounded-3xl bg-white/80 backdrop-blur-xl 
+                         border border-gray-200 shadow-xl hover:shadow-2xl
+                         transition-all duration-300"
             >
-              <div className={`w-20 h-20 rounded-2xl bg-gradient-to-r ${feature.bg} flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                {feature.icon}
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                {feature.title}
+              {/* Icon with pulse animation */}
+              <motion.div
+                {...pulseAnimation}
+                className={`w-24 h-24 rounded-2xl bg-gradient-to-r ${item.gradient}
+                            flex items-center justify-center mx-auto shadow-lg`}
+              >
+                {item.icon}
+              </motion.div>
+
+              <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">
+                {item.title}
               </h3>
-              <p className="text-gray-600 mb-4 leading-relaxed">
-                {feature.text}
+
+              <p className="text-gray-600 leading-relaxed mb-4">
+                {item.text}
               </p>
-              <div className="bg-gray-50 rounded-lg py-2 px-4 inline-block">
+
+              <div className="inline-block px-4 py-2 rounded-xl bg-gray-100 border border-gray-200 shadow-sm">
                 <span className="text-sm font-semibold text-gray-700">
-                  {feature.stats}
+                  {item.stats}
                 </span>
               </div>
             </motion.div>

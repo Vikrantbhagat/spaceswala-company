@@ -1,9 +1,9 @@
 // client/src/components/housekeeping/HouseKeeping.jsx
 
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { motion } from "framer-motion"; // ✅ FIXED (required for motion.div)
+import { motion } from "framer-motion";
 
 import housekeepingData from "./HouseKeepingData";
 import HousekeepingPlans from "./HousekeepingPlans";
@@ -25,32 +25,32 @@ const HERO_IMAGES = {
 const circularCleaningServices = [
   {
     name: "Regular Home",
-    image: housekeepingData[0]?.image || HERO_IMAGES.small1,
-    href: `/housekeeping/${housekeepingData[0]?.id || 1}`,
+    image: housekeepingData[0]?.image,
+    href: `/housekeeping/${housekeepingData[0]?.id}`,
   },
   {
     name: "Floor Cleaning",
-    image: housekeepingData[1]?.image || HERO_IMAGES.small2,
-    href: `/housekeeping/${housekeepingData[1]?.id || 2}`,
+    image: housekeepingData[1]?.image,
+    href: `/housekeeping/${housekeepingData[1]?.id}`,
   },
   {
     name: "Sofa Cleaning",
-    image: housekeepingData[3]?.image || HERO_IMAGES.large,
-    href: `/housekeeping/${housekeepingData[3]?.id || 3}`,
+    image: housekeepingData[3]?.image,
+    href: `/housekeeping/${housekeepingData[3]?.id}`,
   },
   {
     name: "Carpet Cleaning",
-    image: housekeepingData[4]?.image || HERO_IMAGES.small1,
-    href: `/housekeeping/${housekeepingData[4]?.id || 4}`,
+    image: housekeepingData[4]?.image,
+    href: `/housekeeping/${housekeepingData[4]?.id}`,
   },
   {
     name: "Bathroom Deep",
-    image: housekeepingData[5]?.image || HERO_IMAGES.small2,
-    href: `/housekeeping/${housekeepingData[5]?.id || 5}`,
+    image: housekeepingData[5]?.image,
+    href: `/housekeeping/${housekeepingData[5]?.id}`,
   },
 ];
 
-/* Popular services */
+/* Popular Services */
 const popularServicesData = [
   {
     name: "Packers & Movers",
@@ -81,7 +81,6 @@ const popularServicesData = [
 export default function HouseKeeping() {
   const navigate = useNavigate();
 
-  // Mouse tilt animation
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e) => {
@@ -126,7 +125,6 @@ export default function HouseKeeping() {
           }
         `}</style>
 
-        {/* Background gradient */}
         <div
           className="absolute inset-0 -z-10"
           style={{
@@ -136,8 +134,7 @@ export default function HouseKeeping() {
         />
 
         <div className="max-w-7xl mx-auto px-6 md:px-8 py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-
-          {/* LEFT SIDE TEXT */}
+          {/* LEFT TEXT */}
           <div>
             <button
               onClick={() => navigate("/")}
@@ -155,14 +152,12 @@ export default function HouseKeeping() {
 
             <p className="mt-5 text-gray-300 max-w-xl leading-relaxed text-lg">
               Experience spotless perfection with Spaceswala Housekeeping —
-              from deep cleaning and sanitization to complete home care.
-              Our experts make your space shine, smell fresh, and feel like new.
+              deep cleaning, sanitization, and complete home care.
             </p>
           </div>
 
-          {/* RIGHT SIDE HERO IMAGES */}
+          {/* RIGHT IMAGES */}
           <div>
-            {/* Top row */}
             <div className="grid grid-cols-2 gap-4">
               <div
                 className="hero-anim hero-hover rounded-2xl overflow-hidden"
@@ -170,10 +165,7 @@ export default function HouseKeeping() {
                   transform: `rotateY(${mousePos.x}deg) rotateX(${mousePos.y}deg)`,
                 }}
               >
-                <img
-                  src={HERO_IMAGES.small1}
-                  className="w-full h-48 md:h-52 object-cover"
-                />
+                <img src={HERO_IMAGES.small1} className="w-full h-48 md:h-52 object-cover" />
               </div>
 
               <div
@@ -182,24 +174,17 @@ export default function HouseKeeping() {
                   transform: `rotateY(${mousePos.x / 1.5}deg) rotateX(${mousePos.y / 1.5}deg)`,
                 }}
               >
-                <img
-                  src={HERO_IMAGES.small2}
-                  className="w-full h-48 md:h-52 object-cover"
-                />
+                <img src={HERO_IMAGES.small2} className="w-full h-48 md:h-52 object-cover" />
               </div>
             </div>
 
-            {/* Bottom big image */}
             <div
               className="hero-anim hero-hover mt-5 rounded-3xl overflow-hidden"
               style={{
                 transform: `rotateY(${mousePos.x / 2}deg) rotateX(${mousePos.y / 2}deg)`,
               }}
             >
-              <img
-                src={HERO_IMAGES.large}
-                className="w-full h-64 md:h-72 object-cover"
-              />
+              <img src={HERO_IMAGES.large} className="w-full h-64 md:h-72 object-cover" />
             </div>
           </div>
         </div>
@@ -218,12 +203,12 @@ export default function HouseKeeping() {
 
           <div className="flex flex-wrap justify-center gap-10">
             {circularCleaningServices.map((s, idx) => (
-              <a key={idx} href={s.href} className="w-28 text-center">
+              <Link key={idx} to={s.href} className="w-28 text-center">
                 <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-2 border shadow-lg hover:scale-110 transition">
                   <img src={s.image} className="w-full h-full object-cover" />
                 </div>
                 <div className="text-sm font-medium">{s.name}</div>
-              </a>
+              </Link>
             ))}
           </div>
         </section>
@@ -258,7 +243,7 @@ export default function HouseKeeping() {
 
         <hr className="border-gray-200 max-w-7xl mx-auto" />
 
-        {/* MODERN ANIMATED HOUSEKEEPING CARDS */}
+        {/* MODERN HOUSEKEEPING CARDS */}
         <section className="max-w-7xl mx-auto px-6 py-14">
           <h3 className="text-4xl font-bold mb-10 text-gray-900 tracking-tight">
             Explore Our Housekeeping Options
@@ -272,7 +257,8 @@ export default function HouseKeeping() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.15 }}
                 whileHover={{ scale: 1.03 }}
-                className="relative rounded-2xl overflow-hidden shadow-lg bg-white backdrop-blur-lg border border-gray-200 hover:shadow-2xl group transition-all"
+                className="relative rounded-2xl overflow-hidden shadow-lg bg-white backdrop-blur-lg border border-gray-200 hover:shadow-2xl group transition-all cursor-pointer"
+                onClick={() => navigate(`/housekeeping/${service.id}`)}
               >
                 {/* Image */}
                 <div className="relative h-52 overflow-hidden">
@@ -314,13 +300,15 @@ export default function HouseKeeping() {
                       <div className="text-xs text-gray-500">per session</div>
                     </div>
 
-                    <button className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-5 py-2 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all">
+                    <button
+                      onClick={() => navigate(`/housekeeping/${service.id}`)}
+                      className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-5 py-2 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all"
+                    >
                       Book Now
                     </button>
                   </div>
                 </div>
 
-                {/* Hover Glow */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-10 bg-blue-400 transition-all duration-500"></div>
               </motion.div>
             ))}

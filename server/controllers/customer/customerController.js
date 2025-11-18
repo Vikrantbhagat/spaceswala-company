@@ -448,6 +448,76 @@ const savedProperties = await Property.find({
     }
   };
 
+
+
+
+  // ============================
+// NEW: Fetch Commercial Properties
+// ============================
+const getCommercialProperties = async (req, res) => {
+  try {
+    const properties = await Property.find({ propertyType: "Commercial" })
+      .populate("createdBy", "name email phoneNumber profilePic");
+
+    res.json({
+      success: true,
+      data: properties,
+    });
+  } catch (error) {
+    console.error("Error in getCommercialProperties:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error fetching commercial properties",
+      error: error.message,
+    });
+  }
+};
+
+// ============================
+// NEW: Fetch Sell Properties
+// ============================
+const getSellProperties = async (req, res) => {
+  try {
+    const properties = await Property.find({ transactionType: "Sell" })
+      .populate("createdBy", "name email phoneNumber profilePic");
+
+    res.json({
+      success: true,
+      data: properties,
+    });
+  } catch (error) {
+    console.error("Error in getSellProperties:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error fetching sell properties",
+      error: error.message,
+    });
+  }
+};
+
+// ============================
+// NEW: Fetch Rent Properties
+// ============================
+const getRentProperties = async (req, res) => {
+  try {
+    const properties = await Property.find({ transactionType: "Rent" })
+      .populate("createdBy", "name email phoneNumber profilePic");
+
+    res.json({
+      success: true,
+      data: properties,
+    });
+  } catch (error) {
+    console.error("Error in getRentProperties:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error fetching rent properties",
+      error: error.message,
+    });
+  }
+};
+
+
   module.exports = {
     getCustomerDashboard,
     saveProperty,
@@ -460,4 +530,8 @@ const savedProperties = await Property.find({
     getApplications,
     submitInquiry,
     updateProfile,
+
+      getCommercialProperties,
+  getSellProperties,
+  getRentProperties,
   };
