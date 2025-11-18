@@ -125,15 +125,24 @@ const Properties = () => {
 
   const tabs = ["BUY", "RENT", "SELL"];
 
+
   const handleTabClick = (tab) => {
-    if (tab === "BUY" || tab === "RENT") {
-      setActiveTab(tab);
-      setTransactionType(tab === "BUY" ? "Buy" : "Rent");
-      clearAll();
-    } else if (tab === "SELL") {
-      navigate("/sellproperties");
-    }
-  };
+  if (tab === "BUY") {
+    setActiveTab("BUY");
+    setTransactionType("Buy");
+    clearAll();
+    navigate("/buyproperties"); // optional if you want buy page
+  } 
+  else if (tab === "RENT") {
+    setActiveTab("RENT");
+    setTransactionType("Rent");
+    clearAll();
+    navigate("/rentproperties");  // 👈 added navigation
+  } 
+  else if (tab === "SELL") {
+    navigate("/sellproperties");
+  }
+};
 
   const clearAll = () => {
     setCity("");
@@ -503,7 +512,7 @@ const Properties = () => {
           {/* Mobile Filter Toggle */}
           <div className="lg:hidden mb-4 flex justify-between items-center">
             <h2 className="text-xl font-semibold text-gray-800">{filtered.length} results | Property for {activeTab === 'RENT' ? 'Rent' : 'Sale'} {city ? `in ${city}` : ''}</h2>
-            <button 
+            <button
               onClick={() => setShowMobileFilters(!showMobileFilters)}
               className="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-blue-500 text-blue-500"
             >
@@ -522,7 +531,7 @@ const Properties = () => {
               </div>
               <FilterSection />
               <div className="mt-6">
-                <button 
+                <button
                   onClick={() => setShowMobileFilters(false)}
                   className="w-full bg-blue-500 text-white py-3 rounded-lg font-medium"
                 >
@@ -565,7 +574,7 @@ const Properties = () => {
           ) : filtered.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-gray-500 text-lg">No properties available.</p>
-              <button 
+              <button
                 onClick={clearAll}
                 className="mt-4 px-6 py-2 bg-blue-500 text-white rounded-lg"
               >
