@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Search as SearchIcon, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { motion } from "framer-motion";
 
-// ✅ Import images
+// Images
 import img1 from "../../assets/blog/img1.png";
 import img2 from "../../assets/blog/img2.png";
 import img3 from "../../assets/blog/img3.png";
@@ -11,11 +12,10 @@ import img5 from "../../assets/blog/img5.png";
 import img6 from "../../assets/blog/img6.png";
 import img7 from "../../assets/blog/img7.png";
 import img8 from "../../assets/blog/img8.png";
-import img9 from "../../assets/blog/img9.png"; 
+import img9 from "../../assets/blog/img9.png";
 import heroBg from "../../assets/blog/hero-bg.png";
 
-// Sidebar component
-const SidebarCategoryList = ({ activeCategory, setActiveCategory, search, setSearch }) => {
+const SidebarCategoryList = ({ activeCategory, setActiveCategory }) => {
   const sidebarCategories = [
     { display: "Home Buying & Loan Tips", data: "Buying" },
     { display: "Real Estate Investment", data: "Finance & Legal" },
@@ -25,51 +25,56 @@ const SidebarCategoryList = ({ activeCategory, setActiveCategory, search, setSea
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="flex w-full">
-        <input
-          type="text"
-          placeholder="Search blogs..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-300 rounded-l-lg focus:ring-0 focus:border-gray-400 outline-none transition-shadow text-sm"
-        />
-        <button className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-2 px-4 rounded-r-lg">
-          Search
-        </button>
-      </div>
-
-      <div className="p-0 bg-white border border-gray-100 rounded-lg">
-        <h3 className="text-xl font-extrabold text-blue-900 tracking-wider p-4 pb-2">
+    <div className="space-y-6 lg:sticky lg:top-24">
+      {/* Categories */}
+      <div className="bg-white rounded-lg shadow-md">
+        <h3 className="text-xl font-medium text-blue-900 p-4 pb-2 border-b">
           CATEGORIES
         </h3>
-        <ul className="space-y-1">
-          {sidebarCategories.map((cat) => {
-            const isActive =
-              activeCategory === cat.data ||
-              (cat.data === "Technology" && activeCategory === "Design & Architecture");
-            return (
-              <li key={cat.display}>
-                <button
-                  onClick={() => setActiveCategory(cat.data)}
-                  className={`flex items-center w-full text-left py-2 px-4 text-base transition-colors ${
-                    isActive ? "text-blue-900 font-bold" : "text-gray-700 hover:text-blue-700"
-                  }`}
-                >
-                  <ArrowRight size={14} className="mr-2 text-gray-400 hidden" />
-                  {cat.display}
-                </button>
-              </li>
-            );
-          })}
+        <ul>
+          <li>
+            <button
+              onClick={() => setActiveCategory("All")}
+              className={`flex items-center w-full py-2 px-4 font-light ${
+                activeCategory === "All"
+                  ? "text-blue-600 bg-blue-50/50"
+                  : "text-gray-700 hover:text-blue-600 hover:bg-gray-50"
+              }`}
+            >
+              <ArrowRight size={14} className={`mr-2 ${activeCategory === "All" ? "opacity-100" : "opacity-0"}`} />
+              All Articles
+            </button>
+          </li>
+
+          {sidebarCategories.map((cat) => (
+            <li key={cat.data}>
+              <button
+                onClick={() => setActiveCategory(cat.data)}
+                className={`flex items-center w-full py-2 px-4 font-light ${
+                  activeCategory === cat.data
+                    ? "text-blue-600 bg-blue-50/50"
+                    : "text-gray-700 hover:text-blue-600 hover:bg-gray-50"
+                }`}
+              >
+                <ArrowRight size={14} className={`mr-2 ${activeCategory === cat.data ? "opacity-100" : "opacity-0"}`} />
+                {cat.display}
+              </button>
+            </li>
+          ))}
         </ul>
       </div>
 
-      <div className="rounded-lg overflow-hidden shadow-md">
-        <img src={img7} alt="Featured property" className="w-full h-auto object-cover rounded-lg" />
-        <div className="p-4 bg-gray-50 border border-t-0 rounded-b-lg">
-          <h4 className="text-md font-bold text-gray-800">Featured Listing: Luxury Villa</h4>
-          <p className="text-sm text-gray-600">Click to view our exclusive new property.</p>
+      {/* Featured Card */}
+      <div className="rounded-lg overflow-hidden shadow-md group">
+        <img src={img7} alt="Featured" className="w-full h-48 object-cover group-hover:scale-105 transition-all duration-500" />
+        <div className="p-4 bg-gradient-to-br from-blue-700 to-blue-900 text-white font-light">
+          <h4 className="text-xl font-medium">Featured Listing</h4>
+          <p className="text-sm opacity-90 font-light">
+            Exclusive new luxury property available now.
+          </p>
+          <button className="mt-3 inline-flex items-center bg-blue-500 hover:bg-blue-400 px-4 py-2 rounded-full text-sm font-normal">
+            View Listing <ArrowRight size={16} className="ml-2" />
+          </button>
         </div>
       </div>
     </div>
@@ -83,126 +88,113 @@ export default function Blog() {
 
   const articles = [
     {
-      title: "New Home Sales Surge: Builders Offer Incentives",
+      title: "New Home Sales Surge",
       img: heroBg,
       category: "Buying",
-      description: `The housing market is experiencing a remarkable surge in new home sales, largely driven by builders offering various buyer incentives. These incentives include cashback offers, reduced closing costs, free upgrades, and flexible financing options. 
-      
-      Buyers are taking advantage of these incentives to purchase newly built homes with modern amenities and energy-efficient designs. Experts suggest that this trend may continue over the next few months as demand rises and builders compete for buyers.
-      
-      Additionally, the increase in new home sales is expected to positively impact related industries, including construction, interior design, and home furnishings. Potential buyers should carefully analyze these incentives and consult with financial advisors to make informed decisions.`
-      ,
+      description:
+        "The housing market is experiencing a surge in new home sales driven by builder incentives...",
       date: "Sep 23, 2025",
       author: "Market Analyst",
-      readTime: "7 min read"
+      readTime: "7 min read",
     },
     {
       title: "How to Create a Cozy Living Room",
       img: img1,
       category: "Home Improvement",
-      description: `Transforming your living room into a cozy haven can significantly improve comfort and ambiance. Start by selecting warm colors for walls and furnishings, incorporating soft textures through cushions, rugs, and throws. 
-      
-      Lighting plays a crucial role, so consider using layered lighting with table lamps, floor lamps, and dimmable overhead lights. Arrange furniture to promote conversation and ease of movement. 
-      
-      Finally, personalize the space with artwork, books, and plants to reflect your style. Small touches, like scented candles and cozy blankets, can make your living room a welcoming retreat.`
-      ,
+      description:
+        "Transforming your living room into a cozy haven improves comfort and ambiance...",
       date: "Oct 1, 2025",
       author: "Jane Doe",
-      readTime: "5 min read"
+      readTime: "5 min read",
     },
     {
       title: "Understanding Home Insurance",
       img: img2,
       category: "Finance & Legal",
-      description: `Home insurance protects homeowners from financial loss due to damage or theft. Policies typically cover fire, natural disasters, burglary, and liability for accidents occurring on the property. 
-      
-      It's essential to understand the terms and coverage limits of your policy. Evaluate factors such as dwelling coverage, personal property coverage, and additional endorsements like flood or earthquake insurance. 
-      
-      Consulting with an insurance agent can help homeowners choose a policy that meets their specific needs, ensuring financial security and peace of mind.`
-      ,
+      description:
+        "Home insurance protects homeowners from financial loss due to damage or theft...",
       date: "Sep 28, 2025",
       author: "Mark Chen",
-      readTime: "7 min read"
+      readTime: "7 min read",
     },
     {
       title: "Benefits of Buying a New Home",
       img: img3,
       category: "Buying",
-      description: `Purchasing a new home offers several advantages compared to buying a resale property. New homes often come with modern designs, energy-efficient appliances, and fewer maintenance concerns. 
-      
-      Buyers may also have the opportunity to customize layouts and finishes. New home warranties provide added protection against structural defects and repair costs. 
-      
-      Financially, new homes may offer better long-term value and tax benefits. It's important for buyers to weigh these benefits against resale options and consult professionals for guidance.`
-      ,
+      description:
+        "Purchasing a new home offers energy-efficient appliances and fewer maintenance concerns...",
       date: "Sep 25, 2025",
       author: "Priya Sharma",
-      readTime: "6 min read"
+      readTime: "6 min read",
     },
     {
       title: "Top Financial Mistakes",
       img: img4,
       category: "Finance & Legal",
-      description: `Many homebuyers make costly financial mistakes that can impact their long-term stability. Common errors include not budgeting properly, failing to get pre-approved for a mortgage, overlooking hidden fees, and ignoring future maintenance costs. 
-      
-      It's crucial to understand the full financial picture, including property taxes, insurance, and utilities. Consulting financial advisors and conducting thorough research can help buyers avoid these mistakes and make informed decisions.`
-      ,
+      description:
+        "Many buyers make financial mistakes like poor budgeting and overlooking hidden fees...",
       date: "Sep 22, 2025",
       author: "David Lee",
-      readTime: "8 min read"
+      readTime: "8 min read",
     },
     {
-      title: "Can Foreigners Buy Property",
+      title: "Can Foreigners Buy Property?",
       img: img5,
-      category: "Luxury Properties",
-      description: `Investing in property as a foreigner is possible in many countries, but legal requirements vary. Potential investors should be aware of visa restrictions, tax implications, and property ownership laws. 
-      
-      Engaging local legal counsel and financial advisors ensures compliance and smooth transactions. Understanding market trends and conducting due diligence on locations, pricing, and property management options is also essential for successful investment.`
-      ,
+      category: "Finance & Legal",
+      description:
+        "Foreigners can buy property in many countries but must know the legal requirements...",
       date: "Sep 20, 2025",
       author: "Elena Rodriguez",
-      readTime: "4 min read"
+      readTime: "4 min read",
     },
     {
       title: "Importance of a Pre-approved Mortgage",
       img: img6,
-      category: "Selling",
-      description: `A pre-approved mortgage gives buyers clarity on their budget and strengthens their negotiation position. It involves a lender reviewing the buyer's credit, income, and assets to determine eligibility and maximum loan amount. 
-      
-      This approval streamlines the buying process, reduces uncertainty, and provides confidence when making offers. Buyers should shop around for the best rates and understand terms to maximize the benefits of pre-approval.`
-      ,
+      category: "Buying",
+      description:
+        "A pre-approved mortgage strengthens negotiation power and clarifies budget...",
       date: "Sep 18, 2025",
       author: "Mark Chen",
-      readTime: "6 min read"
+      readTime: "6 min read",
     },
     {
       title: "Eco-Friendly Homes",
       img: img8,
       category: "Market Trends",
-      description: `Eco-friendly homes are gaining popularity due to sustainability and energy efficiency. Features include solar panels, energy-efficient insulation, low-water-use fixtures, and smart home systems to reduce energy consumption. 
-      
-      Sustainable materials and green building certifications contribute to environmental conservation and long-term cost savings. Homeowners benefit from lower utility bills and healthier living spaces, making eco-friendly homes a smart investment.`
-      ,
+      description:
+        "Eco-friendly homes with solar panels and smart systems reduce energy consumption...",
       date: "Sep 20, 2025",
       author: "David Lee",
-      readTime: "6 min read"
+      readTime: "6 min read",
     },
     {
       title: "Smart Home Technologies",
       img: img9,
       category: "Technology",
-      description: `Smart home technology enhances convenience, security, and energy management. Popular devices include automated lighting, smart thermostats, security cameras, and voice-controlled assistants. 
-      
-      These technologies allow homeowners to monitor and control their homes remotely, improving efficiency and comfort. While initial costs can be high, smart homes offer long-term savings and increased property value.`
-      ,
+      description:
+        "Smart home devices like thermostats and cameras increase convenience and security...",
       date: "Oct 5, 2025",
       author: "Alex Johnson",
-      readTime: "5 min read"
-    }
+      readTime: "5 min read",
+    },
   ];
 
   const filteredArticles = articles
-    .filter((article) => activeCategory === "All" || article.category === activeCategory)
-    .filter((article) => article.title.toLowerCase().includes(search.toLowerCase()) || article.description.toLowerCase().includes(search.toLowerCase()));
+    .filter((a) => activeCategory === "All" || a.category === activeCategory)
+    .filter((a) =>
+      a.title.toLowerCase().includes(search.toLowerCase()) ||
+      a.description.toLowerCase().includes(search.toLowerCase())
+    );
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: { opacity: 1, transition: { staggerChildren: 0.1 } },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  };
 
   const ArticleCard = ({ article }) => {
     const handleClick = () => {
@@ -210,39 +202,325 @@ export default function Blog() {
     };
 
     return (
-      <div
+      <motion.div
+        variants={itemVariants}
         onClick={handleClick}
-        className="bg-white rounded-lg border border-gray-100 overflow-hidden group hover:shadow-xl transition-all duration-300 cursor-pointer"
+        className="bg-white rounded-xl shadow-lg border overflow-hidden hover:shadow-xl hover:scale-[1.01] transition-all cursor-pointer font-light"
+        whileHover={{ translateY: -5 }}
       >
-        <img src={article.img} alt={article.title} className="w-full h-48 object-cover group-hover:scale-[1.02] transition-transform duration-300" />
-        <div className="p-4">
-          <h3 className="text-lg font-bold text-gray-800 hover:text-blue-700">{article.title}</h3>
-          <p className="text-gray-600 text-sm">
-            {article.author} | {article.date} | {article.readTime}
+        <img src={article.img} className="w-full h-52 object-cover" />
+        <div className="p-5">
+          <p className="text-blue-600 text-xs uppercase mb-1 font-normal">
+            {article.category}
           </p>
+          <h3 className="text-xl mb-2 font-medium">
+            {article.title}
+          </h3>
+          <p className="text-gray-600 text-sm mb-4 line-clamp-3 font-light">
+            {article.description}
+          </p>
+          <div className="flex items-center justify-between text-gray-500 text-xs font-light">
+            <span>{article.author}</span>
+            <span>{article.date} • {article.readTime}</span>
+          </div>
         </div>
-      </div>
+      </motion.div>
     );
   };
 
   return (
-    <main className="bg-white font-sans">
-      <div className="pt-16 pb-8 border-b border-gray-100 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold text-gray-900">Real Estate Blog</h1>
-        </div>
-      </div>
+    <main className="bg-gray-50 text-gray-800 font-light">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredArticles.length > 0
-            ? filteredArticles.map((article) => <ArticleCard key={article.title} article={article} />)
-            : <div className="text-center p-16 col-span-full">No Articles Found</div>}
+      {/* HERO SECTION */}
+      <motion.section
+        className="relative bg-cover bg-center h-[100vh] flex items-center justify-center text-white"
+        style={{ backgroundImage: `url(${heroBg})` }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
+        <div className="absolute inset-0 bg-black/70"></div>
+
+        <div className="relative z-10 text-center px-4 max-w-4xl mt-10">
+          <motion.h1
+            className="text-5xl md:text-7xl font-medium mb-6"
+            initial={{ y: -50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+          >
+            Insights for Your Home Journey
+          </motion.h1>
+
+          <motion.p
+            className="text-lg md:text-2xl font-light leading-relaxed mb-10"
+            initial={{ y: 50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.8, duration: 0.8 }}
+          >
+            Explore expert advice, market trends, and lifestyle tips for buying,
+            selling, and living in your dream home.
+          </motion.p>
+
+          <motion.button
+            onClick={() =>
+              window.scrollTo({
+                top: document.querySelector(".blog-content-section").offsetTop - 100,
+                behavior: "smooth",
+              })
+            }
+            className="bg-blue-600 hover:bg-blue-700 text-white py-4 px-10 rounded-full text-xl shadow-lg font-normal"
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 1.2, duration: 0.5, type: "spring" }}
+          >
+            Read Our Latest Posts
+          </motion.button>
         </div>
+      </motion.section>
+
+      {/* BLOG GRID */}
+      <div className="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 blog-content-section">
+        <div className="lg:col-span-9">
+          <div className="flex w-full shadow-md rounded-lg overflow-hidden mb-8">
+            <input
+              type="text"
+              placeholder="Search blogs..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full px-5 py-3 bg-white text-base text-gray-700 outline-none font-light"
+            />
+            <button className="bg-blue-600 hover:bg-blue-700 text-white px-5 flex items-center justify-center">
+              <SearchIcon size={20} />
+            </button>
+          </div>
+
+          {filteredArticles.length > 0 ? (
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="show"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 font-light"
+            >
+              {filteredArticles.map((article) => (
+                <ArticleCard key={article.title} article={article} />
+              ))}
+            </motion.div>
+          ) : (
+            <p className="text-center p-16 text-gray-600 font-light">No articles found.</p>
+          )}
+        </div>
+
+        {/* SIDEBAR */}
         <aside className="lg:col-span-3">
-          <SidebarCategoryList activeCategory={activeCategory} setActiveCategory={setActiveCategory} search={search} setSearch={setSearch} />
+          <SidebarCategoryList
+            activeCategory={activeCategory}
+            setActiveCategory={setActiveCategory}
+          />
         </aside>
       </div>
+
+      {/* FOOTER SECTION */}
+      <motion.footer
+        className="bg-gray-900 text-gray-300 py-12 px-4"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="col-span-full md:col-span-1">
+            <motion.h4
+              className="text-2xl font-bold text-white mb-4"
+              initial={{ x: -20, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+            >
+              DreamHome Blog
+            </motion.h4>
+            <motion.p
+              className="text-sm leading-relaxed"
+              initial={{ x: -20, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+            >
+              Your ultimate resource for real estate insights, home living tips, and market trends.
+            </motion.p>
+            <div className="flex space-x-4 mt-6">
+              <motion.a
+                href="#"
+                className="text-gray-400 hover:text-blue-500 transition-colors duration-300"
+                whileHover={{ scale: 1.2, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Facebook size={24} />
+              </motion.a>
+              <motion.a
+                href="#"
+                className="text-gray-400 hover:text-blue-500 transition-colors duration-300"
+                whileHover={{ scale: 1.2, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Twitter size={24} />
+              </motion.a>
+              <motion.a
+                href="#"
+                className="text-gray-400 hover:text-blue-500 transition-colors duration-300"
+                whileHover={{ scale: 1.2, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Instagram size={24} />
+              </motion.a>
+              <motion.a
+                href="#"
+                className="text-gray-400 hover:text-blue-500 transition-colors duration-300"
+                whileHover={{ scale: 1.2, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Linkedin size={24} />
+              </motion.a>
+            </div>
+          </div>
+
+          <div>
+            <motion.h4
+              className="text-lg font-semibold text-white mb-4"
+              initial={{ y: 20, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+            >
+              Quick Links
+            </motion.h4>
+            <ul className="space-y-2">
+              <motion.li
+                initial={{ x: -10, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: 0.3, duration: 0.5 }}
+              >
+                <a href="#" className="hover:text-blue-500 transition-colors duration-300">About Us</a>
+              </motion.li>
+              <motion.li
+                initial={{ x: -10, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: 0.4, duration: 0.5 }}
+              >
+                <a href="#" className="hover:text-blue-500 transition-colors duration-300">Contact</a>
+              </motion.li>
+              <motion.li
+                initial={{ x: -10, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: 0.5, duration: 0.5 }}
+              >
+                <a href="#" className="hover:text-blue-500 transition-colors duration-300">Privacy Policy</a>
+              </motion.li>
+              <motion.li
+                initial={{ x: -10, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: 0.6, duration: 0.5 }}
+              >
+                <a href="#" className="hover:text-blue-500 transition-colors duration-300">Terms of Service</a>
+              </motion.li>
+            </ul>
+          </div>
+
+          <div>
+            <motion.h4
+              className="text-lg font-semibold text-white mb-4"
+              initial={{ y: 20, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: 0.3, duration: 0.6 }}
+            >
+              Categories
+            </motion.h4>
+            <ul className="space-y-2">
+              <motion.li
+                initial={{ x: -10, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: 0.4, duration: 0.5 }}
+              >
+                <a href="#" className="hover:text-blue-500 transition-colors duration-300">Home Buying</a>
+              </motion.li>
+              <motion.li
+                initial={{ x: -10, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: 0.5, duration: 0.5 }}
+              >
+                <a href="#" className="hover:text-blue-500 transition-colors duration-300">Investments</a>
+              </motion.li>
+              <motion.li
+                initial={{ x: -10, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: 0.6, duration: 0.5 }}
+              >
+                <a href="#" className="hover:text-blue-500 transition-colors duration-300">Home Improvement</a>
+              </motion.li>
+              <motion.li
+                initial={{ x: -10, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: 0.7, duration: 0.5 }}
+              >
+                <a href="#" className="hover:text-blue-500 transition-colors duration-300">Market Trends</a>
+              </motion.li>
+            </ul>
+          </div>
+
+          <div>
+            <motion.h4
+              className="text-lg font-semibold text-white mb-4"
+              initial={{ y: 20, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+            >
+              Subscribe for Updates
+            </motion.h4>
+            <motion.p
+              className="text-sm mb-4"
+              initial={{ y: 20, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: 0.5, duration: 0.6 }}
+            >
+              Get the latest articles and insights directly to your inbox.
+            </motion.p>
+            <div className="flex">
+              <input
+                type="email"
+                placeholder="Your email address"
+                className="w-full px-4 py-2 rounded-l-md bg-gray-800 text-white border border-gray-700 focus:outline-none focus:border-blue-500 text-sm"
+              />
+              <motion.button
+                className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-r-md text-sm font-medium"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                Subscribe
+              </motion.button>
+            </div>
+          </div>
+        </div>
+
+        <motion.div
+          className="text-center text-gray-500 text-sm mt-10 pt-8 border-t border-gray-800"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ delay: 0.8, duration: 0.8 }}
+        >
+          &copy; {new Date().getFullYear()} DreamHome Blog. All rights reserved.
+        </motion.div>
+      </motion.footer>
     </main>
   );
 }

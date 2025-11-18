@@ -8,7 +8,6 @@ import {
   IoLockClosedOutline,
 } from "react-icons/io5";
 
-// Make sure this path is correct for your project structure
 import {
   loginUser,
   registerUser,
@@ -17,7 +16,6 @@ import {
 
 import spaceswalalogo from "../../assets/home/spaceswalalogo.png";
 
-// Helper Icons for the UI
 const ArrowRight = (props) => (
   <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path d="M5 12h14" strokeWidth="2" strokeLinecap="round" />
@@ -36,7 +34,6 @@ export default function AuthFlip() {
   const [isFlipped, setIsFlipped] = useState(false);
   const navigate = useNavigate();
 
-  // Initial form states - this ensures fields are empty on page load/refresh
   const initialLoginForm = { email: "", password: "" };
   const initialRegisterForm = {
     name: "",
@@ -49,40 +46,42 @@ export default function AuthFlip() {
     organization: "",
   };
 
-  // State for Login
   const [loginForm, setLoginForm] = useState(initialLoginForm);
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState("");
 
-  // State for Register
   const [registerForm, setRegisterForm] = useState(initialRegisterForm);
   const [registerLoading, setRegisterLoading] = useState(false);
   const [registerError, setRegisterError] = useState("");
 
-  // State for Google Login
   const [googleLoading, setGoogleLoading] = useState(false);
   const [googleError, setGoogleError] = useState("");
 
-  // EFFECT TO RESET FORMS AND ERRORS ON FLIP
   useEffect(() => {
-    // Clear all errors
     setLoginError("");
     setRegisterError("");
     setGoogleError("");
-    
-    // Reset forms to their blank initial state
+
     setLoginForm(initialLoginForm);
     setRegisterForm(initialRegisterForm);
   }, [isFlipped]);
 
-  // --- Utility Functions (Unchanged) ---
   const redirectByRole = (role) => {
     switch (role) {
-      case "broker": navigate("/brokerpanel"); break;
-      case "customer": navigate("/customerdashboard"); break;
-      case "admin": navigate("/admin/dashboard"); break;
-      case "developer": navigate("/developerpanel"); break;
-      default: navigate("/");
+      case "broker":
+        navigate("/brokerpanel");
+        break;
+      case "customer":
+        navigate("/customerdashboard");
+        break;
+      case "admin":
+        navigate("/admin/dashboard");
+        break;
+      case "developer":
+        navigate("/developerpanel");
+        break;
+      default:
+        navigate("/");
     }
   };
 
@@ -96,8 +95,8 @@ export default function AuthFlip() {
     });
   };
 
-  // --- Handlers for Login ---
-  const handleLoginChange = (e) => setLoginForm({ ...loginForm, [e.target.name]: e.target.value });
+  const handleLoginChange = (e) =>
+    setLoginForm({ ...loginForm, [e.target.name]: e.target.value });
 
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
@@ -119,9 +118,10 @@ export default function AuthFlip() {
     }
   };
 
-  // --- Handlers for Registration ---
-  const handleRegisterChange = (e) => setRegisterForm({ ...registerForm, [e.target.name]: e.target.value });
-  const handleRoleChange = (role) => setRegisterForm({ ...registerForm, role });
+  const handleRegisterChange = (e) =>
+    setRegisterForm({ ...registerForm, [e.target.name]: e.target.value });
+  const handleRoleChange = (role) =>
+    setRegisterForm({ ...registerForm, role });
 
   const handleRegisterSubmit = async (e) => {
     e.preventDefault();
@@ -149,13 +149,14 @@ export default function AuthFlip() {
       alert("Registration successful! Please log in to continue.");
       setIsFlipped(false);
     } catch (err) {
-      setRegisterError(err.response?.data?.message || "Registration failed. Try again.");
+      setRegisterError(
+        err.response?.data?.message || "Registration failed. Try again."
+      );
     } finally {
       setRegisterLoading(false);
     }
   };
 
-  // --- Handlers for Google Sign-In ---
   const handleGoogleSuccess = async (credentialResponse) => {
     setGoogleLoading(true);
     setGoogleError("");
@@ -173,7 +174,9 @@ export default function AuthFlip() {
         setGoogleError("Google login failed: Invalid server response.");
       }
     } catch (err) {
-      setGoogleError(err.response?.data?.message || "Google login failed. Try again.");
+      setGoogleError(
+        err.response?.data?.message || "Google login failed. Try again."
+      );
     } finally {
       setGoogleLoading(false);
     }
@@ -199,81 +202,281 @@ export default function AuthFlip() {
         .flip-face { backface-visibility: hidden; }
         .flip-back { transform: rotateY(180deg); }
       `}</style>
-      {/* ✅ PADDING TOP DECREASED, PADDING BOTTOM INCREASED */}
-      <div className="min-h-screen flex items-start justify-center bg-gray-100 p-4 pt-12 md:pt-16 pb-12 font-sans">
+      {/* Added 'mt-16' for mobile to create space below a potential fixed navbar */}
+      <div className="min-h-screen flex items-start md:items-center justify-center bg-gray-100 p-4 pt-8 pb-8 md:p-16 font-sans mt-16 md:mt-0">
         <div className="flip-container w-full max-w-4xl">
-          <div className={`flip-card relative w-full h-[600px] rounded-2xl shadow-2xl ${isFlipped ? "flipped" : ""}`}>
-            
+          <div
+            className={`flip-card relative w-full h-auto min-h-[580px] md:h-[600px] rounded-2xl shadow-2xl ${
+              isFlipped ? "flipped" : ""
+            }`}
+          >
             {/* LOGIN FACE */}
-            <div className="flip-face absolute inset-0 bg-white flex rounded-2xl overflow-hidden">
-              <div className="w-full md:w-1/2 p-8 flex flex-col justify-center">
-                <div className="text-center mb-6">
-                    <img src={spaceswalalogo} alt="Logo" className="h-16 mx-auto" />
+            <div className="flip-face absolute inset-0 bg-white flex flex-col md:flex-row rounded-2xl overflow-hidden">
+              <div className="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
+                <div className="text-center mb-4 md:mb-6">
+                  <img src={spaceswalalogo} alt="Logo" className="h-14 md:h-16 mx-auto" />
                 </div>
-                <h1 className="text-3xl font-bold mb-4 text-gray-800 text-center">Log In</h1>
-                {loginError && <p className="text-red-500 text-sm mb-3 text-center">{loginError}</p>}
-                {googleError && !isFlipped && <p className="text-red-500 text-sm mb-3 text-center">{googleError}</p>}
-                <form onSubmit={handleLoginSubmit} className="space-y-4">
-                  <input type="email" name="email" placeholder="Email" value={loginForm.email} onChange={handleLoginChange} className="bg-gray-100 rounded-lg p-3 w-full focus:ring-2 focus:ring-sky-500 transition" required disabled={googleLoading}/>
-                  <input type="password" name="password" placeholder="Password" value={loginForm.password} onChange={handleLoginChange} className="bg-gray-100 rounded-lg p-3 w-full focus:ring-2 focus:ring-sky-500 transition" required disabled={googleLoading}/>
-                  {/* ✅ SMALLER BUTTON */}
-                  <button type="submit" disabled={loginLoading || googleLoading} className="w-full bg-sky-500 text-white py-2.5 rounded-full font-semibold hover:bg-sky-600 transition disabled:bg-sky-300">
+                <h1 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4 text-gray-800 text-center">
+                  Log In
+                </h1>
+                {loginError && (
+                  <p className="text-red-500 text-xs md:text-sm mb-2 md:mb-3 text-center">
+                    {loginError}
+                  </p>
+                )}
+                {googleError && !isFlipped && (
+                  <p className="text-red-500 text-xs md:text-sm mb-2 md:mb-3 text-center">
+                    {googleError}
+                  </p>
+                )}
+                <form onSubmit={handleLoginSubmit} className="space-y-3 md:space-y-4">
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Email"
+                    value={loginForm.email}
+                    onChange={handleLoginChange}
+                    className="bg-gray-100 rounded-lg p-2.5 md:p-3 w-full text-sm md:text-base focus:ring-2 focus:ring-sky-500 transition"
+                    required
+                    disabled={googleLoading}
+                  />
+                  <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    value={loginForm.password}
+                    onChange={handleLoginChange}
+                    className="bg-gray-100 rounded-lg p-2.5 md:p-3 w-full text-sm md:text-base focus:ring-2 focus:ring-sky-500 transition"
+                    required
+                    disabled={googleLoading}
+                  />
+                  <button
+                    type="submit"
+                    disabled={loginLoading || googleLoading}
+                    className="w-full bg-sky-500 text-white py-2 md:py-2.5 rounded-full font-semibold hover:bg-sky-600 transition disabled:bg-sky-300 text-sm md:text-base"
+                  >
                     {loginLoading ? "Logging in..." : "Log In"}
                   </button>
                 </form>
-                <div className="flex items-center my-4"><hr className="flex-grow" /><span className="px-3 text-gray-400 text-xs">OR</span><hr className="flex-grow" /></div>
-                <div className="flex justify-center">{googleLoading ? <p className="text-sm text-gray-600">Processing...</p> : <GoogleLogin onSuccess={handleGoogleSuccess} onError={handleGoogleError} theme="outline" size="large" />}</div>
+                <div className="flex items-center my-3 md:my-4">
+                  <hr className="flex-grow" />
+                  <span className="px-3 text-gray-400 text-xs">OR</span>
+                  <hr className="flex-grow" />
+                </div>
+                <div className="flex justify-center">
+                  {googleLoading ? (
+                    <p className="text-sm text-gray-600">Processing...</p>
+                  ) : (
+                    <GoogleLogin
+                      onSuccess={handleGoogleSuccess}
+                      onError={handleGoogleError}
+                      theme="outline"
+                      size="large"
+                    />
+                  )}
+                </div>
+                 {/* Mobile only flip button for Register */}
+                <div className="md:hidden text-center mt-4">
+                  <p className="text-sm text-gray-600">
+                    New here?{" "}
+                    <button
+                      onClick={() => setIsFlipped(true)}
+                      className="text-sky-500 font-bold flex items-center justify-center mx-auto mt-2 py-2 px-4 border-2 border-sky-500 rounded-full hover:bg-sky-500 hover:text-white transition text-sm"
+                    >
+                      Register <ArrowRight className="w-4 h-4 ml-1" />
+                    </button>
+                  </p>
+                </div>
               </div>
-              {/* ✅ MODERN SKY BLUE GRADIENT */}
               <div className="hidden md:flex w-1/2 bg-gradient-to-br from-sky-300 to-cyan-300 text-white rounded-r-2xl flex-col items-center justify-center p-10 text-center">
                 <h1 className="text-4xl font-bold mb-4">Hello, Friend!</h1>
-                <p className="text-lg mb-6">New here? Register to find your next perfect space.</p>
-                <button onClick={() => setIsFlipped(true)} className="border-2 border-white py-2 px-8 rounded-full font-semibold hover:bg-white hover:text-sky-500 transition flex items-center">Register<ArrowRight className="w-6 h-6 ml-2" /></button>
+                <p className="text-lg mb-6">
+                  New here? Register to find your next perfect space.
+                </p>
+                <button
+                  onClick={() => setIsFlipped(true)}
+                  className="border-2 border-white py-2 px-8 rounded-full font-semibold hover:bg-white hover:text-sky-500 transition flex items-center"
+                >
+                  Register
+                  <ArrowRight className="w-6 h-6 ml-2" />
+                </button>
               </div>
             </div>
 
             {/* REGISTER FACE */}
-            <div className="flip-face flip-back absolute inset-0 bg-white flex rounded-2xl overflow-hidden">
-               {/* ✅ MODERN SKY BLUE GRADIENT */}
+            <div className="flip-face flip-back absolute inset-0 bg-white flex flex-col md:flex-row rounded-2xl overflow-hidden">
               <div className="hidden md:flex w-1/2 bg-gradient-to-br from-cyan-300 to-sky-300 text-white rounded-l-2xl flex-col items-center justify-center p-10 text-center">
                 <h1 className="text-4xl font-bold mb-4">Welcome Back!</h1>
-                <p className="text-lg mb-6">Already have an account? Log in to manage your properties.</p>
-                <button onClick={() => setIsFlipped(false)} className="border-2 border-white py-2 px-8 rounded-full font-semibold hover:bg-white hover:text-cyan-500 transition flex items-center"><ArrowLeft className="w-6 h-6 mr-2" />Login</button>
+                <p className="text-lg mb-6">
+                  Already have an account? Log in to manage your properties.
+                </p>
+                <button
+                  onClick={() => setIsFlipped(false)}
+                  className="border-2 border-white py-2 px-8 rounded-full font-semibold hover:bg-white hover:text-cyan-500 transition flex items-center"
+                >
+                  <ArrowLeft className="w-6 h-6 mr-2" />
+                  Login
+                </button>
               </div>
-              <div className="w-full md:w-1/2 p-6 flex flex-col justify-center overflow-y-auto">
-                <div className="text-center mb-2">
-                    <img src={spaceswalalogo} alt="Logo" className="h-16 mx-auto" />
+              <div className="w-full md:w-1/2 p-6 flex flex-col justify-center overflow-y-auto md:overflow-y-visible">
+                <div className="text-center mb-2 md:mb-2">
+                  <img src={spaceswalalogo} alt="Logo" className="h-14 md:h-16 mx-auto" />
                 </div>
-                <h1 className="text-3xl font-bold mb-2 text-gray-800 text-center">Create Account</h1>
-                {registerError && <p className="text-red-500 text-xs mb-2 text-center">{registerError}</p>}
-                {googleError && isFlipped && <p className="text-red-500 text-xs mb-2 text-center">{googleError}</p>}
+                <h1 className="text-2xl md:text-3xl font-bold mb-2 md:mb-2 text-gray-800 text-center">
+                  Create Account
+                </h1>
+                {registerError && (
+                  <p className="text-red-500 text-xs mb-2 text-center">
+                    {registerError}
+                  </p>
+                )}
+                {googleError && isFlipped && (
+                  <p className="text-red-500 text-xs mb-2 text-center">
+                    {googleError}
+                  </p>
+                )}
                 <div className="mb-3">
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">I am registering as:</label>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    I am registering as:
+                  </label>
                   <div className="flex gap-2 flex-wrap">
-                    <button onClick={() => handleRoleChange("customer")} className={roleButtonClass("customer")} disabled={googleLoading}><IoHomeOutline className="text-lg" /> Customer</button>
-                    <button onClick={() => handleRoleChange("broker")} className={roleButtonClass("broker")} disabled={googleLoading}><IoBriefcaseOutline className="text-lg" /> Broker</button>
-                    <button onClick={() => handleRoleChange("developer")} className={roleButtonClass("developer")} disabled={googleLoading}><IoConstructOutline className="text-lg" /> Developer</button>
-                    <button onClick={() => handleRoleChange("admin")} className={roleButtonClass("admin")} disabled={googleLoading}><IoLockClosedOutline className="text-lg" /> Admin</button>
+                    <button
+                      onClick={() => handleRoleChange("customer")}
+                      className={roleButtonClass("customer")}
+                      disabled={googleLoading}
+                    >
+                      <IoHomeOutline className="text-lg" /> Customer
+                    </button>
+                    <button
+                      onClick={() => handleRoleChange("broker")}
+                      className={roleButtonClass("broker")}
+                      disabled={googleLoading}
+                    >
+                      <IoBriefcaseOutline className="text-lg" /> Broker
+                    </button>
+                    <button
+                      onClick={() => handleRoleChange("developer")}
+                      className={roleButtonClass("developer")}
+                      disabled={googleLoading}
+                    >
+                      <IoConstructOutline className="text-lg" /> Developer
+                    </button>
+                    <button
+                      onClick={() => handleRoleChange("admin")}
+                      className={roleButtonClass("admin")}
+                      disabled={googleLoading}
+                    >
+                      <IoLockClosedOutline className="text-lg" /> Admin
+                    </button>
                   </div>
                 </div>
                 <form onSubmit={handleRegisterSubmit} className="space-y-2">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    <input name="name" placeholder="Full Name *" value={registerForm.name} onChange={handleRegisterChange} className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500" required disabled={googleLoading}/>
-                    <input name="email" type="email" placeholder="Email Address *" value={registerForm.email} onChange={handleRegisterChange} className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500" required disabled={googleLoading}/>
-                    <input name="phoneNumber" placeholder="Mobile Number" value={registerForm.phoneNumber} onChange={handleRegisterChange} className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500" disabled={googleLoading}/>
-                    <input name="password" type="password" placeholder="Password *" value={registerForm.password} onChange={handleRegisterChange} className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500" required disabled={googleLoading}/>
-                    <input name="location" placeholder="City / Locality" value={registerForm.location} onChange={handleRegisterChange} className="bg-gray-100 rounded-lg p-2 w-full text-sm md:col-span-2 focus:ring-2 focus:ring-sky-500" disabled={googleLoading}/>
+                    <input
+                      name="name"
+                      placeholder="Full Name *"
+                      value={registerForm.name}
+                      onChange={handleRegisterChange}
+                      className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500"
+                      required
+                      disabled={googleLoading}
+                    />
+                    <input
+                      name="email"
+                      type="email"
+                      placeholder="Email Address *"
+                      value={registerForm.email}
+                      onChange={handleRegisterChange}
+                      className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500"
+                      required
+                      disabled={googleLoading}
+                    />
+                    <input
+                      name="phoneNumber"
+                      placeholder="Mobile Number"
+                      value={registerForm.phoneNumber}
+                      onChange={handleRegisterChange}
+                      className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500"
+                      disabled={googleLoading}
+                    />
+                    <input
+                      name="password"
+                      type="password"
+                      placeholder="Password *"
+                      value={registerForm.password}
+                      onChange={handleRegisterChange}
+                      className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500"
+                      required
+                      disabled={googleLoading}
+                    />
+                    <input
+                      name="location"
+                      placeholder="City / Locality"
+                      value={registerForm.location}
+                      onChange={handleRegisterChange}
+                      className="bg-gray-100 rounded-lg p-2 w-full text-sm md:col-span-2 focus:ring-2 focus:ring-sky-500"
+                      disabled={googleLoading}
+                    />
                   </div>
-                  {registerForm.role === "broker" && <input name="company" placeholder="Company / Agency Name *" value={registerForm.company} onChange={handleRegisterChange} className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500" required disabled={googleLoading}/>}
-                  {registerForm.role === "developer" && <input name="organization" placeholder="Organization Name *" value={registerForm.organization} onChange={handleRegisterChange} className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500" required disabled={googleLoading}/>}
-                  {/* ✅ SMALLER BUTTON */}
-                  <button type="submit" disabled={registerLoading || googleLoading} className="w-full bg-sky-500 text-white py-2 rounded-full mt-2 font-semibold hover:bg-sky-600 transition disabled:bg-sky-300">
+                  {registerForm.role === "broker" && (
+                    <input
+                      name="company"
+                      placeholder="Company / Agency Name *"
+                      value={registerForm.company}
+                      onChange={handleRegisterChange}
+                      className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500"
+                      required
+                      disabled={googleLoading}
+                    />
+                  )}
+                  {registerForm.role === "developer" && (
+                    <input
+                      name="organization"
+                      placeholder="Organization Name *"
+                      value={registerForm.organization}
+                      onChange={handleRegisterChange}
+                      className="bg-gray-100 rounded-lg p-2 w-full text-sm focus:ring-2 focus:ring-sky-500"
+                      required
+                      disabled={googleLoading}
+                    />
+                  )}
+                  <button
+                    type="submit"
+                    disabled={registerLoading || googleLoading}
+                    className="w-full bg-sky-500 text-white py-2 rounded-full mt-2 font-semibold hover:bg-sky-600 transition disabled:bg-sky-300 text-sm"
+                  >
                     {registerLoading ? "Creating Account..." : "Register"}
                   </button>
                 </form>
-                <div className="flex items-center my-3"><hr className="flex-grow" /><span className="px-3 text-gray-400 text-xs">OR</span><hr className="flex-grow" /></div>
-                <div className="flex justify-center">{googleLoading ? <p className="text-sm text-gray-600">Processing...</p> : <GoogleLogin onSuccess={handleGoogleSuccess} onError={handleGoogleError} theme="outline" size="large" />}</div>
-                <p className="md:hidden text-center text-sm mt-4">Already have an account? <button onClick={() => setIsFlipped(false)} className="text-sky-500 font-bold">Login</button></p>
+                <div className="flex items-center my-3">
+                  <hr className="flex-grow" />
+                  <span className="px-3 text-gray-400 text-xs">OR</span>
+                  <hr className="flex-grow" />
+                </div>
+                <div className="flex justify-center">
+                  {googleLoading ? (
+                    <p className="text-sm text-gray-600">Processing...</p>
+                  ) : (
+                    <GoogleLogin
+                      onSuccess={handleGoogleSuccess}
+                      onError={handleGoogleError}
+                      theme="outline"
+                      size="large"
+                    />
+                  )}
+                </div>
+                {/* Mobile only flip button for Login */}
+                <div className="md:hidden text-center mt-4">
+                  <p className="text-sm text-gray-600">
+                    Already have an account?{" "}
+                    <button
+                      onClick={() => setIsFlipped(false)}
+                      className="text-sky-500 font-bold flex items-center justify-center mx-auto mt-2 py-2 px-4 border-2 border-sky-500 rounded-full hover:bg-sky-500 hover:text-white transition text-sm"
+                    >
+                      <ArrowLeft className="w-4 h-4 mr-1" /> Login
+                    </button>
+                  </p>
+                </div>
               </div>
             </div>
           </div>

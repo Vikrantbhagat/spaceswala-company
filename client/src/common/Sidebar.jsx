@@ -370,8 +370,8 @@ const menuData = [
       "Luxury Apartments",
     ],
   },
-  { title: "Signup", subItems: ["Owner Signup", "Broker Signup", "Developer Signup"] },
-  { title: "Login", subItems: ["Owner Login", "Broker Login", "Developer Login"] },
+  { title: "Signup/Login", subItems: ["Owner Signup", "Broker Signup", "Developer Signup", "Owner Login", "Broker Login", "Developer Login"] },
+  // { title: "Login", subItems: ["Owner Login", "Broker Login", "Developer Login"] },
   {
     title: "Get Memberships",
     subItems: [
@@ -400,7 +400,7 @@ const menuData = [
   { title: "New Services", subItems: ["Housekeeping", "InteriorDesign"] },
   {
     title: "About Us",
-    subItems: ["Company Overview", "Sustainability", "Corporate Governance", "Contact Us", "aboutus"],
+    subItems: ["Company Overview", "Sustainability", "Corporate Governance", "Contact Us", "aboutus", "blog"],
   },
   { title: "Services", subItems: [], link: "/services" },
   { title: "Properties", subItems: [], link: "/properties" },
@@ -430,12 +430,12 @@ const MegaSidebar = ({ isOpen, onClose }) => {
 
   const handleRedirect = (subItem) => {
     const routes = {
-      "Owner Signup": "/register",
-      "Broker Signup": "/register",
-      "Developer Signup": "/register",
-      "Owner Login": "/login",
-      "Broker Login": "/login",
-      "Developer Login": "/login",
+      "Owner Signup": "/loginregister",
+      "Broker Signup": "/loginregister",
+      "Developer Signup": "/loginregister",
+      "Owner Login": "/loginregister",
+      "Broker Login": "/loginregister",
+      "Developer Login": "/loginregister",
       "Owner Membership": "/owner",
       "Broker Membership": "/broker",
       "Developer Membership": "/developer",
@@ -458,6 +458,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
       "New Projects": "/projects",
       "Featured Properties": "/featuredproperties",
       "aboutus": "/aboutus",
+      "blog": "/blog",
     };
     if (routes[subItem]) {
       navigate(routes[subItem]);
