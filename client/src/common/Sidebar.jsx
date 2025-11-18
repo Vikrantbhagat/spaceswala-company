@@ -672,7 +672,7 @@ const MegaSidebar = ({ isOpen, onClose }) => {
                                             e.preventDefault();
                                             handleRedirect(sub);
                                           }}
-                                          className="group py-3 px-4 text-gray-700 text-sm hover:text-blue-600 hover:bg-gray-50 rounded flex items-center justify-between transition-all border-b border-gray-200 last:border-b-0" // ✅ ADDED BORDER FOR LINE BELOW ITEM
+                                          className="group py-3 px-4 text-gray-700 text-base hover:text-blue-600 hover:bg-gray-50 rounded flex items-center justify-between transition-all border-b border-gray-200 last:border-b-0" // ✅ ADDED BORDER FOR LINE BELOW ITEM
                                         >
                                           {sub}
                                           <ArrowRight
@@ -708,12 +708,35 @@ const MegaSidebar = ({ isOpen, onClose }) => {
 
               {/* Social Icons */}
               <div className="mt-8 border-t border-gray-300 pt-6 pb-8">
-                <div className="flex items-center justify-center gap-6 text-gray-600">
-                  <Instagram className="text-pink-500 hover:text-pink-600" />
-                  <Facebook className="text-blue-700 hover:text-blue-600" />
-                  <Twitter className="text-sky-400 hover:text-sky-500" />
-                  <Linkedin className="text-blue-600 hover:text-blue-700" />
-                </div>
+                <div className="flex space-x-4 mb-4">
+                                  <a href="#" className="hover:text-teal-400 transition-colors">
+                                    <Facebook size={22} />
+                                  </a>
+                
+                                  {/* X (Twitter) icon */}
+                                  <a
+                                    href="#"
+                                    className="hover:text-teal-400 transition-colors"
+                                    aria-label="X (Twitter)"
+                                  >
+                                    <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width="22"
+                                      height="22"
+                                      viewBox="0 0 24 24"
+                                      fill="currentColor"
+                                    >
+                                      <path d="M18.244 2H21.5l-7.57 8.66L22 22h-6.51l-5.1-6.32L4.6 22H1.333l8.09-9.26L2 2h6.64l4.66 5.79L18.244 2zm-1.1 18h1.82L8.15 4h-1.9l10.89 16z" />
+                                    </svg>
+                                  </a>
+                
+                                  <a href="#" className="hover:text-teal-400 transition-colors">
+                                    <Instagram size={22} />
+                                  </a>
+                                  <a href="#" className="hover:text-teal-400 transition-colors">
+                                    <Linkedin size={22} />
+                                  </a>
+                                </div>
               </div>
             </div>
           </motion.div>

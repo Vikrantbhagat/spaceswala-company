@@ -4,7 +4,7 @@ import ComponentWrapper from "../ComponentWrapper";
 
 // Import sections
 import HomeHero from "../Homesection/HomeHero";
-import HomeStats from "../Homesection/HomeStats";
+import HomePremiumProjects from "./HomePremiumProjects";
 import HomeProperties from "../Homesection/HomeProperties";
 import HomeFeaturesInnovative from "../Homesection/HomeFeaturesInnovative";
 import HomeShowcase from "../Homesection/homeShowcase";
@@ -16,7 +16,7 @@ const HomePage = () => {
 
   // Section refs
   const heroRef = useRef(null);
-  const statsRef = useRef(null);
+  const PremiumProjectsRef = useRef(null);
   const featuresRef = useRef(null);
   const propertiesRef = useRef(null);
   const innovativeRef = useRef(null);
@@ -25,8 +25,8 @@ const HomePage = () => {
 
   const sections = [
     { id: "hero", name: "Home", ref: heroRef },
-    { id: "stats", name: "Stats", ref: statsRef },
-    { id: "features", name: "Features", ref: featuresRef },
+    { id: "PremiumProjects", name: "PremiumProjects", ref: PremiumProjectsRef },
+    { id: "features", name: "Iconic Tower", ref: featuresRef },
     { id: "properties", name: "Properties", ref: propertiesRef },
     { id: "innovative", name: "Why Us", ref: innovativeRef },
     { id: "showcase", name: "Showcase", ref: showcaseRef },
@@ -56,9 +56,9 @@ const HomePage = () => {
           <HomeHero />
         </section>
 
-        {/* Stats Section */}
-        <section ref={statsRef} id="stats" className="scroll-mt-20">
-          <HomeStats />
+        {/* PremiumProjects*/}
+        <section ref={PremiumProjectsRef} id="PremiumProjects" className="scroll-mt-20">
+          <HomePremiumProjects />
         </section>
 
         {/* Features Section */}
