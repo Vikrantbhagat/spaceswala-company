@@ -176,6 +176,7 @@ function Navbar() {
     "/commercial",
     "/owner",
     "/enquiry",
+    "/blog",
   ];
 
   const isOverDarkHero =
