@@ -15,46 +15,64 @@ const {
   submitInquiry,
   updateProfile,
 
-
-    // NEW IMPORTS
+  // NEW controllers
   getCommercialProperties,
   getSellProperties,
   getRentProperties,
 } = require("../../controllers/customer/customerController");
 
-// Import middleware - protect routes & authorize customer role
+// Middlewares
 const { protect, authorize } = require("../../middleware/authMiddleware");
 
-// Apply both middlewares to all routes
-router.use(protect);
-router.use(authorize("customer"));
+// --------------------------------------------
+// APPLY MIDDLEWARES (MUST BE BEFORE ROUTES)
+// --------------------------------------------
+router.use(protect);               // User must be logged in
+router.use(authorize("customer")); // User must be a customer
 
-// Dashboard routes
+// --------------------------------------------
+// DASHBOARD
+// --------------------------------------------
 router.get("/dashboard", getCustomerDashboard);
 
-// Profile routes
+// --------------------------------------------
+// PROFILE
+// --------------------------------------------
 router.put("/profile", updateProfile);
 
-// Property favorites routes
+// --------------------------------------------
+// SAVE / REMOVE / FETCH SAVED PROPERTIES
+// --------------------------------------------
+// Save a property (wishlist)
 router.post("/save-property/:propertyId", saveProperty);
+
+// Remove a saved property
 router.delete("/save-property/:propertyId", removeSavedProperty);
+
+// Get all saved properties for user
 router.get("/saved-properties", getSavedProperties);
 
-// Broker interaction routes
+// --------------------------------------------
+// CONTACT BROKER + BOOKINGS
+// --------------------------------------------
 router.post("/contact-broker", contactBroker);
 router.post("/schedule-viewing", scheduleViewing);
 router.get("/viewings", getViewings);
 
-// Rental application routes
+// --------------------------------------------
+// RENTAL APPLICATIONS
+// --------------------------------------------
 router.post("/apply-rental", submitRentalApplication);
 router.get("/applications", getApplications);
 
-// Inquiry routes
+// --------------------------------------------
+// GENERAL INQUIRY
+// --------------------------------------------
 router.post("/submit-inquiry", submitInquiry);
 
-
-// NEW API ROUTES FOR PROPERTY FETCHING
-// ======================================
+// --------------------------------------------
+// PROPERTY SECTIONS (3 Categories)
+// --------------------------------------------
 router.get("/commercialproperties", getCommercialProperties);
 router.get("/sellproperty", getSellProperties);
 router.get("/rentproperties", getRentProperties);
