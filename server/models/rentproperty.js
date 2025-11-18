@@ -10,7 +10,10 @@ const rentPropertySchema = new mongoose.Schema(
     propertyType: { type: String, enum: ["Apartment", "Villa", "Studio", "Independent House"], required: true },
     parking: { type: String, enum: ["Yes", "No"], required: true },
     facing: { type: String, enum: ["East", "West", "North", "South"], required: true },
-    image: { type: String },
+    images: {
+      type: [String],   // Array of strings
+      // required: true
+    },
     description: { type: String },
   },
   { timestamps: true }
