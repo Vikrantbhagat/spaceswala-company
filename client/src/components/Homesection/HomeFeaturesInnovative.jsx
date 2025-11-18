@@ -1,16 +1,37 @@
+
 import React from "react";
 import { ArrowRight, Shield, Users, Building2, Star } from "lucide-react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 
-// ✅ Import local background images (exact lowercase names)
-import pick1 from "../../assets/home/pick1.jpg";
-import pick2 from "../../assets/home/pick2.jpg";
+
 import pick3 from "../../assets/home/pick3.jpg";
-import pick4 from "../../assets/home/pick4.jpg";
+
 import pick5 from "../../assets/home/pick5.jpg";
 
+const pick1 = "https://wallpaperaccess.com/full/1104816.jpg";
+const pick2 = "https://tcpdesignstudio.com/wp-content/uploads/2024/05/DSC01808.webp";
 
-// --- Features (Company highlights)
+const pick4 = "https://media.istockphoto.com/id/1829003668/photo/a-young-woman-in-protective-gloves-washes-the-floor-with-a-brush-and-detergent.jpg?s=612x612&w=0&k=20&c=02F2sZZHnE-60s-AbLmis6z0gx7LVkpXkLwEBNRxSyI=";
+
+
+// --- FinancesBazar content to display in the left column (as requested)
+const financesBazarInfo = [
+  {
+    title: "What is FinancesBazar?",
+    desc: "FinancesBazar is a comprehensive financial platform offering tools, insights, and resources to help users make informed decisions about investments, loans, credit, insurance, and personal finance management.",
+  },
+  {
+    title: "Key Offerings",
+    desc: "Loan and credit card comparisons, EMI & SIP calculators, investment planners, credit score insights, and practical money-saving guides.",
+  },
+  {
+    title: "Who is it for?",
+    desc: "Individuals, families, and small businesses looking for clear, trustworthy financial tools and comparisons to make better money decisions.",
+  },
+];
+
+// --- Features (kept as original, displayed elsewhere in UI)
 const features = [
   {
     title: "Chosen by Clients: Trusted by Thousands",
@@ -34,7 +55,7 @@ const features = [
   },
 ];
 
-// --- Stats section
+// --- Stats section (original)
 const stats = [
   { value: "25K+", label: "Happy Clients" },
   { value: "10K+", label: "Verified Properties" },
@@ -75,10 +96,12 @@ const listHover = {
 
 // --- Main Component
 const NewsSection = () => {
-  return (
-    // 💜 Main background changed from bg-sky-700 → bg-purple-700
-<section className="bg-gradient-to-br from-purple-600 via-purple-400 to-white py-16 font-sans min-h-[100vh] flex items-center justify-center">
 
+  const navigate = useNavigate();
+
+  return (
+    // 💜 Main background
+    <section className="bg-gradient-to-br from-purple-600 via-purple-400 to-white py-16 font-sans min-h-[100vh] flex items-center justify-center">
       <div className="max-w-7xl mx-auto px-4 lg:px-8 w-full">
         <motion.div
           className="grid grid-cols-1 lg:grid-cols-3 gap-0 overflow-hidden shadow-2xl rounded-xl border border-purple-800"
@@ -87,19 +110,24 @@ const NewsSection = () => {
           whileInView="visible"
           viewport={{ once: false, amount: 0.1 }}
         >
-          {/* --- Left Section: News --- */}
+          {/* --- Left Section: FinancesBazar content (replaced "In the News") --- */}
+
+
+
           <motion.div
             variants={itemBounceVariant}
-            className="lg:col-span-1 p-8 text-black bg-cover bg-center relative min-h-[500px]"
+            className="lg:col-span-1 p-8 text-white bg-cover bg-center relative min-h-[500px]"
             style={{ backgroundImage: `url(${pick1})` }}
           >
             <div className="absolute inset-0 bg-black opacity-30 rounded-l-xl lg:rounded-l-none"></div>
+
             <div className="relative z-10">
               <h2 className="text-3xl font-semibold mb-6 border-b border-purple-400 pb-3">
-                In the News
+                FinancesBazar
               </h2>
+
               <motion.div variants={containerVariants} initial="hidden" animate="visible">
-                {features.map((f, idx) => (
+                {financesBazarInfo.map((info, idx) => (
                   <motion.div
                     key={idx}
                     variants={{
@@ -111,37 +139,68 @@ const NewsSection = () => {
                   >
                     <div className="flex justify-between items-start">
                       <div>
-                        <h3 className="text-sm font-semibold">{f.title}</h3>
-                        <p className="text-xs text-black mt-1 opacity-80">{f.desc}</p>
+                        <h3 className="text-sm font-semibold text-white">{info.title}</h3>
+                        <p className="text-xs text-white mt-1 opacity-80">{info.desc}</p>
                       </div>
-                      <ArrowRight className="w-5 h-5 opacity-70 group-hover:translate-x-1 transition duration-300 ml-4" />
                     </div>
                   </motion.div>
                 ))}
+
+                {/* Visit Link */}
+                <div className="mt-4 pt-2">
+                  <a
+                    href="https://financesbazar.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-white"
+                  >
+                    Visit FinancesBazar <ArrowRight className="w-4 h-4 text-white" />
+                  </a>
+                </div>
               </motion.div>
             </div>
           </motion.div>
 
+
           {/* --- Middle Column --- */}
           <div className="lg:col-span-1 grid grid-rows-2">
-            {/* Metrics */}
+
+            {/* Interior Design Section */}
             <motion.div
               variants={itemBounceVariant}
               whileHover={hoverScale}
               className="p-8 text-white bg-cover bg-center relative flex flex-col justify-center items-center cursor-pointer min-h-[250px]"
               style={{ backgroundImage: `url(${pick2})` }}
+              onClick={() => navigate("/interiordesign")}
             >
               <div className="absolute inset-0 bg-purple-400 opacity-20"></div>
+
               <div className="relative z-10 text-center">
                 <h3 className="text-sm font-semibold uppercase text-black mb-1 tracking-widest">
-                  Spaceswala Impact
+                  Interior Excellence
                 </h3>
+
                 <h2 className="text-3xl font-semibold leading-tight">
-                  Client & Property Metrics
+                  Premium Interior Design Services
                 </h2>
-                <p className="text-xs mt-2 text-black opacity-75">Updated: October 2025</p>
+
+                <p className="text-xs mt-2 text-black opacity-75">
+                  Transforming Spaces • Modern • Luxury • Aesthetic
+                </p>
+
+                {/* New Link */}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation(); // stops the card click event
+                    navigate("/interiordesign");
+                  }}
+                  className="mt-4 text-black font-semibold underline underline-offset-4 hover:text-purple-800 transition"
+                >
+                  Visit InteriorDesign →
+                </button>
               </div>
             </motion.div>
+
 
             {/* Testimonial */}
             <motion.div
@@ -157,8 +216,7 @@ const NewsSection = () => {
                   <span className="text-sm text-white font-semibold">4.8 / 5 Review</span>
                 </div>
                 <p className="text-lg text-white italic mb-4 font-normal">
-                  “Professional service, fast response, smooth documentation. Highly recommend
-                  Spaceswala!”
+                  “Professional service, fast response, smooth documentation. Highly recommend Spaceswala!”
                 </p>
                 <div className="flex items-center gap-3">
                   <img
@@ -178,6 +236,8 @@ const NewsSection = () => {
           {/* --- Right Column --- */}
           <div className="lg:col-span-1 grid grid-rows-2">
             {/* CTA */}
+
+
             <motion.div
               variants={itemBounceVariant}
               whileHover={hoverScale}
@@ -185,15 +245,22 @@ const NewsSection = () => {
               style={{ backgroundImage: `url(${pick4})` }}
             >
               <div className="absolute inset-0 bg-gray-950 opacity-50"></div>
+
               <div className="relative z-10">
                 <h3 className="text-2xl font-semibold mb-4 leading-snug">
-                  The Future of Property: Simplified with Spaceswala
+                  Professional Housekeeping Services
                 </h3>
+
                 <p className="text-sm mb-6 text-purple-200">
-                  Verified listings | Legal support | Transparent deals.
+                  Deep Cleaning • Daily Cleaning • Office Cleaning • Trained Staff
                 </p>
-                <button className="flex items-center justify-center bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 shadow-lg">
-                  Start Your Search <ArrowRight className="w-5 h-5 ml-2" />
+
+                <button
+                  onClick={() => navigate("/housekeeping")}
+                  className="flex items-center justify-center bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 shadow-lg"
+                >
+                  Start Your Search
+                  <ArrowRight className="w-5 h-5 ml-2" />
                 </button>
               </div>
             </motion.div>
@@ -206,9 +273,7 @@ const NewsSection = () => {
             >
               <div className="absolute inset-0 bg-purple-800 opacity-50"></div>
               <div className="relative z-10">
-                <h3 className="text-xl font-semibold mb-6 border-b border-purple-700 pb-2">
-                  Why choose Spaceswala?
-                </h3>
+                <h3 className="text-xl font-semibold mb-6 border-b border-purple-700 pb-2">Why choose Spaceswala?</h3>
                 <motion.div
                   className="grid grid-cols-2 gap-4"
                   variants={containerVariants}

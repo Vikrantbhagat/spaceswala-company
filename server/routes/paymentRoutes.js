@@ -1,9 +1,9 @@
 const express = require('express');
-const { 
-  createPaymentOrder, 
-  verifyPaymentSignature, 
-  getAllTransactions, 
-  getTransactionsByUser 
+const {
+  createPaymentOrder,
+  verifyPaymentSignature,
+  getAllTransactions,
+  getTransactionsByUser
 } = require('../controllers/paymentController');
 
 const router = express.Router();

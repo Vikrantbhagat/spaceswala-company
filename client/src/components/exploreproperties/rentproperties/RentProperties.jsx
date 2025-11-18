@@ -208,11 +208,17 @@ const FilterSidebar = ({ filters, setFilters }) => {
 };
 
 const PropertyCard = ({ p }) => {
-  const getImageUrl = (image) => {
-    if (!image) return "https://via.placeholder.com/400x300?text=No+Image";
-    if (image.startsWith("http")) return image;
-    return `${import.meta.env.VITE_API_URL}${image}`;
-  };
+  
+
+
+  const getImageUrl = (images) => {
+  if (!images || images.length === 0)
+    return "https://placehold.co/1200x800/2563eb/ffffff?text=Image+Unavailable";
+  
+  const image = images[0]; // Take the first image from array
+  if (image.startsWith("http")) return image;
+  return `${import.meta.env.VITE_API_URL}${image}`;
+};
 
   return (
     <motion.div
@@ -223,16 +229,20 @@ const PropertyCard = ({ p }) => {
       className="flex flex-col md:flex-row bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-all"
     >
       <div className="relative w-full md:w-80 flex-shrink-0">
-        <img
-          src={getImageUrl(p.image)}
-          alt={p.title}
-          className="w-full h-56 md:h-full object-cover"
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.src =
-              "https://placehold.co/1200x800/2563eb/ffffff?text=Image+Unavailable";
-          }}
-        />
+        
+
+         <img
+  src={getImageUrl(p.images)}
+  alt={p.title}
+  className="w-full h-56 md:h-full object-cover"
+  onError={(e) => {
+    e.target.onerror = null;
+    e.target.src =
+      "https://placehold.co/1200x800/2563eb/ffffff?text=Image+Unavailable";
+  }}
+/>
+
+
         <span className="absolute bottom-0 left-0 bg-blue-700/80 text-white text-xs px-3 py-1 rounded-tr-xl font-medium">
           {p.postedBy || "Owner"}
         </span>

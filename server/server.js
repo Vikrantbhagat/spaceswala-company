@@ -63,6 +63,7 @@ const paymentRoutes = require("./routes/paymentRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
 const newProjectRoutes = require("./routes/newProjectRoutes");
 const rentPropertyRoutes = require("./routes/rentPropertyRoutes");
+const commercialPropertyRoutes = require("./routes/commercialPropertyRoutes");
 
 const commercialPropertyRoutes = require("./routes/commercialPropertyRoutes");
 
@@ -105,6 +106,7 @@ app.use("/api/newprojects", newProjectRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/createproperty", sellProperties)
 app.use("/api/rentproperties", rentPropertyRoutes);
+app.use("/api/commercialproperties", commercialPropertyRoutes);
 
 /* Protected */
 app.use("/api/broker", protect, brokerRoutes);
