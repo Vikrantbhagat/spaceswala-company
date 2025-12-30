@@ -65,7 +65,7 @@ const newProjectRoutes = require("./routes/newProjectRoutes");
 const rentPropertyRoutes = require("./routes/rentPropertyRoutes");
 const commercialPropertyRoutes = require("./routes/commercialPropertyRoutes");
 
-const commercialPropertyRoutes = require("./routes/commercialPropertyRoutes");
+// const commercialPropertyRoutes = require("./routes/commercialPropertyRoutes");
 
 // ✅ FIXED (removed wrong absolute path)
 // const enquiryRoutes = require("./routes/enquiryRoutes");    UK
@@ -140,7 +140,7 @@ app.use("/api/developer/developerpayments", developerPaymentRoutes);
 app.use("/api/developer/developernotifications", developerNotificationRoutes);
 app.use("/api/developer/developers", developerRoutes);
 
-app.use("/api/commercialproperties", commercialPropertyRoutes);
+// app.use("/api/commercialproperties", commercialPropertyRoutes);
 
 // Admin
 app.use("/api/admin", adminRoutes);
